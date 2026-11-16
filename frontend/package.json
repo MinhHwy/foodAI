@@ -1,0 +1,13 @@
+{
+  "name": "foodai-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/catalog-nutrition.test.cjs tests/mvp-integration.test.cjs ../Database/tests/bootstrap-schema.test.cjs",
+    "test:e2e": "node tests/phase11-real-services.cjs",
+    "browser:install": "playwright install chromium"
+  },
+  "devDependencies": {
+    "playwright": "1.56.1"
+  }
+}

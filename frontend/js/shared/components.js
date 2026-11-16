@@ -16,8 +16,8 @@ function metric(label, value, suffix, note, percent, color = "#078b59") {
 	return `<section class="surface metric-card"><div class="metric-label">${label}</div><div class="metric-value" style="color:${color}">${value}<small>${suffix}</small></div><div class="metric-note">${note}</div><div class="metric-meter"><span style="width:${percent}%;background:${color}"></span></div></section>`;
 }
 
-function foodCard(food, index, recommendation = false) {
-	return `<article class="${recommendation ? "recommend-card" : "food-card"}"><div class="food-card-photo"><img src="${photo(food.image)}" alt="${esc(food.name)}" loading="lazy"><span class="hero-kicker" style="position:absolute;left:8px;top:8px">${food.calories} kcal</span></div><div class="food-card-body"><span class="meal-type">${recommendation ? "GỢI Ý PHÙ HỢP" : "MÓN VIỆT"}</span><h3>${esc(food.name)}</h3><p>${food.protein}g đạm · ${food.carbs}g carb · ${food.fat}g béo</p><div class="food-card-footer"><span>${recommendation ? `+${Math.max(80, 1070 - food.calories)} kcal còn lại` : `${food.calories} kcal / phần`}</span><button class="text-button" data-action="${recommendation ? "recommend-detail" : "food-pick"}" data-food="${index}">${recommendation ? "Xem món" : "Chọn món"}</button></div></div></article>`;
+function foodCard(food) {
+    return `<article class="food-card"><div class="food-card-body"><h3>${esc(food.nameVi || food.name)}</h3><p>${food.nutritionStatus === "AVAILABLE" ? "Có dữ liệu dinh dưỡng" : "Chưa có dữ liệu dinh dưỡng"}</p><small>Dinh dưỡng khẩu phần chỉ tính khi biết khối lượng.</small></div></article>`;
 }
 
 function showToast(message) {

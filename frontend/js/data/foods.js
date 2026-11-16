@@ -16,11 +16,4 @@ const imageIds = [
 
 const photo = (index) => `images/${imageIds[index % imageIds.length]}.png`;
 
-const foods = [
-	{ name: "Phở gà ức bỏ da nước trong", calories: 420, protein: 38, carbs: 52, fat: 12, image: 9 },
-	{ name: "Salad ức gà mè rang", calories: 380, protein: 34, carbs: 28, fat: 16, image: 3 },
-	{ name: "Cá hồi áp chảo sốt bơ chanh", calories: 480, protein: 42, carbs: 22, fat: 18, image: 11 },
-	{ name: "Cơm tấm sườn nạc", calories: 620, protein: 32, carbs: 78, fat: 18, image: 10 },
-	{ name: "Bún bò Huế", calories: 520, protein: 30, carbs: 58, fat: 16, image: 12 },
-	{ name: "Gỏi cuốn tôm thịt", calories: 180, protein: 12, carbs: 22, fat: 4, image: 13 }
-];
+let foods = []; // Loaded from the published catalog API, never seeded in the browser.

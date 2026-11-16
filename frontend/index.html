@@ -11,9 +11,14 @@
 		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 		<link rel="stylesheet" href="css/style.css">
 		<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+		<script src="js/config/api-config.js" defer></script>
+		<script src="js/core/api-client.js" defer></script>
 		<script src="js/data/foods.js" defer></script>
 		<script src="js/core/state.js" defer></script>
 		<script src="js/core/storage.js" defer></script>
+		<script src="js/core/api.js" defer></script>
+		<script src="js/core/catalog.js" defer></script>
+		<script src="js/core/recognition-flow.js" defer></script>
 		<script src="js/shared/components.js" defer></script>
 		<script src="js/shared/workspace-shell.js" defer></script>
 		<script src="js/shared/dialogs.js" defer></script>
@@ -31,7 +36,8 @@
 	</head>
 	<body>
 		<main id="app" aria-live="polite"></main>
-		<input id="food-file" type="file" accept="image/*" hidden>
+		<input id="food-file" type="file" accept="image/jpeg,image/jpg,image/png,image/webp" hidden>
+		<input id="camera-file" type="file" accept="image/jpeg,image/jpg,image/png,image/webp" capture="environment" hidden>
 		<div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
 	</body>
 </html>

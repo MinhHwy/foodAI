@@ -10,7 +10,10 @@ target/
 # =========================
 
 .mvn/
-!/.mvn/wrapper/maven-wrapper.jar
+!backend/.mvn/
+!backend/.mvn/wrapper/
+!backend/.mvn/wrapper/maven-wrapper.properties
+!backend/.mvn/wrapper/maven-wrapper.jar
 
 # =========================
 # IDE
@@ -27,6 +30,16 @@ target/
 .env
 .env.*
 !.env.example
+
+# Local Spring configuration and generated diagnostics. Only share launcher/templates.
+/backend/config/*
+!/backend/config/Start-Local.ps1
+!/backend/config/LocalStagingLauncher.java
+!/backend/config/application.example.properties
+/frontend/node_modules/
+/frontend/test-results/
+/frontend/playwright-report/
+/artifacts/
 
 # =========================
 # Logs

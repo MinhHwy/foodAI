@@ -1,0 +1,63 @@
+[
+  {
+    "file": "pho.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Beef_pho.jpg",
+    "author": "avlxyz",
+    "license": "CC BY-SA 2.0",
+    "source_sha1": "742ae1b37531c16a9866c75afe56ac3112e80ee9",
+    "sha256": "ec298847506c5dcd9abcb9c5ff08128435436de5177c8cff121b6fdb1de6a175",
+    "modifications": "Resize, RGB, strip EXIF; visually inspected: no people or personal information",
+    "download_tls": "Public image download-only expired certificate exception; independently verified Commons SHA1",
+    "historical_manifest_sha256": "982337aa6e9e32beb8012c2bccb7b638374b6b39481de9ad63e6b1d056a40629",
+    "verification": "Historical PNG hash was stale. Current decoded pixels exactly equal BICUBIC resize of stored JPEG with the recorded source SHA1."
+  },
+  {
+    "file": "banh-xeo.png",
+    "source": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_x%C3%A8o.jpg",
+    "author": "DuyTran16",
+    "license": "Public domain",
+    "source_sha1": "be8cf569c646176cbf0c30ef11fd0b6ddba8959c",
+    "sha256": "e82a4dec86e0871a69ce0ef436482c79c41fd093e1f115fed4d4cabb8f274d2e",
+    "modifications": "Resize, RGB, strip EXIF; visually inspected: no people or personal information",
+    "download_tls": "Public image download-only expired certificate exception; independently verified Commons SHA1",
+    "historical_manifest_sha256": "c7c8769c3993e3433b482081f633c676e5acc4234b19d4b7e015be7168ab12b7",
+    "verification": "Historical PNG hash was stale. Current decoded pixels exactly equal BICUBIC resize of stored JPEG with the recorded source SHA1."
+  },
+  {
+    "file": "mixed.png",
+    "derivation": [
+      "pho",
+      "banh-xeo"
+    ],
+    "synthetic_composite": true,
+    "license": "CC BY-SA 2.0; retains source attribution",
+    "sha256": "8d7cd30c89451cde1ebdb7344978c057f3f00f48779bd7d039c2d6dbdc4feb91"
+  },
+  {
+    "file": "same-class.png",
+    "derivation": [
+      "pho",
+      "pho"
+    ],
+    "synthetic_composite": true,
+    "license": "CC BY-SA 2.0; retains source attribution",
+    "sha256": "e93d883c401d05d0b4fdb9da6e704a433025de605c83eb072f89b6cfa3b5cbb6"
+  },
+  {
+    "file": "blank.png",
+    "derivation": "Generated white negative; no food",
+    "sha256": "39c09c0fa3d79588381ca31a4365b8ebd87a88b54afe7bff1448fc95c153691f"
+  },
+  {
+    "file": "black.png",
+    "derivation": "Generated uniform black negative; no food; added after white negative false positive to probe whether a real empty result exists",
+    "synthetic": true,
+    "sha256": "68a8ac65194feaf3b3aa15ea854d89c6571ad2e39bea989503b3f557b47c27a6"
+  },
+  {
+    "file": "gray.png",
+    "derivation": "Generated uniform RGB127 negative; no food; added after white negative false positive to probe whether a real empty result exists",
+    "synthetic": true,
+    "sha256": "62c021aa2f49b6c3b674f09572be2739c216d82fa8d755133951db0f345d2b1f"
+  }
+]
