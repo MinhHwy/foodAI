@@ -3,11 +3,15 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "test": "node --test tests/catalog-nutrition.test.cjs tests/mvp-integration.test.cjs ../Database/tests/bootstrap-schema.test.cjs",
+    "vendor:leaflet": "node tools/vendor-leaflet.cjs",
+    "test": "node --test tests/catalog-nutrition.test.cjs tests/mvp-integration.test.cjs tests/geolocation.test.cjs tests/nearby-places.test.cjs ../Database/tests/bootstrap-schema.test.cjs",
+    "test:places:browser": "node tests/places-browser.cjs",
+    "test:maps:browser": "node tests/geolocation-browser.cjs",
     "test:e2e": "node tests/phase11-real-services.cjs",
     "browser:install": "playwright install chromium"
   },
   "devDependencies": {
+    "leaflet": "1.9.4",
     "playwright": "1.56.1"
   }
 }

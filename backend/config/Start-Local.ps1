@@ -28,6 +28,10 @@ if (Test-Path -LiteralPath $credentialsFile) {
     $additionalLocations += ([Uri]$credentialsFile).AbsoluteUri
 }
 $additionalLocations += ([Uri]$localProperties).AbsoluteUri
+$geoapifyFile = Join-Path $PSScriptRoot 'geoapify.local.properties'
+if (Test-Path -LiteralPath $geoapifyFile) {
+    $additionalLocations += ([Uri]$geoapifyFile).AbsoluteUri
+}
 $environmentOverrides = @{
     FOODAI_JWT_SECRET = $localSecret
     DB_URL = $stagingUrl

@@ -1,5 +1,7 @@
 function render() {
+	window.FoodAINearbyMap?.destroy();
 	if (!state.authenticated && !state.view.startsWith("auth-")) state.view = "auth-login";
+	if (!state.authenticated || state.view !== 'nearby') window.FoodAILocation?.clear();
 	const auth = state.view.startsWith("auth-");
 	let content;
 	if (auth) content = authView(state.view);
@@ -16,10 +18,12 @@ function render() {
 	else if (state.view.startsWith("setup-")) content = setupView(state.view);
 	else if (state.view === "admin") content = adminView(false);
 	else if (state.view === "admin-edit") content = adminView(true);
+	else if (state.view === "nearby") content = nearbyView();
 	else content = dashboardView();
 	app.innerHTML = auth ? content : appShell(content);
 	if (state.view === "recognition-save") app.insertAdjacentHTML("beforeend", saveDialog());
 	if (window.lucide?.createIcons) window.lucide.createIcons();
+	if (state.view === 'nearby') window.FoodAINearbyMap?.mount();
 }
 
 function navigate(view, mobilePreview = state.mobilePreview) {
@@ -31,6 +35,7 @@ function navigate(view, mobilePreview = state.mobilePreview) {
 		mobilePreview = false;
 	}
 	state.view = view;
+	if (view !== 'nearby') window.FoodAILocation?.clear();
 	state.mobilePreview = mobilePreview;
 	state.selectedImage = state.selectedImage || null;
 	history.replaceState(null, "", `#${view}`);

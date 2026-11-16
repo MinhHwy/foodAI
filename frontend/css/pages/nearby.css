@@ -1,0 +1,29 @@
+.nearby-panel { display: grid; gap: 16px; max-width: 900px; }
+.nearby-panel h2, .nearby-panel h3, .nearby-panel p { margin: 0; }
+.nearby-modes, .nearby-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.nearby-modes button { min-height: 46px; flex: 1 1 220px; justify-content: center; }
+.nearby-modes button[aria-pressed="true"] { border-color: #078b59; background: #e8f8ef; color: #075f43; }
+.nearby-status { border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+.nearby-status p { margin-top: 8px; line-height: 1.6; overflow-wrap: anywhere; }
+.nearby-status[data-location-status="error"] { border-color: #e8b1a5; background: #fff7f4; }
+.nearby-status[data-location-status="success"] { border-color: #86cfa7; background: #f2fbf6; }
+.nearby-actions button { min-height: 44px; }
+.nearby-actions button:disabled { opacity: .65; cursor: default; }
+.nearby-placeholder { margin-top: 18px; max-width: 900px; }
+.nearby-placeholder p { line-height: 1.6; }
+.nearby-consent { display: flex; align-items: flex-start; gap: 10px; line-height: 1.6; margin: 16px 0; }
+.nearby-consent input { margin-top: 5px; flex-shrink: 0; }
+.nearby-filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+.nearby-filters label { display: grid; gap: 6px; flex: 1 1 170px; }
+.nearby-filters select { min-height: 42px; max-width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 8px; background: white; }
+.nearby-map { height: 350px; width: 100%; margin: 16px 0; border-radius: 10px; z-index: 0; }
+.nearby-results { display: grid; gap: 12px; margin-top: 16px; }
+.nearby-place { border: 1px solid var(--line); border-radius: 10px; padding: 14px; overflow-wrap: anywhere; }
+.nearby-place.is-selected { border-color: #078b59; background: #f2fbf6; }
+.nearby-place h3 { margin: 0; font-size: 16px; }
+.nearby-place .secondary-button { display: inline-flex; margin: 4px; min-height: 42px; text-decoration: none; }
+.nearby-map .leaflet-control-attribution { font-size: 11px; }
+@media (max-width: 480px) {
+    .nearby-actions { flex-direction: column; }
+    .nearby-actions button { width: 100%; justify-content: center; }
+}

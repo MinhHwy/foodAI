@@ -260,6 +260,24 @@ app.addEventListener("click", async (event) => {
 	const target = event.target.closest("[data-action]");
 	if (!target) return;
 	const action = target.dataset.action;
+	if (action === 'nearby-locate') {
+		if (state.authenticated && state.view === 'nearby')
+			await window.FoodAILocation.requestCurrentPosition({ userInitiated: event.isTrusted });
+		return;
+	}
+	if (action === 'nearby-clear') { window.FoodAILocation.clear(); return; }
+	if (action === 'nearby-search') {
+		if (state.authenticated && state.view === 'nearby') await window.FoodAINearby.search({ userInitiated: event.isTrusted });
+		return;
+	}
+	if (action === 'nearby-place') { window.FoodAINearbyMap.focus(target.dataset.placeId); return; }
+	if (action === 'nearby-mode') {
+		if (state.authenticated && state.view === 'nearby' && ['grocery', 'restaurant'].includes(target.dataset.mode)) {
+			state.nearbyMode = target.dataset.mode;
+			window.FoodAINearby.setFilters({ mode: target.dataset.mode });
+		}
+		return;
+	}
 	if (action.startsWith("auth-")) { navigate(action); return; }
 	if (action === "logout") {
 		stopRecognitionPolling();
@@ -484,6 +502,9 @@ app.addEventListener("input", (event) => {
 });
 
 app.addEventListener("change", (event) => {
+	if (event.target.id === 'nearby-consent') { window.FoodAINearby.setConsent(event.target.checked); return; }
+	if (event.target.id === 'nearby-category') { window.FoodAINearby.setFilters({ category: event.target.value }); return; }
+	if (event.target.id === 'nearby-radius') { window.FoodAINearby.setFilters({ radiusMeters: Number(event.target.value) }); return; }
     if (event.target.dataset.logItem) {
         const item = state.recognitionSession?.items?.find(i => i.id === Number(event.target.dataset.logItem));
         if (item) item.includeInDiary = event.target.checked;

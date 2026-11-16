@@ -5,6 +5,14 @@ const toastRegion = document.querySelector("#toast-region");
 
 initializeEvents();
 
+window.FoodAILocation.subscribe(() => {
+	if (state.authenticated && state.view === 'nearby') render();
+});
+window.addEventListener('pagehide', () => window.FoodAILocation.clear());
+window.FoodAINearby.subscribe(() => {
+	if (state.authenticated && state.view === 'nearby') render();
+});
+
 async function initializeApp() {
 	const initialView = state.view;
 	const token = getToken();

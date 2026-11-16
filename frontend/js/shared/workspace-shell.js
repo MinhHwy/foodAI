@@ -31,6 +31,7 @@ function appShell(content) {
 		"setup-goal": "Thiết lập mục tiêu",
 		"setup-calories": "Thiết lập calo",
 		admin: "Quản trị cơ sở dữ liệu",
+		nearby: "Địa điểm gần tôi",
 		"admin-edit": "Quản lý món ăn"
 	};
 	const activeNav = state.view.startsWith("recognition")
@@ -43,7 +44,7 @@ function appShell(content) {
 					? "profile"
 					: state.view.startsWith("admin")
 						? "admin"
-						: "dashboard";
+						: state.view === "nearby" ? "nearby" : "dashboard";
 
 	return `<div class="app-shell ${state.mobilePreview ? "mobile-preview" : ""}">
 		<aside class="sidebar">
@@ -56,6 +57,7 @@ function appShell(content) {
 				<button class="nav-link ${activeNav === "recognition-upload" ? "is-active" : ""}" data-action="recognition-upload">${icon("scan-line")}<span>Quét & Nhận diện AI</span></button>
 				<button class="nav-link ${activeNav === "diary" ? "is-active" : ""}" data-action="diary">${icon("notebook-tabs")}<span>Nhật ký & Thống kê</span></button>
 				<button class="nav-link ${activeNav === "recommendations" ? "is-active" : ""}" data-action="recommendations">${icon("sparkles")}<span>Gợi ý thực đơn</span></button>
+				<button class="nav-link ${activeNav === "nearby" ? "is-active" : ""}" data-action="nearby">${icon("map-pin")}<span>Địa điểm gần tôi</span></button>
 				<button class="nav-link ${activeNav === "profile" ? "is-active" : ""}" data-action="profile">${icon("settings-2")}<span>Cài đặt & Hồ sơ</span></button>
 				<button class="nav-link ${activeNav === "admin" ? "is-active" : ""}" data-action="admin">${icon("database")}<span>Quản trị món ăn</span></button>
 			</nav>
@@ -69,6 +71,7 @@ function appShell(content) {
 				<div class="topbar-title">${titleMap[state.view] || "FoodAI Workspace"}</div>
 				<div class="topbar-actions">
 					<span class="streak">${icon("flame", 13)} 7 Ngày Streak</span>
+					<button class="icon-button" data-action="nearby" aria-label="Địa điểm gần tôi">${icon("map-pin", 18)}</button>
 					<button class="icon-button" aria-label="Thông báo" data-action="notifications">${icon("bell", 16)}<span class="notification-dot"></span></button>
 					<button class="primary-button" data-action="recognition-upload">${icon("plus", 14)} Ghi nhận bữa ăn</button>
 				</div>
