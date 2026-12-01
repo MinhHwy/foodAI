@@ -1,35 +1,79 @@
+/* FoodAI Design System Tokens — generated via ui-ux-pro-max-skill */
 :root {
 	color-scheme: light;
-	--green-50: #f0fdf4;
-	--green-100: #dcfce7;
-	--green-200: #bbf7d0;
-	--green-500: #16a34a;
-	--green-600: #15803d;
-	--green-700: #166534;
-	--ink: #111827;
-	--ink-soft: #1f2937;
-	--muted: #4b5563;
-	--quiet: #6b7280;
-	--line: #e5e7eb;
-	--border: #e5e7eb;
-	--line-blue: #dfe6f2;
-	--canvas: #f8f9ff;
-	--surface: #ffffff;
-	--blue-50: #eff4ff;
-	--blue-100: #e5eeff;
-	--red: #dc2626;
+	/* Brand Emerald & Warm Food Wellness Palette */
+	--color-primary: #059669;
+	--color-primary-hover: #047857;
+	--color-primary-soft: #ecfdf5;
+	--color-secondary: #10b981;
+	--color-accent: #ea580c;
+	--color-accent-hover: #c2410c;
+	--color-accent-soft: #fff7ed;
+
+	/* Warm Cream & Neutral Surfaces */
+	--color-background: #faf8f5;
+	--color-background-mint: #ecfdf5;
+	--color-surface: #ffffff;
+	--color-muted-surface: #f0f8f6;
+	--color-foreground: #0f172a;
+	--color-ink-soft: #1e293b;
+	--color-muted-foreground: #475569;
+	--color-quiet: #64748b;
+	--color-border: #e1f2ed;
+	--color-border-neutral: #e2e8f0;
+	--color-destructive: #dc2626;
+	--color-destructive-soft: #fef2f2;
+	--color-warning: #d97706;
+	--color-warning-soft: #fffbeb;
+	--color-ring: #059669;
+
+	/* Backward-compatible aliases for existing stylesheets */
+	--green-50: #ecfdf5;
+	--green-100: #d1fae5;
+	--green-200: #a7f3d0;
+	--green-500: #10b981;
+	--green-600: #059669;
+	--green-700: #047857;
+	--ink: var(--color-foreground);
+	--ink-soft: var(--color-ink-soft);
+	--muted: var(--color-muted-foreground);
+	--quiet: var(--color-quiet);
+	--line: var(--color-border-neutral);
+	--border: var(--color-border);
+	--line-blue: #dce7e3;
+	--canvas: var(--color-background);
+	--surface: var(--color-surface);
+	--blue-50: #f0f8f6;
+	--blue-100: #e1f2ed;
+	--red: var(--color-destructive);
 	--amber: #f59e0b;
-	--accent: #16a34a;
-	--accent-soft: #f0fdf4;
-	--radius-sm: 8px;
-	--radius-md: 12px;
-	--radius-lg: 16px;
+	--accent: var(--color-primary);
+	--accent-soft: var(--color-primary-soft);
+
+	/* Typography & Spacing */
+	--font-sans: "Be Vietnam Pro", "Noto Sans", "Inter", system-ui, -apple-system, sans-serif;
+	--font-display: "Be Vietnam Pro", "Plus Jakarta Sans", sans-serif;
+	--radius-sm: 10px;
+	--radius-md: 14px;
+	--radius-lg: 20px;
+	--radius-pill: 999px;
+	--space-1: 4px;
 	--space-2: 8px;
 	--space-3: 12px;
 	--space-4: 16px;
 	--space-5: 20px;
-	--shadow: 0 8px 24px rgba(17, 24, 39, 0.06);
-	font-family: Inter, "Plus Jakarta Sans", sans-serif;
+	--space-6: 24px;
+	--space-8: 32px;
+
+	/* Subtle elevation & motion */
+	--shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+	--shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+	--shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.09);
+	--ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+	--duration-fast: 160ms;
+	--duration-base: 240ms;
+
+	font-family: var(--font-sans);
 	font-synthesis: none;
 	text-rendering: optimizeLegibility;
 	-webkit-font-smoothing: antialiased;

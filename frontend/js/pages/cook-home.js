@@ -16,27 +16,104 @@ function cookHomeView(){
     const single = typeof state !== 'undefined' ? state.selectedCookDish : null;
     if (single) {
         const d = single.result;
-        const header = pageHeading(single.dishName || d?.nameVi || 'Nấu tại nhà', 'Công thức, nguyên liệu cần mua và ước tính chi phí.', button('Quay lại Gợi ý', 'recommendations', 'secondary', 'arrow-left'));
-        if (single.loading) return `<div class="rec-page">${header}<section class="surface surface-pad"><p>Đang tải công thức và đối chiếu nguyên liệu...</p></section></div>`;
-        if (single.error) return `<div class="rec-page">${header}<section class="surface surface-pad"><p role="alert">${esc(single.error)}</p></section></div>`;
+        const rawTitle = single.dishName || d?.nameVi || 'Nấu tại nhà';
+        const parsed = typeof splitDishNameAndMeta === 'function'
+            ? splitDishNameAndMeta(rawTitle)
+            : { displayName: rawTitle, searchName: rawTitle, metaTags: [] };
+        const header = pageHeading(parsed.displayName, 'Hướng dẫn nấu tại nhà, nguyên liệu cần mua và các bước thực hiện.', button('Quay lại Gợi ý', 'recommendations', 'secondary', 'arrow-left'));
+        if (single.loading) return `<div class="rec-page">${header}<section class="surface surface-pad">${typeof skeletonCard === 'function' ? skeletonCard(4) : '<p>Đang tải công thức và đối chiếu nguyên liệu...</p>'}</section></div>`;
+        if (single.error) return `<div class="rec-page">${header}<section class="surface surface-pad">${typeof errorState === 'function' ? errorState('Không tải được công thức', single.error, 'recommendations') : `<p role="alert">${esc(single.error)}</p>`}</section></div>`;
         if (d) {
+            const ic = typeof icon === 'function' ? icon : () => '';
+            const fmtInt = (v) => (typeof fmtNumber === 'function' ? fmtNumber(v) : String(Math.round(Number(v))));
+            const fmtDec = (v) => (typeof formatDecimalVi === 'function' ? formatDecimalVi(v, '', 2) : String(v));
             const nut = d.nutritionPerServing;
             const nutLine = nut?.caloriesKcal != null
-                ? `${Math.round(nut.caloriesKcal)} kcal · Đạm ${Math.round(nut.proteinG || 0)}g · Tinh bột ${Math.round(nut.carbsG || 0)}g · Béo ${Math.round(nut.fatG || 0)}g`
-                : 'Chưa có dữ liệu dinh dưỡng';
+                ? `${fmtInt(nut.caloriesKcal)} kcal · Đạm ${fmtInt(nut.proteinG || 0)}g · Tinh bột ${fmtInt(nut.carbsG || 0)}g · Béo ${fmtInt(nut.fatG || 0)}g`
+                : 'Chưa có dữ liệu dinh dưỡng xác minh';
             const costLine = d.shoppingSummary?.estimatedTotalCostVnd?.lower != null
-                ? `${Number(d.shoppingSummary.estimatedTotalCostVnd.lower).toLocaleString('vi-VN')} – ${Number(d.shoppingSummary.estimatedTotalCostVnd.upper).toLocaleString('vi-VN')} đ`
-                : 'Chưa đủ dữ liệu giá';
+                ? `${fmtInt(d.shoppingSummary.estimatedTotalCostVnd.lower)} – ${fmtInt(d.shoppingSummary.estimatedTotalCostVnd.upper)} đ`
+                : 'Chưa có dữ liệu giá';
+            const imgUrl = typeof foodImageSrc === 'function' ? foodImageSrc({ ...d, nameVi: parsed.displayName }) : 'images/food-placeholder.svg';
+            const totalMin = d.totalMinutes ?? ((d.prepMinutes || 0) + (d.cookMinutes || 0) || null);
+            const sourceMeta = [
+                ...(parsed.metaTags || []),
+                ...(d.notices || [])
+            ];
+
             return `<div class="rec-page">${header}
-                <section class="surface surface-pad">
-                    <h2>${esc(d.nameVi)} · ${esc(d.servings)} khẩu phần</h2>
-                    <p class="metric-note">${esc(nutLine)} · Chi phí ước tính: <strong>${esc(costLine)}</strong></p>
-                    <h3>Nguyên liệu (${d.ingredients.length})</h3>
-                    <ul>${d.ingredients.map(i => `<li><strong>${esc(i.nameVi)}</strong>: cần ${esc(i.requiredQuantity)} ${esc(i.unit)} · Cần mua: ${esc(i.toBuyQuantity)} ${esc(i.unit)}</li>`).join('')}</ul>
-                    <h3>Các bước thực hiện</h3>
-                    <ol>${d.steps.map(st => `<li>${esc(st.instruction)}</li>`).join('')}</ol>
-                    ${(d.notices || []).map(n => `<p class="metric-note">${esc(n)}</p>`).join('')}
-                </section>
+                <article class="cook-recipe-shell card-enter">
+                    <section class="surface cook-recipe-hero">
+                        <div class="cook-recipe-photo">
+                            <img src="${esc(imgUrl)}" alt="${esc(parsed.displayName)}" loading="lazy" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='images/food-placeholder.svg';}">
+                        </div>
+                        <div class="cook-recipe-summary">
+                            <span class="eyebrow">${ic('chef-hat', 13)} CÔNG THỨC GIA ĐÌNH</span>
+                            <h2>${esc(parsed.displayName)}</h2>
+                            <div class="cook-meta-grid">
+                                <div class="cook-meta-pill"><span>Khẩu phần</span><strong>${esc(d.servings)} người</strong></div>
+                                <div class="cook-meta-pill"><span>Thời gian</span><strong>${totalMin ? `${esc(totalMin)} phút` : 'Chưa ghi thời gian'}</strong></div>
+                                <div class="cook-meta-pill"><span>Chi phí tham khảo</span><strong>${esc(costLine)}</strong></div>
+                            </div>
+                            <p class="cook-nutr-line">${ic('activity', 14)} <span>${esc(nutLine)}</span></p>
+                        </div>
+                    </section>
+
+                    <div class="cook-recipe-columns">
+                        <section class="surface surface-pad cook-ingredients-panel">
+                            <div class="section-title">
+                                <h2>${ic('shopping-basket', 16)} Nguyên liệu (${d.ingredients.length})</h2>
+                                <span class="tag" data-cook-checklist-progress>Đã chuẩn bị 0/${d.ingredients.length}</span>
+                            </div>
+                            <ul class="cook-checklist">
+                                ${d.ingredients.map((i, idx) => {
+                                    const ingName = typeof cleanIngredientNameVi === 'function' ? cleanIngredientNameVi(i.nameVi) : i.nameVi;
+                                    const reqQty = fmtDec(i.requiredQuantity);
+                                    const buyQty = i.toBuyQuantity != null ? fmtDec(i.toBuyQuantity) : null;
+                                    const showSeparateBuy = buyQty !== null && Number(i.toBuyQuantity) !== Number(i.requiredQuantity);
+                                    const qtyLine = showSeparateBuy
+                                        ? `Cần dùng: ${reqQty} ${i.unit} · Cần mua: ${buyQty} ${i.unit}`
+                                        : `Định lượng: ${reqQty} ${i.unit}`;
+                                    return `<li>
+                                    <label class="cook-check-row" for="cook-ing-${idx}">
+                                        <input id="cook-ing-${idx}" type="checkbox" data-cook-check-item="${idx}">
+                                        <span class="cook-check-body">
+                                            <strong>${esc(ingName)}</strong>
+                                            <small>${esc(qtyLine)}</small>
+                                        </span>
+                                    </label>
+                                </li>`;
+                                }).join('')}
+                            </ul>
+                            <div class="hero-actions" style="margin-top:14px">
+                                <button type="button" class="primary-button" data-action="cook-home-find-stores">${ic('map-pin', 15)}<span>Tìm nơi mua nguyên liệu</span></button>
+                            </div>
+                        </section>
+
+                        <section class="surface surface-pad cook-steps-panel">
+                            <div class="section-title">
+                                <h2>${ic('list-ordered', 16)} Các bước chế biến (${d.steps.length})</h2>
+                            </div>
+                            <ol class="cook-steps-list">
+                                ${d.steps.map((st, idx) => {
+                                    const stepText = typeof cleanRecipeStepText === 'function' ? cleanRecipeStepText(st.instruction) : st.instruction;
+                                    return `<li class="cook-step-card">
+                                    <span class="cook-step-num">${idx + 1}</span>
+                                    <p>${esc(stepText)}</p>
+                                </li>`;
+                                }).join('')}
+                            </ol>
+                        </section>
+                    </div>
+
+                    ${sourceMeta.length ? `<section class="surface surface-pad cook-source-panel">
+                        <h3>${ic('info', 15)} Nguồn công thức &amp; trạng thái xác minh</h3>
+                        <div class="chip-group" style="margin-top:8px">
+                            ${parsed.metaTags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}
+                        </div>
+                        ${(d.notices || []).map(n => `<p class="metric-note" style="margin:6px 0 0">${esc(n)}</p>`).join('')}
+                    </section>` : ''}
+                </article>
             </div>`;
         }
     }

@@ -85,3 +85,48 @@
 .rec-chain-comparison [role="group"] { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1rem 0; }
 .rec-chain-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1rem; }
 .rec-chain-grid article { border: 1px solid var(--border, #ddd); border-radius: 12px; padding: 1rem; overflow-wrap: anywhere; }
+
+
+/* FINAL-POLISH-01 Recommendation Mode Tabs & Dish Cards */
+.rec-mode-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--color-border); }
+.dish-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.dish-card-inner { padding: 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.dish-card-inner h3 { margin: 0; font-size: 15px; font-weight: 700; }
+
+.dish-meta-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+
+.cook-recipe-shell { display: grid; gap: 16px; }
+.cook-recipe-hero { display: grid; grid-template-columns: minmax(260px, 0.9fr) minmax(0, 1.3fr); overflow: hidden; }
+.cook-recipe-photo { min-height: 240px; max-height: 320px; background: var(--color-muted-surface); }
+.cook-recipe-photo img { width: 100%; height: 100%; object-fit: cover; }
+.cook-recipe-summary { padding: 22px; display: grid; gap: 12px; align-content: center; }
+.cook-recipe-summary h2 { margin: 0; font-family: var(--font-display); font-size: 24px; font-weight: 800; }
+.cook-meta-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.cook-meta-pill { padding: 10px 12px; border-radius: var(--radius-sm); background: var(--color-background); border: 1px solid var(--color-border); }
+.cook-meta-pill span { display: block; font-size: 11px; color: var(--color-muted-foreground); }
+.cook-meta-pill strong { display: block; margin-top: 2px; font-size: 14px; color: var(--color-foreground); }
+.cook-nutr-line { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 13px; font-weight: 600; color: var(--color-primary-hover); }
+
+.cook-recipe-columns { display: grid; grid-template-columns: minmax(280px, 0.9fr) minmax(0, 1.3fr); gap: 16px; align-items: start; }
+.cook-checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.cook-check-row { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--color-border); background: var(--color-background); cursor: pointer; }
+.cook-check-row input[type="checkbox"]:checked + .cook-check-body strong { text-decoration: line-through; color: var(--color-quiet); }
+.cook-check-body { display: grid; gap: 2px; }
+.cook-check-body strong { font-size: 14px; }
+.cook-check-body small { font-size: 12px; color: var(--color-muted-foreground); }
+
+.cook-steps-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.cook-step-card { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; align-items: start; padding: 14px; border-radius: var(--radius-md); border: 1px solid var(--color-border); background: var(--color-background); }
+.cook-step-num { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--color-primary); color: #ffffff; font-weight: 700; font-size: 13px; }
+.cook-step-card p { margin: 2px 0 0; font-size: 14px; line-height: 1.6; }
+.cook-source-panel h3 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; font-weight: 700; }
+
+.eat-out-selected-card { display: grid; grid-template-columns: minmax(220px, 0.85fr) minmax(0, 1.35fr); overflow: hidden; }
+.eat-out-selected-photo { min-height: 240px; max-height: 320px; background: var(--color-muted-surface); }
+.eat-out-selected-photo img { width: 100%; height: 100%; object-fit: cover; }
+.eat-out-selected-body { padding: 24px; display: grid; gap: 12px; align-content: center; }
+.eat-out-selected-body h2 { margin: 0; font-family: var(--font-display); font-size: 24px; font-weight: 800; }
+
+@media (max-width: 860px) {
+	.cook-recipe-hero, .cook-recipe-columns, .cook-meta-grid, .eat-out-selected-card { grid-template-columns: 1fr; }
+}

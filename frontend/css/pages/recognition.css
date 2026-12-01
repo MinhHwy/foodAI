@@ -58,11 +58,87 @@
 
 @keyframes scan { from { width: 37%; } to { width: 82%; } }
 
-.result-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(310px, .9fr); gap: 16px; }
+.result-layout { display: grid; grid-template-columns: minmax(260px, 0.9fr) minmax(0, 1.3fr); gap: 20px; align-items: start; }
 
-.result-photo { min-height: 360px; overflow: hidden; border-radius: 10px; background: #eef2f4; }
+.result-photo { min-height: 300px; max-height: 440px; overflow: hidden; border-radius: var(--radius-md); border: 1px solid var(--color-border); background: var(--color-muted-surface); }
 
-.result-photo img { width: 100%; height: 100%; min-height: 360px; object-fit: cover; }
+.result-photo img { width: 100%; height: 100%; min-height: 300px; object-fit: cover; }
+
+.result-items { display: grid; gap: 14px; min-width: 0; }
+
+.recog-item-card {
+	display: grid;
+	gap: 12px;
+	padding: 16px;
+	border: 1px solid var(--color-border-neutral);
+	border-radius: var(--radius-md);
+	background: var(--color-background);
+}
+
+.recog-item-header {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 12px;
+	flex-wrap: wrap;
+}
+
+.recog-item-title {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px;
+	min-width: 0;
+}
+
+.recog-item-title h3 {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: 18px;
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+.recog-swap-btn {
+	flex-shrink: 0;
+	min-height: 36px;
+	padding: 6px 12px;
+}
+
+.recog-item-conf { display: flex; flex-direction: column; align-items: flex-start; }
+
+.recog-item-nutr {
+	padding: 10px 12px;
+	border-radius: var(--radius-sm);
+	background: var(--color-surface);
+	border: 1px solid var(--color-border);
+	font-size: 13px;
+	color: var(--color-muted-foreground);
+	line-height: 1.5;
+}
+
+.recog-item-nutr.has-data {
+	color: var(--color-primary-hover);
+	font-weight: 600;
+	background: var(--color-primary-soft);
+}
+
+.recog-grams-field { max-width: 280px; }
+
+.recog-result-footer {
+	display: grid;
+	gap: 10px;
+	padding-top: 8px;
+	border-top: 1px solid var(--color-border);
+}
+
+.result-total { margin: 0; font-size: 14px; font-weight: 600; color: var(--color-ink-soft); }
+
+@media (max-width: 860px) {
+	.result-layout { grid-template-columns: 1fr; }
+	.result-photo, .result-photo img { min-height: 220px; max-height: 300px; }
+	.recog-grams-field { max-width: none; }
+}
 
 .result-content { padding: 19px; }
 

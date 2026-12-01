@@ -19,6 +19,9 @@ import org.hibernate.annotations.JdbcType;
 public class UserProfile {
 	public enum BiologicalSex { MALE, FEMALE, UNSPECIFIED }
 	public enum ActivityLevel { SEDENTARY, LIGHT, MODERATE, ACTIVE, VERY_ACTIVE }
+	public enum OnboardingStatus { NOT_STARTED, SKIPPED, COMPLETED }
+	public enum AgeGroup { UNSPECIFIED, CHILD, TEEN, ADULT, SENIOR }
+	public enum AllergyDeclarationStatus { UNDECLARED, NONE_DECLARED, HAS_ALLERGIES }
 
 	@Id
 	@Column(name = "user_id")
@@ -50,6 +53,21 @@ public class UserProfile {
 	@Column(name = "avatar_url", length = 1024)
 	private String avatarUrl;
 
+	@Enumerated(EnumType.STRING)
+	@Column(name = "onboarding_status", nullable = false)
+	private OnboardingStatus onboardingStatus = OnboardingStatus.NOT_STARTED;
+
+	@Column(name = "onboarding_completed_at")
+	private LocalDateTime onboardingCompletedAt;
+
+	@Enumerated(EnumType.STRING)
+	@Column(name = "age_group", nullable = false)
+	private AgeGroup ageGroup = AgeGroup.UNSPECIFIED;
+
+	@Enumerated(EnumType.STRING)
+	@Column(name = "allergy_declaration_status", nullable = false)
+	private AllergyDeclarationStatus allergyDeclarationStatus = AllergyDeclarationStatus.UNDECLARED;
+
 	@Column(name = "updated_at", nullable = false, insertable = false, updatable = false)
 	private LocalDateTime updatedAt;
 
@@ -70,5 +88,13 @@ public class UserProfile {
 	public void setActivityLevel(ActivityLevel activityLevel) { this.activityLevel = activityLevel; }
 	public String getAvatarUrl() { return avatarUrl; }
 	public void setAvatarUrl(String avatarUrl) { this.avatarUrl = avatarUrl; }
+	public OnboardingStatus getOnboardingStatus() { return onboardingStatus; }
+	public void setOnboardingStatus(OnboardingStatus onboardingStatus) { this.onboardingStatus = onboardingStatus; }
+	public LocalDateTime getOnboardingCompletedAt() { return onboardingCompletedAt; }
+	public void setOnboardingCompletedAt(LocalDateTime onboardingCompletedAt) { this.onboardingCompletedAt = onboardingCompletedAt; }
+	public AgeGroup getAgeGroup() { return ageGroup; }
+	public void setAgeGroup(AgeGroup ageGroup) { this.ageGroup = ageGroup; }
+	public AllergyDeclarationStatus getAllergyDeclarationStatus() { return allergyDeclarationStatus; }
+	public void setAllergyDeclarationStatus(AllergyDeclarationStatus allergyDeclarationStatus) { this.allergyDeclarationStatus = allergyDeclarationStatus; }
 	public LocalDateTime getUpdatedAt() { return updatedAt; }
 }

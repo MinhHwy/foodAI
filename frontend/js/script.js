@@ -48,7 +48,12 @@ async function initializeApp() {
 	render();
 	try {
 		await fetchMe();
-		navigate(initialView.startsWith("auth-") ? "dashboard" : initialView, false);
+		const needsOnboarding = typeof shouldShowOnboarding === "function" && shouldShowOnboarding(state.me);
+		if (needsOnboarding) {
+			navigate("onboarding", false);
+		} else {
+			navigate(initialView.startsWith("auth-") || initialView === "onboarding" ? "dashboard" : initialView, false);
+		}
 	} catch (error) {
 		state.authenticated = false;
 		state.user = null;

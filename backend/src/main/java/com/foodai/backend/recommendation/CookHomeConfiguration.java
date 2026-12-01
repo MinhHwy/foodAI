@@ -19,5 +19,11 @@ public class CookHomeConfiguration {
         }
     }
     @Bean CookHomeCatalogAdapter cookHomeCatalogAdapter(RecommendationCatalog catalog,JdbcTemplate jdbc){return new CookHomeCatalogAdapter(catalog,jdbc);}
-    @Bean CookHomeService cookHomeService(CookHomeCatalogAdapter catalog,CookHomePriceCatalog prices){return new CookHomeService(catalog,prices,Clock.systemUTC());}
+    @Bean CookHomeService cookHomeService(
+            CookHomeCatalogAdapter catalog,
+            CookHomePriceCatalog prices,
+            com.foodai.backend.repository.UserAllergyRepository allergies,
+            com.foodai.backend.repository.UserProfileRepository profiles) {
+        return new CookHomeService(catalog, prices, allergies, profiles, Clock.systemUTC());
+    }
 }

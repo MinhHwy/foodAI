@@ -65,3 +65,52 @@ window.FoodAIEatOutPage = (() => {
 
     return Object.freeze({ renderPanel, setRegion, getRegion: () => region });
 })();
+
+function eatOutView() {
+    const ic = typeof icon === 'function' ? icon : () => '';
+    const selected = typeof state !== 'undefined' ? state.selectedEatOutDish : null;
+    const header = pageHeading('Ăn ngoài', 'Tìm quán phù hợp cho món ăn bạn đã chọn qua Google Maps hoặc khám phá địa điểm gần đây.', button('Chọn món khác', 'recommendations', 'secondary', 'arrow-left'));
+
+    if (!selected || !selected.dishName) {
+        return `<div class="rec-page">${header}<section class="surface surface-pad card-enter">${emptyState('utensils', 'Bạn chưa chọn món ăn ngoài', 'Hãy chọn một món từ Gợi ý bữa ăn rồi bấm “Ăn ngoài” để tìm quán phù hợp.', button('Khám phá món ăn', 'recommendations', 'primary', 'sparkles'))}</section></div>`;
+    }
+
+    const parsed = typeof splitDishNameAndMeta === 'function'
+        ? splitDishNameAndMeta(selected.dishName)
+        : { displayName: selected.dishName, searchName: selected.dishName, metaTags: [] };
+    const cleanSearchName = (selected.searchName && typeof splitDishNameAndMeta === 'function'
+        ? splitDishNameAndMeta(selected.searchName).searchName
+        : selected.searchName) || parsed.searchName;
+    const eo = window.FoodAIEatOut;
+    if (eo && !eo.getCachedCatalog() && typeof eo.loadEatOutPrices === 'function') {
+        eo.loadEatOutPrices().then(() => { if (state.view === 'eat-out') render(); }).catch(() => {});
+    }
+    const cat = eo?.getCachedCatalog?.();
+    const entry = (selected.foodId ? eo?.getEatOutPrice?.(selected.foodId, cat) : null)
+        || (cat?.items || []).find((i) => i.nameVi.toLowerCase() === parsed.displayName.toLowerCase())
+        || null;
+    const priceText = entry ? eo.formatEatOutPriceRange(entry) : 'Chưa có dữ liệu giá ăn ngoài tham khảo';
+    const mapsUrl = eo
+        ? eo.buildGoogleMapsDishSearchUrl({ dishName: cleanSearchName, region: window.FoodAIEatOutPage?.getRegion?.() || '' })
+        : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${cleanSearchName} gần đây`)}`;
+    const imgUrl = typeof foodImageSrc === 'function'
+        ? foodImageSrc({ foodId: selected.foodId, nameVi: parsed.displayName })
+        : 'images/food-placeholder.svg';
+
+    return `<div class="rec-page">${header}
+        <article class="surface eat-out-selected-card card-enter">
+            <div class="eat-out-selected-photo">
+                <img src="${esc(imgUrl)}" alt="${esc(parsed.displayName)}" loading="lazy" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='images/food-placeholder.svg';}">
+            </div>
+            <div class="eat-out-selected-body">
+                <span class="eyebrow">${ic('map-pin', 13)} MÓN ĐÃ CHỌN ĐỂ ĂN NGOÀI</span>
+                <h2>${esc(parsed.displayName)}</h2>
+                <p class="metric-note">Giá tham khảo: <strong>${esc(priceText)}</strong></p>
+                <p class="metric-note">FoodAI chưa xác minh quán cụ thể có bán món này tại thời điểm hiện tại. Hãy kiểm tra đánh giá và giờ mở cửa trên Google Maps.</p>
+                <div class="hero-actions">
+                    <a class="primary-button" href="${esc(mapsUrl)}" target="_blank" rel="noopener noreferrer">${ic('external-link', 15)}<span>Tìm trên Google Maps</span></a>
+                </div>
+            </div>
+        </article>
+    </div>`;
+}

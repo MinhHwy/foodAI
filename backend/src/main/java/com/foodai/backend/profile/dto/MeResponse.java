@@ -3,8 +3,11 @@ package com.foodai.backend.profile.dto;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 
 import com.foodai.backend.entity.User;
+import com.foodai.backend.entity.UserAllergy;
+import com.foodai.backend.entity.UserDietaryPreference;
 import com.foodai.backend.entity.UserGoal;
 import com.foodai.backend.entity.UserProfile;
 import com.foodai.backend.entity.UserSettings;
@@ -15,6 +18,8 @@ import com.foodai.backend.entity.UserSettings;
  */
 public record MeResponse(UserDto user, ProfileDto profile, SettingsDto settings, GoalDto goals) {
 
+	public record KeyLabelDto(String key, String label) {}
+
 	public record UserDto(Long id, String fullName, String email, String role, LocalDateTime emailVerifiedAt,
 			LocalDateTime createdAt) {
 
@@ -24,13 +29,50 @@ public record MeResponse(UserDto user, ProfileDto profile, SettingsDto settings,
 		}
 	}
 
-	public record ProfileDto(Integer ageYears, String biologicalSex, BigDecimal heightCm, BigDecimal currentWeightKg,
-			String activityLevel, String avatarUrl, LocalDateTime updatedAt) {
+	public record ProfileDto(
+			Integer ageYears,
+			String biologicalSex,
+			BigDecimal heightCm,
+			BigDecimal currentWeightKg,
+			String activityLevel,
+			String avatarUrl,
+			LocalDateTime updatedAt,
+			String onboardingStatus,
+			LocalDateTime onboardingCompletedAt,
+			String ageGroup,
+			String allergyDeclarationStatus,
+			List<KeyLabelDto> allergies,
+			List<KeyLabelDto> preferences) {
 
 		public static ProfileDto from(UserProfile profile) {
-			return new ProfileDto(profile.getAgeYears(), profile.getBiologicalSex().name(), profile.getHeightCm(),
-					profile.getCurrentWeightKg(), profile.getActivityLevel() == null ? null : profile.getActivityLevel().name(),
-					profile.getAvatarUrl(), profile.getUpdatedAt());
+			return from(profile, List.of(), List.of());
+		}
+
+		public static ProfileDto from(UserProfile profile, List<UserAllergy> allergies,
+				List<UserDietaryPreference> preferences) {
+			return new ProfileDto(
+					profile.getAgeYears(),
+					profile.getBiologicalSex().name(),
+					profile.getHeightCm(),
+					profile.getCurrentWeightKg(),
+					profile.getActivityLevel() == null ? null : profile.getActivityLevel().name(),
+					profile.getAvatarUrl(),
+					profile.getUpdatedAt(),
+					profile.getOnboardingStatus() == null ? UserProfile.OnboardingStatus.NOT_STARTED.name()
+							: profile.getOnboardingStatus().name(),
+					profile.getOnboardingCompletedAt(),
+					profile.getAgeGroup() == null ? UserProfile.AgeGroup.UNSPECIFIED.name()
+							: profile.getAgeGroup().name(),
+					profile.getAllergyDeclarationStatus() == null
+							? UserProfile.AllergyDeclarationStatus.UNDECLARED.name()
+							: profile.getAllergyDeclarationStatus().name(),
+					allergies == null ? List.of()
+							: allergies.stream().map(a -> new KeyLabelDto(a.getAllergenKey(), a.getAllergenLabel()))
+									.toList(),
+					preferences == null ? List.of()
+							: preferences.stream()
+									.map(p -> new KeyLabelDto(p.getPreferenceKey(), p.getPreferenceLabel()))
+									.toList());
 		}
 	}
 

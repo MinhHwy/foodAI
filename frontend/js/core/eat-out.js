@@ -4,7 +4,9 @@
     const GOOGLE_MAPS_SEARCH_BASE = 'https://www.google.com/maps/search/?api=1&query=';
 
     function normalizeText(value) {
-        return typeof value === 'string' ? value.trim().replace(/\s+/g, ' ') : '';
+        return typeof value === 'string'
+            ? value.replace(/\[[^\]]+\]/g, ' ').trim().replace(/\s+/g, ' ')
+            : '';
     }
 
     function buildGoogleMapsDishSearchUrl({ dishName = '', region = '' } = {}) {

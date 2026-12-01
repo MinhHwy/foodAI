@@ -1,7 +1,7 @@
 const icon = (name, size = 17) => `<i data-lucide="${name}" style="width:${size}px;height:${size}px"></i>`;
 
 function esc(value) {
-	return String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
+	return String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
 }
 
 function button(label, action, kind = "primary", iconName = "") {
@@ -12,19 +12,95 @@ function pageHeading(title, description, action = "") {
 	return `<header class="page-heading"><div><h1>${title}</h1><p>${description}</p></div>${action}</header>`;
 }
 
-function metric(label, value, suffix, note, percent, color = "#078b59") {
+function metric(label, value, suffix, note, percent, color = "var(--color-primary)") {
 	return `<section class="surface metric-card"><div class="metric-label">${label}</div><div class="metric-value" style="color:${color}">${value}<small>${suffix}</small></div><div class="metric-note">${note}</div><div class="metric-meter"><span style="width:${percent}%;background:${color}"></span></div></section>`;
 }
 
-function foodCard(food) {
-    return `<article class="food-card"><div class="food-card-body"><h3>${esc(food.nameVi || food.name)}</h3><p>${food.nutritionStatus === "AVAILABLE" ? "Có dữ liệu dinh dưỡng" : "Chưa có dữ liệu dinh dưỡng"}</p><small>Dinh dưỡng khẩu phần chỉ tính khi biết khối lượng.</small></div></article>`;
+const LEGACY_FOOD_IMAGE_BY_KEY = {
+	pho_bo: "images/4360301e-fdba-4722-84fa-df1e0c6747de.png",
+	pho_ga: "images/014fe67b-34dd-403d-99aa-fe77a91c404f.png",
+	com_ca_hoi: "images/0fa47306-aff1-4c57-b429-216b9e8407b4.png"
+};
+
+const DEFAULT_FOOD_IMAGE = "images/food-placeholder.svg";
+
+function foodImageSrc(nameOrFood) {
+	const catalogByKey = (typeof FOOD_IMAGE_BY_KEY !== "undefined" && FOOD_IMAGE_BY_KEY)
+		? FOOD_IMAGE_BY_KEY
+		: ((typeof window !== "undefined" && window.FOOD_IMAGE_BY_KEY) || LEGACY_FOOD_IMAGE_BY_KEY);
+	const nameIndex = (typeof FOOD_IMAGE_BY_NAME_INDEX !== "undefined" && FOOD_IMAGE_BY_NAME_INDEX)
+		? FOOD_IMAGE_BY_NAME_INDEX
+		: ((typeof window !== "undefined" && window.FOOD_IMAGE_BY_NAME_INDEX) || []);
+
+	if (nameOrFood && typeof nameOrFood === "object") {
+		const uploaded = nameOrFood.imageUrl || nameOrFood.photoUrl || nameOrFood.thumbnailUrl;
+		if (uploaded) return uploaded;
+		const rawKey = String(nameOrFood.catalogKey || nameOrFood.canonicalKey || nameOrFood.classLabel || "").trim().toLowerCase();
+		const cleanKey = rawKey.replace(/^foodai-yolo20-v\d+\//, "");
+		if (cleanKey && catalogByKey[cleanKey]) return catalogByKey[cleanKey];
+		if (rawKey && catalogByKey[rawKey]) return catalogByKey[rawKey];
+	}
+	const rawLabel = typeof nameOrFood === "string"
+		? nameOrFood
+		: (nameOrFood?.nameVi || nameOrFood?.foodName || nameOrFood?.name || "");
+	const cleanLabel = (typeof splitDishNameAndMeta === "function"
+		? splitDishNameAndMeta(rawLabel).displayName
+		: String(rawLabel || "").replace(/\[[^\]]+\]/g, "").trim()).toLowerCase();
+	if (cleanLabel) {
+		const exact = nameIndex.find((item) => item.name === cleanLabel);
+		if (exact && catalogByKey[exact.key]) return catalogByKey[exact.key];
+		const partial = nameIndex.find((item) => cleanLabel.includes(item.name) || item.name.includes(cleanLabel));
+		if (partial && catalogByKey[partial.key]) return catalogByKey[partial.key];
+		if (/^phở(\s|$)/i.test(cleanLabel) && catalogByKey.pho_bo) return catalogByKey.pho_bo;
+		if (/cơm cá hồi/i.test(cleanLabel) && catalogByKey.com_ca_hoi) return catalogByKey.com_ca_hoi;
+	}
+	return DEFAULT_FOOD_IMAGE;
 }
 
-function showToast(message) {
+function foodCard(food) {
+	const name = food.nameVi || food.name || "Món ăn";
+	const imgSrc = foodImageSrc(food);
+	const hasNutr = food.nutritionStatus === "AVAILABLE";
+	return `<article class="food-card">
+		<div class="food-card-photo"><img src="${esc(imgSrc)}" alt="${esc(name)}" loading="lazy"></div>
+		<div class="food-card-body">
+			<h3>${esc(name)}</h3>
+			<p>${hasNutr ? "Đã có dữ liệu dinh dưỡng" : "Chưa có dữ liệu dinh dưỡng"}</p>
+			<div class="food-card-footer"><span>${hasNutr ? "Sẵn sàng ghi nhật ký" : "Ghi nhận theo khẩu phần"}</span></div>
+		</div>
+	</article>`;
+}
+
+function skeletonCard(lines = 3) {
+	return `<div class="surface surface-pad skeleton-card" aria-hidden="true">
+		<div class="skeleton skeleton-title"></div>
+		${Array.from({ length: lines }, () => `<div class="skeleton skeleton-line"></div>`).join("")}
+	</div>`;
+}
+
+function emptyState(iconName, title, message, actionHtml = "") {
+	return `<div class="empty-state">
+		<div class="empty-state-icon">${icon(iconName, 24)}</div>
+		<h3>${esc(title)}</h3>
+		<p>${esc(message)}</p>
+		${actionHtml ? `<div class="empty-state-actions">${actionHtml}</div>` : ""}
+	</div>`;
+}
+
+function errorState(title, message, retryAction = "") {
+	return `<div class="error-state" role="alert">
+		<div class="empty-state-icon is-error">${icon("triangle-alert", 22)}</div>
+		<h3>${esc(title)}</h3>
+		<p>${esc(message)}</p>
+		${retryAction ? `<div class="empty-state-actions">${button("Thử lại", retryAction, "secondary", "refresh-cw")}</div>` : ""}
+	</div>`;
+}
+
+function showToast(message, kind = "success") {
 	const toast = document.createElement("div");
-	toast.className = "toast";
-	toast.innerHTML = `${icon("circle-check", 15)}<span>${esc(message)}</span>`;
+	toast.className = `toast toast-${kind}`;
+	toast.innerHTML = `${icon(kind === "error" ? "circle-alert" : "circle-check", 15)}<span>${esc(message)}</span>`;
 	toastRegion.append(toast);
 	if (window.lucide?.createIcons) window.lucide.createIcons();
-	window.setTimeout(() => toast.remove(), 3000);
+	window.setTimeout(() => toast.remove(), 3200);
 }

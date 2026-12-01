@@ -20,8 +20,8 @@ test('fresh staging baseline declares every explicitly mapped entity column', ()
             assert.match(tables.get(table[1]), new RegExp(`^\\s*${match[1]}\\s+`, 'm'), `${name}: missing ${match[1]}`);
         }
     }
-    assert.equal(entities, 18);
-    assert.equal(columns, 174);
+    assert.equal(entities, 20);
+    assert.equal(columns, 186);
 });
 
 test('baseline isolates fresh staging and publishes no placeholder food/user seed', () => {

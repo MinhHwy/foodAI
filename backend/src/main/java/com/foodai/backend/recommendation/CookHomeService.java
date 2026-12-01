@@ -1,5 +1,9 @@
 package com.foodai.backend.recommendation;
 
+import com.foodai.backend.entity.UserAllergy;
+import com.foodai.backend.entity.UserProfile;
+import com.foodai.backend.repository.UserAllergyRepository;
+import com.foodai.backend.repository.UserProfileRepository;
 import java.math.BigDecimal;
 import java.time.*;
 import java.util.*;
@@ -9,8 +13,24 @@ import static com.foodai.backend.recommendation.RecommendationContract.Candidate
 
 /** Read-only Cook orchestration; all cost values come from the decimal calculator. */
 public class CookHomeService {
-    private final CookHomeCatalogAdapter catalog;private final CookHomePriceCatalog prices;private final Clock clock;
-    public CookHomeService(CookHomeCatalogAdapter catalog,CookHomePriceCatalog prices,Clock clock){this.catalog=catalog;this.prices=prices;this.clock=clock;}
+    private final CookHomeCatalogAdapter catalog;
+    private final CookHomePriceCatalog prices;
+    private final UserAllergyRepository allergies;
+    private final UserProfileRepository profiles;
+    private final Clock clock;
+
+    public CookHomeService(CookHomeCatalogAdapter catalog, CookHomePriceCatalog prices, Clock clock) {
+        this(catalog, prices, null, null, clock);
+    }
+
+    public CookHomeService(CookHomeCatalogAdapter catalog, CookHomePriceCatalog prices,
+            UserAllergyRepository allergies, UserProfileRepository profiles, Clock clock) {
+        this.catalog = catalog;
+        this.prices = prices;
+        this.allergies = allergies;
+        this.profiles = profiles;
+        this.clock = clock;
+    }
     static Map<String,Object> object(Object... pairs){var m=new LinkedHashMap<String,Object>();for(int i=0;i<pairs.length;i+=2)m.put((String)pairs[i],pairs[i+1]);return m;}
     private record Line(String id,long ingredientId,String key,String name,String state,Unit unit,BigDecimal quantity,CookHomePriceCatalog.Quote quote,Amount cost) {}
     private record Evaluated(Candidate candidate,List<Line> lines,Amount consumption) {}
@@ -20,6 +40,13 @@ public class CookHomeService {
 
     @Transactional(readOnly=true,isolation=org.springframework.transaction.annotation.Isolation.REPEATABLE_READ)
     public Map<String,Object> recommend(CookHomeContract.Request request){
+        return recommend(null, request);
+    }
+
+    @Transactional(readOnly=true,isolation=org.springframework.transaction.annotation.Isolation.REPEATABLE_READ)
+    public Map<String,Object> recommend(Long userId, CookHomeContract.Request request){
+        List<UserAllergy> userAllergies = (allergies != null && userId != null)
+                ? allergies.findByUserIdOrderByIdAsc(userId) : List.of();
         if(!prices.available())throw new RecommendationController.Failure(503,"RECOMMENDATIONS_NOT_CONFIGURED");
         Instant now=clock.instant();var snapshot=catalog.load(request,now);
         var pantry=new HashMap<Long,BigDecimal>();
@@ -53,6 +80,7 @@ public class CookHomeService {
                 }
             }catch(IllegalArgumentException unreviewed){continue; /* Exclude unlicensed or invalid recipes, as in the existing engine. */}
             if(recipe.foodId()!=null&&request.excludedFoodIds().contains(recipe.foodId()) || recipe.ingredients().stream().anyMatch(l->request.excludedIngredientKeys().contains(l.ingredientKey())))continue;
+            if(!userAllergies.isEmpty() && RecommendationSafety.matchesAllergy(recipe, userAllergies))continue;
             var lines=new ArrayList<Line>();int lineIndex=0;
             for(var input:recipe.ingredients()){
                 var ingredient=candidate.ingredients().get(input.ingredientKey());if(ingredient==null)throw new IllegalStateException("Missing ingredient definition");
@@ -141,6 +169,11 @@ public class CookHomeService {
 
     @Transactional(readOnly=true,isolation=org.springframework.transaction.annotation.Isolation.REPEATABLE_READ)
     public CookHomeDishContract.Response dish(CookHomeDishContract.Request request) {
+        return dish(null, request);
+    }
+
+    @Transactional(readOnly=true,isolation=org.springframework.transaction.annotation.Isolation.REPEATABLE_READ)
+    public CookHomeDishContract.Response dish(Long userId, CookHomeDishContract.Request request) {
         if (request == null || (request.foodId() == null && request.recipeId() == null)) {
             throw new IllegalArgumentException("INVALID_RECOMMENDATION_REQUEST");
         }
@@ -269,6 +302,23 @@ public class CookHomeService {
             steps.add(new CookHomeDishContract.Step(stepNo++, s));
         }
 
+        List<String> notices = new ArrayList<>();
+        notices.add("Giá nguyên liệu là ước tính tham khảo, không phải báo giá cửa hàng.");
+        if (userId != null) {
+            List<UserAllergy> userAllergies = allergies != null ? allergies.findByUserIdOrderByIdAsc(userId) : List.of();
+            UserProfile.AllergyDeclarationStatus allergyStatus = profiles != null
+                    ? profiles.findById(userId).map(UserProfile::getAllergyDeclarationStatus)
+                            .orElse(UserProfile.AllergyDeclarationStatus.UNDECLARED)
+                    : UserProfile.AllergyDeclarationStatus.UNDECLARED;
+            if (RecommendationSafety.matchesAllergy(recipe, userAllergies)) {
+                notices.add(0, "CẢNH BÁO DỊ ỨNG: Công thức này chứa thành phần trùng với dị ứng bạn đã khai báo.");
+            }
+            String safetyNotice = RecommendationSafety.allergySafetyNotice(allergyStatus, userAllergies);
+            if (safetyNotice != null) {
+                notices.add(safetyNotice);
+            }
+        }
+
         return new CookHomeDishContract.Response(
                 "COOK_HOME_DISH_V1",
                 recipe.foodId(),
@@ -279,7 +329,7 @@ public class CookHomeService {
                 List.copyOf(lines),
                 summary,
                 List.copyOf(steps),
-                List.of("Giá nguyên liệu là ước tính tham khảo, không phải báo giá cửa hàng."));
+                List.copyOf(notices));
     }
 
     private static BigDecimal cleanQty(BigDecimal v) {

@@ -126,6 +126,21 @@ const diaryApi = {
 		return apiResponseData(await apiFetch("/api/v1/diary/meals", {
 			method: "POST", body: mealData
 		}));
+	},
+	async updateMeal(mealId, data) {
+		return apiResponseData(await apiFetch(`/api/v1/diary/meals/${encodeURIComponent(mealId)}`, {
+			method: "PATCH", body: data
+		}));
+	},
+	async updateItem(mealId, itemId, data) {
+		return apiResponseData(await apiFetch(`/api/v1/diary/meals/${encodeURIComponent(mealId)}/items/${encodeURIComponent(itemId)}`, {
+			method: "PUT", body: data
+		}));
+	},
+	async deleteMeal(mealId) {
+		return apiResponseData(await apiFetch(`/api/v1/diary/meals/${encodeURIComponent(mealId)}`, {
+			method: "DELETE"
+		}));
 	}
 };
 
@@ -155,7 +170,9 @@ async function fetchMe() {
 
 function fmtNumber(value) {
 	if (value == null || value === "") return "—";
-	return Number(value).toLocaleString("en-US");
+	const n = Number(value);
+	if (!Number.isFinite(n)) return "—";
+	return new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 0 }).format(Math.round(n));
 }
 
 function initials(fullName) {
@@ -163,40 +180,94 @@ function initials(fullName) {
 	return (part.map((item) => item[0].toUpperCase()).join("") || "U").slice(0, 3);
 }
 
-function profileDisplay() {
-	const profile = state.me?.profile;
-	const goals = state.me?.goals;
-	const goalType = state.me?.goals?.goalType || (state.setupGoal != null ? ["LOSE", "MAINTAIN", "GAIN"][state.setupGoal] : null) || "LOSE";
-	const joined = state.user?.createdAt && !isNaN(new Date(state.user.createdAt)) ? new Date(state.user.createdAt) : null;
-	if (!profile || !goals) {
-		return {
-			name: state.user?.fullName || "Tài khoản FoodAI",
-			email: state.user?.email || "",
-			joined: joined ? `${String(joined.getMonth() + 1).padStart(2, "0")}/${joined.getFullYear()}` : "—",
-			heightCm: "170", weightKg: "65.0", ageYears: "21", sex: "Nam",
-			activity: "Vận động nhẹ (1-3 ngày / tuần)", daily: "2,000", bmr: "1,650", tdee: "2,200",
-			protein: "150g", carbs: "225g", fat: "55g", goalLabel: "Giảm cân",
-			updated: "Hôm qua, 07:30"
-		};
+function shouldShowOnboarding(me) {
+	if (!me) return false;
+	if (me.goals && !me.profile) return false;
+	if (!me.profile && !me.goals) return true;
+	const status = me.profile?.onboardingStatus;
+	return !status || status === "NOT_STARTED";
+}
+
+function computeStreakDays(historyResponse) {
+	const meals = historyResponse?.meals || [];
+	if (!meals.length) return 0;
+	const dates = new Set(
+		meals
+			.map((m) => (m.eatenAt || m.localMealDate || "").slice(0, 10))
+			.filter(Boolean)
+	);
+	let streak = 0;
+	const cursor = new Date();
+	for (let i = 0; i < 60; i++) {
+		const iso = cursor.toISOString().slice(0, 10);
+		if (dates.has(iso)) {
+			streak += 1;
+			cursor.setDate(cursor.getDate() - 1);
+		} else if (i === 0) {
+			// Allow streak to continue if user hasn't logged today yet but logged yesterday
+			cursor.setDate(cursor.getDate() - 1);
+		} else {
+			break;
+		}
 	}
-	const dayNote = goalType === "LOSE" ? "-500 kcal/ngày" : goalType === "GAIN" ? "+300 kcal/ngày" : "duy trì theo TDEE";
+	return streak;
+}
+
+async function refreshStreakDays() {
+	if (!state.authenticated || typeof diaryApi?.getHistory !== "function") return;
+	try {
+		const to = localDateInputValue();
+		const fromDate = new Date();
+		fromDate.setDate(fromDate.getDate() - 30);
+		const from = fromDate.toISOString().slice(0, 10);
+		const history = await diaryApi.getHistory(from, to);
+		state.streakDays = computeStreakDays(history);
+	} catch {
+		state.streakDays = null;
+	}
+}
+
+const AGE_GROUP_LABELS = {
+	UNSPECIFIED: "Chưa chọn",
+	CHILD: "Trẻ em (< 13 tuổi)",
+	TEEN: "Thiếu niên (13–17 tuổi)",
+	ADULT: "Người trưởng thành (18–59 tuổi)",
+	SENIOR: "Người cao tuổi (60+ tuổi)"
+};
+
+function profileDisplay() {
+	const profile = state.me?.profile || null;
+	const goals = state.me?.goals || null;
+	const settings = state.me?.settings || null;
+	const joined = state.user?.createdAt && !isNaN(new Date(state.user.createdAt)) ? new Date(state.user.createdAt) : null;
+	const joinedStr = joined ? `${String(joined.getMonth() + 1).padStart(2, "0")}/${joined.getFullYear()}` : "Chưa rõ";
+	const goalType = goals?.goalType || null;
 	return {
 		name: state.user?.fullName || "Tài khoản FoodAI",
 		email: state.user?.email || "",
-		joined: joined ? `${String(joined.getMonth() + 1).padStart(2, "0")}/${joined.getFullYear()}` : "—",
-		heightCm: profile.heightCm != null ? profile.heightCm : "—",
-		weightKg: profile.currentWeightKg != null ? Number(profile.currentWeightKg).toFixed(1) : "—",
-		ageYears: profile.ageYears != null ? profile.ageYears : "—",
-		sex: SEX_LABELS[profile.biologicalSex] || "Chưa xác định",
-		activity: ACTIVITY_LABELS[profile.activityLevel] || "Chưa xác định",
-		daily: fmtNumber(goals.dailyCaloriesKcal ?? 2000),
-		bmr: fmtNumber(goals.estimatedBmrKcal ?? 0),
-		tdee: fmtNumber(goals.estimatedTdeeKcal ?? 0),
-		protein: `${fmtNumber(goals.proteinTargetG ?? 0)}g`,
-		carbs: `${fmtNumber(goals.carbsTargetG ?? 0)}g`,
-		fat: `${fmtNumber(goals.fatTargetG ?? 0)}g`,
-		goalLabel: GOAL_LABELS[goalType] || "Giảm cân",
-		updated: profile.updatedAt ? new Date(profile.updatedAt).toLocaleString("vi-VN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" }) : "Hôm qua, 07:30",
-		dayNote
+		joined: joinedStr,
+		hasProfile: Boolean(profile && (profile.heightCm != null || profile.currentWeightKg != null || profile.ageYears != null)),
+		hasGoals: Boolean(goals),
+		heightCm: profile?.heightCm != null ? `${profile.heightCm} cm` : "Chưa thiết lập",
+		weightKg: profile?.currentWeightKg != null ? `${Number(profile.currentWeightKg).toFixed(1)} kg` : "Chưa thiết lập",
+		ageYears: profile?.ageYears != null ? `${profile.ageYears} tuổi` : "Chưa thiết lập",
+		ageGroup: AGE_GROUP_LABELS[profile?.ageGroup] || "Chưa thiết lập",
+		isMinor: (profile?.ageYears != null && profile.ageYears < 18) || profile?.ageGroup === "CHILD" || profile?.ageGroup === "TEEN",
+		sex: profile?.biologicalSex ? (SEX_LABELS[profile.biologicalSex] || "Chưa xác định") : "Chưa thiết lập",
+		activity: profile?.activityLevel ? (ACTIVITY_LABELS[profile.activityLevel] || "Chưa xác định") : "Chưa thiết lập",
+		daily: goals?.dailyCaloriesKcal != null ? fmtNumber(goals.dailyCaloriesKcal) : null,
+		bmr: goals?.estimatedBmrKcal != null ? `${fmtNumber(goals.estimatedBmrKcal)} kcal` : "Chưa thiết lập",
+		tdee: goals?.estimatedTdeeKcal != null ? `${fmtNumber(goals.estimatedTdeeKcal)} kcal` : "Chưa thiết lập",
+		protein: goals?.proteinTargetG != null ? `${fmtNumber(goals.proteinTargetG)}g` : "—",
+		carbs: goals?.carbsTargetG != null ? `${fmtNumber(goals.carbsTargetG)}g` : "—",
+		fat: goals?.fatTargetG != null ? `${fmtNumber(goals.fatTargetG)}g` : "—",
+		goalLabel: goalType ? (GOAL_LABELS[goalType] || goalType) : "Chưa đặt mục tiêu",
+		onboardingStatus: profile?.onboardingStatus || "NOT_STARTED",
+		allergyDeclarationStatus: profile?.allergyDeclarationStatus || "UNDECLARED",
+		allergies: Array.isArray(profile?.allergies) ? profile.allergies : [],
+		preferences: Array.isArray(profile?.preferences) ? profile.preferences : [],
+		dietaryNotes: settings?.dietaryNotes || "",
+		updated: profile?.updatedAt ? new Date(profile.updatedAt).toLocaleString("vi-VN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" }) : "Chưa cập nhật",
+		dayNote: goalType === "LOSE" ? "-500 kcal/ngày" : goalType === "GAIN" ? "+300 kcal/ngày" : goalType === "MAINTAIN" ? "Duy trì theo TDEE" : ""
 	};
 }

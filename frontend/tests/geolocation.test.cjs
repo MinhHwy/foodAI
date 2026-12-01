@@ -54,6 +54,25 @@ test('synchronous security errors are reported without escaping the UI flow', as
     assert.equal((await request(f)).error, 'PERMISSION_DENIED'); assert.equal(f.timers.size, 0);
 });
 
+test('autoLocateIfGranted acquires location only when permission is granted, never on prompt/denied', async () => {
+    const promptF = fixture({ permissions: { query: async () => ({ state: 'prompt' }) } });
+    await promptF.service.autoLocateIfGranted();
+    assert.equal(promptF.calls, 0);
+
+    const deniedF = fixture({ permissions: { query: async () => ({ state: 'denied' }) } });
+    await deniedF.service.autoLocateIfGranted();
+    assert.equal(deniedF.calls, 0);
+
+    const grantedF = fixture({ permissions: { query: async () => ({ state: 'granted' }) } });
+    const pending = grantedF.service.autoLocateIfGranted();
+    await new Promise(r => setImmediate(r));
+    assert.equal(grantedF.calls, 1);
+    grantedF.succeed({ latitude: 16.0544, longitude: 108.2022, accuracy: 20 });
+    const res = await pending;
+    assert.equal(res.status, 'success');
+    assert.equal(res.position.latitude, 16.0544);
+});
+
 test('invalid latitude, longitude and accuracy are never accepted as locations', async () => {
     for (const coords of [null, { latitude: 91, longitude: 0, accuracy: 1 },
         { latitude: 0, longitude: -181, accuracy: 1 }, { latitude: 0, longitude: 0, accuracy: -1 },

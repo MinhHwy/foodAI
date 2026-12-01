@@ -1,6 +1,7 @@
 // MAP-02: transient browser location only. No storage, fetch, tracking or provider SDK.
 function createLocationService({
     geolocation = globalThis.navigator?.geolocation,
+    permissions = globalThis.navigator?.permissions,
     secureContext = globalThis.isSecureContext === true,
     now = () => Date.now(),
     setTimer = (fn, ms) => setTimeout(fn, ms),
@@ -81,7 +82,20 @@ function createLocationService({
         return promise;
     }
 
-    return Object.freeze({ getSnapshot, requestCurrentPosition, clear,
+    async function autoLocateIfGranted() {
+        if (getSnapshot().position || pending || typeof permissions?.query !== 'function') return getSnapshot();
+        try {
+            const perm = await permissions.query({ name: 'geolocation' });
+            if (perm?.state === 'granted') {
+                return await requestCurrentPosition({ userInitiated: true });
+            }
+        } catch (_) {
+            // Permissions API unsupported or blocked; stay idle and let user click button or enter manual area.
+        }
+        return getSnapshot();
+    }
+
+    return Object.freeze({ getSnapshot, requestCurrentPosition, autoLocateIfGranted, clear,
         subscribe(listener) {
             if (typeof listener !== 'function') throw new TypeError('A listener function is required.');
             listeners.add(listener);

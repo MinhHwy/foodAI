@@ -8,10 +8,15 @@ import static org.mockito.Mockito.*;
 
 import com.foodai.backend.entity.DiaryItem;
 import com.foodai.backend.entity.DiaryMeal;
+import com.foodai.backend.entity.User;
+import com.foodai.backend.entity.UserAllergy;
+import com.foodai.backend.entity.UserDietaryPreference;
 import com.foodai.backend.entity.UserGoal;
 import com.foodai.backend.entity.UserProfile;
 import com.foodai.backend.repository.DiaryItemRepository;
 import com.foodai.backend.repository.DiaryMealRepository;
+import com.foodai.backend.repository.UserAllergyRepository;
+import com.foodai.backend.repository.UserDietaryPreferenceRepository;
 import com.foodai.backend.repository.UserGoalRepository;
 import com.foodai.backend.repository.UserProfileRepository;
 import java.math.BigDecimal;
@@ -111,5 +116,75 @@ class NextMealRecommendationServiceTest {
         assertFalse(res.context().profileConfigured());
         assertTrue(res.context().targetMealCaloriesKcal().compareTo(new BigDecimal("300")) >= 0);
         assertFalse(res.notices().isEmpty());
+    }
+
+    @Test
+    void filtersDeclaredAllergensAndEmitsSafetyNotice() {
+        var catalog = mock(RecommendationCatalog.class);
+        when(catalog.load(any(), any(), any())).thenReturn(new Catalog(
+                List.of(dish(1L, 10L, "Canh chua tôm", "200"), dish(2L, 11L, "Thịt kho trứng", "260")), false));
+
+        var user = new User();
+        var profile = new UserProfile();
+        profile.setHeightCm(new BigDecimal("168"));
+        profile.setCurrentWeightKg(new BigDecimal("60"));
+        profile.setAllergyDeclarationStatus(UserProfile.AllergyDeclarationStatus.HAS_ALLERGIES);
+        var profiles = mock(UserProfileRepository.class);
+        when(profiles.findById(3L)).thenReturn(Optional.of(profile));
+
+        var goals = mock(UserGoalRepository.class);
+        var goal = new UserGoal();
+        goal.setDailyCaloriesKcal(new BigDecimal("1900"));
+        when(goals.findFirstByUser_IdAndEffectiveToIsNullOrderByEffectiveFromDesc(3L)).thenReturn(Optional.of(goal));
+
+        var diaryMeals = mock(DiaryMealRepository.class);
+        when(diaryMeals.findByUserIdAndLocalMealDateBetweenOrderByEatenAtUtcDesc(any(), any(), any())).thenReturn(List.of());
+        var diaryItems = mock(DiaryItemRepository.class);
+        var allergyRepo = mock(UserAllergyRepository.class);
+        when(allergyRepo.findByUserIdOrderByIdAsc(3L)).thenReturn(List.of(new UserAllergy(user, "seafood", "Hải sản")));
+        var prefRepo = mock(UserDietaryPreferenceRepository.class);
+        when(prefRepo.findByUserIdOrderByIdAsc(3L)).thenReturn(List.of(new UserDietaryPreference(user, "vietnamese_home", "Cơm nhà Việt")));
+
+        var service = new NextMealRecommendationService(catalog, profiles, goals, diaryMeals, diaryItems,
+                allergyRepo, prefRepo, Clock.fixed(NOW, ZoneOffset.UTC));
+        var res = service.recommend(3L, null);
+
+        assertEquals(1, res.dishes().size());
+        assertEquals("Thịt kho trứng", res.dishes().get(0).nameVi());
+        assertEquals("UNVERIFIED", res.dishes().get(0).allergyCheckStatus());
+        assertNotNull(res.allergySafetyNotice());
+        assertTrue(res.allergySafetyNotice().contains("không cam kết"));
+    }
+
+    @Test
+    void minorNeverReceivesCalorieDeficitTarget() {
+        var catalog = mock(RecommendationCatalog.class);
+        when(catalog.load(any(), any(), any())).thenReturn(new Catalog(
+                List.of(dish(1L, 10L, "Cơm gà", "260")), false));
+
+        var profile = new UserProfile();
+        profile.setAgeYears(15);
+        profile.setAgeGroup(UserProfile.AgeGroup.TEEN);
+        profile.setHeightCm(new BigDecimal("162"));
+        profile.setCurrentWeightKg(new BigDecimal("54"));
+        var profiles = mock(UserProfileRepository.class);
+        when(profiles.findById(4L)).thenReturn(Optional.of(profile));
+
+        var goals = mock(UserGoalRepository.class);
+        var goal = new UserGoal();
+        goal.setGoalType(UserGoal.GoalType.LOSE);
+        goal.setDailyCaloriesKcal(new BigDecimal("1200"));
+        when(goals.findFirstByUser_IdAndEffectiveToIsNullOrderByEffectiveFromDesc(4L)).thenReturn(Optional.of(goal));
+
+        var diaryMeals = mock(DiaryMealRepository.class);
+        when(diaryMeals.findByUserIdAndLocalMealDateBetweenOrderByEatenAtUtcDesc(any(), any(), any())).thenReturn(List.of());
+        var diaryItems = mock(DiaryItemRepository.class);
+
+        var service = new NextMealRecommendationService(catalog, profiles, goals, diaryMeals, diaryItems, Clock.fixed(NOW, ZoneOffset.UTC));
+        var res = service.recommend(4L, null);
+
+        assertNull(res.context().targetDailyCaloriesKcal());
+        assertTrue(res.context().targetMealCaloriesKcal().compareTo(new BigDecimal("500")) >= 0);
+        assertTrue(res.notices().stream().anyMatch(n -> n.contains("dưới 18")));
     }
 }

@@ -301,9 +301,35 @@ app.addEventListener("click", async (event) => {
     }
     if(action==='handoff-eat-out'){
         const foodId = target.dataset.foodId ? Number(target.dataset.foodId) : null;
-        const dishName = target.dataset.dishName || '';
-        state.selectedEatOutDish = { foodId, dishName };
+        const rawDish = target.dataset.dishName || '';
+        const parsed = typeof splitDishNameAndMeta === 'function'
+            ? splitDishNameAndMeta(rawDish)
+            : { displayName: rawDish, searchName: rawDish };
+        state.selectedEatOutDish = { foodId, dishName: parsed.displayName, searchName: parsed.searchName, source: 'recommendation' };
         window.FoodAINearby?.setFilters?.({ mode: 'restaurant', category: 'all' });
+        navigate('eat-out', false);
+        return;
+    }
+    if(action==='cook-home-find-stores'){
+        const single = state.selectedCookDish;
+        const d = single?.result;
+        if (d && Array.isArray(d.ingredients)) {
+            const parsed = typeof splitDishNameAndMeta === 'function'
+                ? splitDishNameAndMeta(single.dishName || d.nameVi || 'Món ăn')
+                : { displayName: single.dishName || d.nameVi || 'Món ăn' };
+            state.cookHomeShoppingHandoff = {
+                recipeId: d.recipeId || single.recipeId || null,
+                dishName: parsed.displayName,
+                ingredients: d.ingredients.map((i) => ({
+                    ingredientId: i.ingredientId ?? null,
+                    nameVi: typeof cleanIngredientNameVi === 'function' ? cleanIngredientNameVi(i.nameVi) : i.nameVi,
+                    requiredQuantity: i.requiredQuantity,
+                    toBuyQuantity: i.toBuyQuantity ?? i.requiredQuantity,
+                    unit: i.unit
+                }))
+            };
+        }
+        window.FoodAINearby?.setFilters?.({ mode: 'grocery', category: 'all' });
         navigate('nearby', false);
         return;
     }
@@ -403,7 +429,13 @@ app.addEventListener("click", async (event) => {
         target.parentElement.querySelectorAll("button").forEach(button => button.classList.toggle("is-selected", button === target));
         return;
     }
-	if (action === "close-modal") { if (event.target === target || target.classList.contains("icon-button")) { document.querySelector(".modal-overlay")?.remove(); } return; }
+	if (action === "close-modal") {
+		const isOverlay = target.classList.contains("modal-overlay");
+		if (!isOverlay || event.target === target) {
+			document.querySelector(".modal-overlay")?.remove();
+		}
+		return;
+	}
 	if (action === "save-meal") {
 		const saveButton = target;
 		if (saveButton.disabled) return;
@@ -453,6 +485,9 @@ app.addEventListener("click", async (event) => {
 				eatenAt: localOffsetDateTime(date),
 				items: diaryItems
 			});
+			state.dashboardSummary = null;
+			state.dashboardMeals = null;
+			if (typeof refreshStreakDays === "function") refreshStreakDays().catch(() => {});
 			document.querySelector(".modal-overlay")?.remove();
 			state.diaryDate = date;
 			navigate("diary", false);
@@ -508,12 +543,100 @@ app.addEventListener("click", async (event) => {
         return;
     }
 
+	if (action === "next-meal-refresh") { loadNextMealRecommendations(); return; }
+	if (action === "next-meal-swap") {
+		if (typeof nextMealState !== "undefined") { nextMealState.offset = (nextMealState.offset || 0) + 3; render(); }
+		return;
+	}
+	if (action === "nm-budget-preset") {
+		if (typeof nextMealState !== "undefined") {
+			nextMealState.maxBudgetVnd = target.dataset.budget || "";
+			loadNextMealRecommendations();
+		}
+		return;
+	}
+	if (action === "rec-budget-preset") {
+		const b = target.dataset.budget || "";
+		const form = document.getElementById("recommendation-form");
+		if (form && form.elements.budgetVnd && b) {
+			form.elements.budgetVnd.value = b;
+			if (typeof recommendationState !== "undefined") recommendationState.input.budgetVnd = b;
+		}
+		return;
+	}
+	if (action === "rec-allow-unverified") {
+		const form = document.getElementById("recommendation-form");
+		if (form && form.elements.allowUnverifiedCost) {
+			form.elements.allowUnverifiedCost.checked = true;
+			submitRecommendation(form);
+		}
+		return;
+	}
+	if (action === "diary-add-meal") {
+		state.mealChoice = target.dataset.mealName || "Bữa trưa";
+		navigate("recognition-upload");
+		return;
+	}
+	if (action.startsWith("diary-") && typeof handleDiaryItemAction === "function") {
+		if (await handleDiaryItemAction(action, target)) return;
+	}
+	if (action === "ob-toggle-pref") {
+		const d = ensureOnboardingDraft();
+		const key = target.dataset.key;
+		const label = target.dataset.label;
+		const idx = d.preferences.findIndex((x) => x.key === key);
+		if (idx >= 0) d.preferences.splice(idx, 1);
+		else d.preferences.push({ key, label });
+		render();
+		return;
+	}
+	if (action === "ob-allergy-status") {
+		const d = ensureOnboardingDraft();
+		d.allergyDeclarationStatus = target.dataset.status || "UNDECLARED";
+		if (d.allergyDeclarationStatus !== "HAS_ALLERGIES") d.allergies = [];
+		render();
+		return;
+	}
+	if (action === "ob-toggle-allergy") {
+		const d = ensureOnboardingDraft();
+		const key = target.dataset.key;
+		const label = target.dataset.label;
+		const idx = d.allergies.findIndex((x) => x.key === key);
+		if (idx >= 0) d.allergies.splice(idx, 1);
+		else d.allergies.push({ key, label });
+		d.allergyDeclarationStatus = d.allergies.length ? "HAS_ALLERGIES" : "UNDECLARED";
+		render();
+		return;
+	}
+	if (action === "ob-skip" || action === "ob-complete") {
+		const d = ensureOnboardingDraft();
+		const isComplete = action === "ob-complete";
+		const payload = {
+			onboardingStatus: isComplete ? "COMPLETED" : "SKIPPED",
+			ageGroup: d.ageGroup || "UNSPECIFIED",
+			allergyDeclarationStatus: d.allergies.length ? "HAS_ALLERGIES" : (d.allergyDeclarationStatus || "UNDECLARED"),
+			allergies: d.allergies,
+			preferences: d.preferences,
+			dietaryNotes: d.dietaryNotes ? d.dietaryNotes.trim() : null
+		};
+		if (d.fullName && d.fullName.trim()) payload.fullName = d.fullName.trim();
+		try {
+			const updated = await profileApi.patchProfile(payload);
+			state.me = updated;
+			if (updated?.user) state.user = updated.user;
+			state.onboardingDraft = null;
+			showToast(isComplete ? "Đã lưu thiết lập cá nhân!" : "Đã bỏ qua bước thiết lập nhanh.");
+			navigate("dashboard", false);
+		} catch (error) {
+			showToast(error.message || "Không thể lưu thiết lập.", "error");
+		}
+		return;
+	}
 	if (action === "apply-recommendation") { state.mealChoice = "Bữa tối"; navigate("recognition-save"); return; }
 	if (action === "connect") { showToast("Tính năng đồng bộ sẽ được kết nối với backend."); return; }
 	if (action === "notifications") { showToast("Bạn đã cập nhật nhật ký hôm nay."); return; }
 	if (action === "resend-code") { showToast("Mã xác thực mới đã được gửi."); return; }
 	if (action === "export") { showToast("Bản xuất dữ liệu mẫu đã sẵn sàng."); return; }
-	if (action === "admin-save") { showToast("Đã lưu thay đổi món ăn mẫu."); navigate("admin"); return; }
 	if (action === "diary" || action === "trends") { navigate(action); return; }
 	if (action === "setup-goal" && state.view === "setup-health") { const saved = await saveSetupHealth(); if (saved) navigate("setup-goal"); return; }
 	if (action === "dashboard" && state.view === "setup-calories" && getToken()) { await finishSetupGoal(); return; }
@@ -547,8 +670,9 @@ app.addEventListener("submit", async (event) => {
 			state.user = null;
 			state.me = null;
 			await fetchMe();
+			if (typeof refreshStreakDays === "function") refreshStreakDays();
 			showToast(`Chào mừng ${response.user?.fullName || "bạn"} quay trở lại FoodAI!`);
-			navigate("dashboard", false);
+			navigate(typeof shouldShowOnboarding === "function" && shouldShowOnboarding(state.me) ? "onboarding" : "dashboard", false);
 		} catch (error) {
 			setToken(null);
 			state.authenticated = false;
@@ -571,23 +695,57 @@ app.addEventListener("input", (event) => {
         return;
     }
     if (event.target.dataset.itemGrams) {
-        const item = state.recognitionSession?.items?.find(i => i.id === Number(event.target.dataset.itemGrams));
+        const itemId = Number(event.target.dataset.itemGrams);
+        const item = state.recognitionSession?.items?.find(i => i.id === itemId);
         if (item) {
             item.userGrams = event.target.value;
             const foodId = item.selectedFoodId || item.predictedFoodId;
-            const grams = Number(event.target.value);
+            const rawVal = event.target.value.trim();
+            const grams = rawVal === "" ? NaN : Number(rawVal);
+            if (!window.__recogGramsTimers) window.__recogGramsTimers = new Map();
+            const prevTimer = window.__recogGramsTimers.get(itemId);
+            if (prevTimer) clearTimeout(prevTimer);
+
+            const updateNutritionDom = () => {
+                const nutEl = document.querySelector(`[data-recog-item-nutr="${itemId}"]`);
+                if (nutEl) {
+                    const n = item.nutrition;
+                    const hasNutr = n && n.caloriesKcal != null;
+                    nutEl.classList.toggle("has-data", !!hasNutr);
+                    nutEl.textContent = hasNutr
+                        ? `${nutritionText(n.caloriesKcal, " kcal")} · Đạm ${nutritionText(n.proteinG, "g")} · Tinh bột ${nutritionText(n.carbsG, "g")} · Béo ${nutritionText(n.fatG, "g")}`
+                        : (item.nutritionError || "Chưa có dữ liệu dinh dưỡng xác minh cho món này.");
+                }
+                const totalEl = document.querySelector("[data-recog-total]");
+                if (totalEl && state.recognitionSession?.items) {
+                    totalEl.textContent = summaryText(summarizeNutrition(state.recognitionSession.items.filter(i => i.status !== "REJECTED")));
+                }
+            };
+
             if (foodId && Number.isFinite(grams) && grams > 0 && typeof nutritionApi?.calculate === "function") {
-                nutritionApi.calculate(foodId, grams).then((nut) => {
-                    if (Number(item.userGrams) === grams) {
-                        item.nutrition = nut;
-                        item.nutritionError = null;
-                        render();
-                    }
-                }).catch(() => { /* keep previous or allow save without nutrition */ });
+                const timer = setTimeout(() => {
+                    nutritionApi.calculate(foodId, grams).then((nut) => {
+                        if (Number(item.userGrams) === grams) {
+                            item.nutrition = nut;
+                            item.nutritionError = null;
+                            updateNutritionDom();
+                        }
+                    }).catch((err) => {
+                        if (Number(item.userGrams) === grams) {
+                            item.nutrition = null;
+                            item.nutritionError = err?.message || null;
+                            updateNutritionDom();
+                        }
+                    });
+                }, 400);
+                window.__recogGramsTimers.set(itemId, timer);
             } else {
                 item.nutrition = null;
+                item.nutritionError = null;
+                updateNutritionDom();
             }
         }
+        return;
     }
     if (event.target.id === "food-search") {
         state.search = event.target.value;
@@ -595,10 +753,9 @@ app.addEventListener("input", (event) => {
         catalogSearchTimer = setTimeout(() => loadCatalog(state.search), 250);
     }
 
-	if (event.target.matches("[data-admin-search]")) {
-		const query = event.target.value.toLowerCase();
-		document.querySelectorAll(".admin-table tbody tr").forEach((row) => { row.hidden = !row.textContent.toLowerCase().includes(query); });
-	}
+	if (event.target.id === "ob-name") { ensureOnboardingDraft().fullName = event.target.value; return; }
+	if (event.target.id === "ob-age-group") { ensureOnboardingDraft().ageGroup = event.target.value; render(); return; }
+	if (event.target.id === "ob-notes") { ensureOnboardingDraft().dietaryNotes = event.target.value; return; }
 	if (event.target.closest(".otp-inputs")) {
 		const inputs = [...document.querySelectorAll(".otp-inputs input")];
 		const index = inputs.indexOf(event.target);
@@ -611,6 +768,13 @@ app.addEventListener("input", (event) => {
 });
 
 app.addEventListener("change", (event) => {
+	if (event.target.dataset.cookCheckItem !== undefined) {
+		const checks = [...document.querySelectorAll("[data-cook-check-item]")];
+		const doneCount = checks.filter((c) => c.checked).length;
+		const badge = document.querySelector("[data-cook-checklist-progress]");
+		if (badge) badge.textContent = `Đã chuẩn bị ${doneCount}/${checks.length}`;
+		return;
+	}
 	if (event.target.id === 'nearby-consent') { window.FoodAINearby.setConsent(event.target.checked); return; }
 	if (event.target.id === 'nearby-category') { window.FoodAINearby.setFilters({ category: event.target.value }); return; }
 	if (event.target.id === 'nearby-radius') { window.FoodAINearby.setFilters({ radiusMeters: Number(event.target.value) }); return; }
@@ -657,6 +821,13 @@ cameraFileInput.addEventListener("change", () => {
 window.addEventListener("pagehide", stopWebcamStream);
 window.addEventListener("pagehide", stopRecognitionPolling);
 window.addEventListener('pagehide',()=>window.FoodAICookHome?.clear());
+if (typeof document?.addEventListener === "function") {
+	document.addEventListener("keydown", (event) => {
+		if (event.key === "Escape") {
+			document.querySelector(".modal-overlay")?.remove();
+		}
+	});
+}
 
 app.addEventListener("dragover", (event) => {
 	const zone = event.target.closest("[data-dropzone]");

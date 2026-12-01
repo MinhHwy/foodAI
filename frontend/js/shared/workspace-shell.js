@@ -1,40 +1,47 @@
 function mobileNavigation() {
 	return `<nav class="mobile-nav" aria-label="Điều hướng chính">
-		<button data-action="dashboard" class="${state.view === "dashboard" ? "is-active" : ""}">${icon("house", 18)}<span>Trang chủ</span></button>
-		<button data-action="diary" class="${state.view === "diary" || state.view === "trends" ? "is-active" : ""}">${icon("notebook-tabs", 18)}<span>Nhật ký</span></button>
-		<button data-action="open-camera" class="scan-tab" aria-label="Mở camera">${icon("camera", 21)}</button>
-		<button data-action="recommendations" class="${state.view.startsWith("recommend") ? "is-active" : ""}">${icon("sparkles", 18)}<span>Gợi ý</span></button>
-		<button data-action="profile" class="${state.view === "profile" ? "is-active" : ""}">${icon("user-round", 18)}<span>Cá nhân</span></button>
+		<button type="button" data-action="dashboard" class="${state.view === "dashboard" ? "is-active" : ""}">${icon("house", 18)}<span>Trang chủ</span></button>
+		<button type="button" data-action="diary" class="${state.view === "diary" || state.view === "trends" ? "is-active" : ""}">${icon("notebook-tabs", 18)}<span>Nhật ký</span></button>
+		<button type="button" data-action="open-camera" class="scan-tab" aria-label="Quét món ăn">${icon("camera", 21)}</button>
+		<button type="button" data-action="recommendations" class="${state.view.startsWith("recommend") || state.view === "cook-home" ? "is-active" : ""}">${icon("sparkles", 18)}<span>Gợi ý</span></button>
+		<button type="button" data-action="profile" class="${state.view === "profile" || state.view === "settings" ? "is-active" : ""}">${icon("user-round", 18)}<span>Cá nhân</span></button>
 	</nav>`;
+}
+
+function streakBadgeHtml() {
+	const days = typeof state.streakDays === "number" ? state.streakDays : null;
+	if (days === null) {
+		return `<span class="streak" title="Chuỗi ngày ghi nhật ký liên tiếp">${icon("flame", 13)} -- ngày</span>`;
+	}
+	return `<span class="streak" title="Chuỗi ngày ghi nhật ký liên tiếp từ dữ liệu thật">${icon("flame", 13)} ${days} ngày</span>`;
 }
 
 function appShell(content) {
 	const titleMap = {
-		dashboard: "Không gian làm việc › Dinh dưỡng cá nhân",
-		"recognition-upload": "Nhận diện Món ăn",
-		"recognition-selected": "Nhận diện Món ăn",
-		"recognition-camera": "Nhận diện Món ăn",
-		"recognition-processing": "Kết quả Quét AI",
-		"recognition-single": "Kết quả Quét AI",
-		"recognition-multi": "Kết quả Quét AI",
-		"recognition-save": "Nhật ký dinh dưỡng",
-		"recognition-search": "Thay đổi món ăn",
-		diary: "Nhật ký & Tiến độ dinh dưỡng",
+		dashboard: "Tổng quan dinh dưỡng",
+		"recognition-upload": "Nhận diện món ăn AI",
+		"recognition-selected": "Nhận diện món ăn AI",
+		"recognition-camera": "Nhận diện món ăn AI",
+		"recognition-processing": "Đang phân tích món ăn",
+		"recognition-single": "Kết quả nhận diện",
+		"recognition-multi": "Kết quả nhận diện",
+		"recognition-save": "Lưu vào nhật ký",
+		"recognition-search": "Chọn món thay thế",
+		diary: "Nhật ký ăn uống",
 		trends: "Thống kê & Xu hướng",
 		"diary-empty": "Nhật ký ăn uống",
-		"calorie-status": "Trạng thái calo",
-		recommendations: "Gợi ý bữa ăn tiếp theo",
+		"calorie-status": "Trạng thái năng lượng",
+		recommendations: "Gợi ý bữa ăn",
 		"recommend-detail": "Chi tiết món gợi ý",
 		"cook-home": "Nấu tại nhà",
 		"eat-out": "Ăn ngoài",
-		profile: "Hồ sơ người dùng",
-		settings: "Cài đặt FoodAI",
-		"setup-health": "Thiết lập hồ sơ sức khỏe",
-		"setup-goal": "Thiết lập mục tiêu",
-		"setup-calories": "Thiết lập calo",
-		admin: "Quản trị cơ sở dữ liệu",
-		nearby: "Địa điểm gần tôi",
-		"admin-edit": "Quản lý món ăn"
+		profile: "Hồ sơ cá nhân",
+		settings: "Cài đặt tài khoản",
+		onboarding: "Thiết lập nhanh",
+		"setup-health": "Hồ sơ sức khỏe",
+		"setup-goal": "Mục tiêu dinh dưỡng",
+		"setup-calories": "Điều chỉnh calo & macro",
+		nearby: "Địa điểm gần tôi"
 	};
 	const activeNav = state.view.startsWith("recognition")
 		? "recognition-upload"
@@ -42,43 +49,45 @@ function appShell(content) {
 			? "recommendations"
 			: state.view === "diary" || state.view === "trends"
 				? "diary"
-				: state.view.startsWith("setup") || state.view === "profile" || state.view === "settings"
+				: state.view.startsWith("setup") || state.view === "profile" || state.view === "settings" || state.view === "onboarding"
 					? "profile"
-					: state.view.startsWith("admin")
-						? "admin"
-						: state.view === "nearby" || state.view === "eat-out" ? "nearby" : "dashboard";
+					: state.view === "nearby" || state.view === "eat-out"
+						? "nearby"
+						: "dashboard";
+
+	const goalTag = state.me?.goals?.goalType ? (GOAL_LABELS[state.me.goals.goalType] || "Đang hoạt động") : "Chưa đặt mục tiêu";
 
 	return `<div class="app-shell ${state.mobilePreview ? "mobile-preview" : ""}">
 		<aside class="sidebar">
-			<button class="brand" data-action="dashboard" style="width:100%;border:0;background:white;text-align:left;cursor:pointer">
+			<button type="button" class="brand" data-action="dashboard">
 				<span class="brand-mark">${icon("leaf", 19)}</span>
-				<span class="brand-copy"><strong>FoodAI</strong><span>SMART NUTRITION</span></span>
+				<span class="brand-copy"><strong>FoodAI</strong><span>ẨM THỰC &amp; SỨC KHỎE</span></span>
 			</button>
-			<nav class="side-nav" aria-label="Điều hướng">
-				<button class="nav-link ${activeNav === "dashboard" ? "is-active" : ""}" data-action="dashboard">${icon("layout-dashboard")}<span>Bảng điều khiển</span></button>
-				<button class="nav-link ${activeNav === "recognition-upload" ? "is-active" : ""}" data-action="recognition-upload">${icon("scan-line")}<span>Quét & Nhận diện AI</span></button>
-				<button class="nav-link ${activeNav === "diary" ? "is-active" : ""}" data-action="diary">${icon("notebook-tabs")}<span>Nhật ký & Thống kê</span></button>
-				<button class="nav-link ${activeNav === "recommendations" ? "is-active" : ""}" data-action="recommendations">${icon("sparkles")}<span>Gợi ý thực đơn</span></button>
-				<button class="nav-link ${activeNav === "nearby" ? "is-active" : ""}" data-action="nearby">${icon("map-pin")}<span>Địa điểm gần tôi</span></button>
-				<button class="nav-link ${activeNav === "profile" ? "is-active" : ""}" data-action="profile">${icon("settings-2")}<span>Cài đặt & Hồ sơ</span></button>
+			<nav class="side-nav" aria-label="Điều hướng chính">
+				<button type="button" class="nav-link ${activeNav === "dashboard" ? "is-active" : ""}" data-action="dashboard">${icon("layout-dashboard")}<span>Trang chủ</span></button>
+				<button type="button" class="nav-link ${activeNav === "recognition-upload" ? "is-active" : ""}" data-action="recognition-upload">${icon("scan-line")}<span>Quét món AI</span></button>
+				<button type="button" class="nav-link ${activeNav === "diary" ? "is-active" : ""}" data-action="diary">${icon("notebook-tabs")}<span>Nhật ký ăn uống</span></button>
+				<button type="button" class="nav-link ${activeNav === "recommendations" ? "is-active" : ""}" data-action="recommendations">${icon("sparkles")}<span>Gợi ý &amp; Nấu ăn</span></button>
+				<button type="button" class="nav-link ${activeNav === "nearby" ? "is-active" : ""}" data-action="nearby">${icon("map-pin")}<span>Quán ăn &amp; Mua sắm</span></button>
+				<button type="button" class="nav-link ${activeNav === "profile" ? "is-active" : ""}" data-action="profile">${icon("user-round")}<span>Hồ sơ cá nhân</span></button>
 			</nav>
-			<button class="sidebar-profile" data-action="profile">
+			<button type="button" class="sidebar-profile" data-action="profile">
 				<span class="avatar">${esc(initials(state.user?.fullName))}</span>
-				<span class="sidebar-profile-copy"><strong>${esc(state.user?.fullName || "Tài khoản FoodAI")}</strong><small>${esc(state.user?.email || "")}${state.me?.goals ? " · " + esc((GOAL_LABELS[state.me?.goals?.goalType] || "Đang hoạt động")) : ""}</small></span>
+				<span class="sidebar-profile-copy"><strong>${esc(state.user?.fullName || "Tài khoản FoodAI")}</strong><small>${esc(goalTag)}</small></span>
 			</button>
 		</aside>
 		<section class="workspace">
 			<header class="topbar">
-				<div class="topbar-title">${titleMap[state.view] || "FoodAI Workspace"}</div>
+				<div class="topbar-title">${titleMap[state.view] || "FoodAI"}</div>
 				<div class="topbar-actions">
-					<span class="streak">${icon("flame", 13)} 7 Ngày Streak</span>
-					<button class="icon-button" data-action="nearby" aria-label="Địa điểm gần tôi">${icon("map-pin", 18)}</button>
-					<button class="icon-button" aria-label="Thông báo" data-action="notifications">${icon("bell", 16)}<span class="notification-dot"></span></button>
-					<button class="primary-button" data-action="recognition-upload">${icon("plus", 14)} Ghi nhận bữa ăn</button>
+					${streakBadgeHtml()}
+					<button type="button" class="icon-button" data-action="nearby" aria-label="Địa điểm gần tôi">${icon("map-pin", 17)}</button>
+					<button type="button" class="icon-button" data-action="settings" aria-label="Cài đặt">${icon("settings-2", 17)}</button>
+					<button type="button" class="primary-button" data-action="recognition-upload">${icon("camera", 15)}<span>Quét món ngay</span></button>
 				</div>
 			</header>
 			<section class="content">${content}</section>
-			${mobileNavigation()}
 		</section>
+		${mobileNavigation()}
 	</div>`;
 }

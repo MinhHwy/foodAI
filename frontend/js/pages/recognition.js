@@ -1,7 +1,9 @@
 function recognitionConfidence(item) {
     const score = nullableNumber(item.confidenceScore);
-    if (score == null) return '<small>Chưa có điểm tin cậy.</small>';
-    return `<small>Độ tin cậy mô hình: ${(score * 100).toFixed(1)}% (không phải độ chính xác)</small>${score < 0.60 ? '<p role="alert">Dự đoán có độ tin cậy thấp. Hãy kiểm tra tên món hoặc chọn lại trước khi lưu.</p>' : ''}`;
+    if (score == null) return '<div class="recog-item-conf"><span class="tag">Chưa có điểm tin cậy</span></div>';
+    const ic = typeof icon === "function" ? icon : () => "";
+    const pctText = typeof formatConfidencePct === "function" ? formatConfidencePct(score) : `${(score * 100).toFixed(1)}%`;
+    return `<div class="recog-item-conf"><span class="tag" title="Độ tin cậy mô hình, không phải độ chính xác">${ic("sparkles", 12)} Độ tin cậy AI: ${esc(pctText)} · không phải độ chính xác</span>${score < 0.60 ? '<p class="notice notice-warn" role="alert" style="margin-top:8px">Dự đoán có độ tin cậy thấp. Hãy kiểm tra tên món hoặc chọn lại trước khi lưu.</p>' : ""}</div>`;
 }
 
 function recognitionTips() {
@@ -44,7 +46,8 @@ function recognitionView(view) {
 			: state.recognitionSession && !["COMPLETED", "FAILED", "REJECTED"].includes(state.recognitionSession.status)
 				? button("Kiểm tra kết quả", "refresh-recognition", "secondary", "refresh-cw") : "";
 		const statusLabel = { FAILED: "THẤT BẠI", REJECTED: "BỊ TỪ CHỐI", COMPLETED: "HOÀN TẤT" };
-		main = `<section class="surface"><div class="preview-image"><img src="${state.selectedImage || photo(9)}" alt="Ảnh đang phân tích"><span class="hero-kicker" style="position:absolute;left:14px;top:14px">${icon("scan-line", 12)} ${state.recognitionSession?.modelVersion ? esc(state.recognitionSession.modelVersion) : "FoodAI"}</span></div><div class="preview-meta"><small>● ${esc(processingLabel)}</small><span class="metric-note">${state.recognitionLoading ? "ĐANG TẢI LÊN" : statusLabel[state.recognitionSession?.status] || (state.recognitionSession ? "CHỜ KẾT QUẢ AI" : "AI DEEP SCAN")}</span></div>${processingAction ? `<div class="hero-actions">${processingAction}</div>` : ""}</section>`;
+		const isScanning = state.recognitionLoading || !["COMPLETED", "FAILED", "REJECTED"].includes(state.recognitionSession?.status);
+		main = `<section class="surface card-enter"><div class="preview-image ${isScanning ? "scan-stage" : ""}"><img src="${state.selectedImage || photo(9)}" alt="Ảnh đang phân tích">${isScanning ? '<span class="scan-beam" aria-hidden="true"></span>' : ""}<span class="hero-kicker" style="position:absolute;left:14px;top:14px">${icon("scan-line", 12)} ${state.recognitionSession?.modelVersion ? esc(state.recognitionSession.modelVersion) : "FoodAI"}</span></div><div class="preview-meta"><small>● ${esc(processingLabel)}</small><span class="metric-note">${state.recognitionLoading ? "ĐANG TẢI LÊN" : statusLabel[state.recognitionSession?.status] || (state.recognitionSession ? "CHỜ KẾT QUẢ AI" : "AI DEEP SCAN")}</span></div>${processingAction ? `<div class="hero-actions">${processingAction}</div>` : ""}</section>`;
 	} else if (view === "recognition-selected") {
 		const fileSize = state.selectedFile ? `${(state.selectedFile.size / (1024 * 1024)).toFixed(1)} MB` : "";
 		main = `<section class="surface"><div class="preview-image"><img src="${state.selectedImage || photo(9)}" alt="Ảnh món ăn đã chọn"></div><div class="preview-meta"><small>Ảnh đã sẵn sàng phân tích${fileSize ? ` · ${fileSize}` : ""}</small><div class="hero-actions"><button class="text-button" data-action="remove-image">Xóa</button>${button("Thay đổi ảnh", "browse", "secondary", "image")}${button("Thử tải và phân tích lại", "recognition-processing", "primary", "flask-conical")}</div></div></section>`;
@@ -57,14 +60,31 @@ function recognitionView(view) {
         const statusLabels = { PREDICTED: "AI dự đoán", CONFIRMED: "Đã xác nhận", REPLACED: "Đã đổi món", REJECTED: "Đã bỏ qua" };
         const rows = items.map(item => {
             const n = item.nutrition;
-            const macroLine = n && n.caloriesKcal != null
+            const hasNutr = n && n.caloriesKcal != null;
+            const macroLine = hasNutr
                 ? `${nutritionText(n.caloriesKcal, " kcal")} · Đạm ${nutritionText(n.proteinG, "g")} · Tinh bột ${nutritionText(n.carbsG, "g")} · Béo ${nutritionText(n.fatG, "g")}`
-                : (item.nutritionError ? esc(item.nutritionError) : "Chưa có dữ liệu dinh dưỡng");
-            return `<div class="meal-row"><div class="meal-info"><div class="meal-title-row"><strong>${esc(item.selectedFoodName || item.predictedFoodName || item.predictedLabel)}</strong><span class="tag">${esc(statusLabels[item.status] || item.status)}</span></div>${recognitionConfidence(item)}<small class="macro-inline">${macroLine}</small><label class="inline-grams">Khối lượng (g): <input type="number" min="0.01" max="9999999.99" step="0.01" data-item-grams="${item.id}" value="${recognitionQuantity(item) ?? ""}" placeholder="Chưa nhập"></label></div><button class="secondary-button" data-action="edit-recognition-food" data-item-id="${item.id}" ${item.status !== "PREDICTED" ? "disabled" : ""}>Đổi món</button></div>`;
+                : (item.nutritionError ? esc(item.nutritionError) : "Chưa có dữ liệu dinh dưỡng xác minh cho món này.");
+            const dishName = item.selectedFoodName || item.predictedFoodName || item.predictedLabel;
+            return `<article class="recog-item-card">
+                <div class="recog-item-header">
+                    <div class="recog-item-title">
+                        <h3>${esc(dishName)}</h3>
+                        <span class="tag">${esc(statusLabels[item.status] || item.status)}</span>
+                    </div>
+                    <button type="button" class="secondary-button recog-swap-btn" data-action="edit-recognition-food" data-item-id="${item.id}" ${item.status !== "PREDICTED" ? "disabled" : ""}>${icon("repeat-2", 14)}<span>Đổi món</span></button>
+                </div>
+                ${recognitionConfidence(item)}
+                <div class="recog-item-nutr ${hasNutr ? "has-data" : ""}" data-recog-item-nutr="${item.id}">${macroLine}</div>
+                <div class="field recog-grams-field">
+                    <label for="recog-grams-${item.id}">Khối lượng ước tính (gram, tùy chọn)</label>
+                    <input id="recog-grams-${item.id}" type="number" inputmode="decimal" min="0.01" max="9999999.99" step="0.01" data-item-grams="${item.id}" value="${recognitionQuantity(item) ?? ""}" placeholder="Chưa nhập (ví dụ: 250)">
+                </div>
+            </article>`;
         }).join("");
         const previewImg = state.selectedImage || session?.imageUrl;
         const photoBlock = previewImg ? `<div class="result-photo"><img src="${esc(previewImg)}" alt="Ảnh món ăn đã tải lên"></div>` : "";
-        main = `<section class="surface surface-pad">${session?.isMocked ? '<p role="alert">Đang hiển thị kết quả mô phỏng</p>' : ""}<div class="${previewImg ? "result-layout" : ""}">${photoBlock}<div class="result-items">${rows || '<p>Chưa có kết quả nhận diện. Hãy tải ảnh để bắt đầu.</p>'}<p class="result-total">${summaryText(summarizeNutrition(items.filter(i => i.status !== "REJECTED")))}</p>${session?.status === "COMPLETED" && items.length ? `<div class="hero-actions">${button("Xác nhận và lưu", "recognition-save", "primary", "check")}</div>` : ""}</div></div></section>`;
+        main = `<section class="surface surface-pad card-enter">${session?.isMocked ? '<p class="notice notice-warn" role="alert">Đang hiển thị kết quả mô phỏng</p>' : ""}<div class="${previewImg ? "result-layout" : ""}">${photoBlock}<div class="result-items">${rows || '<p class="metric-note">Chưa có kết quả nhận diện. Hãy tải ảnh để bắt đầu.</p>'}<div class="recog-result-footer"><p class="result-total" data-recog-total>${summaryText(summarizeNutrition(items.filter(i => i.status !== "REJECTED")))}</p>${session?.status === "COMPLETED" && items.length ? `<div class="hero-actions">${button("Xác nhận và lưu vào Nhật ký", "recognition-save", "primary", "check")}</div>` : ""}</div></div></div></section>`;
     }
-    return `${pageHeading(title, description)}<div class="workspace-grid">${main}${view === "recognition-search" ? "" : recognitionTips()}</div>`;
+    const showTips = ["recognition-upload", "recognition-selected", "recognition-camera"].includes(view);
+    return `${pageHeading(title, description)}${showTips ? `<div class="workspace-grid">${main}${recognitionTips()}</div>` : main}`;
 }

@@ -1,16 +1,18 @@
-/* Original variable fonts; provenance and licenses: ../vendor/BOOTSTRAP-ASSETS.json */
+/* Design System Typography — ui-ux-pro-max-skill (Be Vietnam Pro / Noto Sans + local fallback) */
+@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;600;700&display=swap");
+
 @font-face {
-    font-family: "Inter";
-    font-style: normal;
-    font-weight: 400 700;
-    font-display: swap;
-    src: url("../vendor/fonts/inter/Inter-normal-variable.ttf") format("truetype");
+	font-family: "Inter";
+	font-style: normal;
+	font-weight: 400 700;
+	font-display: swap;
+	src: url("../vendor/fonts/inter/Inter-normal-variable.ttf") format("truetype");
 }
 
 @font-face {
-    font-family: "Plus Jakarta Sans";
-    font-style: normal;
-    font-weight: 400 800;
-    font-display: swap;
-    src: url("../vendor/fonts/plus-jakarta-sans/PlusJakartaSans-normal-variable.ttf") format("truetype");
+	font-family: "Plus Jakarta Sans";
+	font-style: normal;
+	font-weight: 400 800;
+	font-display: swap;
+	src: url("../vendor/fonts/plus-jakarta-sans/PlusJakartaSans-normal-variable.ttf") format("truetype");
 }

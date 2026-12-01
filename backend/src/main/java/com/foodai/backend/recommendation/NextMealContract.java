@@ -68,8 +68,26 @@ public final class NextMealContract {
             boolean cookHomeAvailable,
             boolean eatOutAvailable,
             CookCostRange estimatedCookCostVnd,
-            EatOutPriceRange estimatedEatOutPriceVnd
-    ) {}
+            EatOutPriceRange estimatedEatOutPriceVnd,
+            String allergyCheckStatus
+    ) {
+        public Dish(
+                Long foodId,
+                Long recipeId,
+                String nameVi,
+                String imageId,
+                String nutritionStatus,
+                NutritionPerServing nutritionPerServing,
+                double balanceScore,
+                List<String> matchReasons,
+                boolean cookHomeAvailable,
+                boolean eatOutAvailable,
+                CookCostRange estimatedCookCostVnd,
+                EatOutPriceRange estimatedEatOutPriceVnd) {
+            this(foodId, recipeId, nameVi, imageId, nutritionStatus, nutritionPerServing, balanceScore, matchReasons,
+                    cookHomeAvailable, eatOutAvailable, estimatedCookCostVnd, estimatedEatOutPriceVnd, "UNVERIFIED");
+        }
+    }
 
     public record Response(
             String recommendationVersion,
@@ -77,6 +95,17 @@ public final class NextMealContract {
             String status,
             Context context,
             List<Dish> dishes,
-            List<String> notices
-    ) {}
+            List<String> notices,
+            String allergySafetyNotice
+    ) {
+        public Response(
+                String recommendationVersion,
+                MealType mealType,
+                String status,
+                Context context,
+                List<Dish> dishes,
+                List<String> notices) {
+            this(recommendationVersion, mealType, status, context, dishes, notices, null);
+        }
+    }
 }

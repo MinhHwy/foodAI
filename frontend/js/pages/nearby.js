@@ -27,9 +27,14 @@ function nearbyPlaceCard(place, selectedId) {
     const local = !!place.chain;
     const search = local ? null : placeGoogleSearchUrl(place);
     return `<article class="nearby-place ${selected ? 'is-selected' : ''}" data-place-id="${esc(place.id)}">
-        <p class="nearby-category">${esc(nearbyPlaceCategory(place))}</p>
-        <h3>${esc(place.name || 'Địa điểm chưa có tên')}</h3>
-        <p>${esc(place.address || 'Chưa có địa chỉ')}</p>
+        <div class="nearby-place-head">
+            <img src="${typeof foodImageSrc === 'function' ? foodImageSrc(place.name || '') : 'images/food-placeholder.svg'}" alt="${esc(place.name || 'Địa điểm')}" class="nearby-place-thumb" loading="lazy">
+            <div>
+                <p class="nearby-category">${esc(nearbyPlaceCategory(place))}</p>
+                <h3>${esc(place.name || 'Địa điểm chưa có tên')}</h3>
+                <p class="metric-note">${esc(place.address || 'Chưa có địa chỉ')}</p>
+            </div>
+        </div>
         ${local ? `<p>Chuỗi: ${esc(place.chain.name)}${place.chain.kind === 'INDEPENDENT' ? ' · Cửa hàng độc lập' : ''}</p><p>Kiểm tra: ${esc(place.checkedAt)}</p>
         <details><summary>Nguồn địa chỉ và tọa độ</summary>${place.sources.map(source => `<p><a href="${esc(source.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(source.name)}</a> · ${esc(source.permission.attribution)} · Kiểm tra: ${esc(source.checkedAt)}</p>`).join('')}</details>` : ''}
         ${local ? '' : '<p>Nguồn: Geoapify / OpenStreetMap · Chưa xác minh hoạt động</p>'}
@@ -70,22 +75,29 @@ function nearbyParts() {
             <div class="nearby-filters"><label for="nearby-category">Loại địa điểm<select id="nearby-category">${nearbyCategories(nearby.mode).map(([value, label]) => `<option value="${value}" ${nearby.category === value ? 'selected' : ''}>${label}</option>`).join('')}</select></label>
             <label for="nearby-radius">Bán kính<select id="nearby-radius">${[500, 1000, 1500, 3000, 5000].map(value => `<option value="${value}" ${nearby.radiusMeters === value ? 'selected' : ''}>${value.toLocaleString('vi-VN')} m</option>`).join('')}</select></label>
             <button class="primary-button" data-action="nearby-search" ${!ready || !nearby.consent || nearby.status === 'loading' ? 'disabled' : ''}>${nearby.status === 'loading' ? 'Đang tìm…' : 'Tìm địa điểm'}</button></div>
-            <label class="nearby-consent"><input id="nearby-consent" type="checkbox" ${nearby.consent ? 'checked' : ''} ${!ready ? 'disabled' : ''}> ${local ? 'Tôi đồng ý dùng vị trí tạm tại trình duyệt để tìm cửa hàng trong catalog local và tải bản đồ OSM Deutschland/FOSSGIS. FoodAI không gửi GPS Grocery tới Backend hoặc Geoapify; nhà cung cấp tile nhận IP và vùng bản đồ, có thể suy ra vị trí gần đúng.' : 'Tôi đồng ý gửi vị trí tạm tới Geoapify qua FoodAI khi tìm và tải bản đồ OSM Deutschland/FOSSGIS (nhà cung cấp tile nhận IP và vùng bản đồ, có thể suy ra vị trí gần đúng).'}</label>
-            <p class="metric-note">Vị trí chỉ giữ trong bộ nhớ tối đa 5 phút và được xóa khi rời trang hoặc đăng xuất. Không lưu vào nhật ký, localStorage hay database. Trình duyệt hoặc hệ điều hành có thể sử dụng dịch vụ định vị theo thiết lập riêng.</p>`,
+            <label class="nearby-consent"><input id="nearby-consent" type="checkbox" ${nearby.consent ? 'checked' : ''} ${!ready ? 'disabled' : ''}> ${local ? 'Cho phép dùng vị trí tạm tại trình duyệt để lọc cửa hàng & tải bản đồ OSM Deutschland/FOSSGIS (không gửi GPS Grocery tới Backend hoặc Geoapify; nhà cung cấp tile nhận IP và vùng bản đồ).' : 'Cho phép gửi vị trí tạm tới Geoapify để tìm quán ăn & tải bản đồ OSM Deutschland/FOSSGIS (nhà cung cấp tile nhận IP và vùng bản đồ).'}</label>
+            <p class="metric-note">Vị trí chỉ giữ trong RAM tối đa 5 phút, không lưu DB/storage. Chưa cấp quyền GPS? Bạn có thể nhập khu vực thủ công:</p>
+            <div class="nearby-manual-row"><input id="nearby-manual-area" type="text" placeholder="Ví dụ: Hải Châu, Đà Nẵng hoặc Quận 1, TP.HCM"><a class="secondary-button" id="nearby-manual-link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(local ? 'siêu thị thực phẩm gần đây' : 'quán ăn gần đây')}" target="_blank" rel="noopener noreferrer">Tìm khu vực ↗</a></div>`,
         results: `<h2>Kết quả gần bạn</h2><p role="status" aria-live="polite" data-places-status="${esc(nearby.status)}">${esc(status || '')}</p>
             ${local ? `<p>Catalog local Đà Nẵng có thể chưa có cửa hàng hoặc chưa bao phủ khu vực của bạn. Thông tin có thể đã thay đổi; hãy kiểm tra trước khi đến. Tối đa 20 kết quả theo bán kính đã chọn.</p>${nearby.catalog ? `<p>Phiên bản: ${esc(nearby.catalog.version)} · Kiểm tra catalog: ${esc(nearby.catalog.checkedAt)}</p>` : ''}` : ''}
             <div class="nearby-results">${nearby.places.map(p => nearbyPlaceCard(p, nearby.selectedId)).join('')}</div>`,
         availability: ready && nearby.consent ? '' : '<p class="nearby-map-empty">Lấy vị trí và chọn đồng ý để xem bản đồ. Chưa tải bản đồ hoặc gửi tọa độ tới nhà cung cấp.</p>',
         eatOutDish: local ? '' : (
             (typeof state !== 'undefined' && state.selectedEatOutDish?.dishName
-                ? `<section class="surface surface-pad next-meal-context" aria-label="Món ăn đang tìm">
-                    <div><strong>Đang tìm quán cho món: ${esc(state.selectedEatOutDish.dishName)}</strong><p class="metric-note">Tìm trên Google Maps hoặc lấy vị trí bên dưới để xem quán ăn gần bạn.</p></div>
+                ? (() => {
+                    const parsed = typeof splitDishNameAndMeta === 'function'
+                        ? splitDishNameAndMeta(state.selectedEatOutDish.dishName)
+                        : { displayName: state.selectedEatOutDish.dishName, searchName: state.selectedEatOutDish.dishName };
+                    const mapsUrl = window.FoodAIEatOut?.buildGoogleMapsDishSearchUrl?.({ dishName: parsed.searchName })
+                        || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(parsed.searchName + ' gần đây')}`;
+                    return `<section class="surface surface-pad next-meal-context" aria-label="Món ăn đang tìm">
+                    <div><strong>Đang tìm quán cho món: ${esc(parsed.displayName)}</strong><p class="metric-note">Tìm trên Google Maps hoặc lấy vị trí bên dưới để xem quán ăn gần bạn.</p></div>
                     <div class="dish-card-actions" style="border:0;padding:0;margin:0">
-                        <a class="primary-button" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(state.selectedEatOutDish.dishName + ' gần đây')}" target="_blank" rel="noopener noreferrer">Tìm trên Google Maps ↗</a>
-                        <button type="button" class="secondary-button" data-action="recommendations">Quay lại Gợi ý</button>
+                        <a class="primary-button" href="${esc(mapsUrl)}" target="_blank" rel="noopener noreferrer">Tìm trên Google Maps ↗</a>
+                        <button type="button" class="secondary-button" data-action="eat-out">Xem thẻ món</button>
                     </div>
-                   </section>` : '')
-            + (window.FoodAIEatOutPage?.renderPanel() || '')
+                   </section>`;
+                })() : '')
         ),
         attribution: local ? 'Nguồn: catalog local có kiểm tra quyền sử dụng; attribution từng nguồn nằm trên thẻ cửa hàng. Chuỗi không chứng minh giá, tồn kho hoặc khuyến mại tại chi nhánh.' : 'Địa điểm: <a href="https://www.geoapify.com/" target="_blank" rel="noopener noreferrer">Powered by Geoapify</a> · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>. Dữ liệu cộng đồng có thể thiếu hoặc đã thay đổi.'
     };
@@ -151,11 +163,43 @@ function updateNearbyView() {
 
 function nearbyMealShoppingPanel() {
     if (window.FoodAINearby.getSnapshot().mode !== 'grocery') return '';
+    const cookHandoff = typeof state !== 'undefined' ? state.cookHomeShoppingHandoff : null;
+    if (cookHandoff && Array.isArray(cookHandoff.ingredients) && cookHandoff.ingredients.length) {
+        const fmtDec = (v) => (typeof formatDecimalVi === 'function' ? formatDecimalVi(v, '', 2) : String(v));
+        const ic = typeof icon === 'function' ? icon : () => '';
+        return `<div class="nearby-cook-handoff">
+            <div class="section-title" style="margin-bottom:8px">
+                <div>
+                    <span class="eyebrow">${ic('shopping-basket', 12)} NGUYÊN LIỆU CẦN MUA</span>
+                    <h2 style="margin:4px 0 0">${esc(cookHandoff.dishName)}</h2>
+                    ${cookHandoff.recipeId ? `<small class="metric-note">Công thức #${esc(cookHandoff.recipeId)}</small>` : ''}
+                </div>
+                <button type="button" class="secondary-button" data-action="cook-home">${ic('arrow-left', 14)}<span>Quay lại công thức</span></button>
+            </div>
+            <ul class="nearby-handoff-ingredients">
+                ${cookHandoff.ingredients.map((ing) => {
+                    const qty = ing.toBuyQuantity != null ? ing.toBuyQuantity : ing.requiredQuantity;
+                    const cleanName = typeof cleanIngredientNameVi === 'function' ? cleanIngredientNameVi(ing.nameVi) : ing.nameVi;
+                    return `<li><strong>${esc(cleanName)}</strong> · ${esc(fmtDec(qty))} ${esc(ing.unit || '')}</li>`;
+                }).join('')}
+            </ul>
+            <p class="metric-note" style="margin-top:8px">Chưa xác minh cửa hàng bán các nguyên liệu này, tồn kho hoặc giá thực tế tại điểm bán.</p>
+        </div>`;
+    }
     const snapshot = window.FoodAIMealShopping?.getSnapshot();
     const shopping = window.FoodAIMealShopping?.getShoppingSnapshot?.();
     const summary = shopping?.rows.length ? recommendationShoppingSummary(shopping) : '';
     if (shopping?.scope === 'all' && shopping.rows.length) return summary;
-    if (!snapshot?.meal) return '<h2>Nguyên liệu cần mua</h2><p>Chưa chọn bữa ăn. Bạn vẫn có thể tìm cửa hàng thực phẩm gần đây hoặc chọn một bữa từ Gợi ý thực đơn.</p>';
+    if (!snapshot?.meal) {
+        const chooseBtn = typeof button === 'function'
+            ? button('Chọn món ăn', 'recommendations', 'primary', 'sparkles')
+            : '<button type="button" class="primary-button" data-action="recommendations">Chọn món ăn</button>';
+        return `<div class="nearby-empty-grocery">
+        <h2>Nguyên liệu cần mua</h2>
+        <p>Chưa chọn bữa ăn hoặc món ăn. Hãy chọn một món từ Gợi ý để lấy danh sách nguyên liệu cần mua hoặc tìm cửa hàng thực phẩm gần đây.</p>
+        <div class="hero-actions" style="margin-top:10px">${chooseBtn}</div>
+    </div>`;
+    }
     const meal = snapshot.meal;
     return `${summary}<h2>Nguyên liệu · Bữa ${esc(meal.mealNumber)}</h2>
         <p>Định lượng theo từng món và số khẩu phần trong kết quả đã chọn; không cộng gộp hoặc tính lại theo ô nhập đang sửa.</p>

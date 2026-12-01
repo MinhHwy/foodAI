@@ -28,7 +28,9 @@ public class RecommendationConfiguration {
             com.foodai.backend.repository.UserProfileRepository profiles,
             com.foodai.backend.repository.UserGoalRepository goals,
             com.foodai.backend.repository.DiaryMealRepository diaryMeals,
-            com.foodai.backend.repository.DiaryItemRepository diaryItems) {
-        return new NextMealRecommendationService(catalog, profiles, goals, diaryMeals, diaryItems, Clock.systemUTC());
+            com.foodai.backend.repository.DiaryItemRepository diaryItems,
+            com.foodai.backend.repository.UserAllergyRepository allergies,
+            com.foodai.backend.repository.UserDietaryPreferenceRepository preferences) {
+        return new NextMealRecommendationService(catalog, profiles, goals, diaryMeals, diaryItems, allergies, preferences, Clock.systemUTC());
     }
 }

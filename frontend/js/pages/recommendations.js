@@ -292,7 +292,7 @@ async function recommendationChainAction(action, target) {
  } catch (_) { return false; }
  return false;
 }
-const nextMealState = { mealType: '', maxBudgetVnd: '', region: '', loading: false, result: null, error: '' };
+const nextMealState = { mealType: '', maxBudgetVnd: '', region: '', offset: 0, loading: false, result: null, error: '' };
 
 async function loadNextMealRecommendations(overrides = {}) {
  if (nextMealState.loading || typeof nextMealApi === 'undefined' || typeof nextMealApi?.recommend !== 'function') return;
@@ -305,7 +305,7 @@ async function loadNextMealRecommendations(overrides = {}) {
    ...(nextMealState.mealType ? { mealType: nextMealState.mealType } : {}),
    ...(nextMealState.maxBudgetVnd ? { maxBudgetVnd: Number(nextMealState.maxBudgetVnd) } : {}),
    ...(nextMealState.region ? { region: nextMealState.region } : {}),
-   limit: 6,
+   limit: 9,
    ...overrides
   };
   nextMealState.result = await nextMealApi.recommend(body);
@@ -320,44 +320,82 @@ async function loadNextMealRecommendations(overrides = {}) {
 function nextMealSectionHtml() {
  const nm = nextMealState.result;
  const ctx = nm?.context;
+ const fmtInt = (v) => (typeof fmtNumber === 'function' ? fmtNumber(v) : String(Math.round(Number(v))));
  const mealLabels = { BREAKFAST: 'Bữa sáng', LUNCH: 'Bữa trưa', DINNER: 'Bữa tối', SNACK: 'Bữa phụ' };
  const contextBanner = ctx ? `<div class="next-meal-context">
-  <div><strong>${esc(mealLabels[nm.mealType] || 'Bữa tiếp theo')}</strong> · Mục tiêu bữa: <strong>${ctx.targetMealCaloriesKcal != null ? Math.round(ctx.targetMealCaloriesKcal) + ' kcal' : 'Chưa thiết lập'}</strong></div>
-  <span class="metric-note">Đã nạp hôm nay: ${Math.round(ctx.consumedTodayCaloriesKcal || 0)} kcal${ctx.remainingCaloriesKcal != null ? ` · Còn lại: ${Math.round(ctx.remainingCaloriesKcal)} kcal` : ''}</span>
+  <div><strong>${esc(mealLabels[nm.mealType] || 'Bữa tiếp theo')}</strong> · Mục tiêu bữa: <strong>${ctx.targetMealCaloriesKcal != null ? `${esc(fmtInt(ctx.targetMealCaloriesKcal))} kcal` : 'Chưa thiết lập'}</strong></div>
+  <span class="metric-note">Đã nạp hôm nay: ${esc(fmtInt(ctx.consumedTodayCaloriesKcal || 0))} kcal${ctx.remainingCaloriesKcal != null ? ` · Còn lại: ${esc(fmtInt(ctx.remainingCaloriesKcal))} kcal` : ''}</span>
  </div>` : '';
 
- const dishesHtml = (nm?.dishes || []).map(d => {
+ const allDishes = nm?.dishes || [];
+ const start = allDishes.length > 3 ? (nextMealState.offset % allDishes.length) : 0;
+ const rotated = allDishes.length > 3
+  ? [...allDishes.slice(start), ...allDishes.slice(0, start)].slice(0, 6)
+  : allDishes;
+
+ const dishesHtml = rotated.map(d => {
+  const parsed = typeof splitDishNameAndMeta === 'function'
+   ? splitDishNameAndMeta(d.nameVi)
+   : { displayName: d.nameVi || 'Món ăn', searchName: d.nameVi || 'Món ăn', metaTags: [] };
   const n = d.nutritionPerServing;
   const nutText = n && n.caloriesKcal != null
-   ? `${Math.round(n.caloriesKcal)} kcal · Đạm ${Math.round(n.proteinG || 0)}g · Tinh bột ${Math.round(n.carbsG || 0)}g · Béo ${Math.round(n.fatG || 0)}g`
+   ? `${fmtInt(n.caloriesKcal)} kcal · Đạm ${fmtInt(n.proteinG || 0)}g · Tinh bột ${fmtInt(n.carbsG || 0)}g · Béo ${fmtInt(n.fatG || 0)}g`
    : 'Chưa có dữ liệu dinh dưỡng';
   const costText = d.estimatedCookCostVnd?.lower != null
-   ? `Ước tính tự nấu: ~${Number(d.estimatedCookCostVnd.lower).toLocaleString('vi-VN')} đ`
+   ? `Ước tính tự nấu: ~${fmtInt(d.estimatedCookCostVnd.lower)} đ`
+   : 'Chưa có dữ liệu giá nguyên liệu';
+  const photo = typeof foodImageSrc === 'function' ? foodImageSrc(d) : 'images/food-placeholder.svg';
+  const metaHtml = parsed.metaTags.length
+   ? `<div class="dish-meta-tags">${parsed.metaTags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>`
    : '';
-  return `<article class="dish-card">
-   <div class="dish-card-head"><h3>${esc(d.nameVi)}</h3><span class="dish-score">${Math.round(d.balanceScore)} điểm</span></div>
-   <p class="metric-note">${esc(nutText)}</p>
-   ${costText ? `<p class="metric-note">${esc(costText)}</p>` : ''}
-   ${(d.matchReasons || []).length ? `<ul class="dish-reasons">${d.matchReasons.map(r => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}
-   <div class="dish-card-actions">
-    <button type="button" class="primary-button" data-action="handoff-cook-home" data-food-id="${d.foodId ?? ''}" data-recipe-id="${d.recipeId ?? ''}" data-dish-name="${esc(d.nameVi)}">Nấu tại nhà</button>
-    <button type="button" class="secondary-button" data-action="handoff-eat-out" data-food-id="${d.foodId ?? ''}" data-dish-name="${esc(d.nameVi)}">Ăn ngoài</button>
+  return `<article class="dish-card card-enter">
+   <div class="bento-dish-photo">
+    <img src="${esc(photo)}" alt="${esc(parsed.displayName)}" loading="lazy" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='images/food-placeholder.svg';}">
+   </div>
+   <div class="dish-card-inner">
+    <h3>${esc(parsed.displayName)}</h3>
+    ${metaHtml}
+    <p class="metric-note">${esc(nutText)}</p>
+    <p class="metric-note">${esc(costText)}</p>
+    ${(d.matchReasons || []).length ? `<ul class="dish-reasons">${d.matchReasons.slice(0, 3).map(r => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}
+    <div class="dish-card-actions">
+     ${d.cookHomeAvailable
+      ? `<button type="button" class="primary-button" data-action="handoff-cook-home" data-food-id="${d.foodId ?? ''}" data-recipe-id="${d.recipeId ?? ''}" data-dish-name="${esc(parsed.displayName)}">Nấu tại nhà</button>`
+      : `<span class="tag" title="Chưa có công thức nấu tại nhà cho món này">Chưa có công thức</span>`}
+     <button type="button" class="secondary-button" data-action="handoff-eat-out" data-food-id="${d.foodId ?? ''}" data-dish-name="${esc(parsed.searchName)}">Ăn ngoài</button>
+    </div>
    </div>
   </article>`;
  }).join('');
 
- return `<section class="surface surface-pad">
+ const ic = typeof icon === 'function' ? icon : () => '';
+ const presets = [50000, 100000, 200000];
+ return `<section class="surface surface-pad card-enter">
+  <div class="rec-mode-tabs" role="tablist" aria-label="Chế độ gợi ý">
+   <button type="button" class="chip is-selected" data-action="recommendations">${ic('sparkles', 14)}<span>Gợi ý món</span></button>
+   <button type="button" class="chip" data-action="cook-home">${ic('chef-hat', 14)}<span>Nấu tại nhà</span></button>
+   <button type="button" class="chip" data-action="recommendation-eat-out">${ic('map-pin', 14)}<span>Ăn ngoài</span></button>
+  </div>
   <div class="next-meal-toolbar">
    <div class="field"><label for="nm-meal-type">Bữa ăn</label><select id="nm-meal-type"><option value="" ${!nextMealState.mealType ? 'selected' : ''}>Tự động theo giờ</option><option value="BREAKFAST" ${nextMealState.mealType === 'BREAKFAST' ? 'selected' : ''}>Bữa sáng</option><option value="LUNCH" ${nextMealState.mealType === 'LUNCH' ? 'selected' : ''}>Bữa trưa</option><option value="DINNER" ${nextMealState.mealType === 'DINNER' ? 'selected' : ''}>Bữa tối</option><option value="SNACK" ${nextMealState.mealType === 'SNACK' ? 'selected' : ''}>Bữa phụ</option></select></div>
-   <div class="field"><label for="nm-budget">Ngân sách tối đa (VND, tùy chọn)</label><input id="nm-budget" type="number" min="1" max="100000000" placeholder="Ví dụ: 80000" value="${esc(nextMealState.maxBudgetVnd)}"></div>
-   <button type="button" class="primary-button" data-action="next-meal-refresh">${nextMealState.loading ? 'Đang gợi ý...' : 'Cập nhật gợi ý'}</button>
-   <button type="button" class="secondary-button" data-action="recommendation-eat-out">Ăn ngoài · Tìm quán gần đây</button>
+   <div class="field"><label for="nm-budget">Ngân sách tối đa (VND)</label><input id="nm-budget" type="number" min="1" max="100000000" placeholder="Ví dụ: 100000" value="${esc(nextMealState.maxBudgetVnd)}"></div>
+   <button type="button" class="primary-button" data-action="next-meal-refresh">${ic('refresh-cw', 14)}<span>${nextMealState.loading ? 'Đang gợi ý...' : 'Cập nhật gợi ý'}</span></button>
+   ${allDishes.length > 3 ? `<button type="button" class="secondary-button" data-action="next-meal-swap">${ic('shuffle', 14)}<span>Đổi gợi ý</span></button>` : ''}
+  </div>
+  <div class="chip-group" style="margin-bottom:10px">
+   ${presets.map(p => `<button type="button" class="chip ${Number(nextMealState.maxBudgetVnd) === p ? 'is-selected' : ''}" data-action="nm-budget-preset" data-budget="${p}">≤ ${(p / 1000)}k đ</button>`).join('')}
+   <button type="button" class="chip ${!nextMealState.maxBudgetVnd ? 'is-selected' : ''}" data-action="nm-budget-preset" data-budget="">Không giới hạn</button>
   </div>
   <p class="metric-note">Lưu ý ăn ngoài: Chưa xác minh thực đơn, giá bán hoặc dinh dưỡng tại quán.</p>
   ${contextBanner}
-  ${nextMealState.error ? `<p role="alert">${esc(nextMealState.error)}</p>` : ''}
-  ${(nm?.notices || []).map(n => `<p class="metric-note">${esc(n)}</p>`).join('')}
-  ${dishesHtml ? `<div class="next-meal-grid">${dishesHtml}</div>` : `<p class="metric-note">${nextMealState.loading ? 'Đang phân tích hồ sơ và nhật ký...' : 'Chưa có món phù hợp với bộ lọc hiện tại.'}</p>`}
+  ${nm?.allergySafetyNotice ? `<div class="notice notice-warn" style="margin-top:8px">${ic('shield-alert', 15)}<span>${esc(nm.allergySafetyNotice)}</span></div>` : ''}
+  ${nextMealState.error ? (typeof errorState === 'function' ? errorState('Không tải được gợi ý', nextMealState.error, 'next-meal-refresh') : `<p role="alert">${esc(nextMealState.error)}</p>`) : ''}
+  ${(nm?.notices || []).filter(n => n !== nm?.allergySafetyNotice).map(n => `<p class="metric-note">${esc(n)}</p>`).join('')}
+  ${nextMealState.loading
+   ? (typeof skeletonCard === 'function' ? `<div class="next-meal-grid">${skeletonCard(3)}${skeletonCard(3)}${skeletonCard(3)}</div>` : '<p>Đang tải...</p>')
+   : dishesHtml
+    ? `<div class="next-meal-grid">${dishesHtml}</div>`
+    : (typeof emptyState === 'function' ? emptyState('utensils', 'Chưa có món phù hợp', 'Thử tăng ngân sách hoặc bỏ bớt bộ lọc để xem thêm gợi ý.', button('Xem tất cả món', 'nm-budget-preset', 'secondary', 'refresh-cw')) : '<p class="metric-note">Chưa có món phù hợp.</p>')}
  </section>`;
 }
 
@@ -365,19 +403,26 @@ function recommendationsView() {
  if (recommendationState.token !== getToken()) resetRecommendations();
  if (recommendationState.result && window.FoodAIMealShopping?.getSnapshot().mealCount === 0)
   window.FoodAIMealShopping.replaceResult(recommendationState.result);
+ const ic = typeof icon === 'function' ? icon : () => '';
  const s = recommendationState, v = {budgetVnd:'100000',people:'2',mealCount:'1',dishesPerMeal:'1',priceChannel:'RETAIL',...s.input};
  const field = (key,label,min,max,step='1') => `<div class="field"><label for="rec-${key}">${label}</label><input id="rec-${key}" name="${key}" type="number" min="${min}" max="${max}" step="${step}" value="${esc(v[key])}" required></div>`;
- return `${pageHeading('Gợi ý bữa ăn tiếp theo','Cá nhân hóa theo hồ sơ, mục tiêu dinh dưỡng và nhật ký hôm nay của bạn.')}
+ const unverifiedFallbackBtn = (s.result?.status === 'INSUFFICIENT_COST_DATA' || s.result?.status === 'UNVERIFIED_COST')
+  ? `<div class="notice notice-warn" style="margin-top:10px">${ic('info', 15)}<span>Bảng giá tham khảo hiện chưa đủ dữ liệu để xác nhận ngân sách.</span><button type="button" class="secondary-button" data-action="rec-allow-unverified">Khám phá thực đơn chưa xác minh giá</button></div>`
+  : '';
+ return `${pageHeading('Gợi ý bữa ăn & Thực đơn','Cá nhân hóa theo hồ sơ, sở thích, dị ứng và ngân sách của bạn.')}
  ${nextMealSectionHtml()}
- <details class="surface surface-pad" style="margin-top:16px"><summary style="cursor:pointer;font-weight:700">Lập thực đơn nhiều bữa theo ngân sách</summary>
- <form id="recommendation-form" aria-busy="${s.loading}" style="margin-top:12px"><fieldset ${s.loading ? 'disabled' : ''}><div class="rec-form-grid">
+ <details class="surface surface-pad" style="margin-top:16px"><summary style="cursor:pointer;font-weight:700">${ic('calendar-range', 15)} Lập thực đơn nhiều bữa theo ngân sách</summary>
+ <form id="recommendation-form" aria-busy="${s.loading}" style="margin-top:12px"><fieldset ${s.loading ? 'disabled' : ''}>
+ <div class="chip-group" style="margin-bottom:10px">${[100000, 200000, 350000, 500000].map(b => `<button type="button" class="chip" data-action="rec-budget-preset" data-budget="${b}">${(b/1000)}k đ</button>`).join('')}</div>
+ <div class="rec-form-grid">
  ${field('budgetVnd','Ngân sách tổng (VND)',1,100000000,'0.01')}${field('people','Số người ăn',1,20)}${field('mealCount','Số bữa',1,7)}${field('dishesPerMeal','Số món mỗi bữa',1,3)}
- <div class="field"><label for="rec-region">Khu vực (tùy chọn)</label><input id="rec-region" name="region" maxlength="100" value="${esc(v.region || '')}"></div>
- <div class="field"><label for="rec-foods">ID món cần loại trừ (tùy chọn)</label><textarea id="rec-foods" name="excludedFoodIds">${esc(v.excludedFoodIds || '')}</textarea></div>
- <div class="field"><label for="rec-ingredients">Mã nguyên liệu cần loại trừ (tùy chọn)</label><textarea id="rec-ingredients" name="excludedIngredientKeys">${esc(v.excludedIngredientKeys || '')}</textarea></div></div>
- <label class="rec-opt"><input type="checkbox" name="allowUnverifiedCost" ${v.allowUnverifiedCost ? 'checked' : ''}> Cho phép xem thực đơn chưa xác minh giá</label>
- <button class="secondary-button" type="submit">${s.loading ? 'Đang tìm thực đơn…' : 'Đề xuất thực đơn nhiều bữa'}</button></fieldset></form>
+ <div class="field"><label for="rec-region">Khu vực (tùy chọn)</label><input id="rec-region" name="region" maxlength="100" placeholder="Ví dụ: Toàn quốc" value="${esc(v.region || '')}"></div></div>
+ <input type="hidden" name="excludedFoodIds" value="${esc(v.excludedFoodIds || '')}">
+ <input type="hidden" name="excludedIngredientKeys" value="${esc(v.excludedIngredientKeys || '')}">
+ <label class="rec-opt"><input type="checkbox" name="allowUnverifiedCost" ${v.allowUnverifiedCost ? 'checked' : ''}> Cho phép khám phá thực đơn khi giá nguyên liệu chưa xác minh</label>
+ <button class="primary-button" type="submit">${s.loading ? 'Đang tìm thực đơn…' : 'Đề xuất thực đơn nhiều bữa'}</button></fieldset></form>
  <p id="rec-feedback" tabindex="-1" role="${s.error ? 'alert' : 'status'}" aria-live="polite">${esc(s.error || '')}</p>
+ ${unverifiedFallbackBtn}
  ${recommendationChainComparison(s.result)}${recommendationResults(s.result)}</details>`;
 }
 function focusRecommendationFeedback() {

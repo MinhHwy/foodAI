@@ -19,7 +19,7 @@ public class CookHomeController {
         if(!request.getParameterMap().isEmpty())throw new IllegalArgumentException("INVALID_RECOMMENDATION_REQUEST");
         var parsed=CookHomeContract.parse(body);var service=services.getIfAvailable();
         if(service==null)throw new RecommendationController.Failure(503,"RECOMMENDATIONS_NOT_CONFIGURED");
-        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(service.recommend(parsed));
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(service.recommend(user.userId(), parsed));
     }
 
     @PostMapping(value="/dish",consumes="application/json")
@@ -31,6 +31,6 @@ public class CookHomeController {
             throw new IllegalArgumentException("INVALID_RECOMMENDATION_REQUEST");
         var service=services.getIfAvailable();
         if(service==null)throw new RecommendationController.Failure(503,"RECOMMENDATIONS_NOT_CONFIGURED");
-        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(service.dish(request));
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(service.dish(user.userId(), request));
     }
 }

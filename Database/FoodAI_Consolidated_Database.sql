@@ -54,6 +54,10 @@ CREATE TABLE user_profiles (
     current_weight_kg DECIMAL(7,2) NULL,
     activity_level ENUM('SEDENTARY','LIGHT','MODERATE','ACTIVE','VERY_ACTIVE') NULL,
     avatar_url VARCHAR(1024) NULL,
+    onboarding_status ENUM('NOT_STARTED','SKIPPED','COMPLETED') NOT NULL DEFAULT 'NOT_STARTED',
+    onboarding_completed_at DATETIME(3) NULL DEFAULT NULL,
+    age_group ENUM('UNSPECIFIED','CHILD','TEEN','ADULT','SENIOR') NOT NULL DEFAULT 'UNSPECIFIED',
+    allergy_declaration_status ENUM('UNDECLARED','NONE_DECLARED','HAS_ALLERGIES') NOT NULL DEFAULT 'UNDECLARED',
     updated_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
     PRIMARY KEY (user_id),
     CONSTRAINT fk_user_profiles_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
@@ -72,6 +76,30 @@ CREATE TABLE user_settings (
     updated_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
     PRIMARY KEY (user_id),
     CONSTRAINT fk_user_settings_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE user_allergies (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    user_id BIGINT NOT NULL,
+    allergen_key VARCHAR(64) NOT NULL,
+    allergen_label VARCHAR(120) NOT NULL,
+    created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    PRIMARY KEY (id),
+    UNIQUE KEY uq_user_allergies_user_key (user_id, allergen_key),
+    KEY idx_user_allergies_user (user_id),
+    CONSTRAINT fk_user_allergies_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE user_dietary_preferences (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    user_id BIGINT NOT NULL,
+    preference_key VARCHAR(64) NOT NULL,
+    preference_label VARCHAR(120) NOT NULL,
+    created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    PRIMARY KEY (id),
+    UNIQUE KEY uq_user_dietary_preferences_user_key (user_id, preference_key),
+    KEY idx_user_dietary_preferences_user (user_id),
+    CONSTRAINT fk_user_dietary_preferences_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
 CREATE TABLE user_goals (
