@@ -53,10 +53,12 @@ public class PlacesService {
                 List<String> labels=new ArrayList<>();
                 if (p.path("categories").isArray()) for (JsonNode label:p.path("categories")) labels.add(label.asString());
                 if (labels.stream().noneMatch(label -> categories.stream().anyMatch(a -> label.equals(a)||label.startsWith(a+".")))) continue;
+                String name=text(p,"name",200);
+                if ("restaurant".equals(request.mode()) && name==null) continue;
                 String id=text(p,"place_id",512); if (id==null || !ids.add(id)) continue;
                 double distance=distance(request.latitude(),request.longitude(),lat,lon);
                 if (distance>request.radiusMeters()+1) continue;
-                places.add(new PlacesController.Place(id,text(p,"name",200),text(p,"formatted",500),lat,lon,
+                places.add(new PlacesController.Place(id,name,text(p,"formatted",500),lat,lon,
                         labels.stream().limit(10).toList(),Math.round(distance)));
             }
             return new PlacesController.Result(places.stream().sorted(Comparator.comparingLong(PlacesController.Place::distanceMeters)).limit(20).toList(),

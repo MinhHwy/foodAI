@@ -1,0 +1,157 @@
+{
+  "task": "DATA-05",
+  "schemaVersion": 1,
+  "mode": "REFERENCE_REVIEW_ONLY",
+  "status": "PENDING",
+  "definitionsSha256": "b24712d022def7e17591f6aef367fd872bebd59f1aa08cd838c830090e3d11c0",
+  "conversions": [
+    {
+      "ingredientKey": "data03-water",
+      "selectedFdcId": "174158",
+      "referenceVersion": "data05-reference-v1",
+      "status": "PENDING",
+      "gramsPerMl": null,
+      "source": null,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "conditions": null,
+      "reason": "Chưa duyệt nguồn và điều kiện g/mL; không mặc định mật độ hoặc suy từ cup/spoon",
+      "sourceObservations": [
+        {
+          "status": "OBSERVED_NOT_APPROVED",
+          "table": "food_portion.csv",
+          "archiveSha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
+          "sourceUrl": "https://fdc.nal.usda.gov/food-details/174158",
+          "raw": {
+            "id": "93845",
+            "fdc_id": "174158",
+            "seq_num": "1",
+            "amount": "1",
+            "measure_unit_id": "9999",
+            "portion_description": "",
+            "modifier": "fl oz",
+            "gram_weight": "29.6",
+            "data_points": "1",
+            "footnote": "",
+            "min_year_acquired": ""
+          },
+          "unitDefinitionStatus": "MODIFIER_REQUIRES_REVIEW"
+        },
+        {
+          "status": "OBSERVED_NOT_APPROVED",
+          "table": "food_portion.csv",
+          "archiveSha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
+          "sourceUrl": "https://fdc.nal.usda.gov/food-details/174158",
+          "raw": {
+            "id": "93846",
+            "fdc_id": "174158",
+            "seq_num": "2",
+            "amount": "1",
+            "measure_unit_id": "9999",
+            "portion_description": "",
+            "modifier": "cup",
+            "gram_weight": "237",
+            "data_points": "2",
+            "footnote": "",
+            "min_year_acquired": ""
+          },
+          "unitDefinitionStatus": "MODIFIER_REQUIRES_REVIEW"
+        },
+        {
+          "status": "OBSERVED_NOT_APPROVED",
+          "table": "food_portion.csv",
+          "archiveSha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
+          "sourceUrl": "https://fdc.nal.usda.gov/food-details/174158",
+          "raw": {
+            "id": "93847",
+            "fdc_id": "174158",
+            "seq_num": "3",
+            "amount": "1",
+            "measure_unit_id": "9999",
+            "portion_description": "",
+            "modifier": "ml",
+            "gram_weight": "1",
+            "data_points": "28",
+            "footnote": "",
+            "min_year_acquired": ""
+          },
+          "unitDefinitionStatus": "MODIFIER_REQUIRES_REVIEW"
+        }
+      ]
+    },
+    {
+      "ingredientKey": "data03b-cooking-oil",
+      "selectedFdcId": "171411",
+      "referenceVersion": "data05-reference-v1",
+      "status": "PENDING",
+      "gramsPerMl": null,
+      "source": null,
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "conditions": null,
+      "reason": "Chưa duyệt nguồn và điều kiện g/mL; không mặc định mật độ hoặc suy từ cup/spoon",
+      "sourceObservations": [
+        {
+          "status": "OBSERVED_NOT_APPROVED",
+          "table": "food_portion.csv",
+          "archiveSha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
+          "sourceUrl": "https://fdc.nal.usda.gov/food-details/171411",
+          "raw": {
+            "id": "88661",
+            "fdc_id": "171411",
+            "seq_num": "1",
+            "amount": "1",
+            "measure_unit_id": "9999",
+            "portion_description": "",
+            "modifier": "tbsp",
+            "gram_weight": "13.6",
+            "data_points": "",
+            "footnote": "",
+            "min_year_acquired": ""
+          },
+          "unitDefinitionStatus": "MODIFIER_REQUIRES_REVIEW"
+        },
+        {
+          "status": "OBSERVED_NOT_APPROVED",
+          "table": "food_portion.csv",
+          "archiveSha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
+          "sourceUrl": "https://fdc.nal.usda.gov/food-details/171411",
+          "raw": {
+            "id": "88662",
+            "fdc_id": "171411",
+            "seq_num": "2",
+            "amount": "1",
+            "measure_unit_id": "9999",
+            "portion_description": "",
+            "modifier": "cup",
+            "gram_weight": "218",
+            "data_points": "",
+            "footnote": "",
+            "min_year_acquired": ""
+          },
+          "unitDefinitionStatus": "MODIFIER_REQUIRES_REVIEW"
+        },
+        {
+          "status": "OBSERVED_NOT_APPROVED",
+          "table": "food_portion.csv",
+          "archiveSha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
+          "sourceUrl": "https://fdc.nal.usda.gov/food-details/171411",
+          "raw": {
+            "id": "88663",
+            "fdc_id": "171411",
+            "seq_num": "3",
+            "amount": "1",
+            "measure_unit_id": "9999",
+            "portion_description": "",
+            "modifier": "tsp",
+            "gram_weight": "4.5",
+            "data_points": "",
+            "footnote": "",
+            "min_year_acquired": ""
+          },
+          "unitDefinitionStatus": "MODIFIER_REQUIRES_REVIEW"
+        }
+      ]
+    }
+  ]
+}

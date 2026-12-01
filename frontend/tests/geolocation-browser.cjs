@@ -36,9 +36,10 @@ async function withPage(mode, fn, viewport = { width: 1280, height: 900 }) {
             Object.defineProperty(navigator, 'geolocation', { value: {
                 getCurrentPosition(ok, bad, options) {
                     window.__geoCalls++;
+                    if (mode === 'invalid') { ok({ coords: { ...point, latitude: 91 } }); return; }
                     if (mode === 'native' || mode === 'insecure') return native(ok, bad, options);
                     if (mode === 'pending') { window.__resolveLocation = () => ok({ coords: point }); return; }
-                    setTimeout(() => bad({ code: { denied: 1, unavailable: 2, timeout: 3 }[mode] }), 20);
+                    queueMicrotask(() => bad({ code: { denied: 1, unavailable: 2, timeout: 3 }[mode] }));
                 }
             } });
         }, { mode, origin, point });
@@ -95,7 +96,7 @@ async function step(name, fn) {
             await page.reload(); await page.locator('[data-location-status="idle"]').waitFor();
             assert.equal(await page.evaluate(() => window.__geoCalls), 0);
         }));
-        for (const [mode, code] of [['denied', 'PERMISSION_DENIED'], ['timeout', 'TIMEOUT'], ['unavailable', 'POSITION_UNAVAILABLE'], ['unsupported', 'UNSUPPORTED'], ['insecure', 'INSECURE_CONTEXT']]) {
+        for (const [mode, code] of [['denied', 'PERMISSION_DENIED'], ['timeout', 'TIMEOUT'], ['unavailable', 'POSITION_UNAVAILABLE'], ['unsupported', 'UNSUPPORTED'], ['insecure', 'INSECURE_CONTEXT'], ['invalid', 'INVALID_POSITION']]) {
             await step('browser UI handles ' + mode, () => withPage(mode, async page => {
                 await page.locator('[data-action="nearby-locate"]').click(); await page.locator('[data-location-status="error"]').waitFor();
                 assert.equal(await page.evaluate(() => window.FoodAILocation.getSnapshot().error), code);
@@ -108,6 +109,17 @@ async function step(name, fn) {
             await page.locator('[data-action="nearby-clear"]').click(); await page.evaluate(() => window.__resolveLocation());
             await page.locator('[data-location-status="idle"]').waitFor();
             assert.equal(await page.evaluate(() => window.FoodAILocation.getSnapshot().position), null);
+        }));
+        await step('watchdog reports TIMEOUT at 10500ms and rejects late success', () => withPage('pending', async page => {
+            await page.clock.install();
+            await page.locator('[data-action="nearby-locate"]').click();await page.locator('[data-location-status="requesting"]').waitFor();
+            await page.clock.fastForward(10499);
+            assert.equal(await page.evaluate(()=>window.FoodAILocation.getSnapshot().status),'requesting');
+            await page.clock.fastForward(1);await page.locator('[data-location-status="error"]').waitFor();
+            assert.equal(await page.evaluate(()=>window.FoodAILocation.getSnapshot().error),'TIMEOUT');
+            await page.evaluate(()=>window.__resolveLocation());
+            assert.equal(await page.evaluate(()=>window.FoodAILocation.getSnapshot().position===null),true);
+            assert.equal(await page.locator('[data-action="nearby-locate"]').isDisabled(),false);
         }));
         await step('leave route, auth expiry and logout erase the location; MVP routes still render', () => withPage('native', async page => {
             await page.locator('[data-action="nearby-locate"]').click(); await page.locator('[data-location-status="success"]').waitFor();

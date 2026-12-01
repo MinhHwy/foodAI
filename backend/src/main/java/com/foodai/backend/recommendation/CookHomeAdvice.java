@@ -1,0 +1,19 @@
+package com.foodai.backend.recommendation;
+
+import org.springframework.core.Ordered;
+import org.springframework.core.annotation.Order;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@Order(Ordered.HIGHEST_PRECEDENCE)
+@RestControllerAdvice(assignableTypes=CookHomeController.class)
+public class CookHomeAdvice {
+    private ResponseEntity<RecommendationAdvice.Error> error(int status,String code){return ResponseEntity.status(status)
+            .header("Cache-Control","no-store").body(new RecommendationAdvice.Error(false,code,code));}
+    @ExceptionHandler(RecommendationController.Failure.class)
+    public ResponseEntity<?> known(RecommendationController.Failure failure){return error(failure.status,failure.code);}
+    @ExceptionHandler({IllegalArgumentException.class,org.springframework.http.converter.HttpMessageNotReadableException.class})
+    public ResponseEntity<?> invalid(Exception ignored){return error(400,"INVALID_RECOMMENDATION_REQUEST");}
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<?> unavailable(Exception ignored){return error(503,"RECOMMENDATIONS_UNAVAILABLE");}
+}

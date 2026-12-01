@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "vendor:leaflet": "node tools/vendor-leaflet.cjs",
-    "test": "node --test tests/catalog-nutrition.test.cjs tests/mvp-integration.test.cjs tests/geolocation.test.cjs tests/nearby-places.test.cjs ../Database/tests/bootstrap-schema.test.cjs",
+    "test": "node --test tests/eat-out.test.cjs tests/chain-pricing.test.cjs ../Database/tests/fc01-chain-schema.test.cjs tests/local-stores.test.cjs tests/catalog-nutrition.test.cjs tests/mvp-integration.test.cjs tests/geolocation.test.cjs tests/nearby-places.test.cjs tests/nearby-ux.test.cjs tests/recommendations.test.cjs tests/meal-shopping-context.test.cjs tests/places-scenarios.test.cjs ../Database/tests/bootstrap-schema.test.cjs tests/cook-home.test.cjs",
     "test:places:browser": "node tests/places-browser.cjs",
     "test:maps:browser": "node tests/geolocation-browser.cjs",
     "test:e2e": "node tests/phase11-real-services.cjs",

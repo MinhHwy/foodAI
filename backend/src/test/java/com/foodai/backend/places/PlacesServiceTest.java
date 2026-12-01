@@ -34,6 +34,17 @@ class PlacesServiceTest {
         var e=assertThrows(PlacesFailure.class,()->new PlacesService(provider,json,"",1000).search(1L,request()));
         assertEquals(503,e.status); assertEquals("PLACES_NOT_CONFIGURED",e.code); verifyNoInteractions(provider);
     }
+    @Test void restaurantDropsInvalidNamesBeforeDedupeAndKeepsUnknownOperatingStatus() {
+        String valid=feature("same",10.001,"catering.restaurant");
+        String invalid=valid.replace("\"QA ONLY store\"","null");
+        String blank=feature("blank",10.001,"catering.restaurant").replace("QA ONLY store","   ");
+        String numeric=feature("number",10.001,"catering.restaurant").replace("\"QA ONLY store\"","17");
+        when(provider.search(anyString(),any())).thenReturn(bytes("{\"type\":\"FeatureCollection\",\"features\":["+
+                invalid+","+valid+","+blank+","+numeric+"]}"));
+        var result=service.search(1L,new PlacesController.Search(10d,106d,1500,"restaurant","all",true));
+        assertEquals(1,result.places().size());assertEquals("same",result.places().getFirst().id());
+        assertEquals("QA ONLY store",result.places().getFirst().name());
+    }
     @Test void rejectsMissingConsentInvalidCoordinatesRadiusAndModeBeforeProvider() {
         for (var r:java.util.List.of(new PlacesController.Search(10d,106d,1500,"grocery","all",false),
             new PlacesController.Search(Double.NaN,106d,1500,"grocery","all",true),

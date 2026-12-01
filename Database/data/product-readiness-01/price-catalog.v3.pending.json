@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 3,
+  "task": "PRODUCT-READINESS-01",
+  "status": "PENDING_OWNER_SUBSET_APPROVAL",
+  "regionCode": "DN_PILOT",
+  "selectedObservationIds": [],
+  "observations": []
+}

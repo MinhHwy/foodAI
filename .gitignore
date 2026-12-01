@@ -35,6 +35,7 @@ target/
 /backend/config/*
 !/backend/config/Start-Local.ps1
 !/backend/config/LocalStagingLauncher.java
+!/backend/config/LiveAcceptanceLauncher.java
 !/backend/config/application.example.properties
 /frontend/node_modules/
 /frontend/test-results/

@@ -256,10 +256,54 @@ async function uploadAndCreateRecognitionSession(file) {
 }
 
 function initializeEvents() {
+app.addEventListener('submit',event=>{
+    if(event.target.id==='cook-home-form'){event.preventDefault();void window.FoodAICookHome.recompute(true);}
+});
 app.addEventListener("click", async (event) => {
 	const target = event.target.closest("[data-action]");
+	if (!target && !event.target.closest('a, button, input, select, textarea, summary')) {
+		const card = event.target.closest('.nearby-place[data-place-id]');
+		if (card && state.authenticated && state.view === 'nearby') {
+            window.FoodAINearbyMap.focus(card.dataset.placeId);
+		}
+	}
 	if (!target) return;
 	const action = target.dataset.action;
+    if(action==='cook-open'){navigate('cook-home',false);return;}
+    if(action==='cook-recalculate'){void window.FoodAICookHome.recompute(false);return;}
+	if (['chain-registry-load','chain-compare','chain-find-stores'].includes(action)) {
+		if (!await recommendationChainAction(action,target)) showToast('Chọn từ 1 đến 5 chuỗi hợp lệ hoặc thử tải lại dữ liệu.');
+		if (isRecommendationView(state.view)) render();
+		return;
+	}
+	if (action === 'shopping-scope' || action === 'shopping-find-stores') {
+		if (!isRecommendationView(state.view)) return;
+		const revision = Number(target.dataset.shoppingRevision), scope = target.dataset.shoppingScope;
+		const accepted = action === 'shopping-scope' ? setRecommendationShoppingScope(revision, scope) : openShoppingFoodStores(revision);
+		if (!accepted) { showToast('Danh sách mua sắm không còn hợp lệ. Hãy chọn lại từ kết quả hiện tại.'); return; }
+		if (action === 'shopping-scope') {
+			render();
+			app.querySelector(`[data-action="shopping-scope"][data-shopping-scope="${scope}"]`)?.focus();
+		}
+		return;
+	}
+	if (action === 'recommendation-eat-out') {
+		if (!isRecommendationView(state.view)) return;
+		if (!openRecommendationEatOut()) showToast('Hãy đăng nhập lại để tìm địa điểm ăn uống.');
+		return;
+	}
+	if (action === 'meal-select' || action === 'meal-find-stores') {
+		if (!isRecommendationView(state.view)) return;
+		const revision = Number(target.dataset.mealRevision), index = Number(target.dataset.mealIndex);
+		const selected = action === 'meal-select' ? selectRecommendationMeal(revision, index) : openMealFoodStores(revision, index);
+		if (!selected) { showToast('Bữa ăn không còn hợp lệ. Hãy chọn lại từ kết quả hiện tại.'); return; }
+		if (action === 'meal-select') {
+			render();
+			app.querySelector(`[data-action="meal-find-stores"][data-meal-index="${index}"]`)?.focus();
+			app.querySelector(`[data-action="meal-select"][data-meal-index="${index}"]`)?.closest('section')?.querySelectorAll('details').forEach(detail => { detail.open = true; });
+		}
+		return;
+	}
 	if (action === 'nearby-locate') {
 		if (state.authenticated && state.view === 'nearby')
 			await window.FoodAILocation.requestCurrentPosition({ userInitiated: event.isTrusted });
@@ -270,7 +314,10 @@ app.addEventListener("click", async (event) => {
 		if (state.authenticated && state.view === 'nearby') await window.FoodAINearby.search({ userInitiated: event.isTrusted });
 		return;
 	}
-	if (action === 'nearby-place') { window.FoodAINearbyMap.focus(target.dataset.placeId); return; }
+	if (action === 'nearby-place') {
+		window.FoodAINearbyMap.focus(target.dataset.placeId);
+		return;
+	}
 	if (action === 'nearby-mode') {
 		if (state.authenticated && state.view === 'nearby' && ['grocery', 'restaurant'].includes(target.dataset.mode)) {
 			state.nearbyMode = target.dataset.mode;
@@ -477,6 +524,15 @@ app.addEventListener("submit", async (event) => {
 });
 
 app.addEventListener("input", (event) => {
+    if(event.target.closest('#cook-home-form')){
+        const input=event.target;
+        if(input.dataset.cookPantry){
+            const values=JSON.parse(window.FoodAICookHome.getSnapshot().input.pantry).filter(p=>p.ingredientId!==Number(input.dataset.cookPantry));
+            if(Number(input.value)>0)values.push({ingredientId:Number(input.dataset.cookPantry),quantity:Number(input.value),unit:input.dataset.unit});
+            window.FoodAICookHome.change({pantry:JSON.stringify(values)},true);
+        }else if(input.name)window.FoodAICookHome.change({[input.name]:input.type==='checkbox'?input.checked:input.value},true);
+        return;
+    }
     if (event.target.dataset.itemGrams) {
         const item = state.recognitionSession?.items?.find(i => i.id === Number(event.target.dataset.itemGrams));
         if (item) {
@@ -498,6 +554,10 @@ app.addEventListener("input", (event) => {
 		const inputs = [...document.querySelectorAll(".otp-inputs input")];
 		const index = inputs.indexOf(event.target);
 		if (event.target.value && index < inputs.length - 1) inputs[index + 1].focus();
+	}
+	if (event.target.id === 'eat-out-region') {
+		window.FoodAIEatOutPage?.setRegion(event.target.value);
+		return;
 	}
 });
 
@@ -547,6 +607,7 @@ cameraFileInput.addEventListener("change", () => {
 
 window.addEventListener("pagehide", stopWebcamStream);
 window.addEventListener("pagehide", stopRecognitionPolling);
+window.addEventListener('pagehide',()=>window.FoodAICookHome?.clear());
 
 app.addEventListener("dragover", (event) => {
 	const zone = event.target.closest("[data-dropzone]");

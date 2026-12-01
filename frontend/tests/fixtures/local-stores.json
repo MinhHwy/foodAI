@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "QA-SYNTHETIC-ONLY",
+  "checkedAt": "2026-01-01T00:00:00Z",
+  "regionCode": "DN_PILOT",
+  "chains": [
+    {
+      "id": "qa-chain",
+      "name": "QA ONLY chain",
+      "kind": "CHAIN"
+    }
+  ],
+  "sources": [
+    {
+      "id": "qa-source",
+      "name": "QA synthetic source",
+      "sourceUrl": "https://example.invalid/qa-source",
+      "checkedAt": "2026-01-01T00:00:00Z",
+      "permission": {
+        "verified": true,
+        "basis": "SYNTHETIC TEST ONLY; not evidence for real data",
+        "evidenceUrl": "https://example.invalid/qa-permission",
+        "allowedUses": [
+          "STORE_ADDRESS",
+          "STORE_COORDINATES",
+          "REDISTRIBUTE",
+          "DISPLAY"
+        ],
+        "attribution": "QA synthetic fixture, never a real store",
+        "validUntil": null,
+        "durationBasis": "SYNTHETIC TEST ONLY"
+      }
+    }
+  ],
+  "stores": [
+    {
+      "id": "qa-store",
+      "chainId": "qa-chain",
+      "name": "QA ONLY store",
+      "address": "QA synthetic address; not a real location",
+      "latitude": 16.05,
+      "longitude": 108.2,
+      "type": "SUPERMARKET",
+      "regionCode": "DN_PILOT",
+      "checkedAt": "2026-01-01T00:00:00Z",
+      "provenance": {
+        "addressSourceId": "qa-source",
+        "coordinatesSourceId": "qa-source",
+        "regionEvidenceUrl": "https://example.invalid/qa-region"
+      }
+    }
+  ]
+}

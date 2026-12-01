@@ -1,0 +1,79 @@
+{
+  "pilotId": "DATA03_SAPA_2024_V1",
+  "source": {
+    "title": "Sa Pa Cookbook: From Sa Pa to your table (2024)",
+    "repository": "https://gala.gre.ac.uk/id/eprint/51308/",
+    "licenseEvidence": "https://gala.gre.ac.uk/id/eprint/51308/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "authors": [
+      "Vũ Đăng Toàn",
+      "Vũ Đăng Tường",
+      "Tạ Điệp Viễn Phương",
+      "Đỗ Ngọc Trâm Anh",
+      "Diego Naziri",
+      "Stef de Haan",
+      "Israel Navarrete",
+      "Võ Anh Thư"
+    ],
+    "organizations": [
+      "Plant Resources Center",
+      "International Potato Center"
+    ],
+    "pdfPage": 21,
+    "printedPage": 16,
+    "originalServings": "2–3",
+    "adaptations": [
+      "Chọn mức 2 khẩu phần trong khoảng 2–3 của nguồn để scale; không phải yield đo thực nghiệm.",
+      "Rút gọn/paraphrase các bước tiếng Việt; giữ nguyên lượng nguyên liệu.",
+      "LITRE được chuẩn hóa thành L; không quy đổi nước sang gram.",
+      "Không nhập ảnh, nutrition hoặc giá; không gán food_id/YOLO label."
+    ],
+    "permissionVerified": true
+  },
+  "sourceName": "Vu et al.; CIP/PRC, Sa Pa Cookbook (2024)",
+  "sourceUrl": "https://gala.gre.ac.uk/id/eprint/51308/",
+  "license": "CC-BY-4.0",
+  "ingredients": [
+    {
+      "key": "data03-hmong-mustard-greens",
+      "name": "Cải mèo",
+      "state": "RAW",
+      "sourceId": "SAPA2024:printed16:mustard-greens"
+    },
+    {
+      "key": "data03-water",
+      "name": "Nước",
+      "state": "UNKNOWN",
+      "sourceId": "SAPA2024:printed16:water"
+    }
+  ],
+  "recipes": [
+    {
+      "key": "data03-sapa-boiled-mustard-yield2-v1",
+      "sourceId": "SAPA2024:printed16:adapted-yield2:v1",
+      "title": "Cải mèo luộc — pilot 2 khẩu phần (nguồn: 2–3)",
+      "servings": 2,
+      "foodId": null,
+      "lines": [
+        {
+          "ingredientKey": "data03-hmong-mustard-greens",
+          "quantity": 300,
+          "unit": "G"
+        },
+        {
+          "ingredientKey": "data03-water",
+          "quantity": 1.5,
+          "unit": "L"
+        }
+      ],
+      "steps": [
+        "Rửa sạch cải mèo, cắt khúc khoảng 10 cm.",
+        "Đun sôi phần nước đã định lượng rồi cho cải vào nồi.",
+        "Nấu lửa vừa khoảng 10 phút đến khi rau chín, sau đó bày ra đĩa."
+      ]
+    }
+  ],
+  "nutritionStatus": "UNKNOWN",
+  "priceStatus": "UNKNOWN",
+  "retrievedAt": "2026-11-16T15:53:38.016372+00:00"
+}

@@ -1,5 +1,22 @@
 # Database setup for the MVP checkpoint
 
+## Optional REC04 pricing metadata (prepared, not applied)
+
+After DATA02, the new `migrations/drafts/20261128_rec04_price_metadata_forward.sql`
+adds four nullable columns; no old row backfill. Requires MySQL >=8.0.16, independent
+staging identity/ownership/principal, scoped backup and a separately authorized permit.
+Drain runtime before DDL (implicit commit); never run with `--force` or on `foodai`.
+Read expected input variables in the SQL; do not derive them from the target server.
+No script here runs automatically. Keep `ddl-auto=validate` and existing credentials.
+
+Deploy metadata first, then REC04-capable backend everywhere, then enable
+`foodai.rec04.enabled=true` / `FOODAI_REC04_ENABLED=true`, then opt-in frontend.
+Old binaries must not read newly imported purchase/range rows. Real price import
+requires independent data/source approval and an exact write permit, not feature approval.
+The rollback draft refuses if any new metadata is populated; never delete data to
+force rollback. Tests currently use fixtures/doubles; real MySQL migration replay,
+index/lock timing and SQL/API/UI price acceptance need separate authorization.
+
 No SQL is run by the backend or local launcher. Keep `ddl-auto=validate`.
 
 ## Fresh developer installation (separate approval required)

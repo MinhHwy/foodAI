@@ -1,0 +1,1240 @@
+{
+  "task": "DATA-05",
+  "schemaVersion": 1,
+  "mode": "REFERENCE_REVIEW_ONLY",
+  "status": "PENDING",
+  "sourceMappingSha256": "ef69d44c84e2f7de298f0647b8579d666feeeefbf146c50c46f48f8df26f3318",
+  "definitions": [
+    {
+      "ingredientKey": "data03-water",
+      "referenceVersion": "data05-reference-v1",
+      "canonicalName": "Nước không phụ gia",
+      "selectedFdcId": "174158",
+      "proposedIngredientKey": "data05-ref-water-v1",
+      "status": "PENDING",
+      "selectionStatus": "OWNER_SELECTED_CANDIDATE",
+      "referenceBasis": "ESTIMATED_REFERENCE",
+      "sourceReview": {
+        "status": "PENDING",
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "evidence": []
+      },
+      "mappingReview": {
+        "status": "PENDING",
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "evidence": []
+      },
+      "stateReview": {
+        "status": "PENDING",
+        "originalState": "UNKNOWN",
+        "proposedState": null,
+        "rationale": "Đề xuất trạng thái đầu vào theo định nghĩa; chưa phê duyệt, không đổi state trong DB"
+      },
+      "conditions": [
+        "Chỉ áp dụng định nghĩa tham chiếu, không đại diện mọi sản phẩm thị trường",
+        "Xác nhận phần ăn được, sơ chế và vai trò trong recipe trước khi duyệt"
+      ],
+      "conditional": false,
+      "limitation": "Dữ liệu dinh dưỡng là tham chiếu để ước tính, không đo món đã nấu",
+      "sourceRecordSha256": "69538acc6f442d6df7379355ce3eb8184f89ff7d9d45a70fc97195ca50695580",
+      "sourceRecord": {
+        "ingredientKey": "data03-water",
+        "ingredientState": "UNKNOWN",
+        "status": "PENDING",
+        "reason": "Exact identity, edible part and processing require human review; no approval inferred from search",
+        "fdcId": "174158",
+        "description": "Water, bottled, generic",
+        "dataType": "SR_LEGACY",
+        "release": "2018-04",
+        "publicationDate": "2019-04-01",
+        "basisGrams": "100",
+        "state": "UNKNOWN",
+        "energyMethod": "LEGACY",
+        "nutrients": {
+          "kcal": "0",
+          "protein": "0",
+          "fat": "0",
+          "carbs": "0"
+        },
+        "rawNutrients": [
+          {
+            "id": "1836433",
+            "fdc_id": "174158",
+            "nutrient_id": "1003",
+            "amount": "0",
+            "data_points": "0",
+            "derivation_id": "",
+            "min": "",
+            "max": "",
+            "median": "",
+            "footnote": "",
+            "min_year_acquired": ""
+          },
+          {
+            "id": "1836449",
+            "fdc_id": "174158",
+            "nutrient_id": "1004",
+            "amount": "0",
+            "data_points": "0",
+            "derivation_id": "",
+            "min": "",
+            "max": "",
+            "median": "",
+            "footnote": "",
+            "min_year_acquired": ""
+          },
+          {
+            "id": "1836450",
+            "fdc_id": "174158",
+            "nutrient_id": "1005",
+            "amount": "0",
+            "data_points": "0",
+            "derivation_id": "49",
+            "min": "",
+            "max": "",
+            "median": "",
+            "footnote": "",
+            "min_year_acquired": ""
+          },
+          {
+            "id": "1836451",
+            "fdc_id": "174158",
+            "nutrient_id": "1008",
+            "amount": "0",
+            "data_points": "0",
+            "derivation_id": "49",
+            "min": "",
+            "max": "",
+            "median": "",
+            "footnote": "",
+            "min_year_acquired": ""
+          }
+        ],
+        "nutrientUnits": {
+          "1008": "KCAL",
+          "1003": "G",
+          "1004": "G",
+          "1005": "G"
+        },
+        "archiveSha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
+        "retrievedAt": "2026-11-26T10:44:50.286783+00:00",
+        "issues": [],
+        "sourceUrl": "https://fdc.nal.usda.gov/food-details/174158"
+      }
+    },
+    {
+      "ingredientKey": "data03b-button-mushroom",
+      "referenceVersion": "data05-reference-v1",
+      "canonicalName": "Nấm mỡ trắng",
+      "selectedFdcId": "169251",
+      "proposedIngredientKey": "data05-ref-button-mushroom-v1",
+      "status": "PENDING",
+      "selectionStatus": "OWNER_SELECTED_CANDIDATE",
+      "referenceBasis": "ESTIMATED_REFERENCE",
+      "sourceReview": {
+        "status": "PENDING",
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "evidence": []
+      },
+      "mappingReview": {
+        "status": "PENDING",
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "evidence": []
+      },
+      "stateReview": {
+        "status": "PENDING",
+        "originalState": "RAW",
+        "proposedState": "RAW",
+        "rationale": "Đề xuất trạng thái đầu vào theo định nghĩa; chưa phê duyệt, không đổi state trong DB"
+      },
+      "conditions": [
+        "Chỉ áp dụng định nghĩa tham chiếu, không đại diện mọi sản phẩm thị trường",
+        "Xác nhận phần ăn được, sơ chế và vai trò trong recipe trước khi duyệt"
+      ],
+      "conditional": false,
+      "limitation": "Dữ liệu dinh dưỡng là tham chiếu để ước tính, không đo món đã nấu",
+      "sourceRecordSha256": "eb3201538a3cc94b575840159e8defd639353f07c6295bb4bfae06fdc692d89d",
+      "sourceRecord": {
+        "ingredientKey": "data03b-button-mushroom",
+        "ingredientState": "RAW",
+        "status": "PENDING",
+        "reason": "Exact identity, edible part and processing require human review; no approval inferred from search",
+        "fdcId": "169251",
+        "description": "Mushrooms, white, raw",
+        "dataType": "SR_LEGACY",
+        "release": "2018-04",
+        "publicationDate": "2019-04-01",
+        "basisGrams": "100",
+        "state": "RAW",
+        "energyMethod": "LEGACY",
+        "nutrients": {
+          "kcal": "22",
+          "protein": "3.09",
+          "fat": "0.34",
+          "carbs": "3.26"
+        },
+        "rawNutrients": [
+          {
+            "id": "1427381",
+            "fdc_id": "169251",
+            "nutrient_id": "1004",
+            "amount": "0.34",
+            "data_points": "33",
+            "derivation_id": "43",
+            "min": "0.1",
+            "max": "0.58",
+            "median": "",
+            "footnote": "",
+            "min_year_acquired": ""
+          },
+          {
+            "id": "1427409",
+            "fdc_id": "169251",
+            "nutrient_id": "1003",
+            "amount": "3.09",
+            "data_points": "33",
+            "derivation_id": "43",
+            "min": "2.25",
+            "max": "4.03",
+            "median": "",
+            "footnote": "",
+            "min_year_acquired": ""
+          },
+          {
+            "id": "1427428",
+            "fdc_id": "169251",
+            "nutrient_id": "1005",
+            "amount": "3.26",
+            "data_points": "0",
+            "derivation_id": "49",
+            "min": "",
+            "max": "",
+            "median": "",
+            "footnote": "",
+            "min_year_acquired": ""
+          },
+          {
+            "id": "1427429",
+            "fdc_id": "169251",
+            "nutrient_id": "1008",
+            "amount": "22",
+            "data_points": "0",
+            "derivation_id": "49",
+            "min": "",
+            "max": "",
+            "median": "",
+            "footnote": "",
+            "min_year_acquired": ""
+          }
+        ],
+        "nutrientUnits": {
+          "1008": "KCAL",
+          "1003": "G",
+          "1004": "G",
+          "1005": "G"
+        },
+        "archiveSha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
+        "retrievedAt": "2026-11-26T10:44:50.286783+00:00",
+        "issues": [],
+        "sourceUrl": "https://fdc.nal.usda.gov/food-details/169251"
+      }
+    },
+    {
+      "ingredientKey": "data03b-carrot",
+      "referenceVersion": "data05-reference-v1",
+      "canonicalName": "Cà rốt trưởng thành sống",
+      "selectedFdcId": "2258586",
+      "proposedIngredientKey": "data05-ref-carrot-v1",
+      "status": "PENDING",
+      "selectionStatus": "OWNER_SELECTED_CANDIDATE",
+      "referenceBasis": "ESTIMATED_REFERENCE",
+      "sourceReview": {
+        "status": "PENDING",
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "evidence": []
+      },
+      "mappingReview": {
+        "status": "PENDING",
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "evidence": []
+      },
+      "stateReview": {
+        "status": "PENDING",
+        "originalState": "RAW",
+        "proposedState": "RAW",
+        "rationale": "Đề xuất trạng thái đầu vào theo định nghĩa; chưa phê duyệt, không đổi state trong DB"
+      },
+      "conditions": [
+        "Chỉ áp dụng định nghĩa tham chiếu, không đại diện mọi sản phẩm thị trường",
+        "Xác nhận phần ăn được, sơ chế và vai trò trong recipe trước khi duyệt"
+      ],
+      "conditional": false,
+      "limitation": "Dữ liệu dinh dưỡng là tham chiếu để ước tính, không đo món đã nấu",
+      "sourceRecordSha256": "658df71dc85b8b4b16e1d247ec5d752b892f6e19dfc739badc6c5d7c84f3d638",
+      "sourceRecord": {
+        "ingredientKey": "data03b-carrot",
+        "ingredientState": "RAW",
+        "status": "PENDING",
+        "reason": "Exact identity, edible part and processing require human review; no approval inferred from search",
+        "fdcId": "2258586",
+        "description": "Carrots, mature, raw",
+        "dataType": "FOUNDATION",
+        "release": "2026-10",
+        "publicationDate": "2022-04-28",
+        "basisGrams": "100",
+        "state": "RAW",
+        "energyMethod": "ATWATER_SPECIFIC",
+        "nutrients": {
+          "kcal": "44.978589",
+          "protein": "0.94125",
+          "fat": "0.3506",
+          "carbs": "10.26755"
+        },
+        "rawNutrients": [
+          {
+            "id": "27791510",
+            "fdc_id": "2258586",
+            "nutrient_id": "2048",
+            "amount": "44.978589",
+            "data_points": "",
+            "derivation_id": "49",
+            "min": "",
+            "max": "",
+            "median": "",
+            "footnote": "",
+            "min_year_acquired": ""
+          },
+          {
+            "id": "27791509",
+            "fdc_id": "2258586",
+            "nutrient_id": "2047",
+            "amount": "47.9906",
+            "data_points": "",
+            "derivation_id": "49",
+            "min": "",
+            "max": "",
+            "median": "",
+            "footnote": "",
+            "min_year_acquired": ""
+          },
+          {
+            "id": "27791508",
+            "fdc_id": "2258586",
+            "nutrient_id": "1005",
+            "amount": "10.26755",
+            "data_points": "",
+            "derivation_id": "49",
+            "min": "",
+            "max": "",
+            "median": "",
+            "footnote": "",
+            "min_year_acquired": ""
+          },
+          {
+            "id": "27791507",
+            "fdc_id": "2258586",
+            "nutrient_id": "1003",
+            "amount": "0.94125",
+            "data_points": "",
+            "derivation_id": "49",
+            "min": "0.6875",
+            "max": "1.25",
+            "median": "0.9375",
+            "footnote": "",
+            "min_year_acquired": ""
+          },
+          {
+            "id": "27791386",
+            "fdc_id": "2258586",
+            "nutrient_id": "1004",
+            "amount": "0.3506",
+            "data_points": "8",
+            "derivation_id": "1",
+            "min": "0.0",
+            "max": "1.79",
+            "median": "0.2125",
+            "footnote": "",
+            "min_year_acquired": "2021"
+          }
+        ],
+        "nutrientUnits": {
+          "2048": "KCAL",
+          "1003": "G",
+          "1004": "G",
+          "1005": "G"
+        },
+        "archiveSha256": "c3158a5d1b758f56ef20ec76d93603d2bf872e739d51f5f3079e3ef46181351a",
+        "retrievedAt": "2026-11-26T10:43:32.810040+00:00",
+        "issues": [],
+        "sourceUrl": "https://fdc.nal.usda.gov/food-details/2258586"
+      }
+    },
+    {
+      "ingredientKey": "data03b-cooking-oil",
+      "referenceVersion": "data05-reference-v1",
+      "canonicalName": "Dầu đậu nành",
+      "selectedFdcId": "171411",
+      "proposedIngredientKey": "data05-ref-cooking-oil-v1",
+      "status": "PENDING",
+      "selectionStatus": "OWNER_SELECTED_CANDIDATE",
+      "referenceBasis": "ESTIMATED_REFERENCE",
+      "sourceReview": {
+        "status": "PENDING",
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "evidence": []
+      },
+      "mappingReview": {
+        "status": "PENDING",
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "evidence": []
+      },
+      "stateReview": {
+        "status": "PENDING",
+        "originalState": "UNKNOWN",
+        "proposedState": null,
+        "rationale": "Đề xuất trạng thái đầu vào theo định nghĩa; chưa phê duyệt, không đổi state trong DB"
+      },
+      "conditions": [
+        "Chỉ áp dụng định nghĩa tham chiếu, không đại diện mọi sản phẩm thị trường",
+        "Xác nhận phần ăn được, sơ chế và vai trò trong recipe trước khi duyệt"
+      ],
+      "conditional": false,
+      "limitation": "Dữ liệu dinh dưỡng là tham chiếu để ước tính, không đo món đã nấu",
+      "sourceRecordSha256": "f3cc1516d41913d835f9f87ddf07e10d7fd20c994a6377a31fbd5bf35c85757c",
+      "sourceRecord": {
+        "ingredientKey": "data03b-cooking-oil",
+        "ingredientState": "UNKNOWN",
+        "status": "PENDING",
+        "reason": "Exact identity, edible part and processing require human review; no approval inferred from search",
+        "fdcId": "171411",
+        "description": "Oil, soybean, salad or cooking",
+        "dataType": "SR_LEGACY",
+        "release": "2018-04",
+        "publicationDate": "2019-04-01",
+        "basisGrams": "100",
+        "state": "UNKNOWN",
+        "energyMethod": "LEGACY",
+        "nutrients": {
+          "kcal": "884",
+          "protein": "0",
+          "fat": "100",
+          "carbs": "0"
+        },
+        "rawNutrients": [
+          {
+            "id": "1607570",
+            "fdc_id": "171411",
+            "nutrient_id": "1003",
+            "amount": "0",
+            "data_points": "3",
+            "derivation_id": "",
+            "min": "0",
+            "max": "0",
+            "median": "",
+            "footnote": "",
+            "min_year_acquired": ""
+          },
+          {
+            "id": "1607600",
+            "fdc_id": "171411",
+            "nutrient_id": "1004",
+            "amount": "100",
+            "data_points": "0",
+            "derivation_id": "",
+            "min": "",
+            "max": "",
+            "median": "",
+            "footnote": "",
+            "min_year_acquired": ""
+          },
+          {
+            "id": "1607601",
+            "fdc_id": "171411",
+            "nutrient_id": "1005",
+            "amount": "0",
+            "data_points": "0",
+            "derivation_id": "",
+            "min": "",
+            "max": "",
+            "median": "",
+            "footnote": "",
+            "min_year_acquired": ""
+          },
+          {
+            "id": "1607602",
+            "fdc_id": "171411",
+            "nutrient_id": "1008",
+            "amount": "884",
+            "data_points": "0",
+            "derivation_id": "49",
+            "min": "",
+            "max": "",
+            "median": "",
+            "footnote": "",
+            "min_year_acquired": ""
+          }
+        ],
+        "nutrientUnits": {
+          "1008": "KCAL",
+          "1003": "G",
+          "1004": "G",
+          "1005": "G"
+        },
+        "archiveSha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
+        "retrievedAt": "2026-11-26T10:44:50.286783+00:00",
+        "issues": [],
+        "sourceUrl": "https://fdc.nal.usda.gov/food-details/171411"
+      }
+    },
+    {
+      "ingredientKey": "data03b-cucumber",
+      "referenceVersion": "data05-reference-v1",
+      "canonicalName": "Dưa chuột giữ vỏ sống",
+      "selectedFdcId": "2346406",
+      "proposedIngredientKey": "data05-ref-cucumber-v1",
+      "status": "PENDING",
+      "selectionStatus": "OWNER_SELECTED_CANDIDATE",
+      "referenceBasis": "ESTIMATED_REFERENCE",
+      "sourceReview": {
+        "status": "PENDING",
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "evidence": []
+      },
+      "mappingReview": {
+        "status": "PENDING",
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "evidence": []
+      },
+      "stateReview": {
+        "status": "PENDING",
+        "originalState": "RAW",
+        "proposedState": "RAW",
+        "rationale": "Đề xuất trạng thái đầu vào theo định nghĩa; chưa phê duyệt, không đổi state trong DB"
+      },
+      "conditions": [
+        "Chỉ áp dụng định nghĩa tham chiếu, không đại diện mọi sản phẩm thị trường",
+        "Xác nhận phần ăn được, sơ chế và vai trò trong recipe trước khi duyệt"
+      ],
+      "conditional": false,
+      "limitation": "Dữ liệu dinh dưỡng là tham chiếu để ước tính, không đo món đã nấu",
+      "sourceRecordSha256": "0a3e29c12913ebf03f9b6dbdc95a1f17f4f58d440c29c5aaae86316fc4b80e2a",
+      "sourceRecord": {
+        "ingredientKey": "data03b-cucumber",
+        "ingredientState": "RAW",
+        "status": "PENDING",
+        "reason": "Exact identity, edible part and processing require human review; no approval inferred from search",
+        "fdcId": "2346406",
+        "description": "Cucumber, with peel, raw",
+        "dataType": "FOUNDATION",
+        "release": "2026-10",
+        "publicationDate": "2022-10-28",
+        "basisGrams": "100",
+        "state": "RAW",
+        "energyMethod": "ATWATER_SPECIFIC",
+        "nutrients": {
+          "kcal": "13.934925",
+          "protein": "0.625",
+          "fat": "0.1775",
+          "carbs": "2.9525"
+        },
+        "rawNutrients": [
+          {
+            "id": "28912110",
+            "fdc_id": "2346406",
+            "nutrient_id": "1004",
+            "amount": "0.1775",
+            "data_points": "8",
+            "derivation_id": "1",
+            "min": "0.0",
+            "max": "0.27",
+            "median": "0.195",
+            "footnote": "",
+            "min_year_acquired": "2022"
+          },
+          {
+            "id": "28912851",
+            "fdc_id": "2346406",
+            "nutrient_id": "1003",
+            "amount": "0.625",
+            "data_points": "",
+            "derivation_id": "49",
+            "min": "0.5",
+            "max": "0.75",
+            "median": "0.625",
+            "footnote": "",
+            "min_year_acquired": ""
+          },
+          {
+            "id": "28912852",
+            "fdc_id": "2346406",
+            "nutrient_id": "1005",
+            "amount": "2.9525",
+            "data_points": "",
+            "derivation_id": "49",
+            "min": "",
+            "max": "",
+            "median": "",
+            "footnote": "",
+            "min_year_acquired": ""
+          },
+          {
+            "id": "28912853",
+            "fdc_id": "2346406",
+            "nutrient_id": "2047",
+            "amount": "15.9075",
+            "data_points": "",
+            "derivation_id": "49",
+            "min": "",
+            "max": "",
+            "median": "",
+            "footnote": "",
+            "min_year_acquired": ""
+          },
+          {
+            "id": "28912854",
+            "fdc_id": "2346406",
+            "nutrient_id": "2048",
+            "amount": "13.934925",
+            "data_points": "",
+            "derivation_id": "49",
+            "min": "",
+            "max": "",
+            "median": "",
+            "footnote": "",
+            "min_year_acquired": ""
+          }
+        ],
+        "nutrientUnits": {
+          "2048": "KCAL",
+          "1003": "G",
+          "1004": "G",
+          "1005": "G"
+        },
+        "archiveSha256": "c3158a5d1b758f56ef20ec76d93603d2bf872e739d51f5f3079e3ef46181351a",
+        "retrievedAt": "2026-11-26T10:43:32.810040+00:00",
+        "issues": [],
+        "sourceUrl": "https://fdc.nal.usda.gov/food-details/2346406"
+      }
+    },
+    {
+      "ingredientKey": "data03b-salt",
+      "referenceVersion": "data05-reference-v1",
+      "canonicalName": "Muối ăn",
+      "selectedFdcId": "173468",
+      "proposedIngredientKey": "data05-ref-salt-v1",
+      "status": "PENDING",
+      "selectionStatus": "OWNER_SELECTED_CANDIDATE",
+      "referenceBasis": "ESTIMATED_REFERENCE",
+      "sourceReview": {
+        "status": "PENDING",
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "evidence": []
+      },
+      "mappingReview": {
+        "status": "PENDING",
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "evidence": []
+      },
+      "stateReview": {
+        "status": "PENDING",
+        "originalState": "UNKNOWN",
+        "proposedState": null,
+        "rationale": "Đề xuất trạng thái đầu vào theo định nghĩa; chưa phê duyệt, không đổi state trong DB"
+      },
+      "conditions": [
+        "Chỉ áp dụng định nghĩa tham chiếu, không đại diện mọi sản phẩm thị trường",
+        "Xác nhận phần ăn được, sơ chế và vai trò trong recipe trước khi duyệt"
+      ],
+      "conditional": false,
+      "limitation": "Dữ liệu dinh dưỡng là tham chiếu để ước tính, không đo món đã nấu",
+      "sourceRecordSha256": "dd243cae0882f87d16c236889cdb5968ef930c33e325f120f1a5514fdd9f1a10",
+      "sourceRecord": {
+        "ingredientKey": "data03b-salt",
+        "ingredientState": "UNKNOWN",
+        "status": "PENDING",
+        "reason": "Exact identity, edible part and processing require human review; no approval inferred from search",
+        "fdcId": "173468",
+        "description": "Salt, table",
+        "dataType": "SR_LEGACY",
+        "release": "2018-04",
+        "publicationDate": "2019-04-01",
+        "basisGrams": "100",
+        "state": "UNKNOWN",
+        "energyMethod": "LEGACY",
+        "nutrients": {
+          "kcal": "0",
+          "protein": "0",
+          "fat": "0",
+          "carbs": "0"
+        },
+        "rawNutrients": [
+          {
+            "id": "1781407",
+            "fdc_id": "173468",
+            "nutrient_id": "1003",
+            "amount": "0",
+            "data_points": "1",
+            "derivation_id": "",
+            "min": "",
+            "max": "",
+            "median": "",
+            "footnote": "",
+            "min_year_acquired": ""
+          },
+          {
+            "id": "1781410",
+            "fdc_id": "173468",
+            "nutrient_id": "1004",
+            "amount": "0",
+            "data_points": "1",
+            "derivation_id": "",
+            "min": "",
+            "max": "",
+            "median": "",
+            "footnote": "",
+            "min_year_acquired": ""
+          },
+          {
+            "id": "1781411",
+            "fdc_id": "173468",
+            "nutrient_id": "1005",
+            "amount": "0",
+            "data_points": "0",
+            "derivation_id": "",
+            "min": "",
+            "max": "",
+            "median": "",
+            "footnote": "",
+            "min_year_acquired": ""
+          },
+          {
+            "id": "1781412",
+            "fdc_id": "173468",
+            "nutrient_id": "1008",
+            "amount": "0",
+            "data_points": "0",
+            "derivation_id": "49",
+            "min": "",
+            "max": "",
+            "median": "",
+            "footnote": "",
+            "min_year_acquired": ""
+          }
+        ],
+        "nutrientUnits": {
+          "1008": "KCAL",
+          "1003": "G",
+          "1004": "G",
+          "1005": "G"
+        },
+        "archiveSha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
+        "retrievedAt": "2026-11-26T10:44:50.286783+00:00",
+        "issues": [],
+        "sourceUrl": "https://fdc.nal.usda.gov/food-details/173468"
+      }
+    },
+    {
+      "ingredientKey": "data03b-scallion",
+      "referenceVersion": "data05-reference-v1",
+      "canonicalName": "Hành lá gồm phần trắng và lá xanh",
+      "selectedFdcId": "170005",
+      "proposedIngredientKey": "data05-ref-scallion-v1",
+      "status": "PENDING",
+      "selectionStatus": "OWNER_SELECTED_CANDIDATE",
+      "referenceBasis": "ESTIMATED_REFERENCE",
+      "sourceReview": {
+        "status": "PENDING",
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "evidence": []
+      },
+      "mappingReview": {
+        "status": "PENDING",
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "evidence": []
+      },
+      "stateReview": {
+        "status": "PENDING",
+        "originalState": "RAW",
+        "proposedState": "RAW",
+        "rationale": "Đề xuất trạng thái đầu vào theo định nghĩa; chưa phê duyệt, không đổi state trong DB"
+      },
+      "conditions": [
+        "Chỉ áp dụng định nghĩa tham chiếu, không đại diện mọi sản phẩm thị trường",
+        "Xác nhận phần ăn được, sơ chế và vai trò trong recipe trước khi duyệt"
+      ],
+      "conditional": false,
+      "limitation": "Dữ liệu dinh dưỡng là tham chiếu để ước tính, không đo món đã nấu",
+      "sourceRecordSha256": "98ad2ca38326a4579799166617e7b96d1fbd32fcbbb6d6bda573bf980a3cafeb",
+      "sourceRecord": {
+        "ingredientKey": "data03b-scallion",
+        "ingredientState": "RAW",
+        "status": "PENDING",
+        "reason": "Exact identity, edible part and processing require human review; no approval inferred from search",
+        "fdcId": "170005",
+        "description": "Onions, spring or scallions (includes tops and bulb), raw",
+        "dataType": "SR_LEGACY",
+        "release": "2018-04",
+        "publicationDate": "2019-04-01",
+        "basisGrams": "100",
+        "state": "RAW",
+        "energyMethod": "LEGACY",
+        "nutrients": {
+          "kcal": "32",
+          "protein": "1.83",
+          "fat": "0.19",
+          "carbs": "7.34"
+        },
+        "rawNutrients": [
+          {
+            "id": "1487084",
+            "fdc_id": "170005",
+            "nutrient_id": "1008",
+            "amount": "32",
+            "data_points": "0",
+            "derivation_id": "49",
+            "min": "",
+            "max": "",
+            "median": "",
+            "footnote": "",
+            "min_year_acquired": ""
+          },
+          {
+            "id": "1487091",
+            "fdc_id": "170005",
+            "nutrient_id": "1004",
+            "amount": "0.19",
+            "data_points": "3",
+            "derivation_id": "",
+            "min": "",
+            "max": "",
+            "median": "",
+            "footnote": "",
+            "min_year_acquired": ""
+          },
+          {
+            "id": "1487114",
+            "fdc_id": "170005",
+            "nutrient_id": "1003",
+            "amount": "1.83",
+            "data_points": "3",
+            "derivation_id": "",
+            "min": "",
+            "max": "",
+            "median": "",
+            "footnote": "",
+            "min_year_acquired": ""
+          },
+          {
+            "id": "1487141",
+            "fdc_id": "170005",
+            "nutrient_id": "1005",
+            "amount": "7.34",
+            "data_points": "0",
+            "derivation_id": "49",
+            "min": "",
+            "max": "",
+            "median": "",
+            "footnote": "",
+            "min_year_acquired": ""
+          }
+        ],
+        "nutrientUnits": {
+          "1008": "KCAL",
+          "1003": "G",
+          "1004": "G",
+          "1005": "G"
+        },
+        "archiveSha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
+        "retrievedAt": "2026-11-26T10:44:50.286783+00:00",
+        "issues": [],
+        "sourceUrl": "https://fdc.nal.usda.gov/food-details/170005"
+      }
+    },
+    {
+      "ingredientKey": "data03b-sugar",
+      "referenceVersion": "data05-reference-v1",
+      "canonicalName": "Đường trắng dạng hạt",
+      "selectedFdcId": "169655",
+      "proposedIngredientKey": "data05-ref-sugar-v1",
+      "status": "PENDING",
+      "selectionStatus": "OWNER_SELECTED_CANDIDATE",
+      "referenceBasis": "ESTIMATED_REFERENCE",
+      "sourceReview": {
+        "status": "PENDING",
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "evidence": []
+      },
+      "mappingReview": {
+        "status": "PENDING",
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "evidence": []
+      },
+      "stateReview": {
+        "status": "PENDING",
+        "originalState": "UNKNOWN",
+        "proposedState": null,
+        "rationale": "Đề xuất trạng thái đầu vào theo định nghĩa; chưa phê duyệt, không đổi state trong DB"
+      },
+      "conditions": [
+        "Chỉ áp dụng định nghĩa tham chiếu, không đại diện mọi sản phẩm thị trường",
+        "Xác nhận phần ăn được, sơ chế và vai trò trong recipe trước khi duyệt"
+      ],
+      "conditional": false,
+      "limitation": "Dữ liệu dinh dưỡng là tham chiếu để ước tính, không đo món đã nấu",
+      "sourceRecordSha256": "5912e81cc39ce2439f08ea1e86dfb9e07d24b8b4d45cb5c554687e192276314d",
+      "sourceRecord": {
+        "ingredientKey": "data03b-sugar",
+        "ingredientState": "UNKNOWN",
+        "status": "PENDING",
+        "reason": "Exact identity, edible part and processing require human review; no approval inferred from search",
+        "fdcId": "169655",
+        "description": "Sugars, granulated",
+        "dataType": "SR_LEGACY",
+        "release": "2018-04",
+        "publicationDate": "2019-04-01",
+        "basisGrams": "100",
+        "state": "UNKNOWN",
+        "energyMethod": "LEGACY",
+        "nutrients": {
+          "kcal": "387",
+          "protein": "0",
+          "fat": "0",
+          "carbs": "99.98"
+        },
+        "rawNutrients": [
+          {
+            "id": "1459258",
+            "fdc_id": "169655",
+            "nutrient_id": "1003",
+            "amount": "0",
+            "data_points": "8",
+            "derivation_id": "1",
+            "min": "0",
+            "max": "0",
+            "median": "",
+            "footnote": "",
+            "min_year_acquired": ""
+          },
+          {
+            "id": "1459267",
+            "fdc_id": "169655",
+            "nutrient_id": "1004",
+            "amount": "0",
+            "data_points": "1",
+            "derivation_id": "1",
+            "min": "",
+            "max": "",
+            "median": "",
+            "footnote": "",
+            "min_year_acquired": ""
+          },
+          {
+            "id": "1459268",
+            "fdc_id": "169655",
+            "nutrient_id": "1008",
+            "amount": "387",
+            "data_points": "0",
+            "derivation_id": "49",
+            "min": "",
+            "max": "",
+            "median": "",
+            "footnote": "",
+            "min_year_acquired": ""
+          },
+          {
+            "id": "1459283",
+            "fdc_id": "169655",
+            "nutrient_id": "1005",
+            "amount": "99.98",
+            "data_points": "0",
+            "derivation_id": "49",
+            "min": "",
+            "max": "",
+            "median": "",
+            "footnote": "",
+            "min_year_acquired": ""
+          }
+        ],
+        "nutrientUnits": {
+          "1008": "KCAL",
+          "1003": "G",
+          "1004": "G",
+          "1005": "G"
+        },
+        "archiveSha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
+        "retrievedAt": "2026-11-26T10:44:50.286783+00:00",
+        "issues": [],
+        "sourceUrl": "https://fdc.nal.usda.gov/food-details/169655"
+      }
+    },
+    {
+      "ingredientKey": "data03b-tofu",
+      "referenceVersion": "data05-reference-v1",
+      "canonicalName": "Đậu phụ regular calcium sulfate",
+      "selectedFdcId": "172476",
+      "proposedIngredientKey": "data05-ref-tofu-v1",
+      "status": "PENDING",
+      "selectionStatus": "OWNER_SELECTED_CANDIDATE",
+      "referenceBasis": "ESTIMATED_REFERENCE",
+      "sourceReview": {
+        "status": "PENDING",
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "evidence": []
+      },
+      "mappingReview": {
+        "status": "PENDING",
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "evidence": []
+      },
+      "stateReview": {
+        "status": "PENDING",
+        "originalState": "UNKNOWN",
+        "proposedState": null,
+        "rationale": "Đề xuất trạng thái đầu vào theo định nghĩa; chưa phê duyệt, không đổi state trong DB"
+      },
+      "conditions": [
+        "Chỉ áp dụng định nghĩa tham chiếu, không đại diện mọi sản phẩm thị trường",
+        "Xác nhận phần ăn được, sơ chế và vai trò trong recipe trước khi duyệt"
+      ],
+      "conditional": true,
+      "limitation": "Đậu phụ phải đúng regular calcium sulfate; nếu recipe không phù hợp thì giữ Pending",
+      "sourceRecordSha256": "fd4a81fa0dd7481c01a064e308a0d0a0fa1b604239a5f28818273b38946f96f4",
+      "sourceRecord": {
+        "ingredientKey": "data03b-tofu",
+        "ingredientState": "UNKNOWN",
+        "status": "PENDING",
+        "reason": "Exact identity, edible part and processing require human review; no approval inferred from search",
+        "fdcId": "172476",
+        "description": "Tofu, raw, regular, prepared with calcium sulfate",
+        "dataType": "SR_LEGACY",
+        "release": "2018-04",
+        "publicationDate": "2019-04-01",
+        "basisGrams": "100",
+        "state": "RAW",
+        "energyMethod": "LEGACY",
+        "nutrients": {
+          "kcal": "76",
+          "protein": "8.08",
+          "fat": "4.78",
+          "carbs": "1.87"
+        },
+        "rawNutrients": [
+          {
+            "id": "1698145",
+            "fdc_id": "172476",
+            "nutrient_id": "1005",
+            "amount": "1.87",
+            "data_points": "0",
+            "derivation_id": "49",
+            "min": "",
+            "max": "",
+            "median": "",
+            "footnote": "",
+            "min_year_acquired": ""
+          },
+          {
+            "id": "1698160",
+            "fdc_id": "172476",
+            "nutrient_id": "1004",
+            "amount": "4.78",
+            "data_points": "8",
+            "derivation_id": "",
+            "min": "",
+            "max": "",
+            "median": "",
+            "footnote": "",
+            "min_year_acquired": ""
+          },
+          {
+            "id": "1698163",
+            "fdc_id": "172476",
+            "nutrient_id": "1008",
+            "amount": "76",
+            "data_points": "0",
+            "derivation_id": "49",
+            "min": "",
+            "max": "",
+            "median": "",
+            "footnote": "",
+            "min_year_acquired": ""
+          },
+          {
+            "id": "1698168",
+            "fdc_id": "172476",
+            "nutrient_id": "1003",
+            "amount": "8.08",
+            "data_points": "44",
+            "derivation_id": "",
+            "min": "",
+            "max": "",
+            "median": "",
+            "footnote": "",
+            "min_year_acquired": ""
+          }
+        ],
+        "nutrientUnits": {
+          "1008": "KCAL",
+          "1003": "G",
+          "1004": "G",
+          "1005": "G"
+        },
+        "archiveSha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
+        "retrievedAt": "2026-11-26T10:44:50.286783+00:00",
+        "issues": [],
+        "sourceUrl": "https://fdc.nal.usda.gov/food-details/172476"
+      }
+    },
+    {
+      "ingredientKey": "data03b-tomato",
+      "referenceVersion": "data05-reference-v1",
+      "canonicalName": "Cà chua đỏ chín sống",
+      "selectedFdcId": "170457",
+      "proposedIngredientKey": "data05-ref-tomato-v1",
+      "status": "PENDING",
+      "selectionStatus": "OWNER_SELECTED_CANDIDATE",
+      "referenceBasis": "ESTIMATED_REFERENCE",
+      "sourceReview": {
+        "status": "PENDING",
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "evidence": []
+      },
+      "mappingReview": {
+        "status": "PENDING",
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "evidence": []
+      },
+      "stateReview": {
+        "status": "PENDING",
+        "originalState": "RAW",
+        "proposedState": "RAW",
+        "rationale": "Đề xuất trạng thái đầu vào theo định nghĩa; chưa phê duyệt, không đổi state trong DB"
+      },
+      "conditions": [
+        "Chỉ áp dụng định nghĩa tham chiếu, không đại diện mọi sản phẩm thị trường",
+        "Xác nhận phần ăn được, sơ chế và vai trò trong recipe trước khi duyệt"
+      ],
+      "conditional": false,
+      "limitation": "Dữ liệu dinh dưỡng là tham chiếu để ước tính, không đo món đã nấu",
+      "sourceRecordSha256": "5b9ebdaeb9ee999346a801a108d79abff8017fd08eb3433c1674e4d0c7ee6263",
+      "sourceRecord": {
+        "ingredientKey": "data03b-tomato",
+        "ingredientState": "RAW",
+        "status": "PENDING",
+        "reason": "Exact identity, edible part and processing require human review; no approval inferred from search",
+        "fdcId": "170457",
+        "description": "Tomatoes, red, ripe, raw, year round average",
+        "dataType": "SR_LEGACY",
+        "release": "2018-04",
+        "publicationDate": "2019-04-01",
+        "basisGrams": "100",
+        "state": "RAW",
+        "energyMethod": "LEGACY",
+        "nutrients": {
+          "kcal": "18",
+          "protein": "0.88",
+          "fat": "0.2",
+          "carbs": "3.89"
+        },
+        "rawNutrients": [
+          {
+            "id": "1525333",
+            "fdc_id": "170457",
+            "nutrient_id": "1005",
+            "amount": "3.89",
+            "data_points": "0",
+            "derivation_id": "49",
+            "min": "",
+            "max": "",
+            "median": "",
+            "footnote": "",
+            "min_year_acquired": ""
+          },
+          {
+            "id": "1525334",
+            "fdc_id": "170457",
+            "nutrient_id": "1008",
+            "amount": "18",
+            "data_points": "0",
+            "derivation_id": "49",
+            "min": "",
+            "max": "",
+            "median": "",
+            "footnote": "",
+            "min_year_acquired": ""
+          },
+          {
+            "id": "1525365",
+            "fdc_id": "170457",
+            "nutrient_id": "1004",
+            "amount": "0.2",
+            "data_points": "26",
+            "derivation_id": "43",
+            "min": "0.07",
+            "max": "0.8",
+            "median": "",
+            "footnote": "",
+            "min_year_acquired": ""
+          },
+          {
+            "id": "1525376",
+            "fdc_id": "170457",
+            "nutrient_id": "1003",
+            "amount": "0.88",
+            "data_points": "19",
+            "derivation_id": "43",
+            "min": "0.59",
+            "max": "1.06",
+            "median": "",
+            "footnote": "",
+            "min_year_acquired": ""
+          }
+        ],
+        "nutrientUnits": {
+          "1008": "KCAL",
+          "1003": "G",
+          "1004": "G",
+          "1005": "G"
+        },
+        "archiveSha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
+        "retrievedAt": "2026-11-26T10:44:50.286783+00:00",
+        "issues": [],
+        "sourceUrl": "https://fdc.nal.usda.gov/food-details/170457"
+      }
+    }
+  ],
+  "unresolved": [
+    {
+      "ingredientKey": "data03-hmong-mustard-greens",
+      "status": "PENDING"
+    },
+    {
+      "ingredientKey": "data03b-pumpkin",
+      "status": "PENDING"
+    },
+    {
+      "ingredientKey": "data03b-rice-vinegar",
+      "status": "PENDING"
+    }
+  ],
+  "eligibleForStagingApply": false
+}

@@ -1,0 +1,16 @@
+/* Original variable fonts; provenance and licenses: ../vendor/BOOTSTRAP-ASSETS.json */
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("../vendor/fonts/inter/Inter-normal-variable.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "Plus Jakarta Sans";
+    font-style: normal;
+    font-weight: 400 800;
+    font-display: swap;
+    src: url("../vendor/fonts/plus-jakarta-sans/PlusJakartaSans-normal-variable.ttf") format("truetype");
+}
