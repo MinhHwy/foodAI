@@ -23,8 +23,10 @@ function appShell(content) {
 		trends: "Thống kê & Xu hướng",
 		"diary-empty": "Nhật ký ăn uống",
 		"calorie-status": "Trạng thái calo",
-		recommendations: "Gợi ý thực đơn",
+		recommendations: "Gợi ý bữa ăn tiếp theo",
 		"recommend-detail": "Chi tiết món gợi ý",
+		"cook-home": "Nấu tại nhà",
+		"eat-out": "Ăn ngoài",
 		profile: "Hồ sơ người dùng",
 		settings: "Cài đặt FoodAI",
 		"setup-health": "Thiết lập hồ sơ sức khỏe",
@@ -36,7 +38,7 @@ function appShell(content) {
 	};
 	const activeNav = state.view.startsWith("recognition")
 		? "recognition-upload"
-		: state.view.startsWith("recommend")
+		: state.view.startsWith("recommend") || state.view === "cook-home"
 			? "recommendations"
 			: state.view === "diary" || state.view === "trends"
 				? "diary"
@@ -44,7 +46,7 @@ function appShell(content) {
 					? "profile"
 					: state.view.startsWith("admin")
 						? "admin"
-						: state.view === "nearby" ? "nearby" : "dashboard";
+						: state.view === "nearby" || state.view === "eat-out" ? "nearby" : "dashboard";
 
 	return `<div class="app-shell ${state.mobilePreview ? "mobile-preview" : ""}">
 		<aside class="sidebar">
@@ -59,7 +61,6 @@ function appShell(content) {
 				<button class="nav-link ${activeNav === "recommendations" ? "is-active" : ""}" data-action="recommendations">${icon("sparkles")}<span>Gợi ý thực đơn</span></button>
 				<button class="nav-link ${activeNav === "nearby" ? "is-active" : ""}" data-action="nearby">${icon("map-pin")}<span>Địa điểm gần tôi</span></button>
 				<button class="nav-link ${activeNav === "profile" ? "is-active" : ""}" data-action="profile">${icon("settings-2")}<span>Cài đặt & Hồ sơ</span></button>
-				<button class="nav-link ${activeNav === "admin" ? "is-active" : ""}" data-action="admin">${icon("database")}<span>Quản trị món ăn</span></button>
 			</nav>
 			<button class="sidebar-profile" data-action="profile">
 				<span class="avatar">${esc(initials(state.user?.fullName))}</span>

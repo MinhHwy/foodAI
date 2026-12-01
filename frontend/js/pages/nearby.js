@@ -76,7 +76,17 @@ function nearbyParts() {
             ${local ? `<p>Catalog local Đà Nẵng có thể chưa có cửa hàng hoặc chưa bao phủ khu vực của bạn. Thông tin có thể đã thay đổi; hãy kiểm tra trước khi đến. Tối đa 20 kết quả theo bán kính đã chọn.</p>${nearby.catalog ? `<p>Phiên bản: ${esc(nearby.catalog.version)} · Kiểm tra catalog: ${esc(nearby.catalog.checkedAt)}</p>` : ''}` : ''}
             <div class="nearby-results">${nearby.places.map(p => nearbyPlaceCard(p, nearby.selectedId)).join('')}</div>`,
         availability: ready && nearby.consent ? '' : '<p class="nearby-map-empty">Lấy vị trí và chọn đồng ý để xem bản đồ. Chưa tải bản đồ hoặc gửi tọa độ tới nhà cung cấp.</p>',
-        eatOutDish: local ? '' : (window.FoodAIEatOutPage?.renderPanel() || ''),
+        eatOutDish: local ? '' : (
+            (typeof state !== 'undefined' && state.selectedEatOutDish?.dishName
+                ? `<section class="surface surface-pad next-meal-context" aria-label="Món ăn đang tìm">
+                    <div><strong>Đang tìm quán cho món: ${esc(state.selectedEatOutDish.dishName)}</strong><p class="metric-note">Tìm trên Google Maps hoặc lấy vị trí bên dưới để xem quán ăn gần bạn.</p></div>
+                    <div class="dish-card-actions" style="border:0;padding:0;margin:0">
+                        <a class="primary-button" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(state.selectedEatOutDish.dishName + ' gần đây')}" target="_blank" rel="noopener noreferrer">Tìm trên Google Maps ↗</a>
+                        <button type="button" class="secondary-button" data-action="recommendations">Quay lại Gợi ý</button>
+                    </div>
+                   </section>` : '')
+            + (window.FoodAIEatOutPage?.renderPanel() || '')
+        ),
         attribution: local ? 'Nguồn: catalog local có kiểm tra quyền sử dụng; attribution từng nguồn nằm trên thẻ cửa hàng. Chuỗi không chứng minh giá, tồn kho hoặc khuyến mại tại chi nhánh.' : 'Địa điểm: <a href="https://www.geoapify.com/" target="_blank" rel="noopener noreferrer">Powered by Geoapify</a> · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>. Dữ liệu cộng đồng có thể thiếu hoặc đã thay đổi.'
     };
 }

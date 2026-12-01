@@ -135,6 +135,15 @@ const profileApi = {
 	putGoals: (goalType) => apiFetch("/api/v1/me/goals", { method: "PUT", body: { goalType: goalType } })
 };
 
+const nextMealApi = {
+	recommend: (body = {}, options = {}) => apiFetch("/api/v1/recommendations/next-meal", {
+		method: "POST", body, signal: options.signal
+	}),
+	cookHomeDish: (body = {}, options = {}) => apiFetch("/api/v1/recommendations/cook-home/dish", {
+		method: "POST", body, signal: options.signal
+	})
+};
+
 async function fetchMe() {
 	const me = await apiFetch("/api/v1/me");
 	if (!me?.user?.id || !me.user.email) throw new Error("Thông tin xác thực không hợp lệ.");

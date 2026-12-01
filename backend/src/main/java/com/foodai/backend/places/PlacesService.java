@@ -12,10 +12,20 @@ public class PlacesService {
     private final ObjectMapper json;
     private final String key;
     private final PlacesBudget budget;
+    private final com.foodai.backend.repository.FoodRepository foods;
+
     public PlacesService(GeoapifyClient client, ObjectMapper json,
             @Value("${GEOAPIFY_API_KEY:}") String key,
             @Value("${FOODAI_PLACES_DAILY_LIMIT:1000}") int dailyLimit) {
-        this.client=client; this.json=json; this.key=key; this.budget=new PlacesBudget(Clock.systemUTC(),dailyLimit);
+        this(client, json, key, dailyLimit, null);
+    }
+
+    @org.springframework.beans.factory.annotation.Autowired
+    public PlacesService(GeoapifyClient client, ObjectMapper json,
+            @Value("${GEOAPIFY_API_KEY:}") String key,
+            @Value("${FOODAI_PLACES_DAILY_LIMIT:1000}") int dailyLimit,
+            @org.springframework.beans.factory.annotation.Autowired(required = false) com.foodai.backend.repository.FoodRepository foods) {
+        this.client=client; this.json=json; this.key=key; this.budget=new PlacesBudget(Clock.systemUTC(),dailyLimit); this.foods=foods;
     }
     static List<String> categories(String mode, String category) {
         Map<String,List<String>> filters="grocery".equals(mode) ? Map.of(
@@ -61,10 +71,24 @@ public class PlacesService {
                 places.add(new PlacesController.Place(id,name,text(p,"formatted",500),lat,lon,
                         labels.stream().limit(10).toList(),Math.round(distance)));
             }
+            PlacesController.SelectedDish selectedDish = resolveSelectedDish(request);
             return new PlacesController.Result(places.stream().sorted(Comparator.comparingLong(PlacesController.Place::distanceMeters)).limit(20).toList(),
-                    "Geoapify / OpenStreetMap","STRAIGHT_LINE",20);
+                    "Geoapify / OpenStreetMap","STRAIGHT_LINE",20, selectedDish);
         } catch (PlacesFailure safe) { throw safe;
         } catch (Exception ignored) { throw new PlacesFailure(502,"INVALID_PROVIDER_RESPONSE","Dịch vụ địa điểm trả dữ liệu không hợp lệ."); }
+    }
+
+    private PlacesController.SelectedDish resolveSelectedDish(PlacesController.Search request) {
+        String query = request.dishQuery() == null || request.dishQuery().isBlank() ? null : request.dishQuery().strip();
+        if (request.foodId() == null && query == null) return null;
+        String nameVi = query;
+        if (request.foodId() != null && foods != null) {
+            nameVi = foods.findById(request.foodId()).map(com.foodai.backend.entity.Food::getNameVi).orElse(nameVi);
+        }
+        if (nameVi == null || nameVi.isBlank()) nameVi = "Món ăn #" + request.foodId();
+        String encoded = java.net.URLEncoder.encode(nameVi + " gần đây", java.nio.charset.StandardCharsets.UTF_8);
+        String mapsUrl = "https://www.google.com/maps/search/?api=1&query=" + encoded;
+        return new PlacesController.SelectedDish(request.foodId(), nameVi, null, mapsUrl);
     }
     private static String text(JsonNode node,String field,int max) {
         JsonNode value=node.path(field); if (!value.isString() || value.asString().isBlank()) return null;

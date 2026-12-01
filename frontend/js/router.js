@@ -51,9 +51,18 @@ function navigate(view, mobilePreview = state.mobilePreview) {
 	state.selectedImage = state.selectedImage || null;
 	history.replaceState(null, "", `#${view}`);
 	render();
-	if (view === "diary") loadDiaryForDate();
+	if (view === "diary" || view === "trends") loadDiaryForDate();
 	if (view === "dashboard") loadDashboard();
+	if (view === "recommendations" && typeof loadNextMealRecommendations === "function") loadNextMealRecommendations();
     if (["recognition-search", "dashboard", "recommendations", "admin"].includes(view))
         loadCatalog(view === "recognition-search" ? state.search : "");
 	window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+if (typeof window !== "undefined" && typeof window.addEventListener === "function" && !window.__foodaiHashBound) {
+	window.__foodaiHashBound = true;
+	window.addEventListener("hashchange", () => {
+		const target = (window.location.hash || "").replace(/^#/, "");
+		if (target && target !== state.view) navigate(target, state.mobilePreview);
+	});
 }

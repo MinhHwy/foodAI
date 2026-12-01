@@ -20,14 +20,26 @@ public class PlacesController {
                          @NotNull @Min(100) @Max(5000) Integer radiusMeters,
                          @NotNull @Pattern(regexp="grocery|restaurant") String mode,
                          @NotNull @Size(max=32) String category,
-                         @NotNull @AssertTrue Boolean consent) {
+                         @NotNull @AssertTrue Boolean consent,
+                         @Positive Long foodId,
+                         @Size(max=100) String dishQuery) {
+        public Search(Double latitude, Double longitude, Integer radiusMeters, String mode, String category, Boolean consent) {
+            this(latitude, longitude, radiusMeters, mode, category, consent, null, null);
+        }
         @Override public String toString() { return "PlacesSearch[private fields redacted]"; }
     }
     public record Place(String id, String name, String address, double latitude, double longitude,
                         List<String> categories, long distanceMeters) {
         @Override public String toString() { return "Place[private fields redacted]"; }
     }
-    public record Result(List<Place> places, String provider, String distanceType, int limit) {
+    public record ReferencePrice(java.math.BigDecimal min, java.math.BigDecimal max, String source) {}
+    public record SelectedDish(Long foodId, String nameVi, ReferencePrice referencePriceVnd, String googleMapsSearchUrl) {}
+    public record Result(List<Place> places, String provider, String distanceType, int limit,
+                         @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
+                         SelectedDish selectedDish) {
+        public Result(List<Place> places, String provider, String distanceType, int limit) {
+            this(places, provider, distanceType, limit, null);
+        }
         @Override public String toString() { return "PlacesResult[private fields redacted]"; }
     }
 

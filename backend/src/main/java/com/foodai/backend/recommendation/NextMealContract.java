@@ -1,0 +1,82 @@
+package com.foodai.backend.recommendation;
+
+import jakarta.validation.constraints.*;
+import java.math.BigDecimal;
+import java.time.OffsetDateTime;
+import java.util.List;
+
+/** Contract DTOs for POST /api/v1/recommendations/next-meal (02-contract.md §3.1). */
+public final class NextMealContract {
+    private NextMealContract() {}
+
+    public enum MealType { BREAKFAST, LUNCH, DINNER, SNACK }
+
+    public record Request(
+            MealType mealType,
+            OffsetDateTime targetAt,
+            @Min(1) @Max(20) Integer people,
+            @DecimalMin("1") @DecimalMax("100000000") @Digits(integer = 9, fraction = 2) BigDecimal maxBudgetVnd,
+            @Size(max = 100) String region,
+            @Size(max = 100) List<@NotBlank @Size(max = 100) String> pantryIngredientKeys,
+            @Size(max = 100) List<@Positive Long> excludedFoodIds,
+            @Size(max = 100) List<@NotBlank @Size(max = 100) String> excludedIngredientKeys,
+            @Min(1) @Max(12) Integer limit
+    ) {
+        public Request {
+            region = region == null || region.isBlank() ? null : region.strip();
+            pantryIngredientKeys = pantryIngredientKeys == null ? List.of() : List.copyOf(pantryIngredientKeys);
+            excludedFoodIds = excludedFoodIds == null ? List.of() : List.copyOf(excludedFoodIds);
+            excludedIngredientKeys = excludedIngredientKeys == null ? List.of() : List.copyOf(excludedIngredientKeys);
+        }
+
+        public int effectivePeople() { return people == null ? 1 : people; }
+        public int effectiveLimit() { return limit == null ? 6 : limit; }
+    }
+
+    public record MacroSummary(BigDecimal protein, BigDecimal carbs, BigDecimal fat) {}
+
+    public record Context(
+            boolean profileConfigured,
+            boolean goalConfigured,
+            BigDecimal targetDailyCaloriesKcal,
+            BigDecimal consumedTodayCaloriesKcal,
+            BigDecimal remainingCaloriesKcal,
+            BigDecimal targetMealCaloriesKcal,
+            MacroSummary remainingMacrosG
+    ) {}
+
+    public record NutritionPerServing(
+            BigDecimal caloriesKcal,
+            BigDecimal proteinG,
+            BigDecimal carbsG,
+            BigDecimal fatG
+    ) {}
+
+    public record CookCostRange(BigDecimal lower, BigDecimal upper, String status) {}
+
+    public record EatOutPriceRange(BigDecimal min, BigDecimal max, String currency, String source) {}
+
+    public record Dish(
+            Long foodId,
+            Long recipeId,
+            String nameVi,
+            String imageId,
+            String nutritionStatus,
+            NutritionPerServing nutritionPerServing,
+            double balanceScore,
+            List<String> matchReasons,
+            boolean cookHomeAvailable,
+            boolean eatOutAvailable,
+            CookCostRange estimatedCookCostVnd,
+            EatOutPriceRange estimatedEatOutPriceVnd
+    ) {}
+
+    public record Response(
+            String recommendationVersion,
+            MealType mealType,
+            String status,
+            Context context,
+            List<Dish> dishes,
+            List<String> notices
+    ) {}
+}

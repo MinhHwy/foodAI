@@ -12,7 +12,16 @@ import static com.foodai.backend.recommendation.RecommendationContract.*;
 @RequestMapping("/api/v1/recommendations")
 public class RecommendationController {
     private final ObjectProvider<RecommendationService> services;
-    public RecommendationController(ObjectProvider<RecommendationService> services) { this.services=services; }
+    private final ObjectProvider<NextMealRecommendationService> nextMealServices;
+    public RecommendationController(ObjectProvider<RecommendationService> services) {
+        this(services, null);
+    }
+    @org.springframework.beans.factory.annotation.Autowired
+    public RecommendationController(ObjectProvider<RecommendationService> services,
+                                    ObjectProvider<NextMealRecommendationService> nextMealServices) {
+        this.services=services;
+        this.nextMealServices=nextMealServices;
+    }
     @PostMapping("/menus")
     public ResponseEntity<Response> menus(@AuthenticationPrincipal CurrentUser user,@Valid @RequestBody Request request) {
         if(user==null || user.userId()==null) throw new Failure(401,"UNAUTHORIZED");
@@ -36,6 +45,15 @@ public class RecommendationController {
         if(!request.getParameterMap().isEmpty())throw new IllegalArgumentException("INVALID_RECOMMENDATION_REQUEST");
         byte[] bytes=request.getInputStream().readNBytes(65537);
         return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(service.compare(ChainPricingContract.parse(bytes)));
+    }
+    @PostMapping(value="/next-meal",consumes="application/json")
+    public ResponseEntity<NextMealContract.Response> nextMeal(
+            @AuthenticationPrincipal CurrentUser user,
+            @Valid @RequestBody(required = false) NextMealContract.Request request) {
+        if(user==null || user.userId()==null) throw new Failure(401,"UNAUTHORIZED");
+        var service=nextMealServices==null ? null : nextMealServices.getIfAvailable();
+        if(service==null) throw new Failure(503,"RECOMMENDATIONS_UNAVAILABLE");
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(service.recommend(user.userId(), request));
     }
     static class Failure extends RuntimeException {
         final int status; final String code;

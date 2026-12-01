@@ -269,7 +269,44 @@ app.addEventListener("click", async (event) => {
 	}
 	if (!target) return;
 	const action = target.dataset.action;
-    if(action==='cook-open'){navigate('cook-home',false);return;}
+    if(action==='cook-open'){state.selectedCookDish=null;navigate('cook-home',false);return;}
+    if(action==='next-meal-refresh'){
+        nextMealState.mealType = document.getElementById('nm-meal-type')?.value || '';
+        nextMealState.maxBudgetVnd = document.getElementById('nm-budget')?.value || '';
+        loadNextMealRecommendations();
+        return;
+    }
+    if(action==='handoff-cook-home'){
+        const foodId = target.dataset.foodId ? Number(target.dataset.foodId) : null;
+        const recipeId = target.dataset.recipeId ? Number(target.dataset.recipeId) : null;
+        const dishName = target.dataset.dishName || 'Món gợi ý';
+        state.selectedCookDish = { foodId, recipeId, dishName, loading: true, result: null, error: null };
+        navigate('cook-home', false);
+        if (typeof nextMealApi !== 'undefined' && typeof nextMealApi?.cookHomeDish === 'function' && (foodId || recipeId)) {
+            nextMealApi.cookHomeDish({ foodId, recipeId, people: 1 }).then(res => {
+                if (state.selectedCookDish) {
+                    state.selectedCookDish.loading = false;
+                    state.selectedCookDish.result = res;
+                    if (state.view === 'cook-home') render();
+                }
+            }).catch(err => {
+                if (state.selectedCookDish) {
+                    state.selectedCookDish.loading = false;
+                    state.selectedCookDish.error = err?.message || 'Chưa tải được công thức cho món này.';
+                    if (state.view === 'cook-home') render();
+                }
+            });
+        }
+        return;
+    }
+    if(action==='handoff-eat-out'){
+        const foodId = target.dataset.foodId ? Number(target.dataset.foodId) : null;
+        const dishName = target.dataset.dishName || '';
+        state.selectedEatOutDish = { foodId, dishName };
+        window.FoodAINearby?.setFilters?.({ mode: 'restaurant', category: 'all' });
+        navigate('nearby', false);
+        return;
+    }
     if(action==='cook-recalculate'){void window.FoodAICookHome.recompute(false);return;}
 	if (['chain-registry-load','chain-compare','chain-find-stores'].includes(action)) {
 		if (!await recommendationChainAction(action,target)) showToast('Chọn từ 1 đến 5 chuỗi hợp lệ hoặc thử tải lại dữ liệu.');
@@ -537,7 +574,19 @@ app.addEventListener("input", (event) => {
         const item = state.recognitionSession?.items?.find(i => i.id === Number(event.target.dataset.itemGrams));
         if (item) {
             item.userGrams = event.target.value;
-            item.nutrition = null;
+            const foodId = item.selectedFoodId || item.predictedFoodId;
+            const grams = Number(event.target.value);
+            if (foodId && Number.isFinite(grams) && grams > 0 && typeof nutritionApi?.calculate === "function") {
+                nutritionApi.calculate(foodId, grams).then((nut) => {
+                    if (Number(item.userGrams) === grams) {
+                        item.nutrition = nut;
+                        item.nutritionError = null;
+                        render();
+                    }
+                }).catch(() => { /* keep previous or allow save without nutrition */ });
+            } else {
+                item.nutrition = null;
+            }
         }
     }
     if (event.target.id === "food-search") {

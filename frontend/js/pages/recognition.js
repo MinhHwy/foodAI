@@ -54,8 +54,17 @@ function recognitionView(view) {
     } else {
         const session = state.recognitionSession;
         const items = session?.items || [];
-        const rows = items.map(item => `<div class="meal-row"><div class="meal-info"><strong>${esc(item.selectedFoodName || item.predictedFoodName || item.predictedLabel)}</strong><small>${esc(item.status)}</small>${recognitionConfidence(item)}<small>${item.nutritionError ? esc(item.nutritionError) : nutritionText(item.nutrition?.caloriesKcal, " kcal")}</small></div><button data-action="edit-recognition-food" data-item-id="${item.id}" ${item.status !== "PREDICTED" ? "disabled" : ""}>Đổi món</button></div>`).join("");
-        main = `<section class="surface surface-pad">${session?.isMocked ? '<p role="alert">Đang hiển thị kết quả mô phỏng</p>' : ""}${rows || '<p>Chưa có kết quả nhận diện. Hãy tải ảnh để bắt đầu.</p>'}<p>${summaryText(summarizeNutrition(items.filter(i => i.status !== "REJECTED")))}</p>${session?.status === "COMPLETED" && items.length ? button("Xác nhận và lưu", "recognition-save", "primary", "check") : ""}</section>`;
+        const statusLabels = { PREDICTED: "AI dự đoán", CONFIRMED: "Đã xác nhận", REPLACED: "Đã đổi món", REJECTED: "Đã bỏ qua" };
+        const rows = items.map(item => {
+            const n = item.nutrition;
+            const macroLine = n && n.caloriesKcal != null
+                ? `${nutritionText(n.caloriesKcal, " kcal")} · Đạm ${nutritionText(n.proteinG, "g")} · Tinh bột ${nutritionText(n.carbsG, "g")} · Béo ${nutritionText(n.fatG, "g")}`
+                : (item.nutritionError ? esc(item.nutritionError) : "Chưa có dữ liệu dinh dưỡng");
+            return `<div class="meal-row"><div class="meal-info"><div class="meal-title-row"><strong>${esc(item.selectedFoodName || item.predictedFoodName || item.predictedLabel)}</strong><span class="tag">${esc(statusLabels[item.status] || item.status)}</span></div>${recognitionConfidence(item)}<small class="macro-inline">${macroLine}</small><label class="inline-grams">Khối lượng (g): <input type="number" min="0.01" max="9999999.99" step="0.01" data-item-grams="${item.id}" value="${recognitionQuantity(item) ?? ""}" placeholder="Chưa nhập"></label></div><button class="secondary-button" data-action="edit-recognition-food" data-item-id="${item.id}" ${item.status !== "PREDICTED" ? "disabled" : ""}>Đổi món</button></div>`;
+        }).join("");
+        const previewImg = state.selectedImage || session?.imageUrl;
+        const photoBlock = previewImg ? `<div class="result-photo"><img src="${esc(previewImg)}" alt="Ảnh món ăn đã tải lên"></div>` : "";
+        main = `<section class="surface surface-pad">${session?.isMocked ? '<p role="alert">Đang hiển thị kết quả mô phỏng</p>' : ""}<div class="${previewImg ? "result-layout" : ""}">${photoBlock}<div class="result-items">${rows || '<p>Chưa có kết quả nhận diện. Hãy tải ảnh để bắt đầu.</p>'}<p class="result-total">${summaryText(summarizeNutrition(items.filter(i => i.status !== "REJECTED")))}</p>${session?.status === "COMPLETED" && items.length ? `<div class="hero-actions">${button("Xác nhận và lưu", "recognition-save", "primary", "check")}</div>` : ""}</div></div></section>`;
     }
     return `${pageHeading(title, description)}<div class="workspace-grid">${main}${view === "recognition-search" ? "" : recognitionTips()}</div>`;
 }

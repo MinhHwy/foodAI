@@ -38,6 +38,20 @@
 
 .food-gallery { margin-top: 18px; }
 
+.bento-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-4, 16px); margin-top: var(--space-4, 16px); }
+.bento-span-7 { grid-column: span 7; }
+.bento-span-5 { grid-column: span 5; }
+.bento-span-12 { grid-column: span 12; }
+.bento-macro-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 12px; }
+.macro-bar-card { padding: 10px 12px; border: 1px solid var(--border, #e5e7eb); border-radius: var(--radius-sm, 8px); background: var(--surface, #fff); }
+.macro-bar-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 12px; margin-bottom: 6px; }
+.macro-bar-head span { color: var(--muted); }
+.diary-toolbar { display: grid; gap: 10px; margin-bottom: 14px; }
+.diary-date-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+@media (max-width: 900px) {
+	.bento-span-7, .bento-span-5 { grid-column: span 12; }
+}
+
 .food-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 
 .food-card { overflow: hidden; border: 1px solid #e7ecf3; border-radius: 10px; background: white; }

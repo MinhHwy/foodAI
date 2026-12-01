@@ -38,6 +38,19 @@
 .rec-meal-actions [aria-pressed="true"] { border: 2px solid currentColor; }
 .rec-meal-actions button:focus-visible { outline: 3px solid #0e7490; outline-offset: 3px; }
 
+.next-meal-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin-bottom: 16px; }
+.next-meal-toolbar .field { min-width: 140px; flex: 1 1 160px; }
+.next-meal-context { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 14px 16px; border-radius: var(--radius-md, 12px); background: var(--accent-soft, #f0fdf4); border: 1px solid var(--green-200, #bbf7d0); margin-bottom: 16px; }
+.next-meal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+.dish-card { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; padding: 16px; border: 1px solid var(--border, #e5e7eb); border-radius: var(--radius-md, 12px); background: var(--surface, #fff); }
+.dish-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.dish-card-head h3 { margin: 0; font-size: 16px; line-height: 1.35; }
+.dish-score { padding: 3px 8px; border-radius: 999px; background: var(--green-100, #dcfce7); color: var(--green-700, #166534); font-size: 11px; font-weight: 700; white-space: nowrap; }
+.dish-reasons { margin: 0; padding-left: 18px; color: var(--muted); font-size: 12px; display: grid; gap: 4px; }
+.dish-card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 8px; border-top: 1px solid var(--border, #e5e7eb); }
+.rec-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.rec-shopping { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-top: 10px; }
+
 .rec-eat-out { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
 .rec-eat-out > div { flex: 1 1 240px; min-width: 0; overflow-wrap: anywhere; }
 .rec-eat-out button { max-width: 100%; white-space: normal; }

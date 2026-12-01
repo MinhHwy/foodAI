@@ -99,4 +99,12 @@ class PlacesServiceTest {
         for(int i=0;i<10;i++){ now.set(now.get().plusSeconds(2)); user.acquire(1L); }
         assertThrows(PlacesFailure.class,()->user.acquire(1L));
     }
+    @Test void optionalDishContextPopulatesSelectedDishWithoutBreakingLegacySearch() {
+        when(provider.search(anyString(),any())).thenReturn(bytes("{\"type\":\"FeatureCollection\",\"features\":[]}"));
+        var res = service.search(1L, new PlacesController.Search(10.0, 106.0, 1000, "restaurant", "all", true, 12L, "Cơm gà"));
+        assertNotNull(res.selectedDish());
+        assertEquals(12L, res.selectedDish().foodId());
+        assertEquals("Cơm gà", res.selectedDish().nameVi());
+        assertTrue(res.selectedDish().googleMapsSearchUrl().contains("google.com/maps/search"));
+    }
 }

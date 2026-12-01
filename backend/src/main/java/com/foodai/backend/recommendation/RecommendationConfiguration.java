@@ -22,4 +22,13 @@ public class RecommendationConfiguration {
         }
         return new RecommendationService(catalog,engine,validator,enabled,new ChainPricingService(catalog,registry,Clock.systemUTC(),chainEnabled));
     }
+
+    @Bean NextMealRecommendationService nextMealRecommendationService(
+            RecommendationCatalog catalog,
+            com.foodai.backend.repository.UserProfileRepository profiles,
+            com.foodai.backend.repository.UserGoalRepository goals,
+            com.foodai.backend.repository.DiaryMealRepository diaryMeals,
+            com.foodai.backend.repository.DiaryItemRepository diaryItems) {
+        return new NextMealRecommendationService(catalog, profiles, goals, diaryMeals, diaryItems, Clock.systemUTC());
+    }
 }

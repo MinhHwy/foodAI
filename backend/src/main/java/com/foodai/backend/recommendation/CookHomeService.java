@@ -138,4 +138,162 @@ public class CookHomeService {
         }
         return new Calculation(List.copyOf(rows),sum(recipes.stream().map(Evaluated::consumption).toList()),sum(purchases),waste);
     }
+
+    @Transactional(readOnly=true,isolation=org.springframework.transaction.annotation.Isolation.REPEATABLE_READ)
+    public CookHomeDishContract.Response dish(CookHomeDishContract.Request request) {
+        if (request == null || (request.foodId() == null && request.recipeId() == null)) {
+            throw new IllegalArgumentException("INVALID_RECOMMENDATION_REQUEST");
+        }
+        if (!prices.available()) {
+            throw new RecommendationController.Failure(503, "RECOMMENDATIONS_NOT_CONFIGURED");
+        }
+        Instant now = clock.instant();
+        String region = request.region() == null ? "VN" : request.region();
+        var dummyReq = new CookHomeContract.Request(
+                new BigDecimal("1000000"), request.effectivePeople(), 1, 1, region,
+                BigDecimal.ZERO, "CONSUMPTION", request.effectiveAllowUnverifiedCost(),
+                Set.of(), Set.of(), Set.of(), List.of(), null);
+        var snapshot = catalog.load(dummyReq, now);
+
+        Candidate match = snapshot.recipes().candidates().stream()
+                .filter(Candidate::published)
+                .filter(c -> {
+                    if (request.recipeId() != null && request.foodId() != null) {
+                        return c.id() == request.recipeId() && Objects.equals(c.recipe().foodId(), request.foodId());
+                    }
+                    if (request.recipeId() != null) return c.id() == request.recipeId();
+                    return Objects.equals(c.recipe().foodId(), request.foodId());
+                })
+                .findFirst()
+                .orElseThrow(() -> new RecommendationController.Failure(404, "DISH_RECIPE_NOT_FOUND"));
+
+        var pantryByKey = new HashMap<String, BigDecimal>();
+        for (var p : request.pantry()) {
+            Unit u;
+            try {
+                u = Unit.valueOf(p.unit().trim().toUpperCase(Locale.ROOT));
+            } catch (IllegalArgumentException badUnit) {
+                throw new IllegalArgumentException("INVALID_RECOMMENDATION_REQUEST");
+            }
+            pantryByKey.merge(p.ingredientKey().trim(), canonical(p.quantity(), u), BigDecimal::add);
+        }
+
+        var recipe = match.recipe();
+        var lines = new ArrayList<CookHomeDishContract.IngredientLine>();
+        var costList = new ArrayList<Amount>();
+        int toBuyCount = 0;
+        int missingPriceCount = 0;
+
+        for (var input : recipe.ingredients()) {
+            var ingredientDef = match.ingredients().get(input.ingredientKey());
+            var identity = snapshot.byKey().get(input.ingredientKey());
+            String nameVi = ingredientDef != null ? ingredientDef.ingredient().name() : input.ingredientKey();
+            Unit inputUnit = Unit.valueOf(input.unit().name());
+            Unit baseUnit = base(inputUnit);
+
+            var quote = identity == null ? null
+                    : prices.find(identity.id(), identity.key(), identity.state(), region, now).orElse(null);
+            if (quote != null && quote.unit() != baseUnit && !quote.conversionFactors().containsKey(baseUnit)) {
+                quote = null;
+            }
+            BigDecimal canonicalQty = quote == null ? canonical(input.quantity(), inputUnit) : quote.quantity(input.quantity(), inputUnit);
+            BigDecimal requiredQty = scaled(canonicalQty, recipe.servings(), request.effectivePeople());
+            Unit displayUnit = quote != null ? quote.unit() : baseUnit;
+
+            BigDecimal inPantry = pantryByKey.getOrDefault(input.ingredientKey(), BigDecimal.ZERO).min(requiredQty);
+            BigDecimal toBuy = requiredQty.subtract(inPantry).max(BigDecimal.ZERO);
+            if (toBuy.signum() > 0) toBuyCount++;
+
+            Amount lineCost = toBuy.signum() == 0
+                    ? empty()
+                    : price(toBuy, quote == null ? BigDecimal.ONE : quote.basisQuantity(),
+                            quote == null ? null : quote.prices(),
+                            quote == null ? Verification.UNKNOWN : quote.verificationStatus());
+            costList.add(lineCost);
+            if (toBuy.signum() > 0 && lineCost.missingCount() > 0) missingPriceCount++;
+
+            CookHomeDishContract.CostRange range = lineCost.missingCount() > 0 && lineCost.known().lower().signum() == 0
+                    ? new CookHomeDishContract.CostRange(null, null, "UNKNOWN")
+                    : new CookHomeDishContract.CostRange(
+                            lineCost.known().lower().setScale(0, java.math.RoundingMode.HALF_UP),
+                            lineCost.known().upper().setScale(0, java.math.RoundingMode.HALF_UP),
+                            lineCost.missingCount() > 0 ? "PARTIAL" : "COMPLETE");
+
+            lines.add(new CookHomeDishContract.IngredientLine(
+                    input.ingredientKey(),
+                    nameVi,
+                    cleanQty(requiredQty),
+                    displayUnit.name().toLowerCase(Locale.ROOT),
+                    cleanQty(inPantry),
+                    cleanQty(toBuy),
+                    range));
+        }
+
+        Amount totalCost = sum(costList);
+        String totalStatus = missingPriceCount == lines.size() && toBuyCount > 0 ? "UNKNOWN"
+                : missingPriceCount > 0 ? "PARTIAL" : "COMPLETE";
+        var summary = new CookHomeDishContract.ShoppingSummary(
+                toBuyCount,
+                new CookHomeDishContract.CostRange(
+                        totalStatus.equals("UNKNOWN") ? null : totalCost.known().lower().setScale(0, java.math.RoundingMode.HALF_UP),
+                        totalStatus.equals("UNKNOWN") ? null : totalCost.known().upper().setScale(0, java.math.RoundingMode.HALF_UP),
+                        totalStatus),
+                missingPriceCount);
+
+        NextMealContract.NutritionPerServing nutritionPerServing;
+        try {
+            var calcInputs = new ArrayList<com.foodai.backend.datafoundation.RecipeCalculator.Input>();
+            for (var input : recipe.ingredients()) {
+                var data = match.ingredients().get(input.ingredientKey());
+                if (data != null) {
+                    calcInputs.add(new com.foodai.backend.datafoundation.RecipeCalculator.Input(
+                            input.quantity(), input.unit(), data.ingredient().state(), null, data.nutrition(), data.price()));
+                }
+            }
+            var calc = calcInputs.size() == recipe.ingredients().size()
+                    ? new com.foodai.backend.datafoundation.RecipeCalculator().calculate(
+                            calcInputs, recipe.servings(), region, now, Duration.ofDays(30))
+                    : null;
+            BigDecimal kcal = metricIfComplete(calc, "kcal");
+            BigDecimal prot = metricIfComplete(calc, "proteinG");
+            BigDecimal carb = metricIfComplete(calc, "carbsG");
+            BigDecimal fat = metricIfComplete(calc, "fatG");
+            nutritionPerServing = new NextMealContract.NutritionPerServing(kcal, prot, carb, fat);
+        } catch (RuntimeException ex) {
+            nutritionPerServing = new NextMealContract.NutritionPerServing(null, null, null, null);
+        }
+
+        var steps = new ArrayList<CookHomeDishContract.Step>();
+        int stepNo = 1;
+        for (var s : recipe.steps()) {
+            steps.add(new CookHomeDishContract.Step(stepNo++, s));
+        }
+
+        return new CookHomeDishContract.Response(
+                "COOK_HOME_DISH_V1",
+                recipe.foodId(),
+                match.id(),
+                recipe.title(),
+                request.effectivePeople(),
+                nutritionPerServing,
+                List.copyOf(lines),
+                summary,
+                List.copyOf(steps),
+                List.of("Giá nguyên liệu là ước tính tham khảo, không phải báo giá cửa hàng."));
+    }
+
+    private static BigDecimal cleanQty(BigDecimal v) {
+        BigDecimal rounded = v.setScale(2, java.math.RoundingMode.HALF_UP);
+        return rounded.remainder(BigDecimal.ONE).signum() == 0
+                ? rounded.setScale(0, java.math.RoundingMode.UNNECESSARY)
+                : rounded.stripTrailingZeros();
+    }
+
+    private static BigDecimal metricIfComplete(com.foodai.backend.datafoundation.RecipeCalculator.Result result, String key) {
+        if (result == null) return null;
+        var m = result.metrics().get(key);
+        return m != null && m.status() == com.foodai.backend.datafoundation.RecipeCalculator.Coverage.COMPLETE
+                ? m.perServing().setScale(1, java.math.RoundingMode.HALF_UP)
+                : null;
+    }
 }

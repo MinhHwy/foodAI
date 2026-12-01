@@ -292,26 +292,93 @@ async function recommendationChainAction(action, target) {
  } catch (_) { return false; }
  return false;
 }
+const nextMealState = { mealType: '', maxBudgetVnd: '', region: '', loading: false, result: null, error: '' };
+
+async function loadNextMealRecommendations(overrides = {}) {
+ if (nextMealState.loading || typeof nextMealApi === 'undefined' || typeof nextMealApi?.recommend !== 'function') return;
+ if (!getToken()) return;
+ nextMealState.loading = true;
+ nextMealState.error = '';
+ if (state.view === 'recommendations') render();
+ try {
+  const body = {
+   ...(nextMealState.mealType ? { mealType: nextMealState.mealType } : {}),
+   ...(nextMealState.maxBudgetVnd ? { maxBudgetVnd: Number(nextMealState.maxBudgetVnd) } : {}),
+   ...(nextMealState.region ? { region: nextMealState.region } : {}),
+   limit: 6,
+   ...overrides
+  };
+  nextMealState.result = await nextMealApi.recommend(body);
+ } catch (e) {
+  nextMealState.error = e?.message || 'Chưa tải được gợi ý bữa ăn tiếp theo.';
+ } finally {
+  nextMealState.loading = false;
+  if (state.view === 'recommendations') render();
+ }
+}
+
+function nextMealSectionHtml() {
+ const nm = nextMealState.result;
+ const ctx = nm?.context;
+ const mealLabels = { BREAKFAST: 'Bữa sáng', LUNCH: 'Bữa trưa', DINNER: 'Bữa tối', SNACK: 'Bữa phụ' };
+ const contextBanner = ctx ? `<div class="next-meal-context">
+  <div><strong>${esc(mealLabels[nm.mealType] || 'Bữa tiếp theo')}</strong> · Mục tiêu bữa: <strong>${ctx.targetMealCaloriesKcal != null ? Math.round(ctx.targetMealCaloriesKcal) + ' kcal' : 'Chưa thiết lập'}</strong></div>
+  <span class="metric-note">Đã nạp hôm nay: ${Math.round(ctx.consumedTodayCaloriesKcal || 0)} kcal${ctx.remainingCaloriesKcal != null ? ` · Còn lại: ${Math.round(ctx.remainingCaloriesKcal)} kcal` : ''}</span>
+ </div>` : '';
+
+ const dishesHtml = (nm?.dishes || []).map(d => {
+  const n = d.nutritionPerServing;
+  const nutText = n && n.caloriesKcal != null
+   ? `${Math.round(n.caloriesKcal)} kcal · Đạm ${Math.round(n.proteinG || 0)}g · Tinh bột ${Math.round(n.carbsG || 0)}g · Béo ${Math.round(n.fatG || 0)}g`
+   : 'Chưa có dữ liệu dinh dưỡng';
+  const costText = d.estimatedCookCostVnd?.lower != null
+   ? `Ước tính tự nấu: ~${Number(d.estimatedCookCostVnd.lower).toLocaleString('vi-VN')} đ`
+   : '';
+  return `<article class="dish-card">
+   <div class="dish-card-head"><h3>${esc(d.nameVi)}</h3><span class="dish-score">${Math.round(d.balanceScore)} điểm</span></div>
+   <p class="metric-note">${esc(nutText)}</p>
+   ${costText ? `<p class="metric-note">${esc(costText)}</p>` : ''}
+   ${(d.matchReasons || []).length ? `<ul class="dish-reasons">${d.matchReasons.map(r => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}
+   <div class="dish-card-actions">
+    <button type="button" class="primary-button" data-action="handoff-cook-home" data-food-id="${d.foodId ?? ''}" data-recipe-id="${d.recipeId ?? ''}" data-dish-name="${esc(d.nameVi)}">Nấu tại nhà</button>
+    <button type="button" class="secondary-button" data-action="handoff-eat-out" data-food-id="${d.foodId ?? ''}" data-dish-name="${esc(d.nameVi)}">Ăn ngoài</button>
+   </div>
+  </article>`;
+ }).join('');
+
+ return `<section class="surface surface-pad">
+  <div class="next-meal-toolbar">
+   <div class="field"><label for="nm-meal-type">Bữa ăn</label><select id="nm-meal-type"><option value="" ${!nextMealState.mealType ? 'selected' : ''}>Tự động theo giờ</option><option value="BREAKFAST" ${nextMealState.mealType === 'BREAKFAST' ? 'selected' : ''}>Bữa sáng</option><option value="LUNCH" ${nextMealState.mealType === 'LUNCH' ? 'selected' : ''}>Bữa trưa</option><option value="DINNER" ${nextMealState.mealType === 'DINNER' ? 'selected' : ''}>Bữa tối</option><option value="SNACK" ${nextMealState.mealType === 'SNACK' ? 'selected' : ''}>Bữa phụ</option></select></div>
+   <div class="field"><label for="nm-budget">Ngân sách tối đa (VND, tùy chọn)</label><input id="nm-budget" type="number" min="1" max="100000000" placeholder="Ví dụ: 80000" value="${esc(nextMealState.maxBudgetVnd)}"></div>
+   <button type="button" class="primary-button" data-action="next-meal-refresh">${nextMealState.loading ? 'Đang gợi ý...' : 'Cập nhật gợi ý'}</button>
+   <button type="button" class="secondary-button" data-action="recommendation-eat-out">Ăn ngoài · Tìm quán gần đây</button>
+  </div>
+  <p class="metric-note">Lưu ý ăn ngoài: Chưa xác minh thực đơn, giá bán hoặc dinh dưỡng tại quán.</p>
+  ${contextBanner}
+  ${nextMealState.error ? `<p role="alert">${esc(nextMealState.error)}</p>` : ''}
+  ${(nm?.notices || []).map(n => `<p class="metric-note">${esc(n)}</p>`).join('')}
+  ${dishesHtml ? `<div class="next-meal-grid">${dishesHtml}</div>` : `<p class="metric-note">${nextMealState.loading ? 'Đang phân tích hồ sơ và nhật ký...' : 'Chưa có món phù hợp với bộ lọc hiện tại.'}</p>`}
+ </section>`;
+}
+
 function recommendationsView() {
  if (recommendationState.token !== getToken()) resetRecommendations();
  if (recommendationState.result && window.FoodAIMealShopping?.getSnapshot().mealCount === 0)
   window.FoodAIMealShopping.replaceResult(recommendationState.result);
  const s = recommendationState, v = {budgetVnd:'100000',people:'2',mealCount:'1',dishesPerMeal:'1',priceChannel:'RETAIL',...s.input};
  const field = (key,label,min,max,step='1') => `<div class="field"><label for="rec-${key}">${label}</label><input id="rec-${key}" name="${key}" type="number" min="${min}" max="${max}" step="${step}" value="${esc(v[key])}" required></div>`;
- return `${pageHeading('Gợi ý thực đơn','Ngân sách tổng cho tất cả người và bữa. Thực đơn từ catalog đã duyệt.')}
- <section class="surface surface-pad"><h2>Cook at Home</h2><p>Tính lượng nguyên liệu, pantry, chi phí mua và dự phòng bằng backend.</p><button type="button" class="primary-button" data-action="cook-open">Nấu tại nhà · Tính chi phí</button></section>
- <section class="surface surface-pad rec-eat-out" aria-labelledby="rec-eat-out-title"><div><h2 id="rec-eat-out-title">Bạn muốn ăn ngoài?</h2><p>Tìm địa điểm ăn uống gần bạn. Chưa xác minh thực đơn, giá bán hoặc dinh dưỡng tại quán.</p></div><button type="button" class="secondary-button" data-action="recommendation-eat-out">Ăn ngoài · Tìm quán gần đây</button></section>
- <section class="surface surface-pad"><form id="recommendation-form" aria-busy="${s.loading}"><fieldset ${s.loading ? 'disabled' : ''}><legend>Yêu cầu thực đơn</legend><div class="rec-form-grid">
+ return `${pageHeading('Gợi ý bữa ăn tiếp theo','Cá nhân hóa theo hồ sơ, mục tiêu dinh dưỡng và nhật ký hôm nay của bạn.')}
+ ${nextMealSectionHtml()}
+ <details class="surface surface-pad" style="margin-top:16px"><summary style="cursor:pointer;font-weight:700">Lập thực đơn nhiều bữa theo ngân sách</summary>
+ <form id="recommendation-form" aria-busy="${s.loading}" style="margin-top:12px"><fieldset ${s.loading ? 'disabled' : ''}><div class="rec-form-grid">
  ${field('budgetVnd','Ngân sách tổng (VND)',1,100000000,'0.01')}${field('people','Số người ăn',1,20)}${field('mealCount','Số bữa',1,7)}${field('dishesPerMeal','Số món mỗi bữa',1,3)}
- <div class="field"><label for="rec-region">Mã khu vực giá (tùy chọn)</label><input id="rec-region" name="region" maxlength="100" value="${esc(v.region || '')}"><small>Nhập mã vùng giá đã biết; không dùng GPS.</small></div>
+ <div class="field"><label for="rec-region">Khu vực (tùy chọn)</label><input id="rec-region" name="region" maxlength="100" value="${esc(v.region || '')}"></div>
  <div class="field"><label for="rec-foods">ID món cần loại trừ (tùy chọn)</label><textarea id="rec-foods" name="excludedFoodIds">${esc(v.excludedFoodIds || '')}</textarea></div>
  <div class="field"><label for="rec-ingredients">Mã nguyên liệu cần loại trừ (tùy chọn)</label><textarea id="rec-ingredients" name="excludedIngredientKeys">${esc(v.excludedIngredientKeys || '')}</textarea></div></div>
- <p>Mỗi danh sách tối đa 100 mục, phân cách dấu phẩy hoặc xuống dòng. Dùng ID/mã chính xác trong catalog; không phải tìm theo tên hoặc bảo đảm an toàn dị ứng. ID món tối đa 9007199254740991.</p>
- <div class="field"><label for="rec-pricing-mode">Cách xem giá tham khảo</label><select id="rec-pricing-mode" name="pricingMode"><option value="LEGACY_SCALAR" ${!['PRICE_AWARE_V1','CHAIN_REFERENCE_V1'].includes(v.pricingMode) ? 'selected' : ''}>Giá điểm hiện có</option><option value="PRICE_AWARE_V1" ${v.pricingMode === 'PRICE_AWARE_V1' ? 'selected' : ''}>Giá ước tính theo khối lượng mua và khoảng giá</option><option value="CHAIN_REFERENCE_V1" ${v.pricingMode === 'CHAIN_REFERENCE_V1' ? 'selected' : ''}>Giá tham khảo theo chuỗi · Đà Nẵng</option></select><small>Chế độ mới cần backend hỗ trợ; không tự chuyển về giá cũ khi chưa được hỗ trợ.</small></div>
- ${recommendationChainControls(v)}
- <label class="rec-opt"><input type="checkbox" name="allowUnverifiedCost" ${v.allowUnverifiedCost ? 'checked' : ''}> Cho phép xem thực đơn chưa xác minh giá (không xác nhận đáp ứng ngân sách)</label>
- <button class="primary-button" type="submit">${s.loading ? 'Đang tìm thực đơn…' : 'Đề xuất thực đơn'}</button></fieldset></form>
- <p id="rec-feedback" tabindex="-1" role="${s.error ? 'alert' : 'status'}" aria-live="polite">${esc(s.error || (s.loading ? 'Đang tìm thực đơn…' : ''))}</p></section>${recommendationChainComparison(s.result)}${recommendationResults(s.result)}`;
+ <label class="rec-opt"><input type="checkbox" name="allowUnverifiedCost" ${v.allowUnverifiedCost ? 'checked' : ''}> Cho phép xem thực đơn chưa xác minh giá</label>
+ <button class="secondary-button" type="submit">${s.loading ? 'Đang tìm thực đơn…' : 'Đề xuất thực đơn nhiều bữa'}</button></fieldset></form>
+ <p id="rec-feedback" tabindex="-1" role="${s.error ? 'alert' : 'status'}" aria-live="polite">${esc(s.error || '')}</p>
+ ${recommendationChainComparison(s.result)}${recommendationResults(s.result)}</details>`;
 }
 function focusRecommendationFeedback() {
  document.getElementById?.(recommendationState.error ? 'rec-feedback' : 'rec-result-status')?.focus();

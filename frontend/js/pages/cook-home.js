@@ -13,6 +13,33 @@ function cookHomeDishEatOutHtml(dish, region){
 }
 
 function cookHomeView(){
+    const single = typeof state !== 'undefined' ? state.selectedCookDish : null;
+    if (single) {
+        const d = single.result;
+        const header = pageHeading(single.dishName || d?.nameVi || 'Nấu tại nhà', 'Công thức, nguyên liệu cần mua và ước tính chi phí.', button('Quay lại Gợi ý', 'recommendations', 'secondary', 'arrow-left'));
+        if (single.loading) return `<div class="rec-page">${header}<section class="surface surface-pad"><p>Đang tải công thức và đối chiếu nguyên liệu...</p></section></div>`;
+        if (single.error) return `<div class="rec-page">${header}<section class="surface surface-pad"><p role="alert">${esc(single.error)}</p></section></div>`;
+        if (d) {
+            const nut = d.nutritionPerServing;
+            const nutLine = nut?.caloriesKcal != null
+                ? `${Math.round(nut.caloriesKcal)} kcal · Đạm ${Math.round(nut.proteinG || 0)}g · Tinh bột ${Math.round(nut.carbsG || 0)}g · Béo ${Math.round(nut.fatG || 0)}g`
+                : 'Chưa có dữ liệu dinh dưỡng';
+            const costLine = d.shoppingSummary?.estimatedTotalCostVnd?.lower != null
+                ? `${Number(d.shoppingSummary.estimatedTotalCostVnd.lower).toLocaleString('vi-VN')} – ${Number(d.shoppingSummary.estimatedTotalCostVnd.upper).toLocaleString('vi-VN')} đ`
+                : 'Chưa đủ dữ liệu giá';
+            return `<div class="rec-page">${header}
+                <section class="surface surface-pad">
+                    <h2>${esc(d.nameVi)} · ${esc(d.servings)} khẩu phần</h2>
+                    <p class="metric-note">${esc(nutLine)} · Chi phí ước tính: <strong>${esc(costLine)}</strong></p>
+                    <h3>Nguyên liệu (${d.ingredients.length})</h3>
+                    <ul>${d.ingredients.map(i => `<li><strong>${esc(i.nameVi)}</strong>: cần ${esc(i.requiredQuantity)} ${esc(i.unit)} · Cần mua: ${esc(i.toBuyQuantity)} ${esc(i.unit)}</li>`).join('')}</ul>
+                    <h3>Các bước thực hiện</h3>
+                    <ol>${d.steps.map(st => `<li>${esc(st.instruction)}</li>`).join('')}</ol>
+                    ${(d.notices || []).map(n => `<p class="metric-note">${esc(n)}</p>`).join('')}
+                </section>
+            </div>`;
+        }
+    }
     const s=window.FoodAICookHome.getSnapshot(),v=s.input;
     const money=n=>typeof n==='number'&&Number.isFinite(n)?n.toLocaleString('vi-VN'):'Chưa biết';
     const input=(name,label,type='number',extra='')=>`<label>${label}<input name="${name}" type="${type}" value="${esc(v[name])}" ${extra}></label>`;
