@@ -8,6 +8,10 @@ import org.springframework.web.bind.annotation.*;
 @Order(Ordered.HIGHEST_PRECEDENCE)
 @RestControllerAdvice(assignableTypes=CookHomeController.class)
 public class CookHomeAdvice {
+    @ExceptionHandler(com.foodai.backend.security.HealthDataAccessGuard.Failure.class)
+    public ResponseEntity<?> healthAccess(com.foodai.backend.security.HealthDataAccessGuard.Failure failure) {
+        return error(failure.getStatus().value(), failure.getStatus().value() == 503 ? "RECOMMENDATIONS_UNAVAILABLE" : failure.code());
+    }
     private ResponseEntity<RecommendationAdvice.Error> error(int status,String code){return ResponseEntity.status(status)
             .header("Cache-Control","no-store").body(new RecommendationAdvice.Error(false,code,code));}
     @ExceptionHandler(RecommendationController.Failure.class)

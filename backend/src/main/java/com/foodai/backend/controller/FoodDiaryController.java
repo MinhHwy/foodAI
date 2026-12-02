@@ -84,4 +84,10 @@ public class FoodDiaryController {
         service.delete(users.require(principal), mealId);
         return ApiResponse.success("Meal deleted.", null);
     }
+
+    @DeleteMapping("/meals/{mealId}/items/{itemId}")
+    public ApiResponse<DiaryResponse.DeleteDiaryItemResult> deleteItem(@PathVariable Long mealId,
+            @PathVariable Long itemId,Principal principal) {
+        return ApiResponse.success("Diary item deleted.",service.deleteItem(users.require(principal),mealId,itemId));
+    }
 }

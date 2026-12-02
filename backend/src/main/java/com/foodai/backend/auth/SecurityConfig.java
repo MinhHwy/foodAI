@@ -36,9 +36,17 @@ import jakarta.servlet.http.HttpServletResponse;
 public class SecurityConfig {
 
 	private final ObjectMapper objectMapper;
+	private final org.springframework.beans.factory.ObjectProvider<com.foodai.backend.security.HealthAccessAuditAdapter> accessAudits;
 
 	public SecurityConfig(ObjectMapper objectMapper) {
+		this(objectMapper, null);
+	}
+
+	@org.springframework.beans.factory.annotation.Autowired
+	public SecurityConfig(ObjectMapper objectMapper,
+			org.springframework.beans.factory.ObjectProvider<com.foodai.backend.security.HealthAccessAuditAdapter> accessAudits) {
 		this.objectMapper = objectMapper;
+		this.accessAudits = accessAudits;
 	}
 
 	@Bean
@@ -58,8 +66,23 @@ public class SecurityConfig {
 						.requestMatchers("/api/v1/internal/recognitions/**").permitAll()
 						.requestMatchers("/api/health", "/api/v1/images/health").permitAll()
 						.requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+						.requestMatchers(HttpMethod.GET, "/api/v1/audit-logs", "/api/v1/audit-logs/**").hasRole("ADMIN")
+						.requestMatchers("/api/v1/audit-logs", "/api/v1/audit-logs/**").denyAll()
+						.requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
 						.anyRequest().authenticated())
-				.exceptionHandling(handling -> handling.authenticationEntryPoint(unauthorizedEntryPoint()))
+				.exceptionHandling(handling -> handling.authenticationEntryPoint(unauthorizedEntryPoint())
+						.accessDeniedHandler((request, response, failure) -> {
+							if (!request.getRequestURI().substring(request.getContextPath().length()).startsWith("/api/v1/admin/")) {
+								new org.springframework.security.web.access.AccessDeniedHandlerImpl().handle(request, response, failure);
+								return;
+							}
+							response.setStatus(403);
+							response.setContentType("application/json");
+							response.setCharacterEncoding("UTF-8");
+							response.setHeader("Cache-Control", "no-store");
+							objectMapper.writeValue(response.getWriter(),
+									com.foodai.backend.admin.AdminResponse.error("ADMIN_REQUIRED", "Admin access required."));
+						}))
 				.addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
 		return http.build();
 	}
@@ -69,6 +92,16 @@ public class SecurityConfig {
 			if (response.isCommitted()) {
 				return;
 			}
+			if (com.foodai.backend.security.HealthDataAccessConfiguration.protects(request) && accessAudits != null) {
+				try {
+					accessAudits.getObject().record(request, null,
+							com.foodai.backend.service.AuditLogService.HealthAction.UNKNOWN_ROUTE, null, false);
+				} catch (RuntimeException auditUnavailable) {
+					// Remain denied even when the denied-access log cannot be stored; never expose data.
+					org.slf4j.LoggerFactory.getLogger(SecurityConfig.class).warn("Denied health request audit unavailable");
+				}
+			}
+			response.setHeader("Cache-Control", "no-store");
 			response.setStatus(HttpStatus.UNAUTHORIZED.value());
 			response.setContentType("application/json");
 			response.setCharacterEncoding("UTF-8");

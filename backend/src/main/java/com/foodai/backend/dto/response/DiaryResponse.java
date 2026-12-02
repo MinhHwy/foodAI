@@ -33,4 +33,5 @@ public final class DiaryResponse {
 
     public record History(LocalDate from, LocalDate to, Nutrition total,
                           List<Meal> meals, Summary nutritionSummary) {}
+    public record DeleteDiaryItemResult(Long mealId,Long itemId,boolean mealDeleted,Meal meal) {}
 }

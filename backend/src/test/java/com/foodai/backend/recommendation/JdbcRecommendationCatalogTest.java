@@ -14,6 +14,12 @@ import com.foodai.backend.datafoundation.DataModel.Provenance;
 
 /** SELECT result doubles only; no database, provider or process-wide timezone mutation. */
 class JdbcRecommendationCatalogTest {
+    @Test void adminPendingOrUnpromotedPricesAreExcludedBeforeNewestQuoteSelection(){
+        var f=new Fixture("UTC");f.adminMetadataCount=1;f.load();
+        String sql=f.sql.stream().filter(s->s.contains("FROM recipe_ingredients ri")).findFirst().orElseThrow();
+        assertTrue(sql.contains("am.resource_type='prices'"));assertTrue(sql.contains("$.runtimePromoted"));
+        assertTrue(sql.indexOf("$.runtimePromoted")<sql.indexOf("ORDER BY px.observed_at"));
+    }
     @Test void cookSelectedRecipeBeyondFirstThirtyUsesBoundParameters(){
         var f=new Fixture("UTC");f.header.put("id",999L);
         var selected=new JdbcRecommendationCatalog(f).loadSelectedRecipes("QA",LEGACY,List.of(999L));
@@ -195,6 +201,7 @@ class JdbcRecommendationCatalogTest {
         final List<String> reads=new ArrayList<>();
         boolean failDefaultNutritionRead,failDefaultIngredientRead;
         int metadataCount=0;
+        int adminMetadataCount=0;
         int chainMetadataCount=0;
         final List<String> sql=new ArrayList<>();
         final List<List<Object>> parameters=new ArrayList<>();
@@ -247,6 +254,7 @@ class JdbcRecommendationCatalogTest {
                 when(connection.getMetaData()).thenReturn(metadata);when(metadata.getURL()).thenReturn("jdbc:mysql://127.0.0.1:3306/foodai_staging");
                 when(connection.createStatement()).thenReturn(statement);when(statement.executeQuery("SELECT DATABASE()")).thenReturn(result);
                 when(result.next()).thenReturn(true,false);when(result.getString(1)).thenReturn("foodai_staging");
+                when(statement.executeQuery(org.mockito.ArgumentMatchers.startsWith("SELECT COUNT(*) FROM information_schema.tables"))).thenAnswer(a->{var admin=mock(ResultSet.class);when(admin.next()).thenReturn(true,false);when(admin.getInt(1)).thenReturn(adminMetadataCount);return admin;});
                 var columns=mock(ResultSet.class);when(columns.next()).thenReturn(true,false);when(columns.getInt(1)).thenReturn(metadataCount);
                 when(statement.executeQuery(org.mockito.ArgumentMatchers.startsWith("SELECT COUNT(*) FROM information_schema.columns"))).thenReturn(columns);
                 when(statement.executeQuery(org.mockito.ArgumentMatchers.argThat(sql->sql!=null&&sql.contains("column_name IN ('chain_id'")))).thenAnswer(a->{var chain=mock(ResultSet.class);when(chain.next()).thenReturn(true,false);when(chain.getInt(1)).thenReturn(chainMetadataCount);return chain;});

@@ -129,7 +129,25 @@ public class CookHomeService {
         for(int m=0;m<request.mealCount()&&!chosen.isEmpty();m++){
             var selected=chosen.subList(m*request.dishesPerMeal(),(m+1)*request.dishesPerMeal());var dishes=new ArrayList<Map<String,Object>>();
             for(var evaluated:selected){var r=evaluated.candidate.recipe();var ingredientLines=evaluated.lines.stream().map(l->object("lineId",l.id,"ingredientId",l.ingredientId,"ingredientKey",l.key,"name",l.name,"state",l.state,"requiredQuantity",l.quantity,"unit",l.unit,"price",l.quote==null?CookHomePriceCatalog.unknownPrice(l.unit,"MISSING_PRICE"):l.quote.present(),"consumptionCost",l.cost.present())).toList();
-                dishes.add(object("recipeId",evaluated.candidate.id(),"recipeKey",r.key(),"title",r.title(),"servings",request.people(),"ingredients",ingredientLines,"steps",r.steps(),"consumptionCost",evaluated.consumption.present(),"source",r.provenance()));}
+                var dish=object("recipeId",evaluated.candidate.id(),"recipeKey",r.key(),"title",r.title(),"servings",request.people(),"ingredients",ingredientLines,"steps",r.steps(),"consumptionCost",evaluated.consumption.present(),"source",r.provenance());
+                if(request.optIn()){
+                    var inputs=r.ingredients().stream().map(l->{var d=evaluated.candidate.ingredients().get(l.ingredientKey());
+                        return new com.foodai.backend.datafoundation.RecipeCalculator.Input(l.quantity(),l.unit(),d.ingredient().state(),null,d.nutrition(),d.price());}).toList();
+                    var calculation=new com.foodai.backend.datafoundation.RecipeCalculator().calculate(inputs,r.servings(),request.region(),now,Duration.ofDays(7));
+                    var nutrition=DataAlgorithmMetadata.nutrition(evaluated.candidate,calculation,request.people());
+                    dish.put("nameVi",r.title());dish.put("preparationMinutes",null);dish.put("nutritionData",nutrition);
+                    dish.put("nutritionStatus",nutrition.status().equals("COMPLETE")?"AVAILABLE":"PENDING");dish.put("sourceMetadata",List.of(DataAlgorithmMetadata.source(r.provenance())));
+                    dish.put("allergyCheckStatus","UNVERIFIED");
+                    var quoteMap=new HashMap<String,CookHomePriceCatalog.Quote>();for(var line:evaluated.lines)if(line.quote!=null)quoteMap.put(line.key,line.quote);
+                    var cost=DataAlgorithmMetadata.costs(evaluated.candidate,request.people(),request.region(),now,quoteMap,Map.of(),prices.version());
+                    // Package rounding and pantry allocation are assessed once for the entire menu.
+                    var allocationUnknown=new DataAlgorithmAssessment.Cost(DataAlgorithmAssessment.Coverage.UNKNOWN,DataAlgorithmAssessment.Verification.UNKNOWN,
+                            null,null,null,r.ingredients().stream().map(l->l.ingredientKey()).toList(),List.of("PURCHASE_ALLOCATION_MENU_ONLY"));
+                    dish.put("costData",new DataAlgorithmMetadata.CostData("VND",request.people(),request.region(),cost.consumption(),allocationUnknown,prices.version(),now,cost.sources()));
+                    dish.put("budgetAssessment",DataAlgorithmAssessment.assess(cost.consumption(),allocationUnknown,DataAlgorithmAssessment.Basis.valueOf(request.budgetBasis()),null,request.people(),BigDecimal.ZERO));
+                    dish.put("eligibility",new DataAlgorithmMetadata.Eligibility("DISCOVERY",false,false,"UNVERIFIED",List.of("MENU_BUDGET_ASSESSED_AT_TOTALS")));
+                }
+                dishes.add(dish);}
             meals.add(object("mealNumber",m+1,"dishes",dishes,"consumptionCost",sum(selected.stream().map(Evaluated::consumption).toList()).present()));
         }
         var notices=new ArrayList<Map<String,Object>>();notices.add(notice("REFERENCE_NOT_STORE_QUOTE","Ingredient costs are reference estimates, not store quotes."));
@@ -139,9 +157,20 @@ public class CookHomeService {
         var usedIds=chosen.stream().flatMap(r->r.lines.stream()).map(Line::ingredientId).collect(java.util.stream.Collectors.toSet());if(pantry.keySet().stream().anyMatch(id->!usedIds.contains(id)))notices.add(notice("UNUSED_PANTRY_ENTRY","Some pantry entries do not contribute to this menu."));
         if(!Collections.disjoint(request.preferredIngredientKeys(),request.excludedIngredientKeys()))notices.add(notice("PREFERENCE_EXCLUDED","Exclusions take precedence over preferences."));
         if(truncated)notices.add(notice("SEARCH_TRUNCATED","Search is bounded and is not a global optimum."));
-        return object("contractVersion","COOK_HOME_V1","operation",request.recalculation()?"RECALCULATE":"SEARCH","status",status,"evaluatedAt",now,"catalogVersion",prices.version(),"request",request.echo(),"meals",meals,"shopping",totals.shopping,
+        var result=object("contractVersion","COOK_HOME_V1","operation",request.recalculation()?"RECALCULATE":"SEARCH","status",status,"evaluatedAt",now,"catalogVersion",prices.version(),"request",request.echo(),"meals",meals,"shopping",totals.shopping,
                 "totals",object("consumption",summary(chosen.isEmpty()?unknown("MISSING_PRICE"):totals.consumption,request.reserveRate()),"purchase",summary(chosen.isEmpty()?unknown("MISSING_PRICE"):totals.purchase,request.reserveRate()),"budget",budget),
                 "search",object("evaluatedRecipes",recipes.size(),"expansions",expansions,"truncated",truncated,"algorithmVersion","COOK_HOME_BEAM_V1"),"notices",notices);
+        if(request.optIn()){
+            result.put("dataContractVersion",DataAlgorithmMetadata.VERSION);
+            var missingConsumption=chosen.stream().flatMap(r->r.lines.stream()).filter(l->l.cost.missingCount()>0).map(Line::key).distinct().toList();
+            var missingPurchase=totals.shopping.stream().filter(row->!((Estimate)row.get("purchaseCost")).status().equals("COMPLETE"))
+                    .map(row->(String)row.get("ingredientKey")).distinct().toList();
+            var consumption=DataAlgorithmAssessment.fromCookAmount(chosen.isEmpty()?unknown("NO_MENU"):totals.consumption,missingConsumption);
+            var purchase=DataAlgorithmAssessment.fromCookAmount(chosen.isEmpty()?unknown("NO_MENU"):totals.purchase,missingPurchase);
+            @SuppressWarnings("unchecked") var outputTotals=(Map<String,Object>)result.get("totals");
+            outputTotals.put("budgetAssessment",DataAlgorithmAssessment.assess(consumption,purchase,DataAlgorithmAssessment.Basis.valueOf(request.budgetBasis()),request.budgetVnd(),request.people(),request.reserveRate()));
+        }
+        return result;
     }
     private static Map<String,Object> notice(String code,String message){return object("code",code,"message",message);}
     private static Amount assessment(Calculation c,CookHomeContract.Request r){return r.budgetBasis().equals("PURCHASE")?c.purchase:c.consumption;}
@@ -157,7 +186,7 @@ public class CookHomeService {
         for(var entry:groups.entrySet()){
             var g=entry.getKey();var lines=entry.getValue();var required=lines.stream().map(Line::quantity).reduce(BigDecimal.ZERO,BigDecimal::add);
             var bought=purchase(required,available.getOrDefault(g.ingredientId,BigDecimal.ZERO),g.quote==null?null:g.quote.packSize());available.merge(g.ingredientId,bought.pantryUsedQuantity().negate(),BigDecimal::add);
-            Amount cost=bought.toBuyQuantity().signum()==0?empty():bought.purchaseQuantity()==null?unknown("PACK_METADATA_MISSING"):price(bought.purchaseQuantity(),g.quote.basisQuantity(),g.quote.prices(),g.quote.verificationStatus());purchases.add(cost);
+            Amount cost=bought.toBuyQuantity().signum()==0?new Amount(new Range(BigDecimal.ZERO,BigDecimal.ZERO,BigDecimal.ZERO),1,0,Verification.VERIFIED,List.of("PANTRY_COVERS_REQUIRED_QUANTITY")):bought.purchaseQuantity()==null?unknown("PACK_METADATA_MISSING"):price(bought.purchaseQuantity(),g.quote.basisQuantity(),g.quote.prices(),g.quote.verificationStatus());purchases.add(cost);
             if(bought.leftoverQuantity()!=null&&required.signum()>0)waste=waste.add(bought.leftoverQuantity().divide(required,18,java.math.RoundingMode.HALF_UP));
             Object pack=g.quote!=null&&g.quote.packSize()!=null?object("size",g.quote.packSize(),"unit",g.unit,"count",bought.packCount(),"verificationStatus",g.quote.verificationStatus(),"source",g.quote.sources().getFirst()):null;
             rows.add(object("rowId","row-"+index++,"ingredientId",g.ingredientId,"ingredientKey",g.key,"name",g.name,"state",g.state,"unit",g.unit,"requiredQuantity",required,
@@ -200,18 +229,20 @@ public class CookHomeService {
                 .findFirst()
                 .orElseThrow(() -> new RecommendationController.Failure(404, "DISH_RECIPE_NOT_FOUND"));
 
-        var pantryByKey = new HashMap<String, BigDecimal>();
+        var pantryInputs = new HashMap<String,CookHomeDishContract.PantryItem>();
         for (var p : request.pantry()) {
-            Unit u;
             try {
-                u = Unit.valueOf(p.unit().trim().toUpperCase(Locale.ROOT));
+                Unit.valueOf(p.unit().trim().toUpperCase(Locale.ROOT));
             } catch (IllegalArgumentException badUnit) {
                 throw new IllegalArgumentException("INVALID_RECOMMENDATION_REQUEST");
             }
-            pantryByKey.merge(p.ingredientKey().trim(), canonical(p.quantity(), u), BigDecimal::add);
+            CookHomeContract.require(p.quantity()!=null&&p.quantity().signum()>0);
+            CookHomeContract.require(pantryInputs.put(p.ingredientKey().trim(),p)==null);
         }
 
         var recipe = match.recipe();
+        var pantryByKey=new HashMap<String,BigDecimal>();
+        var quoteByKey=new HashMap<String,CookHomePriceCatalog.Quote>();
         var lines = new ArrayList<CookHomeDishContract.IngredientLine>();
         var costList = new ArrayList<Amount>();
         int toBuyCount = 0;
@@ -232,6 +263,22 @@ public class CookHomeService {
             BigDecimal canonicalQty = quote == null ? canonical(input.quantity(), inputUnit) : quote.quantity(input.quantity(), inputUnit);
             BigDecimal requiredQty = scaled(canonicalQty, recipe.servings(), request.effectivePeople());
             Unit displayUnit = quote != null ? quote.unit() : baseUnit;
+
+            if(quote!=null)quoteByKey.put(input.ingredientKey(),quote);
+            var pantryInput=pantryInputs.get(input.ingredientKey());
+            if(pantryInput!=null){
+                Unit pantryUnit=Unit.valueOf(pantryInput.unit().trim().toUpperCase(Locale.ROOT));
+                BigDecimal pantryQuantity;
+                if(pantryUnit==Unit.PACK){CookHomeContract.require(quote!=null&&quote.packSize()!=null);pantryQuantity=pantryInput.quantity().multiply(quote.packSize());}
+                else {
+                    pantryQuantity=canonical(pantryInput.quantity(),pantryUnit);
+                    if(base(pantryUnit)!=displayUnit){
+                        CookHomeContract.require(quote!=null&&quote.conversionFactors().containsKey(base(pantryUnit)));
+                        pantryQuantity=pantryQuantity.multiply(quote.conversionFactors().get(base(pantryUnit)));
+                    }
+                }
+                pantryByKey.put(input.ingredientKey(),pantryQuantity);
+            }
 
             BigDecimal inPantry = pantryByKey.getOrDefault(input.ingredientKey(), BigDecimal.ZERO).min(requiredQty);
             BigDecimal toBuy = requiredQty.subtract(inPantry).max(BigDecimal.ZERO);
@@ -268,12 +315,13 @@ public class CookHomeService {
         var summary = new CookHomeDishContract.ShoppingSummary(
                 toBuyCount,
                 new CookHomeDishContract.CostRange(
-                        totalStatus.equals("UNKNOWN") ? null : totalCost.known().lower().setScale(0, java.math.RoundingMode.HALF_UP),
-                        totalStatus.equals("UNKNOWN") ? null : totalCost.known().upper().setScale(0, java.math.RoundingMode.HALF_UP),
+                        !totalStatus.equals("COMPLETE") ? null : totalCost.known().lower().setScale(0, java.math.RoundingMode.FLOOR),
+                        !totalStatus.equals("COMPLETE") ? null : totalCost.known().upper().setScale(0, java.math.RoundingMode.CEILING),
                         totalStatus),
                 missingPriceCount);
 
         NextMealContract.NutritionPerServing nutritionPerServing;
+        com.foodai.backend.datafoundation.RecipeCalculator.Result nutritionCalculation;
         try {
             var calcInputs = new ArrayList<com.foodai.backend.datafoundation.RecipeCalculator.Input>();
             for (var input : recipe.ingredients()) {
@@ -287,12 +335,14 @@ public class CookHomeService {
                     ? new com.foodai.backend.datafoundation.RecipeCalculator().calculate(
                             calcInputs, recipe.servings(), region, now, Duration.ofDays(30))
                     : null;
+            nutritionCalculation=calc;
             BigDecimal kcal = metricIfComplete(calc, "kcal");
             BigDecimal prot = metricIfComplete(calc, "proteinG");
             BigDecimal carb = metricIfComplete(calc, "carbsG");
             BigDecimal fat = metricIfComplete(calc, "fatG");
             nutritionPerServing = new NextMealContract.NutritionPerServing(kcal, prot, carb, fat);
-        } catch (RuntimeException ex) {
+        } catch (IllegalArgumentException invalidCandidate) {
+            nutritionCalculation=null;
             nutritionPerServing = new NextMealContract.NutritionPerServing(null, null, null, null);
         }
 
@@ -304,6 +354,7 @@ public class CookHomeService {
 
         List<String> notices = new ArrayList<>();
         notices.add("Giá nguyên liệu là ước tính tham khảo, không phải báo giá cửa hàng.");
+        String allergyCheckStatus="NOT_DECLARED";
         if (userId != null) {
             List<UserAllergy> userAllergies = allergies != null ? allergies.findByUserIdOrderByIdAsc(userId) : List.of();
             UserProfile.AllergyDeclarationStatus allergyStatus = profiles != null
@@ -311,8 +362,9 @@ public class CookHomeService {
                             .orElse(UserProfile.AllergyDeclarationStatus.UNDECLARED)
                     : UserProfile.AllergyDeclarationStatus.UNDECLARED;
             if (RecommendationSafety.matchesAllergy(recipe, userAllergies)) {
-                notices.add(0, "CẢNH BÁO DỊ ỨNG: Công thức này chứa thành phần trùng với dị ứng bạn đã khai báo.");
+                throw new RecommendationController.Failure(403,"ALLERGY_EXCLUDED");
             }
+            allergyCheckStatus=allergyStatus==UserProfile.AllergyDeclarationStatus.UNDECLARED?"NOT_DECLARED":"UNVERIFIED";
             String safetyNotice = RecommendationSafety.allergySafetyNotice(allergyStatus, userAllergies);
             if (safetyNotice != null) {
                 notices.add(safetyNotice);
@@ -329,7 +381,15 @@ public class CookHomeService {
                 List.copyOf(lines),
                 summary,
                 List.copyOf(steps),
-                List.copyOf(notices));
+                List.copyOf(notices),request.optIn()?new DataAlgorithmCookHomeMetadata(
+                        DataAlgorithmMetadata.nutrition(match,nutritionCalculation,request.effectivePeople()),
+                        DataAlgorithmMetadata.costs(match,request.effectivePeople(),region,now,quoteByKey,pantryByKey,prices.version()),
+                        allergyCheckStatus,List.of(DataAlgorithmMetadata.source(recipe.provenance())),
+                        match.ingredients().entrySet().stream().collect(java.util.stream.Collectors.toMap(Map.Entry::getKey,e->e.getValue().ingredient().state().name())),
+                        match.ingredients().entrySet().stream().collect(java.util.stream.Collectors.toMap(Map.Entry::getKey,e->{
+                            var sources=new ArrayList<DataAlgorithmMetadata.Source>();sources.add(DataAlgorithmMetadata.source(e.getValue().ingredient().provenance()));
+                            if(e.getValue().nutrition()!=null)sources.add(DataAlgorithmMetadata.source(e.getValue().nutrition().provenance()));return List.copyOf(sources);
+                        }))):null);
     }
 
     private static BigDecimal cleanQty(BigDecimal v) {

@@ -32,6 +32,14 @@ import org.junit.jupiter.api.Test;
 class NextMealRecommendationServiceTest {
     private static final Instant NOW = Instant.parse("2026-12-01T05:00:00Z"); // 12:00 Asia/Bangkok -> LUNCH
 
+    @Test void missingCostCannotEnterBudgetQualifiedResults() {
+        var catalog = mock(RecommendationCatalog.class);
+        when(catalog.load(any(),any(),any())).thenReturn(new Catalog(List.of(dish(1L,10L,"TEST_ONLY","250")),false));
+        var service = new NextMealRecommendationService(catalog,null,null,null,null,Clock.fixed(NOW,ZoneOffset.UTC));
+        var request = new NextMealContract.Request(null,null,2,new BigDecimal("50000"),"TEST_REGION",null,null,null,6);
+        assertTrue(service.recommend(7L,request).dishes().isEmpty(), "Unknown cost must not pass the supplied budget");
+    }
+
     private static Provenance source() {
         return new Provenance("QA", "qa", "https://example.invalid/qa", "QA_ONLY", true, NOW, NOW);
     }
@@ -54,6 +62,8 @@ class NextMealRecommendationServiceTest {
 
         var profiles = mock(UserProfileRepository.class);
         var profile = new UserProfile();
+        profile.setAgeYears(30);
+        profile.setAgeGroup(UserProfile.AgeGroup.ADULT);
         profile.setHeightCm(new BigDecimal("170"));
         profile.setCurrentWeightKg(new BigDecimal("65"));
         when(profiles.findById(1L)).thenReturn(Optional.of(profile));
@@ -114,7 +124,7 @@ class NextMealRecommendationServiceTest {
 
         assertEquals("PROFILE_INCOMPLETE_FALLBACK", res.status());
         assertFalse(res.context().profileConfigured());
-        assertTrue(res.context().targetMealCaloriesKcal().compareTo(new BigDecimal("300")) >= 0);
+        assertNull(res.context().targetMealCaloriesKcal());
         assertFalse(res.notices().isEmpty());
     }
 
@@ -184,7 +194,7 @@ class NextMealRecommendationServiceTest {
         var res = service.recommend(4L, null);
 
         assertNull(res.context().targetDailyCaloriesKcal());
-        assertTrue(res.context().targetMealCaloriesKcal().compareTo(new BigDecimal("500")) >= 0);
+        assertNull(res.context().targetMealCaloriesKcal());
         assertTrue(res.notices().stream().anyMatch(n -> n.contains("dưới 18")));
     }
 }

@@ -21,12 +21,18 @@ public final class CookHomeDishContract {
             @Min(1) @Max(20) Integer people,
             @Size(max = 100) String region,
             @Size(max = 100) List<@Valid PantryItem> pantry,
-            Boolean allowUnverifiedCost
+            Boolean allowUnverifiedCost,
+            String contractVersion
     ) {
         public Request {
+            DataAlgorithmMetadata.version(contractVersion);
             region = region == null || region.isBlank() ? null : region.strip();
             pantry = pantry == null ? List.of() : List.copyOf(pantry);
         }
+        public Request(Long foodId,Long recipeId,Integer people,String region,List<PantryItem>pantry,Boolean allowUnverifiedCost) {
+            this(foodId,recipeId,people,region,pantry,allowUnverifiedCost,null);
+        }
+        public boolean optIn(){return DataAlgorithmMetadata.VERSION.equals(contractVersion);}
 
         public int effectivePeople() { return people == null ? 1 : people; }
         public boolean effectiveAllowUnverifiedCost() { return Boolean.TRUE.equals(allowUnverifiedCost); }
@@ -62,6 +68,12 @@ public final class CookHomeDishContract {
             List<IngredientLine> ingredients,
             ShoppingSummary shoppingSummary,
             List<Step> steps,
-            List<String> notices
-    ) {}
+            List<String> notices,
+            @com.fasterxml.jackson.annotation.JsonIgnore DataAlgorithmCookHomeMetadata metadata
+    ) {
+        public Response(String version,Long foodId,Long recipeId,String nameVi,int servings,NextMealContract.NutritionPerServing nutrition,
+                        List<IngredientLine>ingredients,ShoppingSummary shopping,List<Step>steps,List<String>notices){
+            this(version,foodId,recipeId,nameVi,servings,nutrition,ingredients,shopping,steps,notices,null);
+        }
+    }
 }

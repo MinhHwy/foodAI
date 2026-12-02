@@ -19,6 +19,16 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @Order(Ordered.HIGHEST_PRECEDENCE)
 @RestControllerAdvice(assignableTypes = {RecognitionController.class, FoodDiaryController.class, AiRecognitionResultsController.class})
 public class FoodApiExceptionHandler {
+    @ExceptionHandler({org.springframework.dao.PessimisticLockingFailureException.class,
+            org.springframework.dao.OptimisticLockingFailureException.class})
+    public ResponseEntity<ApiResponse<Void>> concurrentDiaryUpdate(Exception failure) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(ApiResponse.error("Concurrent diary update. Reload the diary."));
+    }
+    @ExceptionHandler(com.foodai.backend.security.HealthDataAccessGuard.Failure.class)
+    public ResponseEntity<ApiResponse<Void>> healthAccess(com.foodai.backend.security.HealthDataAccessGuard.Failure failure) {
+        return ResponseEntity.status(failure.getStatus()).header("Cache-Control", "no-store")
+                .body(ApiResponse.error(failure.getStatus() == HttpStatus.NOT_FOUND ? "Diary item or meal not found." : failure.getMessage()));
+    }
     @ExceptionHandler(FoodApiException.class)
     public ResponseEntity<ApiResponse<Void>> handle(FoodApiException ex) {
         return ResponseEntity.status(ex.getStatus()).body(ApiResponse.error(ex.getMessage()));

@@ -154,7 +154,7 @@ public class FoodDiaryService {
         if (request.mealType() == null && request.eatenAt() == null && request.notes() == null) {
             throw bad("Provide mealType, eatenAt or notes to update a meal.");
         }
-        DiaryMeal meal = ownedMeal(user, mealId);
+        DiaryMeal meal = ownedMealForUpdate(user, mealId);
         if (request.mealType() != null) meal.setMealType(request.mealType());
         if (request.eatenAt() != null) {
             meal.setEatenAtUtc(utc(request.eatenAt()));
@@ -167,7 +167,7 @@ public class FoodDiaryService {
     @Transactional
     public DiaryResponse.Meal updateItem(User user, Long mealId, Long itemId,
                                          UpdateDiaryItemRequest request) {
-        DiaryMeal meal = ownedMeal(user, mealId);
+        DiaryMeal meal = ownedMealForUpdate(user, mealId);
         if (request.foodId() == null && request.consumedGrams() == null &&
                 request.portionMultiplier() == null) {
             throw bad("Provide foodId, consumedGrams or portionMultiplier to update an item.");
@@ -216,9 +216,28 @@ public class FoodDiaryService {
 
     @Transactional
     public void delete(User user, Long mealId) {
-        DiaryMeal meal = ownedMeal(user, mealId);
+        DiaryMeal meal = ownedMealForUpdate(user, mealId);
         // Database FK: diary_items.meal_id ON DELETE CASCADE.
         meals.delete(meal);
+    }
+
+    @Transactional
+    public DiaryResponse.DeleteDiaryItemResult deleteItem(User user,Long mealId,Long itemId) {
+        if(mealId==null||mealId<=0||itemId==null||itemId<=0)throw bad("Invalid diary identifier.");
+        DiaryMeal meal=ownedMealForUpdate(user,mealId);
+        DiaryItem item=diaryItems.findByIdAndMealId(itemId,mealId).orElseThrow(()->notFound("Diary item not found."));
+        diaryItems.delete(item);
+        diaryItems.flush();
+        List<DiaryItem> remaining=diaryItems.findByMealIdOrderByIdAsc(mealId);
+        if(remaining.isEmpty()) {
+            meals.delete(meal);meals.flush();
+            return new DiaryResponse.DeleteDiaryItemResult(mealId,itemId,true,null);
+        }
+        return new DiaryResponse.DeleteDiaryItemResult(mealId,itemId,false,toResponse(meal,remaining));
+    }
+
+    private DiaryMeal ownedMealForUpdate(User user,Long id) {
+        return meals.findOwnedForUpdate(id,user.getId()).orElseThrow(()->notFound("Diary meal not found."));
     }
 
     private DiaryResponse.Meal detail(DiaryMeal meal) {

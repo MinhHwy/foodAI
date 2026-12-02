@@ -20,14 +20,26 @@ public final class NextMealContract {
             @Size(max = 100) List<@NotBlank @Size(max = 100) String> pantryIngredientKeys,
             @Size(max = 100) List<@Positive Long> excludedFoodIds,
             @Size(max = 100) List<@NotBlank @Size(max = 100) String> excludedIngredientKeys,
-            @Min(1) @Max(12) Integer limit
+            @Min(1) @Max(12) Integer limit,
+            String contractVersion,
+            DataAlgorithmAssessment.Basis budgetBasis,
+            Boolean includeDiscovery
     ) {
         public Request {
+            DataAlgorithmMetadata.version(contractVersion);
+            if(contractVersion==null&&(budgetBasis!=null||includeDiscovery!=null))throw new IllegalArgumentException("Version required");
             region = region == null || region.isBlank() ? null : region.strip();
             pantryIngredientKeys = pantryIngredientKeys == null ? List.of() : List.copyOf(pantryIngredientKeys);
             excludedFoodIds = excludedFoodIds == null ? List.of() : List.copyOf(excludedFoodIds);
             excludedIngredientKeys = excludedIngredientKeys == null ? List.of() : List.copyOf(excludedIngredientKeys);
         }
+
+        public Request(MealType mealType,OffsetDateTime targetAt,Integer people,BigDecimal maxBudgetVnd,String region,
+                       List<String> pantryIngredientKeys,List<Long> excludedFoodIds,List<String> excludedIngredientKeys,Integer limit) {
+            this(mealType,targetAt,people,maxBudgetVnd,region,pantryIngredientKeys,excludedFoodIds,excludedIngredientKeys,limit,null,null,null);
+        }
+        public boolean optIn() { return DataAlgorithmMetadata.VERSION.equals(contractVersion); }
+        public DataAlgorithmAssessment.Basis effectiveBudgetBasis() { return budgetBasis==null?DataAlgorithmAssessment.Basis.CONSUMPTION:budgetBasis; }
 
         public int effectivePeople() { return people == null ? 1 : people; }
         public int effectiveLimit() { return limit == null ? 6 : limit; }
@@ -63,14 +75,25 @@ public final class NextMealContract {
             String imageId,
             String nutritionStatus,
             NutritionPerServing nutritionPerServing,
-            double balanceScore,
+            @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.ALWAYS) Double balanceScore,
             List<String> matchReasons,
             boolean cookHomeAvailable,
             boolean eatOutAvailable,
             CookCostRange estimatedCookCostVnd,
             EatOutPriceRange estimatedEatOutPriceVnd,
-            String allergyCheckStatus
+            String allergyCheckStatus,
+            @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL) DataAlgorithmMetadata.NutritionData nutritionData,
+            @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL) DataAlgorithmMetadata.CostData costData,
+            @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL) DataAlgorithmAssessment.BudgetAssessment budgetAssessment,
+            @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL) DataAlgorithmMetadata.Eligibility eligibility,
+            @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL) Double rankingScore
     ) {
+        public Dish(Long foodId,Long recipeId,String nameVi,String imageId,String nutritionStatus,NutritionPerServing nutritionPerServing,
+                    double balanceScore,List<String> matchReasons,boolean cookHomeAvailable,boolean eatOutAvailable,
+                    CookCostRange estimatedCookCostVnd,EatOutPriceRange estimatedEatOutPriceVnd,String allergyCheckStatus) {
+            this(foodId,recipeId,nameVi,imageId,nutritionStatus,nutritionPerServing,balanceScore,matchReasons,cookHomeAvailable,eatOutAvailable,
+                    estimatedCookCostVnd,estimatedEatOutPriceVnd,allergyCheckStatus,null,null,null,null,null);
+        }
         public Dish(
                 Long foodId,
                 Long recipeId,
@@ -96,8 +119,12 @@ public final class NextMealContract {
             Context context,
             List<Dish> dishes,
             List<String> notices,
-            String allergySafetyNotice
+            String allergySafetyNotice,
+            @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL) List<Dish> discoveryDishes
     ) {
+        public Response(String recommendationVersion,MealType mealType,String status,Context context,List<Dish>dishes,List<String>notices,String allergySafetyNotice) {
+            this(recommendationVersion,mealType,status,context,dishes,notices,allergySafetyNotice,null);
+        }
         public Response(
                 String recommendationVersion,
                 MealType mealType,

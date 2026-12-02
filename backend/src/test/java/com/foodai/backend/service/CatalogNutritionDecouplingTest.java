@@ -98,7 +98,7 @@ class CatalogNutritionDecouplingTest {
         DiaryItem item=new DiaryItem(); item.setFood(available(1)); item.getFood().setCatalogStatus(Food.CatalogStatus.ARCHIVED);
         item.setConsumedGrams(d("200")); item.setPortionMultiplier(BigDecimal.ONE);
         item.setCaloriesKcal(d("200"));item.setProteinG(d("20"));item.setCarbsG(d("40"));item.setFatG(d("6"));
-        when(meals.findByIdAndUserId(9L,7L)).thenReturn(Optional.of(meal));
+        when(meals.findOwnedForUpdate(9L,7L)).thenReturn(Optional.of(meal));
         when(items.findByIdAndMealId(3L,9L)).thenReturn(Optional.of(item));
         when(items.findByMealIdOrderByIdAsc(9L)).thenReturn(List.of(item));
         var service=new FoodDiaryService(meals,items,foods,mock(RecognitionItemRepository.class),mock(UserSettingsRepository.class),calculator);
