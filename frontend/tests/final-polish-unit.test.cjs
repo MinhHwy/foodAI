@@ -57,6 +57,7 @@ function createDomSandbox() {
 	sandbox.window.window = sandbox.window;
 	vm.createContext(sandbox);
 	vm.runInContext(fs.readFileSync(path.join(FE_ROOT, 'js/shared/components.js'), 'utf8'), sandbox);
+	vm.runInContext(fs.readFileSync(path.join(FE_ROOT, 'js/core/state.js'), 'utf8').split('const state =')[0], sandbox);
 	vm.runInContext(fs.readFileSync(path.join(FE_ROOT, 'js/core/api.js'), 'utf8'), sandbox);
 	vm.runInContext(fs.readFileSync(path.join(FE_ROOT, 'js/router.js'), 'utf8'), sandbox);
 	return sandbox;
@@ -85,11 +86,16 @@ test('shouldShowOnboarding distinguishes NOT_STARTED, SKIPPED, COMPLETED and leg
 test('computeStreakDays computes real consecutive days and returns 0 when empty', () => {
 	const s = createDomSandbox();
 	assert.equal(s.computeStreakDays({ meals: [] }), 0);
-	const today = new Date().toISOString().slice(0, 10);
-	const yestDate = new Date();
-	yestDate.setDate(yestDate.getDate() - 1);
-	const yesterday = yestDate.toISOString().slice(0, 10);
-	assert.equal(s.computeStreakDays({ meals: [{ eatenAt: `${today}T08:00:00Z` }, { eatenAt: `${yesterday}T12:00:00Z` }] }), 2);
+	assert.equal(typeof s.shiftCalendarDate, 'function');
+	const NativeDate = Date;
+	s.Date = class extends NativeDate {
+		constructor(...args) { super(...(args.length ? args : ['2026-12-01T08:00:00Z'])); }
+	};
+	const today = s.localDateInputValue();
+	const yesterday = s.shiftCalendarDate(today, -1);
+	assert.equal(today, '2026-12-01');
+	assert.equal(yesterday, '2026-11-30');
+	assert.equal(s.computeStreakDays({ meals: [{ localMealDate: today }, { localMealDate: yesterday }] }), 2);
 });
 
 test('navigate disables admin and admin-edit routes', () => {

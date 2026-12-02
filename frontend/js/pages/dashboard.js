@@ -1,11 +1,32 @@
 let dashboardRequestId = 0;
 
+function dashboardContextKey() {
+	// In-memory correlation only, never persisted or logged as health/access data.
+	let day;
+	try { day = localDateInputValue(); } catch { day = 'INVALID_TIMEZONE'; }
+	return JSON.stringify([getToken(), state.authenticated, state.user?.id, state.me?.profile, state.me?.goals, state.me?.settings, day]);
+}
+
+function invalidateDashboardContext() {
+	dashboardRequestId++;
+	state.dashboardNextMeal = null;
+	state.dashboardNextMealError = null;
+	state.dashboardContext = null;
+	state.dashboardSummary = null;
+	state.dashboardMeals = [];
+	state.dashboardLoading = false;
+}
+
 async function loadDashboard() {
+	invalidateDashboardContext();
+	const context = dashboardContextKey();
+	state.dashboardContext = context;
 	const request = ++dashboardRequestId;
 	state.dashboardLoading = true;
 	state.dashboardError = null;
 	state.dashboardSummary = null;
 	state.dashboardMeals = [];
+	if (state.view === 'dashboard') render();
 	try {
 		const [history, nextMeal] = await Promise.allSettled([
 			diaryApi.getDaily(localDateInputValue()),
@@ -14,7 +35,7 @@ async function loadDashboard() {
 				: Promise.resolve(null),
 			typeof refreshStreakDays === "function" ? refreshStreakDays() : Promise.resolve()
 		]);
-		if (request !== dashboardRequestId || state.view !== "dashboard") return;
+		if (request !== dashboardRequestId || state.view !== "dashboard" || context !== dashboardContextKey()) return;
 		if (history.status === "fulfilled") {
 			state.dashboardSummary = history.value?.nutritionSummary || null;
 			state.dashboardMeals = Array.isArray(history.value?.meals) ? history.value.meals : [];
@@ -23,6 +44,8 @@ async function loadDashboard() {
 		}
 		if (nextMeal.status === "fulfilled" && nextMeal.value) {
 			state.dashboardNextMeal = nextMeal.value;
+		} else if (nextMeal.status === 'rejected') {
+			state.dashboardNextMealError = nextMeal.reason?.message || 'Chưa tải được gợi ý mới.';
 		}
 	} catch (error) {
 		if (request !== dashboardRequestId) return;
@@ -45,13 +68,15 @@ function dashboardMacroCard(label, consumed, target, unit) {
 		: "Chưa có dữ liệu";
 	return `<div class="macro-bar-card">
 		<div class="macro-bar-head"><span>${esc(label)}</span><strong>${esc(valueText)}</strong></div>
-		${hasVal ? `<div class="metric-meter"><span style="width:${pct}%"></span></div>` : ""}
+		${hasVal && hasTarget ? `<div class="metric-meter"><span style="width:${pct}%"></span></div>` : ""}
 	</div>`;
 }
 
 function dashboardView() {
+	if (state.dashboardContext && state.dashboardContext !== dashboardContextKey()) invalidateDashboardContext();
 	const summary = state.dashboardSummary;
-	const goals = state.me?.goals || null;
+	const nutrition = nutritionSummaryDisplay(summary);
+	const goals = summary?.status === 'PARTIAL' ? null : displayNutritionGoals();
 	const display = typeof profileDisplay === "function"
 		? profileDisplay()
 		: { name: state.user?.fullName || "bạn", goalLabel: "Chưa đặt mục tiêu", allergies: [], allergyDeclarationStatus: "UNDECLARED" };
@@ -105,7 +130,7 @@ function dashboardView() {
 	const mealsToday = Array.isArray(state.dashboardMeals) ? state.dashboardMeals : [];
 	const loggedItems = mealsToday.flatMap((m) => Array.isArray(m.items) ? m.items : []);
 	const hasLoggedMeals = mealsToday.length > 0 || loggedItems.length > 0;
-	const hasNutritionTotals = summary && (summary.caloriesKcal != null || summary.proteinG != null || summary.carbsG != null || summary.fatG != null);
+	const hasNutritionTotals = nutrition && [nutrition.caloriesKcal, nutrition.proteinG, nutrition.carbsG, nutrition.fatG].some(v => v != null);
 
 	let nutritionBody;
 	if (state.dashboardLoading) {
@@ -128,10 +153,10 @@ function dashboardView() {
 	} else {
 		nutritionBody = `<p class="metric-note" style="margin:0 0 10px">${esc(summaryText(summary))}</p>
 			<div class="bento-macro-grid">
-				${dashboardMacroCard("Calo", summary?.caloriesKcal, goals?.dailyCaloriesKcal, "kcal")}
-				${dashboardMacroCard("Chất đạm", summary?.proteinG, goals?.proteinTargetG, "g")}
-				${dashboardMacroCard("Tinh bột", summary?.carbsG, goals?.carbsTargetG, "g")}
-				${dashboardMacroCard("Chất béo", summary?.fatG, goals?.fatTargetG, "g")}
+				${dashboardMacroCard("Calo", nutrition?.caloriesKcal, goals?.dailyCaloriesKcal, "kcal")}
+				${dashboardMacroCard("Chất đạm", nutrition?.proteinG, goals?.proteinTargetG, "g")}
+				${dashboardMacroCard("Tinh bột", nutrition?.carbsG, goals?.carbsTargetG, "g")}
+				${dashboardMacroCard("Chất béo", nutrition?.fatG, goals?.fatTargetG, "g")}
 			</div>`;
 	}
 
@@ -195,6 +220,7 @@ function dashboardView() {
 					${button("Xem tất cả gợi ý", "recommendations", "secondary", "arrow-right")}
 				</div>
 			</div>
+			${state.dashboardNextMealError ? `<p role="alert">${esc(state.dashboardNextMealError)}</p>` : ''}
 			${nextDishes
 				? `<div class="bento-dish-grid">${nextDishes}</div>`
 				: (typeof emptyState === "function"

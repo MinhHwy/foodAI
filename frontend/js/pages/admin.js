@@ -283,14 +283,30 @@ async function handleAdminAction(action, target) {
 		return true;
 	}
 	if (action === "admin-edit-row") {
+		if (!["foods", "recipes", "ingredients", "nutrition", "prices", "users"].includes(adminState.tab)) return true;
 		const rowId = target.dataset.rowId;
 		try {
 			const { data: row, etag } = await adminApi.get(adminState.tab, rowId);
-			const fieldName = adminState.tab === "users" ? "status" : (adminState.tab === "prices" ? "approvalStatus" : (adminState.tab === "recipes" ? "title" : "nameVi"));
+			let fieldName = { foods: 'nameVi', recipes: 'title', ingredients: 'name', prices: 'approvalStatus', users: 'status' }[adminState.tab];
+			if (adminState.tab === 'nutrition') {
+				fieldName = window.prompt('Chọn trường: caloriesKcal, proteinG, carbsG, fatG, status', 'caloriesKcal');
+				if (fieldName === null) return true;
+				if (!['caloriesKcal', 'proteinG', 'carbsG', 'fatG', 'status'].includes(fieldName)) throw new Error('Trường dinh dưỡng không hợp lệ.');
+			}
 			const curVal = row?.[fieldName] ?? "";
 			const newVal = typeof window.prompt === "function" ? window.prompt(`Cập nhật ${fieldName} cho #${rowId}:`, String(curVal)) : null;
 			if (newVal === null || newVal === String(curVal)) return true;
-			await adminApi.patch(adminState.tab, rowId, { [fieldName]: newVal }, etag);
+			let value = newVal.trim();
+			if (!value) throw new Error('Giá trị không được để trống.');
+			if (adminState.tab === 'nutrition' && fieldName !== 'status') {
+				if (!/^\d{1,6}(\.\d{1,2})?$/.test(value)) throw new Error('Nhập số không âm, tối đa hai chữ số thập phân.');
+				value = Number(value);
+			}
+			const statuses = adminState.tab === 'users' ? ['ACTIVE', 'SUSPENDED', 'DELETED']
+				: adminState.tab === 'prices' ? ['PENDING', 'APPROVED', 'REJECTED'] : ['PENDING', 'AVAILABLE'];
+			if (['status', 'approvalStatus'].includes(fieldName) && !statuses.includes(value)) throw new Error('Trạng thái không hợp lệ.');
+			if (!etag) throw new Error('Thiếu phiên bản bản ghi; hãy tải lại trước khi sửa.');
+			await adminApi.patch(adminState.tab, rowId, { [fieldName]: value }, etag);
 			showToast("Đã cập nhật bản ghi.");
 			await loadAdminSection();
 		} catch (err) {

@@ -1,4 +1,5 @@
 function render() {
+	if (typeof dashboardContextKey === 'function' && state.dashboardContext && state.dashboardContext !== dashboardContextKey()) invalidateDashboardContext();
 	if (state.view !== "cook-home" || !state.authenticated) window.FoodAICookHome?.clear();
 	if (typeof recommendationState !== "undefined" && (!state.authenticated || recommendationState.token !== getToken())) resetRecommendations();
 	if (!["recommendations", "recommend-detail", "nearby"].includes(state.view)) window.FoodAIMealShopping?.clear();
@@ -33,6 +34,10 @@ function render() {
 }
 
 function navigate(view, mobilePreview = state.mobilePreview) {
+	if (['auth-forgot', 'auth-verify', 'auth-reset'].includes(view)) {
+		showToast('Khôi phục mật khẩu hiện chưa được hỗ trợ.');
+		view = 'auth-login';
+	}
 	if (view === "admin" || view.startsWith("admin-")) {
 		if (state.user?.role !== "ADMIN") {
 			if (typeof showToast === "function") showToast("Chỉ tài khoản Quản trị viên mới có quyền truy cập.", "error");

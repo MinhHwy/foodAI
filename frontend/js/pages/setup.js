@@ -24,7 +24,7 @@ function ensureOnboardingDraft() {
 	const s = state.me?.settings || {};
 	state.onboardingDraft = {
 		fullName: state.user?.fullName || "",
-		ageGroup: p.ageGroup && p.ageGroup !== "UNSPECIFIED" ? p.ageGroup : "ADULT",
+		ageGroup: p.ageGroup || "UNSPECIFIED",
 		ageYears: p.ageYears ?? "",
 		allergyDeclarationStatus: p.allergyDeclarationStatus || "UNDECLARED",
 		allergies: Array.isArray(p.allergies) ? p.allergies.map((a) => ({ ...a })) : [],

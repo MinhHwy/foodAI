@@ -16,6 +16,7 @@ function getToken() {
 }
 
 function setToken(token) {
+	if (getToken() !== token && typeof invalidateDashboardContext === 'function') invalidateDashboardContext();
 	try { if (token) localStorage.setItem(TOKEN_KEY, token); else localStorage.removeItem(TOKEN_KEY); } catch (error) { /* blocked storage */ }
 }
 
@@ -150,10 +151,16 @@ const diaryApi = {
 };
 
 const profileApi = {
-	patchProfile: (data) => apiFetch("/api/v1/me/profile", { method: "PATCH", body: data }),
-	patchSettings: (data) => apiFetch("/api/v1/me/settings", { method: "PATCH", body: data }),
-	putGoals: (goalType) => apiFetch("/api/v1/me/goals", { method: "PUT", body: { goalType: goalType } })
+	patchProfile: (data) => updateProfileContext("/api/v1/me/profile", { method: "PATCH", body: data }),
+	patchSettings: (data) => updateProfileContext("/api/v1/me/settings", { method: "PATCH", body: data }),
+	putGoals: (goalType) => updateProfileContext("/api/v1/me/goals", { method: "PUT", body: { goalType: goalType } })
 };
+
+async function updateProfileContext(path, options) {
+	const me = await apiFetch(path, options);
+	if (typeof invalidateDashboardContext === 'function') invalidateDashboardContext();
+	return me;
+}
 
 const nextMealApi = {
 	recommend: (body = {}, options = {}) => apiFetch("/api/v1/recommendations/next-meal", {
@@ -212,10 +219,32 @@ const adminApi = {
 async function fetchMe() {
 	const me = await apiFetch("/api/v1/me");
 	if (!me?.user?.id || !me.user.email) throw new Error("Thông tin xác thực không hợp lệ.");
+	if (typeof invalidateDashboardContext === 'function') invalidateDashboardContext();
 	state.user = me.user || null;
 	state.me = me;
 	state.authenticated = true;
+	try { state.diaryDate = localDateInputValue(); }
+	catch { state.diaryDate = null; state.diaryError = 'Thiết lập múi giờ không hợp lệ.'; }
 	return me;
+}
+
+// Presentation only: keep the server's completeness and never promote a subtotal.
+function nutritionSummaryDisplay(summary) {
+	return summary?.status === 'COMPLETE' || summary?.status === 'EMPTY'
+		? summary.total : summary?.status === 'PARTIAL' ? summary.knownSubtotal : null;
+}
+
+function displayNutritionGoals() {
+	const p = state.me?.profile;
+	const g = state.me?.goals;
+	if (!p || !g || ['CHILD', 'TEEN'].includes(p.ageGroup)) return null;
+	if (p.ageYears != null ? !Number.isFinite(p.ageYears) || p.ageYears < 18
+		: !['ADULT', 'SENIOR'].includes(p.ageGroup)) return null;
+	if (!['dailyCaloriesKcal', 'proteinTargetG', 'carbsTargetG', 'fatTargetG'].every(k => typeof g[k] === 'number' && Number.isFinite(g[k]) && g[k] > 0)) return null;
+	let today;
+	try { today = localDateInputValue(); } catch { return null; }
+	if ((g.effectiveFrom && g.effectiveFrom > today) || (g.effectiveTo && g.effectiveTo < today)) return null;
+	return g;
 }
 
 function fmtNumber(value) {
@@ -243,19 +272,19 @@ function computeStreakDays(historyResponse) {
 	if (!meals.length) return 0;
 	const dates = new Set(
 		meals
-			.map((m) => (m.eatenAt || m.localMealDate || "").slice(0, 10))
-			.filter(Boolean)
+			.map((m) => m.localMealDate || '')
+			.filter(day => /^\d{4}-\d{2}-\d{2}$/.test(day))
 	);
 	let streak = 0;
-	const cursor = new Date();
+	let cursor = localDateInputValue();
 	for (let i = 0; i < 60; i++) {
-		const iso = cursor.toISOString().slice(0, 10);
+		const iso = cursor;
 		if (dates.has(iso)) {
 			streak += 1;
-			cursor.setDate(cursor.getDate() - 1);
+			cursor = shiftCalendarDate(cursor, -1);
 		} else if (i === 0) {
 			// Allow streak to continue if user hasn't logged today yet but logged yesterday
-			cursor.setDate(cursor.getDate() - 1);
+			cursor = shiftCalendarDate(cursor, -1);
 		} else {
 			break;
 		}
@@ -265,12 +294,12 @@ function computeStreakDays(historyResponse) {
 
 async function refreshStreakDays() {
 	if (!state.authenticated || typeof diaryApi?.getHistory !== "function") return;
+	const context = typeof dashboardContextKey === 'function' ? dashboardContextKey() : null;
 	try {
 		const to = localDateInputValue();
-		const fromDate = new Date();
-		fromDate.setDate(fromDate.getDate() - 30);
-		const from = fromDate.toISOString().slice(0, 10);
+		const from = shiftCalendarDate(to, -30);
 		const history = await diaryApi.getHistory(from, to);
+		if (context !== null && context !== dashboardContextKey()) return;
 		state.streakDays = computeStreakDays(history);
 	} catch {
 		state.streakDays = null;
@@ -287,7 +316,7 @@ const AGE_GROUP_LABELS = {
 
 function profileDisplay() {
 	const profile = state.me?.profile || null;
-	const goals = state.me?.goals || null;
+	const goals = displayNutritionGoals();
 	const settings = state.me?.settings || null;
 	const joined = state.user?.createdAt && !isNaN(new Date(state.user.createdAt)) ? new Date(state.user.createdAt) : null;
 	const joinedStr = joined ? `${String(joined.getMonth() + 1).padStart(2, "0")}/${joined.getFullYear()}` : "Chưa rõ";

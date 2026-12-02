@@ -1,25 +1,38 @@
 const diaryMealTypes = ["BREAKFAST", "LUNCH", "DINNER", "SNACK"];
 const diaryMealIconNames = ["sunrise", "sun", "sunset", "coffee"];
 const diaryNutritionKeys = [
-	["caloriesKcal", 2000, "kcal"],
-	["proteinG", 130, "g"],
-	["carbsG", 230, "g"],
-	["fatG", 65, "g"]
+	["caloriesKcal", "dailyCaloriesKcal", "kcal"],
+	["proteinG", "proteinTargetG", "g"],
+	["carbsG", "carbsTargetG", "g"],
+	["fatG", "fatTargetG", "g"]
 ];
 
 function diaryNutritionValue(nutrition, key) {
 	return nullableNumber(nutrition?.[key]);
 }
 
+function diaryCalendarError(dateValue) {
+	try { localDateInputValue(); }
+	catch { return 'Thiết lập múi giờ không hợp lệ.'; }
+	const date = typeof dateValue === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(dateValue)
+		? new Date(`${dateValue}T12:00:00Z`) : null;
+	if (!date || !Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== dateValue)
+		return 'Ngày nhật ký chưa khả dụng. Hãy chọn ngày hợp lệ.';
+	return null;
+}
+
 function formatDiaryDate(dateValue) {
-	const date = new Date(`${dateValue}T12:00:00`);
-	const weekday = new Intl.DateTimeFormat("vi-VN", { weekday: "long" })
+	const calendarError = diaryCalendarError(dateValue);
+	if (calendarError) return calendarError;
+	const date = new Date(`${dateValue}T12:00:00Z`);
+	const weekday = new Intl.DateTimeFormat("vi-VN", { weekday: "long", timeZone: 'UTC' })
 		.format(date)
 		.replace(/^./u, (character) => character.toLocaleUpperCase("vi-VN"));
 	const formattedDate = new Intl.DateTimeFormat("vi-VN", {
 		day: "2-digit",
 		month: "2-digit",
-		year: "numeric"
+		year: "numeric",
+		timeZone: 'UTC'
 	}).format(date);
 	return `${dateValue === localDateInputValue() ? "Hôm nay, " : ""}${weekday} - ${formattedDate}`;
 }
@@ -30,6 +43,13 @@ async function loadDiaryForDate(dateValue = state.diaryDate) {
 	state.diaryMeals = [];
 	state.diaryTotal = null;
 	state.diarySummary = null;
+	const calendarError = diaryCalendarError(dateValue);
+	if (calendarError) {
+		state.diaryError = calendarError;
+		state.diaryLoading = false;
+		if (state.view === 'diary' || state.view === 'trends') render();
+		return;
+	}
 	state.diaryError = null;
 	state.diaryLoading = true;
 	if (state.view === "diary" || state.view === "trends") render();
@@ -88,6 +108,11 @@ function renderDiaryItemRow(item, meal) {
 }
 
 function diaryView(trends = false) {
+	const calendarError = diaryCalendarError(state.diaryDate);
+	if (calendarError) {
+		return `${pageHeading(trends ? 'Thống kê & Xu hướng' : 'Nhật ký ăn uống', 'Chưa thể xác định ngày nhật ký.')}
+		<section class="surface surface-pad diary-calendar-unavailable"><p role="alert">${esc(calendarError)}</p></section>`;
+	}
 	const summary = state.diarySummary;
 	const ic = typeof icon === "function" ? icon : () => "";
 	const groups = mealNames.map((name, index) => {
@@ -95,13 +120,15 @@ function diaryView(trends = false) {
 		const allRows = meals.flatMap((m) => (m.items || []).map((item) => ({ item, meal: m })));
 		const visibleRows = allRows.slice(0, 2);
 		const extraRows = allRows.slice(2);
-		const hasCalories = meals.some((m) => m.nutritionSummary?.caloriesKcal != null);
-		const totalKcal = meals.reduce((acc, m) => acc + (Number(m.nutritionSummary?.caloriesKcal) || 0), 0);
+		const amounts = meals.map(m => ({ summary: m.nutritionSummary, value: nutritionSummaryDisplay(m.nutritionSummary)?.caloriesKcal }));
+		const hasCalories = amounts.some(a => a.value != null);
+		const partial = amounts.some(a => a.summary?.status !== 'COMPLETE');
+		const totalKcal = amounts.reduce((acc, a) => acc + (a.value ?? 0), 0);
 		const hasMeals = meals.length > 0;
 		const mealSub = !hasMeals
 			? "Chưa ghi nhận"
 			: hasCalories
-				? `${Math.round(totalKcal)} kcal · ${allRows.length} món`
+				? `${partial ? 'Phần đã biết: ' : ''}${Math.round(totalKcal)} kcal · ${allRows.length} món`
 				: `Chưa rõ kcal · ${allRows.length} món`;
 
 		return `<section class="surface diary-meal-card card-enter">
@@ -124,14 +151,16 @@ function diaryView(trends = false) {
 		</section>`;
 	}).join("");
 
-	const hasAnySummary = summary && diaryNutritionKeys.some(([k]) => diaryNutritionValue(summary, k) != null);
+	const nutrition = nutritionSummaryDisplay(summary);
+	const goals = summary?.status === 'COMPLETE' ? displayNutritionGoals() : null;
+	const hasAnySummary = nutrition && diaryNutritionKeys.some(([k]) => diaryNutritionValue(nutrition, k) != null);
 	const fmt = (v) => (typeof fmtNumber === "function" ? fmtNumber(v) : String(Math.round(Number(v))));
-	const macroBars = hasAnySummary ? `<div class="diary-macro-strip">${diaryNutritionKeys.map(([k, fallback, unit]) => {
-		const val = diaryNutritionValue(summary, k);
-		const goalVal = state.me?.goals ? (k === "caloriesKcal" ? state.me.goals.dailyCaloriesKcal : k === "proteinG" ? state.me.goals.proteinTargetG : k === "carbsG" ? state.me.goals.carbsTargetG : state.me.goals.fatTargetG) : fallback;
+	const macroBars = hasAnySummary ? `<p class="metric-note">${esc(summaryText(summary))}</p><div class="diary-macro-strip">${diaryNutritionKeys.map(([k, targetKey, unit]) => {
+		const val = diaryNutritionValue(nutrition, k);
+		const goalVal = goals?.[targetKey] ?? null;
 		const pct = val != null && goalVal > 0 ? Math.min(100, Math.round((val / goalVal) * 100)) : 0;
 		const label = k === "caloriesKcal" ? "Năng lượng" : k === "proteinG" ? "Chất đạm" : k === "carbsG" ? "Tinh bột" : "Chất béo";
-		return `<div class="macro-bar-card"><div class="macro-bar-head"><span>${label}</span><strong>${val != null ? `${fmt(val)} / ${fmt(goalVal)} ${unit}` : "—"}</strong></div>${val != null ? `<div class="metric-meter"><span style="width:${pct}%"></span></div>` : ""}</div>`;
+		return `<div class="macro-bar-card"><div class="macro-bar-head"><span>${label}</span><strong>${val != null ? `${fmt(val)}${goalVal != null ? ` / ${fmt(goalVal)}` : ''} ${unit}` : "—"}</strong></div>${val != null && goalVal != null ? `<div class="metric-meter"><span style="width:${pct}%"></span></div>` : ""}</div>`;
 	}).join("")}</div>` : `<p class="metric-note diary-no-summary">Chưa có dữ liệu dinh dưỡng tổng hợp cho ngày này.</p>`;
 
 	let contentBody;
@@ -168,6 +197,7 @@ function closeDiaryModal() {
 }
 
 function invalidateDiaryAndDashboard() {
+	if (typeof invalidateDashboardContext === 'function') invalidateDashboardContext();
 	state.dashboardSummary = null;
 	state.dashboardMeals = null;
 	if (typeof refreshStreakDays === "function") refreshStreakDays().catch(() => {});
@@ -189,7 +219,7 @@ function openDiaryActionModal(title, bodyHtml) {
 	const overlay = document.body.querySelector(".diary-action-overlay");
 	overlay?.addEventListener("click", (e) => {
 		const target = e.target;
-		if (target === overlay || target?.closest?.('[data-action="diary-modal-close"]')) {
+		if (target === overlay || target?.closest?.('button[data-action="diary-modal-close"]')) {
 			closeDiaryModal();
 		}
 	});
