@@ -104,4 +104,30 @@ class SecurityConfigTest {
                 cors.getAllowedOrigins());
         assertFalse(cors.getAllowedOrigins().contains("*"));
     }
+
+    @Test
+    void corsExposesEtagHeaderForAllowedOriginWithoutWildcard() throws Exception {
+        MockHttpServletRequest request = new MockHttpServletRequest("GET", "/api/v1/admin/users/131");
+        CorsConfiguration cors = new SecurityConfig(new ObjectMapper())
+                .corsConfigurationSource("http://localhost:3000,http://127.0.0.1:5500")
+                .getCorsConfiguration(request);
+
+        assertNotNull(cors);
+        assertEquals(List.of("http://localhost:3000", "http://127.0.0.1:5500"), cors.getAllowedOrigins());
+        assertFalse(cors.getAllowedOrigins().contains("*"));
+        assertNotNull(cors.getExposedHeaders());
+        org.junit.jupiter.api.Assertions.assertTrue(cors.getExposedHeaders().contains("ETag"));
+
+        authenticate(User.Role.ADMIN);
+        when(reads.list(eq(AdminResourcePolicy.Resource.users), any()))
+                .thenReturn(org.mockito.Mockito.mock(com.foodai.backend.admin.AdminReadService.Page.class));
+        mvc.perform(get("/api/v1/admin/users")
+                        .header("Origin", "http://127.0.0.1:5500")
+                        .header("Authorization", "Bearer synthetic"))
+                .andExpect(status().isOk())
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.header()
+                        .string("Access-Control-Allow-Origin", "http://127.0.0.1:5500"))
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.header()
+                        .string("Access-Control-Expose-Headers", org.hamcrest.Matchers.containsString("ETag")));
+    }
 }
