@@ -23,6 +23,7 @@ function render() {
 	else if (state.view === "settings") content = settingsView();
 	else if (state.view.startsWith("setup-")) content = setupView(state.view);
 	else if (state.view === "nearby") content = nearbyView();
+	else if (state.view === "admin" || state.view.startsWith("admin-")) content = typeof adminView === "function" ? adminView(state.view) : dashboardView();
 	else content = dashboardView();
 
 	app.innerHTML = standalone ? content : appShell(content);
@@ -32,9 +33,11 @@ function render() {
 }
 
 function navigate(view, mobilePreview = state.mobilePreview) {
-	if (view === "admin" || view === "admin-edit") {
-		if (typeof showToast === "function") showToast("Trang quản trị chưa mở trong phiên bản người dùng.", "error");
-		view = state.authenticated ? "dashboard" : "auth-login";
+	if (view === "admin" || view.startsWith("admin-")) {
+		if (state.user?.role !== "ADMIN") {
+			if (typeof showToast === "function") showToast("Chỉ tài khoản Quản trị viên mới có quyền truy cập.", "error");
+			view = state.authenticated ? "dashboard" : "auth-login";
+		}
 	}
 	if (!["recommendations", "recommend-detail", "nearby"].includes(view)) window.FoodAIMealShopping?.clear();
 	if (!["cook-home", "nearby"].includes(view) && typeof state !== "undefined") state.cookHomeShoppingHandoff = null;
@@ -65,6 +68,7 @@ function navigate(view, mobilePreview = state.mobilePreview) {
 
 	if (view === "diary" || view === "trends") loadDiaryForDate();
 	if (view === "dashboard") loadDashboard();
+	if ((view === "admin" || view.startsWith("admin-")) && state.user?.role === "ADMIN" && typeof loadAdminSection === "function") loadAdminSection();
 	if (view === "nearby") window.FoodAILocation?.autoLocateIfGranted?.();
 	if (view === "profile" && typeof refreshStreakDays === "function") refreshStreakDays().then(() => { if (state.view === "profile") render(); });
 	if (view === "recommendations" && typeof loadNextMealRecommendations === "function") loadNextMealRecommendations();

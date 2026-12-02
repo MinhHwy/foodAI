@@ -580,6 +580,9 @@ app.addEventListener("click", async (event) => {
 	if (action.startsWith("diary-") && typeof handleDiaryItemAction === "function") {
 		if (await handleDiaryItemAction(action, target)) return;
 	}
+	if (action.startsWith("admin-") && typeof handleAdminAction === "function") {
+		if (await handleAdminAction(action, target)) return;
+	}
 	if (action === "ob-toggle-pref") {
 		const d = ensureOnboardingDraft();
 		const key = target.dataset.key;

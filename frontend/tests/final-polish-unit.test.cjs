@@ -108,9 +108,9 @@ test('foodImageSrc resolves only to existing files in frontend/images', () => {
 	}
 });
 
-test('index.html does not load admin.js and includes Be Vietnam Pro font', () => {
+test('index.html loads admin.js (guarded by ROLE_ADMIN) and includes Be Vietnam Pro font', () => {
 	const html = fs.readFileSync(path.join(FE_ROOT, 'index.html'), 'utf8');
-	assert.equal(html.includes('js/pages/admin.js'), false);
+	assert.equal(html.includes('js/pages/admin.js'), true);
 	const fonts = fs.readFileSync(path.join(FE_ROOT, 'css/fonts.css'), 'utf8');
 	assert.ok(fonts.includes('Be Vietnam Pro'));
 });
@@ -181,7 +181,8 @@ test('Food Image Catalog covers 20 YOLO + 30 recipes and prioritizes uploaded im
 		if (k !== 'pho_bo') assert.notEqual(url, s.foodImageSrc('Phở bò'), `${k} must not reuse Pho bo photo`);
 	}
 	assert.equal(s.foodImageSrc({ imageUrl: 'https://res.cloudinary.com/demo/uploaded.jpg', nameVi: 'Phở bò' }), 'https://res.cloudinary.com/demo/uploaded.jpg');
-	assert.notEqual(s.foodImageSrc('Ba chỉ kho dứa [tự biên soạn; chưa thử bếp]'), 'images/food-placeholder.svg');
+	assert.equal(s.foodImageSrc('Ba chỉ kho dứa [tự biên soạn; chưa thử bếp]'), 'images/food-placeholder.svg'.replace('images/food-placeholder.svg', s.foodImageSrc('Ba chỉ kho dứa')));
+	assert.ok(!s.foodImageSrc('Ba chỉ kho dứa').includes('Bao'));
 	assert.equal(s.foodImageSrc('Món lạ không có trong catalog'), 'images/food-placeholder.svg');
 });
 

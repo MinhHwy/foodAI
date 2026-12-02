@@ -141,6 +141,11 @@ const diaryApi = {
 		return apiResponseData(await apiFetch(`/api/v1/diary/meals/${encodeURIComponent(mealId)}`, {
 			method: "DELETE"
 		}));
+	},
+	async deleteItem(mealId, itemId) {
+		return apiResponseData(await apiFetch(`/api/v1/diary/meals/${encodeURIComponent(mealId)}/items/${encodeURIComponent(itemId)}`, {
+			method: "DELETE"
+		}));
 	}
 };
 
@@ -152,11 +157,56 @@ const profileApi = {
 
 const nextMealApi = {
 	recommend: (body = {}, options = {}) => apiFetch("/api/v1/recommendations/next-meal", {
-		method: "POST", body, signal: options.signal
+		method: "POST", body: { contractVersion: "DATA_ALGORITHM_V1", includeDiscovery: true, ...body }, signal: options.signal
 	}),
 	cookHomeDish: (body = {}, options = {}) => apiFetch("/api/v1/recommendations/cook-home/dish", {
-		method: "POST", body, signal: options.signal
+		method: "POST", body: { contractVersion: "DATA_ALGORITHM_V1", ...body }, signal: options.signal
 	})
+};
+
+function newIdempotencyKey() {
+	if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") return crypto.randomUUID();
+	return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
+		const r = (Math.random() * 16) | 0;
+		return (c === "x" ? r : (r & 0x3) | 0x8).toString(16);
+	});
+}
+
+async function adminFetchWithMeta(path, { method = "GET", body, etag } = {}) {
+	const token = getToken();
+	const headers = { "Content-Type": "application/json" };
+	if (token) headers.Authorization = `Bearer ${token}`;
+	if (["POST", "PATCH", "DELETE"].includes(method)) headers["Idempotency-Key"] = newIdempotencyKey();
+	if (["PATCH", "DELETE"].includes(method) && etag) headers["If-Match"] = etag;
+	const apiOrigin = (typeof API_BASE !== "undefined" ? API_BASE : window.FoodAIConfig.apiBaseUrl).replace(/\/api\/v1\/?$/, "");
+	const res = await fetch(`${apiOrigin}${path}`, {
+		method, headers, body: body !== undefined ? JSON.stringify(body) : undefined
+	});
+	const text = await res.text();
+	let payload = null;
+	try { payload = text ? JSON.parse(text) : null; } catch { payload = null; }
+	if (!res.ok) {
+		const err = new Error(payload?.message || payload?.detail || `Lỗi ${res.status} từ máy chủ.`);
+		err.status = res.status;
+		err.code = payload?.code || null;
+		throw err;
+	}
+	return { data: apiResponseData(payload), etag: res.headers.get("ETag") || null };
+}
+
+const adminApi = {
+	summary: async () => (await adminFetchWithMeta("/api/v1/admin/dashboard/summary")).data,
+	trends: async (days = 30) => (await adminFetchWithMeta(`/api/v1/admin/dashboard/trends?days=${encodeURIComponent(days)}`)).data,
+	list: async (resource, params = {}) => {
+		const qs = new URLSearchParams();
+		Object.entries(params).forEach(([k, v]) => { if (v !== undefined && v !== null && String(v).trim() !== "") qs.set(k, String(v).trim()); });
+		const qStr = qs.toString();
+		return (await adminFetchWithMeta(`/api/v1/admin/${encodeURIComponent(resource)}${qStr ? `?${qStr}` : ""}`)).data;
+	},
+	get: (resource, id) => adminFetchWithMeta(`/api/v1/admin/${encodeURIComponent(resource)}/${encodeURIComponent(id)}`),
+	create: (resource, body) => adminFetchWithMeta(`/api/v1/admin/${encodeURIComponent(resource)}`, { method: "POST", body }),
+	patch: (resource, id, body, etag) => adminFetchWithMeta(`/api/v1/admin/${encodeURIComponent(resource)}/${encodeURIComponent(id)}`, { method: "PATCH", body, etag }),
+	remove: (resource, id, etag) => adminFetchWithMeta(`/api/v1/admin/${encodeURIComponent(resource)}/${encodeURIComponent(id)}`, { method: "DELETE", etag })
 };
 
 async function fetchMe() {

@@ -1,228 +1,851 @@
 {
-    "schemaVersion":  1,
-    "catalogVersion":  "1.1.0-osm-dn",
-    "checkedAt":  "2026-11-30T13:10:00.000Z",
-    "regionCode":  "DN_PILOT",
-    "chains":  [
-                   {
-                       "name":  "WinMart+",
-                       "id":  "winmart",
-                       "kind":  "CHAIN"
-                   },
-                   {
-                       "name":  "Co.opMart",
-                       "id":  "coopmart",
-                       "kind":  "CHAIN"
-                   },
-                   {
-                       "name":  "Lotte Mart",
-                       "id":  "lotte-mart",
-                       "kind":  "CHAIN"
-                   },
-                   {
-                       "name":  "Bách Hóa Xanh",
-                       "id":  "bach-hoa-xanh",
-                       "kind":  "CHAIN"
-                   }
-               ],
-    "sources":  [
-                    {
-                        "permission":  {
-                                           "allowedUses":  [
-                                                               "STORE_ADDRESS",
-                                                               "STORE_COORDINATES",
-                                                               "REDISTRIBUTE",
-                                                               "DISPLAY"
-                                                           ],
-                                           "durationBasis":  "Perpetual under ODbL 1.0 subject to attribution",
-                                           "validUntil":  null,
-                                           "evidenceUrl":  "https://www.openstreetmap.org/copyright",
-                                           "basis":  "Open Database License (ODbL) 1.0 - OpenStreetMap contributors",
-                                           "attribution":  "© OpenStreetMap contributors (ODbL)",
-                                           "verified":  true
-                                       },
-                        "sourceUrl":  "https://www.openstreetmap.org/copyright",
-                        "name":  "OpenStreetMap Contributors (via Nominatim)",
-                        "id":  "osm-nominatim-dn",
-                        "checkedAt":  "2026-11-30T13:10:00.000Z"
-                    }
-                ],
-    "stores":  [
-                   {
-                       "checkedAt":  "2026-11-30T13:10:00.000Z",
-                       "id":  "osm-node-5609998729",
-                       "type":  "FOOD_STORE",
-                       "provenance":  {
-                                          "regionEvidenceUrl":  "https://www.openstreetmap.org/node/5609998729",
-                                          "addressSourceId":  "osm-nominatim-dn",
-                                          "coordinatesSourceId":  "osm-nominatim-dn"
-                                      },
-                       "longitude":  108.2193994,
-                       "regionCode":  "DN_PILOT",
-                       "name":  "WinMart+",
-                       "address":  "WinMart+, 71, Đường Lê Hồng Phong, Tổ dân phố 41 Phước Ninh, Phường Hải Châu, Thành phố Đà Nẵng, 50206, Việt Nam",
-                       "chainId":  "winmart",
-                       "latitude":  16.0641601
-                   },
-                   {
-                       "checkedAt":  "2026-11-30T13:10:00.000Z",
-                       "id":  "osm-node-12857894305",
-                       "type":  "FOOD_STORE",
-                       "provenance":  {
-                                          "regionEvidenceUrl":  "https://www.openstreetmap.org/node/12857894305",
-                                          "addressSourceId":  "osm-nominatim-dn",
-                                          "coordinatesSourceId":  "osm-nominatim-dn"
-                                      },
-                       "longitude":  108.2410898,
-                       "regionCode":  "DN_PILOT",
-                       "name":  "WinMart+",
-                       "address":  "WinMart+, Đường Phan Tứ, Phường Ngũ Hành Sơn, Thành phố Đà Nẵng, 50510, Việt Nam",
-                       "chainId":  "winmart",
-                       "latitude":  16.0449753
-                   },
-                   {
-                       "checkedAt":  "2026-11-30T13:10:00.000Z",
-                       "id":  "osm-node-13415734801",
-                       "type":  "FOOD_STORE",
-                       "provenance":  {
-                                          "regionEvidenceUrl":  "https://www.openstreetmap.org/node/13415734801",
-                                          "addressSourceId":  "osm-nominatim-dn",
-                                          "coordinatesSourceId":  "osm-nominatim-dn"
-                                      },
-                       "longitude":  108.2427812,
-                       "regionCode":  "DN_PILOT",
-                       "name":  "WinMart+",
-                       "address":  "WinMart+, Đường Loseby, Tổ dân phố An Cư 1, Phường An Hải, Thành phố Đà Nẵng, 50413, Việt Nam",
-                       "chainId":  "winmart",
-                       "latitude":  16.0738296
-                   },
-                   {
-                       "checkedAt":  "2026-11-30T13:10:00.000Z",
-                       "id":  "osm-node-13521610209",
-                       "type":  "FOOD_STORE",
-                       "provenance":  {
-                                          "regionEvidenceUrl":  "https://www.openstreetmap.org/node/13521610209",
-                                          "addressSourceId":  "osm-nominatim-dn",
-                                          "coordinatesSourceId":  "osm-nominatim-dn"
-                                      },
-                       "longitude":  108.2459443,
-                       "regionCode":  "DN_PILOT",
-                       "name":  "WinMart+",
-                       "address":  "WinMart+, Đường Lê Tấn Trung, Phường Sơn Trà, Thành phố Đà Nẵng, 50414, Việt Nam",
-                       "chainId":  "winmart",
-                       "latitude":  16.0924438
-                   },
-                   {
-                       "checkedAt":  "2026-11-30T13:10:00.000Z",
-                       "id":  "osm-node-14405167829",
-                       "type":  "FOOD_STORE",
-                       "provenance":  {
-                                          "regionEvidenceUrl":  "https://www.openstreetmap.org/node/14405167829",
-                                          "addressSourceId":  "osm-nominatim-dn",
-                                          "coordinatesSourceId":  "osm-nominatim-dn"
-                                      },
-                       "longitude":  108.2407822,
-                       "regionCode":  "DN_PILOT",
-                       "name":  "WinMart+",
-                       "address":  "WinMart+, 08, Đường Chu Huy Mân, Phường Sơn Trà, Thành phố Đà Nẵng, 50414, Việt Nam",
-                       "chainId":  "winmart",
-                       "latitude":  16.089147
-                   },
-                   {
-                       "checkedAt":  "2026-11-30T13:10:00.000Z",
-                       "id":  "osm-node-6634490985",
-                       "type":  "SUPERMARKET",
-                       "provenance":  {
-                                          "regionEvidenceUrl":  "https://www.openstreetmap.org/node/6634490985",
-                                          "addressSourceId":  "osm-nominatim-dn",
-                                          "coordinatesSourceId":  "osm-nominatim-dn"
-                                      },
-                       "longitude":  108.2427257,
-                       "regionCode":  "DN_PILOT",
-                       "name":  "Co.opMart",
-                       "address":  "Co.opMart, Đường Trần Nhân Tông, Phường Sơn Trà, Thành phố Đà Nẵng, 50414, Việt Nam",
-                       "chainId":  "coopmart",
-                       "latitude":  16.0944744
-                   },
-                   {
-                       "checkedAt":  "2026-11-30T13:10:00.000Z",
-                       "id":  "osm-way-302765734",
-                       "type":  "SUPERMARKET",
-                       "provenance":  {
-                                          "regionEvidenceUrl":  "https://www.openstreetmap.org/way/302765734",
-                                          "addressSourceId":  "osm-nominatim-dn",
-                                          "coordinatesSourceId":  "osm-nominatim-dn"
-                                      },
-                       "longitude":  108.2292291,
-                       "regionCode":  "DN_PILOT",
-                       "name":  "Lotte Mart",
-                       "address":  "Lotte Mart, 06, Đường Nại Nam, Tổ dân phố 43, Phường Hòa Cường, Thành phố Đà Nẵng, 50219, Việt Nam",
-                       "chainId":  "lotte-mart",
-                       "latitude":  16.0349347
-                   },
-                   {
-                       "checkedAt":  "2026-11-30T13:10:00.000Z",
-                       "id":  "osm-node-14371992302",
-                       "type":  "FOOD_STORE",
-                       "provenance":  {
-                                          "regionEvidenceUrl":  "https://www.openstreetmap.org/node/14371992302",
-                                          "addressSourceId":  "osm-nominatim-dn",
-                                          "coordinatesSourceId":  "osm-nominatim-dn"
-                                      },
-                       "longitude":  108.2215994,
-                       "regionCode":  "DN_PILOT",
-                       "name":  "Bach hoa xanh",
-                       "address":  "Bach hoa xanh, Đường Núi Thành, Tổ dân phố 39, Phường Hòa Cường, Thành phố Đà Nẵng, 50219, Việt Nam",
-                       "chainId":  "bach-hoa-xanh",
-                       "latitude":  16.0421144
-                   },
-                   {
-                       "checkedAt":  "2026-11-30T13:10:00.000Z",
-                       "id":  "osm-node-14165243201",
-                       "type":  "FOOD_STORE",
-                       "provenance":  {
-                                          "regionEvidenceUrl":  "https://www.openstreetmap.org/node/14165243201",
-                                          "addressSourceId":  "osm-nominatim-dn",
-                                          "coordinatesSourceId":  "osm-nominatim-dn"
-                                      },
-                       "longitude":  108.2474305,
-                       "regionCode":  "DN_PILOT",
-                       "name":  "Bach hoa xanh",
-                       "address":  "Bach hoa xanh, Đường Mỹ Đa Đông 12, Phường Ngũ Hành Sơn, Thành phố Đà Nẵng, 50510, Việt Nam",
-                       "chainId":  "bach-hoa-xanh",
-                       "latitude":  16.0447513
-                   },
-                   {
-                       "checkedAt":  "2026-11-30T13:10:00.000Z",
-                       "id":  "osm-way-656468607",
-                       "type":  "FOOD_STORE",
-                       "provenance":  {
-                                          "regionEvidenceUrl":  "https://www.openstreetmap.org/way/656468607",
-                                          "addressSourceId":  "osm-nominatim-dn",
-                                          "coordinatesSourceId":  "osm-nominatim-dn"
-                                      },
-                       "longitude":  108.1400636,
-                       "regionCode":  "DN_PILOT",
-                       "name":  "Bách Hóa XANH",
-                       "address":  "Bách Hóa XANH, Đường Quảng Xương, Xã Hòa Vang, Thành phố Đà Nẵng, Việt Nam",
-                       "chainId":  "bach-hoa-xanh",
-                       "latitude":  15.9904295
-                   },
-                   {
-                       "checkedAt":  "2026-11-30T13:10:00.000Z",
-                       "id":  "osm-node-14373652801",
-                       "type":  "SUPERMARKET",
-                       "provenance":  {
-                                          "regionEvidenceUrl":  "https://www.openstreetmap.org/node/14373652801",
-                                          "addressSourceId":  "osm-nominatim-dn",
-                                          "coordinatesSourceId":  "osm-nominatim-dn"
-                                      },
-                       "longitude":  108.2409403,
-                       "regionCode":  "DN_PILOT",
-                       "name":  "Bách Hoá Xanh",
-                       "address":  "Bách Hoá Xanh, 95, Đường Lê Hữu Trác, Tổ dân phố Mỹ Quang, Phường An Hải, Thành phố Đà Nẵng, 50413, Việt Nam",
-                       "chainId":  "bach-hoa-xanh",
-                       "latitude":  16.0586869
-                   }
-               ]
+  "schemaVersion": 1,
+  "catalogVersion": "1.2.0-osm-dn",
+  "checkedAt": "2026-11-30T13:10:00.000Z",
+  "regionCode": "DN_PILOT",
+  "chains": [
+    {
+      "name": "WinMart+",
+      "id": "winmart",
+      "kind": "CHAIN"
+    },
+    {
+      "name": "Co.opMart",
+      "id": "coopmart",
+      "kind": "CHAIN"
+    },
+    {
+      "name": "Lotte Mart",
+      "id": "lotte-mart",
+      "kind": "CHAIN"
+    },
+    {
+      "name": "Bách Hóa Xanh",
+      "id": "bach-hoa-xanh",
+      "kind": "CHAIN"
+    },
+    {
+      "id": "go-bigc",
+      "name": "GO! / Big C",
+      "kind": "CHAIN"
+    },
+    {
+      "id": "mega-market",
+      "name": "MM Mega Market",
+      "kind": "CHAIN"
+    },
+    {
+      "id": "local-market",
+      "name": "Chợ truyền thống",
+      "kind": "INDEPENDENT"
+    }
+  ],
+  "sources": [
+    {
+      "permission": {
+        "allowedUses": [
+          "STORE_ADDRESS",
+          "STORE_COORDINATES",
+          "REDISTRIBUTE",
+          "DISPLAY"
+        ],
+        "durationBasis": "Perpetual under ODbL 1.0 subject to attribution",
+        "validUntil": null,
+        "evidenceUrl": "https://www.openstreetmap.org/copyright",
+        "basis": "Open Database License (ODbL) 1.0 - OpenStreetMap contributors",
+        "attribution": "© OpenStreetMap contributors (ODbL)",
+        "verified": true
+      },
+      "sourceUrl": "https://www.openstreetmap.org/copyright",
+      "name": "OpenStreetMap Contributors (via Nominatim)",
+      "id": "osm-nominatim-dn",
+      "checkedAt": "2026-11-30T13:10:00.000Z"
+    }
+  ],
+  "stores": [
+    {
+      "checkedAt": "2026-11-30T13:10:00.000Z",
+      "id": "osm-node-5609998729",
+      "type": "FOOD_STORE",
+      "provenance": {
+        "regionEvidenceUrl": "https://www.openstreetmap.org/node/5609998729",
+        "addressSourceId": "osm-nominatim-dn",
+        "coordinatesSourceId": "osm-nominatim-dn"
+      },
+      "longitude": 108.2193994,
+      "regionCode": "DN_PILOT",
+      "name": "WinMart+",
+      "address": "WinMart+, 71, Đường Lê Hồng Phong, Tổ dân phố 41 Phước Ninh, Phường Hải Châu, Thành phố Đà Nẵng, 50206, Việt Nam",
+      "chainId": "winmart",
+      "latitude": 16.0641601
+    },
+    {
+      "checkedAt": "2026-11-30T13:10:00.000Z",
+      "id": "osm-node-12857894305",
+      "type": "FOOD_STORE",
+      "provenance": {
+        "regionEvidenceUrl": "https://www.openstreetmap.org/node/12857894305",
+        "addressSourceId": "osm-nominatim-dn",
+        "coordinatesSourceId": "osm-nominatim-dn"
+      },
+      "longitude": 108.2410898,
+      "regionCode": "DN_PILOT",
+      "name": "WinMart+",
+      "address": "WinMart+, Đường Phan Tứ, Phường Ngũ Hành Sơn, Thành phố Đà Nẵng, 50510, Việt Nam",
+      "chainId": "winmart",
+      "latitude": 16.0449753
+    },
+    {
+      "checkedAt": "2026-11-30T13:10:00.000Z",
+      "id": "osm-node-13415734801",
+      "type": "FOOD_STORE",
+      "provenance": {
+        "regionEvidenceUrl": "https://www.openstreetmap.org/node/13415734801",
+        "addressSourceId": "osm-nominatim-dn",
+        "coordinatesSourceId": "osm-nominatim-dn"
+      },
+      "longitude": 108.2427812,
+      "regionCode": "DN_PILOT",
+      "name": "WinMart+",
+      "address": "WinMart+, Đường Loseby, Tổ dân phố An Cư 1, Phường An Hải, Thành phố Đà Nẵng, 50413, Việt Nam",
+      "chainId": "winmart",
+      "latitude": 16.0738296
+    },
+    {
+      "checkedAt": "2026-11-30T13:10:00.000Z",
+      "id": "osm-node-13521610209",
+      "type": "FOOD_STORE",
+      "provenance": {
+        "regionEvidenceUrl": "https://www.openstreetmap.org/node/13521610209",
+        "addressSourceId": "osm-nominatim-dn",
+        "coordinatesSourceId": "osm-nominatim-dn"
+      },
+      "longitude": 108.2459443,
+      "regionCode": "DN_PILOT",
+      "name": "WinMart+",
+      "address": "WinMart+, Đường Lê Tấn Trung, Phường Sơn Trà, Thành phố Đà Nẵng, 50414, Việt Nam",
+      "chainId": "winmart",
+      "latitude": 16.0924438
+    },
+    {
+      "checkedAt": "2026-11-30T13:10:00.000Z",
+      "id": "osm-node-14405167829",
+      "type": "FOOD_STORE",
+      "provenance": {
+        "regionEvidenceUrl": "https://www.openstreetmap.org/node/14405167829",
+        "addressSourceId": "osm-nominatim-dn",
+        "coordinatesSourceId": "osm-nominatim-dn"
+      },
+      "longitude": 108.2407822,
+      "regionCode": "DN_PILOT",
+      "name": "WinMart+",
+      "address": "WinMart+, 08, Đường Chu Huy Mân, Phường Sơn Trà, Thành phố Đà Nẵng, 50414, Việt Nam",
+      "chainId": "winmart",
+      "latitude": 16.089147
+    },
+    {
+      "checkedAt": "2026-11-30T13:10:00.000Z",
+      "id": "osm-node-6634490985",
+      "type": "SUPERMARKET",
+      "provenance": {
+        "regionEvidenceUrl": "https://www.openstreetmap.org/node/6634490985",
+        "addressSourceId": "osm-nominatim-dn",
+        "coordinatesSourceId": "osm-nominatim-dn"
+      },
+      "longitude": 108.2427257,
+      "regionCode": "DN_PILOT",
+      "name": "Co.opMart",
+      "address": "Co.opMart, Đường Trần Nhân Tông, Phường Sơn Trà, Thành phố Đà Nẵng, 50414, Việt Nam",
+      "chainId": "coopmart",
+      "latitude": 16.0944744
+    },
+    {
+      "checkedAt": "2026-11-30T13:10:00.000Z",
+      "id": "osm-way-302765734",
+      "type": "SUPERMARKET",
+      "provenance": {
+        "regionEvidenceUrl": "https://www.openstreetmap.org/way/302765734",
+        "addressSourceId": "osm-nominatim-dn",
+        "coordinatesSourceId": "osm-nominatim-dn"
+      },
+      "longitude": 108.2292291,
+      "regionCode": "DN_PILOT",
+      "name": "Lotte Mart",
+      "address": "Lotte Mart, 06, Đường Nại Nam, Tổ dân phố 43, Phường Hòa Cường, Thành phố Đà Nẵng, 50219, Việt Nam",
+      "chainId": "lotte-mart",
+      "latitude": 16.0349347
+    },
+    {
+      "checkedAt": "2026-11-30T13:10:00.000Z",
+      "id": "osm-node-14371992302",
+      "type": "FOOD_STORE",
+      "provenance": {
+        "regionEvidenceUrl": "https://www.openstreetmap.org/node/14371992302",
+        "addressSourceId": "osm-nominatim-dn",
+        "coordinatesSourceId": "osm-nominatim-dn"
+      },
+      "longitude": 108.2215994,
+      "regionCode": "DN_PILOT",
+      "name": "Bach hoa xanh",
+      "address": "Bach hoa xanh, Đường Núi Thành, Tổ dân phố 39, Phường Hòa Cường, Thành phố Đà Nẵng, 50219, Việt Nam",
+      "chainId": "bach-hoa-xanh",
+      "latitude": 16.0421144
+    },
+    {
+      "checkedAt": "2026-11-30T13:10:00.000Z",
+      "id": "osm-node-14165243201",
+      "type": "FOOD_STORE",
+      "provenance": {
+        "regionEvidenceUrl": "https://www.openstreetmap.org/node/14165243201",
+        "addressSourceId": "osm-nominatim-dn",
+        "coordinatesSourceId": "osm-nominatim-dn"
+      },
+      "longitude": 108.2474305,
+      "regionCode": "DN_PILOT",
+      "name": "Bach hoa xanh",
+      "address": "Bach hoa xanh, Đường Mỹ Đa Đông 12, Phường Ngũ Hành Sơn, Thành phố Đà Nẵng, 50510, Việt Nam",
+      "chainId": "bach-hoa-xanh",
+      "latitude": 16.0447513
+    },
+    {
+      "checkedAt": "2026-11-30T13:10:00.000Z",
+      "id": "osm-way-656468607",
+      "type": "FOOD_STORE",
+      "provenance": {
+        "regionEvidenceUrl": "https://www.openstreetmap.org/way/656468607",
+        "addressSourceId": "osm-nominatim-dn",
+        "coordinatesSourceId": "osm-nominatim-dn"
+      },
+      "longitude": 108.1400636,
+      "regionCode": "DN_PILOT",
+      "name": "Bách Hóa XANH",
+      "address": "Bách Hóa XANH, Đường Quảng Xương, Xã Hòa Vang, Thành phố Đà Nẵng, Việt Nam",
+      "chainId": "bach-hoa-xanh",
+      "latitude": 15.9904295
+    },
+    {
+      "checkedAt": "2026-11-30T13:10:00.000Z",
+      "id": "osm-node-14373652801",
+      "type": "SUPERMARKET",
+      "provenance": {
+        "regionEvidenceUrl": "https://www.openstreetmap.org/node/14373652801",
+        "addressSourceId": "osm-nominatim-dn",
+        "coordinatesSourceId": "osm-nominatim-dn"
+      },
+      "longitude": 108.2409403,
+      "regionCode": "DN_PILOT",
+      "name": "Bách Hoá Xanh",
+      "address": "Bách Hoá Xanh, 95, Đường Lê Hữu Trác, Tổ dân phố Mỹ Quang, Phường An Hải, Thành phố Đà Nẵng, 50413, Việt Nam",
+      "chainId": "bach-hoa-xanh",
+      "latitude": 16.0586869
+    },
+    {
+      "id": "osm-node-729406837",
+      "name": "WinMart+",
+      "address": "WinMart+, Đường Nguyễn Lương Bằng, Hòa Khánh Bắc, Phường Liên Chiểu, Thành phố Đà Nẵng, 50612, Việt Nam",
+      "latitude": 16.0746199,
+      "longitude": 108.1493819,
+      "type": "FOOD_STORE",
+      "chainId": "winmart",
+      "regionCode": "DN_PILOT",
+      "checkedAt": "2026-11-30T13:10:00.000Z",
+      "provenance": {
+        "regionEvidenceUrl": "https://www.openstreetmap.org/node/729406837",
+        "addressSourceId": "osm-nominatim-dn",
+        "coordinatesSourceId": "osm-nominatim-dn"
+      }
+    },
+    {
+      "id": "osm-node-11171038442",
+      "name": "WinMart+",
+      "address": "WinMart+, Đường Huyền Trân Công Chúa, Phường Ngũ Hành Sơn, Hội An, Thành phố Đà Nẵng, 50510, Việt Nam",
+      "latitude": 16.0020528,
+      "longitude": 108.2629787,
+      "type": "FOOD_STORE",
+      "chainId": "winmart",
+      "regionCode": "DN_PILOT",
+      "checkedAt": "2026-11-30T13:10:00.000Z",
+      "provenance": {
+        "regionEvidenceUrl": "https://www.openstreetmap.org/node/11171038442",
+        "addressSourceId": "osm-nominatim-dn",
+        "coordinatesSourceId": "osm-nominatim-dn"
+      }
+    },
+    {
+      "id": "osm-node-13525529189",
+      "name": "WinMart+",
+      "address": "WinMart+, Đường Lê Văn Thứ, Tổ dân phố An Hòa 7, Phường Sơn Trà, Thành phố Đà Nẵng, 50414, Việt Nam",
+      "latitude": 16.0852042,
+      "longitude": 108.2431904,
+      "type": "FOOD_STORE",
+      "chainId": "winmart",
+      "regionCode": "DN_PILOT",
+      "checkedAt": "2026-11-30T13:10:00.000Z",
+      "provenance": {
+        "regionEvidenceUrl": "https://www.openstreetmap.org/node/13525529189",
+        "addressSourceId": "osm-nominatim-dn",
+        "coordinatesSourceId": "osm-nominatim-dn"
+      }
+    },
+    {
+      "id": "osm-node-10232416717",
+      "name": "WinMart",
+      "address": "WinMart, Đường Hồ Xuân Hương, Phường Ngũ Hành Sơn, Thành phố Đà Nẵng, 50510, Việt Nam",
+      "latitude": 16.0396159,
+      "longitude": 108.2456166,
+      "type": "FOOD_STORE",
+      "chainId": "winmart",
+      "regionCode": "DN_PILOT",
+      "checkedAt": "2026-11-30T13:10:00.000Z",
+      "provenance": {
+        "regionEvidenceUrl": "https://www.openstreetmap.org/node/10232416717",
+        "addressSourceId": "osm-nominatim-dn",
+        "coordinatesSourceId": "osm-nominatim-dn"
+      }
+    },
+    {
+      "id": "osm-node-13671297801",
+      "name": "Winmart",
+      "address": "Winmart, Đường Lê Văn Hiến, Phường Ngũ Hành Sơn, Hội An, Thành phố Đà Nẵng, 50510, Việt Nam",
+      "latitude": 16.0094313,
+      "longitude": 108.2573552,
+      "type": "FOOD_STORE",
+      "chainId": "winmart",
+      "regionCode": "DN_PILOT",
+      "checkedAt": "2026-11-30T13:10:00.000Z",
+      "provenance": {
+        "regionEvidenceUrl": "https://www.openstreetmap.org/node/13671297801",
+        "addressSourceId": "osm-nominatim-dn",
+        "coordinatesSourceId": "osm-nominatim-dn"
+      }
+    },
+    {
+      "id": "osm-node-11559450769",
+      "name": "Winmart+",
+      "address": "Winmart+, Đường Nguyễn Công Trứ, Tổ dân phố Mỹ Khê, Phường An Hải, Thành phố Đà Nẵng, 50413, Việt Nam",
+      "latitude": 16.0652766,
+      "longitude": 108.2402928,
+      "type": "FOOD_STORE",
+      "chainId": "winmart",
+      "regionCode": "DN_PILOT",
+      "checkedAt": "2026-11-30T13:10:00.000Z",
+      "provenance": {
+        "regionEvidenceUrl": "https://www.openstreetmap.org/node/11559450769",
+        "addressSourceId": "osm-nominatim-dn",
+        "coordinatesSourceId": "osm-nominatim-dn"
+      }
+    },
+    {
+      "id": "osm-node-13286308781",
+      "name": "WinMart+",
+      "address": "WinMart+, Đường Mai Hắc Đế, Tổ dân phố An Mỹ 2, Phường An Hải, Thành phố Đà Nẵng, 50413, Việt Nam",
+      "latitude": 16.0631097,
+      "longitude": 108.2316221,
+      "type": "FOOD_STORE",
+      "chainId": "winmart",
+      "regionCode": "DN_PILOT",
+      "checkedAt": "2026-11-30T13:10:00.000Z",
+      "provenance": {
+        "regionEvidenceUrl": "https://www.openstreetmap.org/node/13286308781",
+        "addressSourceId": "osm-nominatim-dn",
+        "coordinatesSourceId": "osm-nominatim-dn"
+      }
+    },
+    {
+      "id": "osm-node-11559462875",
+      "name": "WinMart+",
+      "address": "WinMart+, Đường Ngô Quyền, Tổ dân phố An Thành 2, Phường An Hải, Thành phố Đà Nẵng, 50413, Việt Nam",
+      "latitude": 16.0619909,
+      "longitude": 108.2345102,
+      "type": "FOOD_STORE",
+      "chainId": "winmart",
+      "regionCode": "DN_PILOT",
+      "checkedAt": "2026-11-30T13:10:00.000Z",
+      "provenance": {
+        "regionEvidenceUrl": "https://www.openstreetmap.org/node/11559462875",
+        "addressSourceId": "osm-nominatim-dn",
+        "coordinatesSourceId": "osm-nominatim-dn"
+      }
+    },
+    {
+      "id": "osm-node-12833199624",
+      "name": "WinMart+",
+      "address": "WinMart+, Đường Nguyễn Công Trứ, Tổ dân phố Mỹ Khê, Phường An Hải, Thành phố Đà Nẵng, 50413, Việt Nam",
+      "latitude": 16.0670561,
+      "longitude": 108.2350728,
+      "type": "FOOD_STORE",
+      "chainId": "winmart",
+      "regionCode": "DN_PILOT",
+      "checkedAt": "2026-11-30T13:10:00.000Z",
+      "provenance": {
+        "regionEvidenceUrl": "https://www.openstreetmap.org/node/12833199624",
+        "addressSourceId": "osm-nominatim-dn",
+        "coordinatesSourceId": "osm-nominatim-dn"
+      }
+    },
+    {
+      "id": "osm-node-13423449701",
+      "name": "WinMart+",
+      "address": "WinMart+, Phạm Ngũ Lão, Tổ dân phố 35 Hải Châu, Phường Hải Châu, Thành phố Đà Nẵng, 50206, Việt Nam",
+      "latitude": 16.0673332,
+      "longitude": 108.2149756,
+      "type": "FOOD_STORE",
+      "chainId": "winmart",
+      "regionCode": "DN_PILOT",
+      "checkedAt": "2026-11-30T13:10:00.000Z",
+      "provenance": {
+        "regionEvidenceUrl": "https://www.openstreetmap.org/node/13423449701",
+        "addressSourceId": "osm-nominatim-dn",
+        "coordinatesSourceId": "osm-nominatim-dn"
+      }
+    },
+    {
+      "id": "osm-node-7138773785",
+      "name": "WinMart+",
+      "address": "WinMart+, Đường Hải Phòng, Tổ dân phố 10 Tân Chính, Phường Thanh Khê, Thành phố Đà Nẵng, 50316, Việt Nam",
+      "latitude": 16.0711636,
+      "longitude": 108.2107451,
+      "type": "FOOD_STORE",
+      "chainId": "winmart",
+      "regionCode": "DN_PILOT",
+      "checkedAt": "2026-11-30T13:10:00.000Z",
+      "provenance": {
+        "regionEvidenceUrl": "https://www.openstreetmap.org/node/7138773785",
+        "addressSourceId": "osm-nominatim-dn",
+        "coordinatesSourceId": "osm-nominatim-dn"
+      }
+    },
+    {
+      "id": "osm-node-12843891488",
+      "name": "WinMart+",
+      "address": "WinMart+, Đường Trần Bạch Đằng, Phường Ngũ Hành Sơn, Thành phố Đà Nẵng, 50510, Việt Nam",
+      "latitude": 16.0492127,
+      "longitude": 108.247971,
+      "type": "FOOD_STORE",
+      "chainId": "winmart",
+      "regionCode": "DN_PILOT",
+      "checkedAt": "2026-11-30T13:10:00.000Z",
+      "provenance": {
+        "regionEvidenceUrl": "https://www.openstreetmap.org/node/12843891488",
+        "addressSourceId": "osm-nominatim-dn",
+        "coordinatesSourceId": "osm-nominatim-dn"
+      }
+    },
+    {
+      "id": "osm-node-5609999023",
+      "name": "WinMart+",
+      "address": "WinMart+, 744, Lê Văn Hiến, Phường Ngũ Hành Sơn, Hội An, Thành phố Đà Nẵng, 50510, Việt Nam",
+      "latitude": 16.0179707,
+      "longitude": 108.2530991,
+      "type": "FOOD_STORE",
+      "chainId": "winmart",
+      "regionCode": "DN_PILOT",
+      "checkedAt": "2026-11-30T13:10:00.000Z",
+      "provenance": {
+        "regionEvidenceUrl": "https://www.openstreetmap.org/node/5609999023",
+        "addressSourceId": "osm-nominatim-dn",
+        "coordinatesSourceId": "osm-nominatim-dn"
+      }
+    },
+    {
+      "id": "osm-way-1561298294",
+      "name": "Chợ Phú Lộc",
+      "address": "Chợ Phú Lộc, Đường Hồ Quý Ly, Tổ dân phố 72 Thanh Khê Tây, Phường Thanh Khê, Thành phố Đà Nẵng, 50316, Việt Nam",
+      "latitude": 16.0750509,
+      "longitude": 108.1721559,
+      "type": "FOOD_STORE",
+      "chainId": "local-market",
+      "regionCode": "DN_PILOT",
+      "checkedAt": "2026-11-30T13:10:00.000Z",
+      "provenance": {
+        "regionEvidenceUrl": "https://www.openstreetmap.org/way/1561298294",
+        "addressSourceId": "osm-nominatim-dn",
+        "coordinatesSourceId": "osm-nominatim-dn"
+      }
+    },
+    {
+      "id": "osm-way-1326219930",
+      "name": "Chợ Kỳ Đồng",
+      "address": "Chợ Kỳ Đồng, Đường Bàu Làng 6, Tổ dân phố 52 Thanh Khê Đông, Phường Thanh Khê, Thành phố Đà Nẵng, 50316, Việt Nam",
+      "latitude": 16.0696906,
+      "longitude": 108.1870586,
+      "type": "FOOD_STORE",
+      "chainId": "local-market",
+      "regionCode": "DN_PILOT",
+      "checkedAt": "2026-11-30T13:10:00.000Z",
+      "provenance": {
+        "regionEvidenceUrl": "https://www.openstreetmap.org/way/1326219930",
+        "addressSourceId": "osm-nominatim-dn",
+        "coordinatesSourceId": "osm-nominatim-dn"
+      }
+    },
+    {
+      "id": "osm-way-372172906",
+      "name": "Chợ Tân Chính",
+      "address": "Chợ Tân Chính, 385/21, Đường Hải Phòng, Tổ dân phố 14 Tân Chính, Phường Thanh Khê, Thành phố Đà Nẵng, 50316, Việt Nam",
+      "latitude": 16.0691287,
+      "longitude": 108.2064159,
+      "type": "FOOD_STORE",
+      "chainId": "local-market",
+      "regionCode": "DN_PILOT",
+      "checkedAt": "2026-11-30T13:10:00.000Z",
+      "provenance": {
+        "regionEvidenceUrl": "https://www.openstreetmap.org/way/372172906",
+        "addressSourceId": "osm-nominatim-dn",
+        "coordinatesSourceId": "osm-nominatim-dn"
+      }
+    },
+    {
+      "id": "osm-way-429019192",
+      "name": "Chợ Tân Lập",
+      "address": "Chợ Tân Lập, Đường Nguyễn Tri Phương, Tổ dân phố 22 Vĩnh Trung, Phường Thanh Khê, Thành phố Đà Nẵng, 50316, Việt Nam",
+      "latitude": 16.0562851,
+      "longitude": 108.210168,
+      "type": "FOOD_STORE",
+      "chainId": "local-market",
+      "regionCode": "DN_PILOT",
+      "checkedAt": "2026-11-30T13:10:00.000Z",
+      "provenance": {
+        "regionEvidenceUrl": "https://www.openstreetmap.org/way/429019192",
+        "addressSourceId": "osm-nominatim-dn",
+        "coordinatesSourceId": "osm-nominatim-dn"
+      }
+    },
+    {
+      "id": "osm-way-303193771",
+      "name": "Chợ Siêu thị Đà Nẵng",
+      "address": "Chợ Siêu thị Đà Nẵng, Đường Võ Văn Tần, Tổ dân phố 42 Chính Gián, Phường Thanh Khê, Thành phố Đà Nẵng, 50316, Việt Nam",
+      "latitude": 16.0665258,
+      "longitude": 108.2033171,
+      "type": "FOOD_STORE",
+      "chainId": "local-market",
+      "regionCode": "DN_PILOT",
+      "checkedAt": "2026-11-30T13:10:00.000Z",
+      "provenance": {
+        "regionEvidenceUrl": "https://www.openstreetmap.org/way/303193771",
+        "addressSourceId": "osm-nominatim-dn",
+        "coordinatesSourceId": "osm-nominatim-dn"
+      }
+    },
+    {
+      "id": "osm-way-1330644994",
+      "name": "Chợ Tam Thuận",
+      "address": "Chợ Tam Thuận, Kiệt 95 Trần Cao Vân, Tổ dân phố 08 Tam Thuận, Phường Thanh Khê, Thành phố Đà Nẵng, 50316, Việt Nam",
+      "latitude": 16.0714618,
+      "longitude": 108.2053377,
+      "type": "FOOD_STORE",
+      "chainId": "local-market",
+      "regionCode": "DN_PILOT",
+      "checkedAt": "2026-11-30T13:10:00.000Z",
+      "provenance": {
+        "regionEvidenceUrl": "https://www.openstreetmap.org/way/1330644994",
+        "addressSourceId": "osm-nominatim-dn",
+        "coordinatesSourceId": "osm-nominatim-dn"
+      }
+    },
+    {
+      "id": "osm-way-1551512250",
+      "name": "Chợ Hòa An",
+      "address": "Chợ Hòa An, Đường Hòa An 2, Tổ dân phố Bình Thuận 4, Phường An Khê, Thành phố Đà Nẵng, 50309, Việt Nam",
+      "latitude": 16.0591438,
+      "longitude": 108.1763045,
+      "type": "FOOD_STORE",
+      "chainId": "local-market",
+      "regionCode": "DN_PILOT",
+      "checkedAt": "2026-11-30T13:10:00.000Z",
+      "provenance": {
+        "regionEvidenceUrl": "https://www.openstreetmap.org/way/1551512250",
+        "addressSourceId": "osm-nominatim-dn",
+        "coordinatesSourceId": "osm-nominatim-dn"
+      }
+    },
+    {
+      "id": "osm-way-1551512253",
+      "name": "Chợ Hòa Phát",
+      "address": "Chợ Hòa Phát, Đường Tôn Đản, Tổ dân phố Phước Trường 2, Phường An Khê, Thành phố Đà Nẵng, 50309, Việt Nam",
+      "latitude": 16.0319706,
+      "longitude": 108.184472,
+      "type": "FOOD_STORE",
+      "chainId": "local-market",
+      "regionCode": "DN_PILOT",
+      "checkedAt": "2026-11-30T13:10:00.000Z",
+      "provenance": {
+        "regionEvidenceUrl": "https://www.openstreetmap.org/way/1551512253",
+        "addressSourceId": "osm-nominatim-dn",
+        "coordinatesSourceId": "osm-nominatim-dn"
+      }
+    },
+    {
+      "id": "osm-way-1332811566",
+      "name": "Chợ Thuận An",
+      "address": "Chợ Thuận An, Đường Nguyễn Phước Nguyên, Tổ dân phố Đông Xuân 2, Phường An Khê, Thành phố Đà Nẵng, 50309, Việt Nam",
+      "latitude": 16.0540291,
+      "longitude": 108.1835346,
+      "type": "FOOD_STORE",
+      "chainId": "local-market",
+      "regionCode": "DN_PILOT",
+      "checkedAt": "2026-11-30T13:10:00.000Z",
+      "provenance": {
+        "regionEvidenceUrl": "https://www.openstreetmap.org/way/1332811566",
+        "addressSourceId": "osm-nominatim-dn",
+        "coordinatesSourceId": "osm-nominatim-dn"
+      }
+    },
+    {
+      "id": "osm-node-11886983273",
+      "name": "Chợ Hòa Phát",
+      "address": "Chợ Hòa Phát, Đường Tôn Đản, Tổ dân phố Phước Trường 2, Phường An Khê, Thành phố Đà Nẵng, 50309, Việt Nam",
+      "latitude": 16.0320813,
+      "longitude": 108.1851223,
+      "type": "FOOD_STORE",
+      "chainId": "local-market",
+      "regionCode": "DN_PILOT",
+      "checkedAt": "2026-11-30T13:10:00.000Z",
+      "provenance": {
+        "regionEvidenceUrl": "https://www.openstreetmap.org/node/11886983273",
+        "addressSourceId": "osm-nominatim-dn",
+        "coordinatesSourceId": "osm-nominatim-dn"
+      }
+    },
+    {
+      "id": "osm-way-204790989",
+      "name": "Chợ Cồn",
+      "address": "Chợ Cồn, 290, Đường Hùng Vương, Tổ dân phố 16 Vĩnh Trung, Tổ dân phố 31 Hải Châu, Phường Hải Châu, Thành phố Đà Nẵng, 50206, Việt Nam",
+      "latitude": 16.0681275,
+      "longitude": 108.2145213,
+      "type": "FOOD_STORE",
+      "chainId": "local-market",
+      "regionCode": "DN_PILOT",
+      "checkedAt": "2026-11-30T13:10:00.000Z",
+      "provenance": {
+        "regionEvidenceUrl": "https://www.openstreetmap.org/way/204790989",
+        "addressSourceId": "osm-nominatim-dn",
+        "coordinatesSourceId": "osm-nominatim-dn"
+      }
+    },
+    {
+      "id": "osm-node-11888483369",
+      "name": "Chợ Phước Mỹ",
+      "address": "Chợ Phước Mỹ, 37, Đường Lý Văn Tố, Tổ dân phố Mỹ An, Phường An Hải, Thành phố Đà Nẵng, 50413, Việt Nam",
+      "latitude": 16.0665465,
+      "longitude": 108.2422676,
+      "type": "FOOD_STORE",
+      "chainId": "local-market",
+      "regionCode": "DN_PILOT",
+      "checkedAt": "2026-11-30T13:10:00.000Z",
+      "provenance": {
+        "regionEvidenceUrl": "https://www.openstreetmap.org/node/11888483369",
+        "addressSourceId": "osm-nominatim-dn",
+        "coordinatesSourceId": "osm-nominatim-dn"
+      }
+    },
+    {
+      "id": "osm-node-4914129424",
+      "name": "Chợ Cồn",
+      "address": "Chợ Cồn, Đường Hùng Vương, Tổ dân phố 16 Vĩnh Trung, Tổ dân phố 31 Hải Châu, Phường Hải Châu, Thành phố Đà Nẵng, 50206, Việt Nam",
+      "latitude": 16.0674398,
+      "longitude": 108.2146273,
+      "type": "FOOD_STORE",
+      "chainId": "local-market",
+      "regionCode": "DN_PILOT",
+      "checkedAt": "2026-11-30T13:10:00.000Z",
+      "provenance": {
+        "regionEvidenceUrl": "https://www.openstreetmap.org/node/4914129424",
+        "addressSourceId": "osm-nominatim-dn",
+        "coordinatesSourceId": "osm-nominatim-dn"
+      }
+    },
+    {
+      "id": "osm-way-316236687",
+      "name": "Chợ Đống Đa",
+      "address": "Chợ Đống Đa, 42, Đường Lương Ngọc Quyến, Tổ dân phố 12 Thanh Bình, Phường Hải Châu, Thành phố Đà Nẵng, 50206, Việt Nam",
+      "latitude": 16.081558,
+      "longitude": 108.217298,
+      "type": "FOOD_STORE",
+      "chainId": "local-market",
+      "regionCode": "DN_PILOT",
+      "checkedAt": "2026-11-30T13:10:00.000Z",
+      "provenance": {
+        "regionEvidenceUrl": "https://www.openstreetmap.org/way/316236687",
+        "addressSourceId": "osm-nominatim-dn",
+        "coordinatesSourceId": "osm-nominatim-dn"
+      }
+    },
+    {
+      "id": "osm-way-1326232560",
+      "name": "Chợ Nguyễn Tri Phương",
+      "address": "Chợ Nguyễn Tri Phương, Đường Nguyễn Quang Bích, Tổ dân phố 28, Phường Hòa Cường, Thành phố Đà Nẵng, 50219, Việt Nam",
+      "latitude": 16.0425792,
+      "longitude": 108.2119277,
+      "type": "FOOD_STORE",
+      "chainId": "local-market",
+      "regionCode": "DN_PILOT",
+      "checkedAt": "2026-11-30T13:10:00.000Z",
+      "provenance": {
+        "regionEvidenceUrl": "https://www.openstreetmap.org/way/1326232560",
+        "addressSourceId": "osm-nominatim-dn",
+        "coordinatesSourceId": "osm-nominatim-dn"
+      }
+    },
+    {
+      "id": "osm-way-204885903",
+      "name": "Chợ Hàn",
+      "address": "Chợ Hàn, 119, Trần Phú, Tổ dân phố 32 Hải Châu, Phường Hải Châu, Thành phố Đà Nẵng, 50206, Việt Nam",
+      "latitude": 16.0683525,
+      "longitude": 108.224283,
+      "type": "FOOD_STORE",
+      "chainId": "local-market",
+      "regionCode": "DN_PILOT",
+      "checkedAt": "2026-11-30T13:10:00.000Z",
+      "provenance": {
+        "regionEvidenceUrl": "https://www.openstreetmap.org/way/204885903",
+        "addressSourceId": "osm-nominatim-dn",
+        "coordinatesSourceId": "osm-nominatim-dn"
+      }
+    },
+    {
+      "id": "osm-way-1326233277",
+      "name": "Chợ Hòa Cường",
+      "address": "Chợ Hòa Cường, Đường Lê Thanh Nghị, Tổ dân phố 35, Phường Hòa Cường, Thành phố Đà Nẵng, 50219, Việt Nam",
+      "latitude": 16.0432512,
+      "longitude": 108.2179878,
+      "type": "FOOD_STORE",
+      "chainId": "local-market",
+      "regionCode": "DN_PILOT",
+      "checkedAt": "2026-11-30T13:10:00.000Z",
+      "provenance": {
+        "regionEvidenceUrl": "https://www.openstreetmap.org/way/1326233277",
+        "addressSourceId": "osm-nominatim-dn",
+        "coordinatesSourceId": "osm-nominatim-dn"
+      }
+    },
+    {
+      "id": "osm-way-1326238459",
+      "name": "Chợ Nại Hiên",
+      "address": "Chợ Nại Hiên, 17, Đường Trưng Nữ Vương, Tổ dân phố 3, Tổ dân phố 45 Bình Hiên, Phường Hải Châu, Thành phố Đà Nẵng, 50206, Việt Nam",
+      "latitude": 16.0595128,
+      "longitude": 108.2223983,
+      "type": "FOOD_STORE",
+      "chainId": "local-market",
+      "regionCode": "DN_PILOT",
+      "checkedAt": "2026-11-30T13:10:00.000Z",
+      "provenance": {
+        "regionEvidenceUrl": "https://www.openstreetmap.org/way/1326238459",
+        "addressSourceId": "osm-nominatim-dn",
+        "coordinatesSourceId": "osm-nominatim-dn"
+      }
+    },
+    {
+      "id": "osm-way-1326234991",
+      "name": "Chợ Thanh Bình",
+      "address": "Chợ Thanh Bình, Kiệt 76 Ông Ích Khiêm, Tổ dân phố 17 Thanh Bình, Phường Hải Châu, Thành phố Đà Nẵng, 50206, Việt Nam",
+      "latitude": 16.0766757,
+      "longitude": 108.2114971,
+      "type": "FOOD_STORE",
+      "chainId": "local-market",
+      "regionCode": "DN_PILOT",
+      "checkedAt": "2026-11-30T13:10:00.000Z",
+      "provenance": {
+        "regionEvidenceUrl": "https://www.openstreetmap.org/way/1326234991",
+        "addressSourceId": "osm-nominatim-dn",
+        "coordinatesSourceId": "osm-nominatim-dn"
+      }
+    },
+    {
+      "id": "osm-way-1326236834",
+      "name": "Chợ Nam Dương",
+      "address": "Chợ Nam Dương, Kiệt 586 Đường Ông Ích Khiêm, Tổ dân phố 44 Nam Dương, Phường Hải Châu, Thành phố Đà Nẵng, 50206, Việt Nam",
+      "latitude": 16.06128,
+      "longitude": 108.2151827,
+      "type": "FOOD_STORE",
+      "chainId": "local-market",
+      "regionCode": "DN_PILOT",
+      "checkedAt": "2026-11-30T13:10:00.000Z",
+      "provenance": {
+        "regionEvidenceUrl": "https://www.openstreetmap.org/way/1326236834",
+        "addressSourceId": "osm-nominatim-dn",
+        "coordinatesSourceId": "osm-nominatim-dn"
+      }
+    },
+    {
+      "id": "osm-way-1326266438",
+      "name": "Chợ Đa Phước",
+      "address": "Chợ Đa Phước, Đường Xuân Tâm, Tổ dân phố 01 Thuận Phước, Phường Hải Châu, Thành phố Đà Nẵng, 50206, Việt Nam",
+      "latitude": 16.0883096,
+      "longitude": 108.2159349,
+      "type": "FOOD_STORE",
+      "chainId": "local-market",
+      "regionCode": "DN_PILOT",
+      "checkedAt": "2026-11-30T13:10:00.000Z",
+      "provenance": {
+        "regionEvidenceUrl": "https://www.openstreetmap.org/way/1326266438",
+        "addressSourceId": "osm-nominatim-dn",
+        "coordinatesSourceId": "osm-nominatim-dn"
+      }
+    },
+    {
+      "id": "osm-way-118674592",
+      "name": "Siêu thị GO!",
+      "address": "Siêu thị GO!, 255-257, Đường Hùng Vương, Tổ dân phố 16 Vĩnh Trung, Phường Thanh Khê, Thành phố Đà Nẵng, 50316, Việt Nam",
+      "latitude": 16.0667379,
+      "longitude": 108.2134692,
+      "type": "SUPERMARKET",
+      "chainId": "go-bigc",
+      "regionCode": "DN_PILOT",
+      "checkedAt": "2026-11-30T13:10:00.000Z",
+      "provenance": {
+        "regionEvidenceUrl": "https://www.openstreetmap.org/way/118674592",
+        "addressSourceId": "osm-nominatim-dn",
+        "coordinatesSourceId": "osm-nominatim-dn"
+      }
+    },
+    {
+      "id": "osm-way-699725339",
+      "name": "Siêu Thị Co.opmart",
+      "address": "Siêu Thị Co.opmart, Kiệt 478 Điện Biên Phủ, Tổ dân phố 53 Thanh Khê Đông, Phường Thanh Khê, Thành phố Đà Nẵng, 50316, Việt Nam",
+      "latitude": 16.0666193,
+      "longitude": 108.1867913,
+      "type": "SUPERMARKET",
+      "chainId": "coopmart",
+      "regionCode": "DN_PILOT",
+      "checkedAt": "2026-11-30T13:10:00.000Z",
+      "provenance": {
+        "regionEvidenceUrl": "https://www.openstreetmap.org/way/699725339",
+        "addressSourceId": "osm-nominatim-dn",
+        "coordinatesSourceId": "osm-nominatim-dn"
+      }
+    },
+    {
+      "id": "osm-node-11881377397",
+      "name": "Siêu thị Mega Market Đà Nẵng",
+      "address": "Siêu thị Mega Market Đà Nẵng, Đường Cách Mạng Tháng Tám, Tổ dân phố 51, Phường Hòa Cường, Thành phố Đà Nẵng, 50219, Việt Nam",
+      "latitude": 16.0255414,
+      "longitude": 108.2199075,
+      "type": "SUPERMARKET",
+      "chainId": "mega-market",
+      "regionCode": "DN_PILOT",
+      "checkedAt": "2026-11-30T13:10:00.000Z",
+      "provenance": {
+        "regionEvidenceUrl": "https://www.openstreetmap.org/node/11881377397",
+        "addressSourceId": "osm-nominatim-dn",
+        "coordinatesSourceId": "osm-nominatim-dn"
+      }
+    },
+    {
+      "id": "osm-node-11882946633",
+      "name": "Siêu thị Lotte",
+      "address": "Siêu thị Lotte, Đường Vũ Duy Thanh, Tổ dân phố 43, Phường Hòa Cường, Thành phố Đà Nẵng, 50219, Việt Nam",
+      "latitude": 16.0346664,
+      "longitude": 108.228866,
+      "type": "SUPERMARKET",
+      "chainId": "lotte-mart",
+      "regionCode": "DN_PILOT",
+      "checkedAt": "2026-11-30T13:10:00.000Z",
+      "provenance": {
+        "regionEvidenceUrl": "https://www.openstreetmap.org/node/11882946633",
+        "addressSourceId": "osm-nominatim-dn",
+        "coordinatesSourceId": "osm-nominatim-dn"
+      }
+    }
+  ]
 }
