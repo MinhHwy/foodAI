@@ -23,7 +23,7 @@ public class CookHomeController {
     }
 
     @PostMapping(value="/dish",consumes="application/json")
-    public ResponseEntity<CookHomeDishContract.Response> dish(
+    public ResponseEntity<?> dish(
             @AuthenticationPrincipal CurrentUser user,
             @jakarta.validation.Valid @RequestBody CookHomeDishContract.Request request){
         if(user==null||user.userId()==null)throw new RecommendationController.Failure(401,"UNAUTHORIZED");
@@ -31,6 +31,7 @@ public class CookHomeController {
             throw new IllegalArgumentException("INVALID_RECOMMENDATION_REQUEST");
         var service=services.getIfAvailable();
         if(service==null)throw new RecommendationController.Failure(503,"RECOMMENDATIONS_NOT_CONFIGURED");
-        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(service.dish(user.userId(), request));
+        var result=service.dish(user.userId(),request);
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(request.optIn()?result.metadata().present(result):result);
     }
 }

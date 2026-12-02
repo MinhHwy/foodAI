@@ -13,7 +13,15 @@ public final class CookHomeContract {
     public record Request(BigDecimal budgetVnd, int people, int mealCount, int dishesPerMeal,
                           String region, BigDecimal reserveRate, String budgetBasis, boolean allowUnverifiedCost,
                           Set<Long> excludedFoodIds, Set<String> excludedIngredientKeys,
-                          Set<String> preferredIngredientKeys, List<Pantry> pantry, List<Selection> selection) {
+                          Set<String> preferredIngredientKeys, List<Pantry> pantry, List<Selection> selection,String contractVersion) {
+        public Request { DataAlgorithmMetadata.version(contractVersion); }
+        public Request(BigDecimal budgetVnd,int people,int mealCount,int dishesPerMeal,String region,BigDecimal reserveRate,String budgetBasis,
+                       boolean allowUnverifiedCost,Set<Long>excludedFoodIds,Set<String>excludedIngredientKeys,Set<String>preferredIngredientKeys,
+                       List<Pantry>pantry,List<Selection>selection){
+            this(budgetVnd,people,mealCount,dishesPerMeal,region,reserveRate,budgetBasis,allowUnverifiedCost,excludedFoodIds,
+                    excludedIngredientKeys,preferredIngredientKeys,pantry,selection,null);
+        }
+        public boolean optIn(){return DataAlgorithmMetadata.VERSION.equals(contractVersion);}
         public boolean recalculation() { return selection != null; }
         public int slots() { return mealCount * dishesPerMeal; }
         public Map<String,Object> echo() {
@@ -54,7 +62,7 @@ public final class CookHomeContract {
     }
     public static Request parse(JsonNode n) {
         fields(n,Set.of("budgetVnd","people","mealCount","dishesPerMeal","region","reserveRate","budgetBasis",
-                "allowUnverifiedCost","excludedFoodIds","excludedIngredientKeys","preferredIngredientKeys","pantry","selection"));
+                "allowUnverifiedCost","excludedFoodIds","excludedIngredientKeys","preferredIngredientKeys","pantry","selection","contractVersion"));
         BigDecimal budget=decimal(n.get("budgetVnd"),BigDecimal.ONE,new BigDecimal("100000000"),2);
         int people=integer(n.get("people"),1,20), meals=integer(n.get("mealCount"),1,7);
         int dishes=n.has("dishesPerMeal")?integer(n.get("dishesPerMeal"),1,3):1;
@@ -80,6 +88,7 @@ public final class CookHomeContract {
             selection.sort(Comparator.comparingInt(Selection::mealNumber));selection=List.copyOf(selection);
         }
         return new Request(budget,people,meals,dishes,region,reserve,basis,unverified,ids(n.get("excludedFoodIds")),
-                strings(n.get("excludedIngredientKeys")),strings(n.get("preferredIngredientKeys")),List.copyOf(pantry),selection);
+                strings(n.get("excludedIngredientKeys")),strings(n.get("preferredIngredientKeys")),List.copyOf(pantry),selection,
+                n.has("contractVersion")?text(n.get("contractVersion"),64):null);
     }
 }

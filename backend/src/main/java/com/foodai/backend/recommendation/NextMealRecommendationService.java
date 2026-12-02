@@ -47,6 +47,7 @@ public class NextMealRecommendationService {
     private final UserAllergyRepository allergies;
     private final UserDietaryPreferenceRepository preferences;
     private final Clock clock;
+    private final DataAlgorithmPriceSource priceSource;
 
     public NextMealRecommendationService(
             RecommendationCatalog catalog,
@@ -67,6 +68,12 @@ public class NextMealRecommendationService {
             UserAllergyRepository allergies,
             UserDietaryPreferenceRepository preferences,
             Clock clock) {
+        this(catalog,profiles,goals,diaryMeals,diaryItems,allergies,preferences,clock,null);
+    }
+
+    public NextMealRecommendationService(RecommendationCatalog catalog,UserProfileRepository profiles,UserGoalRepository goals,
+            DiaryMealRepository diaryMeals,DiaryItemRepository diaryItems,UserAllergyRepository allergies,
+            UserDietaryPreferenceRepository preferences,Clock clock,DataAlgorithmPriceSource priceSource) {
         this.catalog = catalog;
         this.profiles = profiles;
         this.goals = goals;
@@ -75,6 +82,7 @@ public class NextMealRecommendationService {
         this.allergies = allergies;
         this.preferences = preferences;
         this.clock = clock;
+        this.priceSource = priceSource;
     }
 
     @Transactional(readOnly = true)
@@ -101,12 +109,12 @@ public class NextMealRecommendationService {
 
         DiaryTotals consumed = loadConsumedToday(userId, now.toLocalDate());
 
-        BigDecimal targetDailyKcal = isMinor ? null : goalOpt.map(UserGoal::getDailyCaloriesKcal).orElse(null);
+        BigDecimal targetDailyKcal = isMinor || ageUnspecified ? null : goalOpt.map(UserGoal::getDailyCaloriesKcal).orElse(null);
         BigDecimal remainingKcal = targetDailyKcal == null ? null
                 : targetDailyKcal.subtract(consumed.calories).setScale(1, RoundingMode.HALF_UP);
-        BigDecimal targetMealKcal = computeTargetMealKcal(mealType, targetDailyKcal, remainingKcal, isMinor, ageUnspecified);
+        BigDecimal targetMealKcal = isMinor||ageUnspecified?null:computeTargetMealKcal(mealType,targetDailyKcal,remainingKcal,false,false);
 
-        NextMealContract.MacroSummary remainingMacros = goalOpt.map(g -> new NextMealContract.MacroSummary(
+        NextMealContract.MacroSummary remainingMacros = (isMinor || ageUnspecified ? Optional.<UserGoal>empty() : goalOpt).map(g -> new NextMealContract.MacroSummary(
                 nonNegativeDiff(g.getProteinTargetG(), consumed.protein),
                 nonNegativeDiff(g.getCarbsTargetG(), consumed.carbs),
                 nonNegativeDiff(g.getFatTargetG(), consumed.fat)
@@ -123,6 +131,8 @@ public class NextMealRecommendationService {
         );
 
         RecommendationContract.Catalog snapshot = catalog.load(req.region(), RecommendationContract.PricingMode.PRICE_AWARE_V1, clock.instant());
+        var priceSnapshot=priceSource==null?DataAlgorithmPriceSource.Snapshot.unavailable()
+                :priceSource.load(snapshot.candidates(),req.region(),clock.instant(),req.maxBudgetVnd()!=null);
         Set<Long> excludedFoods = new HashSet<>(req.excludedFoodIds());
         Set<String> excludedIngs = new HashSet<>(req.excludedIngredientKeys());
         Set<String> pantryKeys = new HashSet<>(req.pantryIngredientKeys());
@@ -138,6 +148,7 @@ public class NextMealRecommendationService {
                 ? "NOT_DECLARED" : "UNVERIFIED";
 
         List<NextMealContract.Dish> scored = new ArrayList<>();
+        List<NextMealContract.Dish> discovery = new ArrayList<>();
         for (var candidate : snapshot.candidates()) {
             if (!candidate.published()) continue;
             var recipe = candidate.recipe();
@@ -150,10 +161,11 @@ public class NextMealRecommendationService {
             if (estimatedCostLower != null) {
                 estimatedCostLower = estimatedCostLower.multiply(BigDecimal.valueOf(req.effectivePeople())).setScale(0, RoundingMode.HALF_UP);
             }
-            if (req.maxBudgetVnd() != null && estimatedCostLower != null
-                    && estimatedCostLower.compareTo(req.maxBudgetVnd()) > 0) {
-                continue;
-            }
+            var costData=DataAlgorithmMetadata.costs(candidate,req.effectivePeople(),req.region(),clock.instant(),
+                    priceSnapshot.quotes(),java.util.Map.of(),priceSnapshot.catalogVersion());
+            var budget=DataAlgorithmAssessment.assess(costData.consumption(),costData.purchase(),req.effectiveBudgetBasis(),
+                    req.maxBudgetVnd(),req.effectivePeople(),BigDecimal.ZERO);
+            if(!req.optIn()&&req.maxBudgetVnd()!=null&&!budget.qualified())continue;
 
             BigDecimal kcal = calc == null ? null : metricPerServing(calc, "kcal");
             BigDecimal prot = calc == null ? null : metricPerServing(calc, "proteinG");
@@ -173,12 +185,32 @@ public class NextMealRecommendationService {
                     .count();
 
             List<String> reasons = new ArrayList<>();
-            double score = scoreCandidate(mealType, targetMealKcal, nutritionPerServing, pantryHits,
-                    estimatedCostLower, req.maxBudgetVnd(), reasons);
-            score += applyPreferenceBoost(recipe, nutritionPerServing, userPrefs, reasons);
+            boolean nutritionQualified=hasNutrition&&profileConfigured&&goalConfigured&&!isMinor&&!ageUnspecified;
+            var placement=DataAlgorithmAssessment.placement(false,nutritionQualified,budget,Boolean.TRUE.equals(req.includeDiscovery()));
+            if(req.optIn()&&placement==DataAlgorithmAssessment.Placement.EXCLUDED)continue;
+            double score;
+            if(req.optIn()&&!nutritionQualified) {
+                score=Math.min(7,pantryHits*3.5);
+                reasons.add("Khám phá công thức; chưa đủ căn cứ xác nhận phù hợp dinh dưỡng.");
+            } else score=scoreCandidate(mealType,targetMealKcal,nutritionPerServing,pantryHits,
+                    budget.qualified()?costData.consumption().lower():null,budget.qualified()?req.maxBudgetVnd():null,reasons);
+            var safePrefs=isMinor||ageUnspecified?userPrefs.stream().filter(p->!java.util.Set.of("high_protein","low_carb").contains(p.getPreferenceKey())).toList():userPrefs;
+            score += applyPreferenceBoost(recipe, nutritionPerServing, safePrefs, reasons);
 
             var cookCost = estimatedCostLower == null ? null
-                    : new NextMealContract.CookCostRange(estimatedCostLower, estimatedCostLower.multiply(new BigDecimal("1.15")).setScale(0, RoundingMode.HALF_UP), "COMPLETE");
+                    : new NextMealContract.CookCostRange(estimatedCostLower, estimatedCostLower, "COMPLETE");
+
+            if(req.optIn()) {
+                cookCost=costData.consumption().status()==DataAlgorithmAssessment.Coverage.COMPLETE
+                        ?new NextMealContract.CookCostRange(costData.consumption().lower(),costData.consumption().upper(),"COMPLETE"):null;
+                var row=new NextMealContract.Dish(recipe.foodId(),candidate.id(),recipe.title(),null,nutritionStatus,nutritionPerServing,
+                        nutritionQualified?Math.round(score*10.0)/10.0:null,List.copyOf(reasons),true,true,cookCost,null,dishAllergyStatus,
+                        DataAlgorithmMetadata.nutrition(candidate,calc,req.effectivePeople()),costData,budget,
+                        new DataAlgorithmMetadata.Eligibility(placement.name(),nutritionQualified,budget.qualified(),dishAllergyStatus,
+                                budget.reasonCodes()),Math.round(score*10.0)/10.0);
+                (placement==DataAlgorithmAssessment.Placement.DISCOVERY?discovery:scored).add(row);
+                continue;
+            }
 
             scored.add(new NextMealContract.Dish(
                     recipe.foodId(),
@@ -197,11 +229,14 @@ public class NextMealRecommendationService {
             ));
         }
 
-        scored.sort(Comparator.comparingDouble(NextMealContract.Dish::balanceScore).reversed()
-                .thenComparing(NextMealContract.Dish::nameVi));
+        Comparator<NextMealContract.Dish> order=Comparator.comparingDouble((NextMealContract.Dish row)->row.rankingScore()!=null?row.rankingScore():row.balanceScore()==null?0:row.balanceScore()).reversed()
+                .thenComparing(NextMealContract.Dish::nameVi).thenComparing(NextMealContract.Dish::recipeId);
+        scored.sort(order);
+        discovery.sort(order);
 
         List<NextMealContract.Dish> limited = scored.stream().limit(req.effectiveLimit()).toList();
         List<String> notices = new ArrayList<>();
+        if(req.optIn()&&!discovery.isEmpty())notices.add("Kết quả khám phá chưa được xác nhận đáp ứng ngân sách hoặc dinh dưỡng.");
         if (isMinor) {
             notices.add(RecommendationSafety.MINOR_SAFETY_NOTICE);
         } else if (!profileConfigured || !goalConfigured) {
@@ -225,7 +260,8 @@ public class NextMealRecommendationService {
             status = "RECOMMENDED";
         }
 
-        return new NextMealContract.Response("NEXT_MEAL_V1", mealType, status, context, limited, List.copyOf(notices), allergySafetyNotice);
+        return new NextMealContract.Response(req.optIn()?DataAlgorithmMetadata.VERSION:"NEXT_MEAL_V1", mealType, status, context, limited,
+                List.copyOf(notices),allergySafetyNotice,req.optIn()?discovery.stream().limit(req.effectiveLimit()).toList():null);
     }
 
     static NextMealContract.MealType inferMealType(LocalTime time) {
@@ -288,7 +324,7 @@ public class NextMealRecommendationService {
         }
         if (nutrition.proteinG() != null && nutrition.proteinG().compareTo(new BigDecimal("15")) >= 0) {
             score += 8.0;
-            reasons.add("Giàu đạm & cân đối dinh dưỡng");
+            reasons.add("Có thông tin protein từ nguyên liệu tham chiếu");
         }
         if (pantryHits > 0) {
             score += Math.min(7.0, pantryHits * 3.5);
@@ -357,7 +393,7 @@ public class NextMealRecommendationService {
                     region == null ? "VN" : region,
                     clock.instant(),
                     java.time.Duration.ofDays(30));
-        } catch (RuntimeException ex) {
+        } catch (IllegalArgumentException invalidCandidate) {
             return null;
         }
     }

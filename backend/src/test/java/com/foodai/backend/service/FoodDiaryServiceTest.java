@@ -21,6 +21,53 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 class FoodDiaryServiceTest {
+    @Test void deletesOnlyRequestedItemAndPreservesPartialNutrition() {
+        var meals=mock(DiaryMealRepository.class);var items=mock(DiaryItemRepository.class);
+        var meal=new DiaryMeal();meal.setUser(new User(7L));meal.setMealType(MealType.LUNCH);ReflectionTestUtils.setField(meal,"id",12L);
+        var deleted=new DiaryItem();ReflectionTestUtils.setField(deleted,"id",34L);
+        var known=new DiaryItem();known.setCaloriesKcal(new BigDecimal("10"));known.setProteinG(BigDecimal.ONE);
+        known.setCarbsG(new BigDecimal("2"));known.setFatG(new BigDecimal("3"));
+        var unknown=new DiaryItem();
+        when(meals.findOwnedForUpdate(12L,7L)).thenReturn(Optional.of(meal));
+        when(items.findByIdAndMealId(34L,12L)).thenReturn(Optional.of(deleted));
+        when(items.findByMealIdOrderByIdAsc(12L)).thenReturn(List.of(known,unknown));
+        var service=new FoodDiaryService(meals,items,mock(FoodRepository.class),mock(RecognitionItemRepository.class),mock(UserSettingsRepository.class),new NutritionCalculator());
+        var result=service.deleteItem(new User(7L),12L,34L);
+        assertFalse(result.mealDeleted());assertEquals(DiaryResponse.Completeness.PARTIAL,result.meal().nutritionSummary().status());
+        assertNull(result.meal().total());assertEquals(new BigDecimal("10.00"),result.meal().nutritionSummary().knownSubtotal().caloriesKcal());
+        var order=inOrder(meals,items);order.verify(meals).findOwnedForUpdate(12L,7L);order.verify(items).findByIdAndMealId(34L,12L);
+        order.verify(items).delete(deleted);order.verify(items).flush();order.verify(items).findByMealIdOrderByIdAsc(12L);
+        verify(meals,never()).delete(any());
+    }
+    @Test void deletingLastItemDeletesEmptyMealAndReturnsExplicitResult() {
+        var meals=mock(DiaryMealRepository.class);var items=mock(DiaryItemRepository.class);var meal=new DiaryMeal();var deleted=new DiaryItem();
+        when(meals.findOwnedForUpdate(12L,7L)).thenReturn(Optional.of(meal));when(items.findByIdAndMealId(34L,12L)).thenReturn(Optional.of(deleted));
+        when(items.findByMealIdOrderByIdAsc(12L)).thenReturn(List.of());
+        var service=new FoodDiaryService(meals,items,mock(FoodRepository.class),mock(RecognitionItemRepository.class),mock(UserSettingsRepository.class),new NutritionCalculator());
+        var result=service.deleteItem(new User(7L),12L,34L);
+        assertTrue(result.mealDeleted());assertNull(result.meal());assertEquals(12L,result.mealId());assertEquals(34L,result.itemId());
+        verify(meals).delete(meal);verify(meals).flush();
+    }
+    @Test void foreignMealOrWrongItemCannotBeDeleted() {
+        var meals=mock(DiaryMealRepository.class);var items=mock(DiaryItemRepository.class);
+        var service=new FoodDiaryService(meals,items,mock(FoodRepository.class),mock(RecognitionItemRepository.class),mock(UserSettingsRepository.class),new NutritionCalculator());
+        assertEquals(org.springframework.http.HttpStatus.NOT_FOUND,assertThrows(com.foodai.backend.exception.FoodApiException.class,
+                ()->service.deleteItem(new User(7L),12L,34L)).getStatus());
+        verifyNoInteractions(items);
+        when(meals.findOwnedForUpdate(12L,7L)).thenReturn(Optional.of(new DiaryMeal()));
+        assertThrows(com.foodai.backend.exception.FoodApiException.class,()->service.deleteItem(new User(7L),12L,34L));
+        verify(items,never()).delete(any());
+    }
+    @Test void itemFlushFailureNeverReturnsSuccessOrDeletesParent() throws Exception {
+        var meals=mock(DiaryMealRepository.class);var items=mock(DiaryItemRepository.class);
+        when(meals.findOwnedForUpdate(12L,7L)).thenReturn(Optional.of(new DiaryMeal()));when(items.findByIdAndMealId(34L,12L)).thenReturn(Optional.of(new DiaryItem()));
+        doThrow(new IllegalStateException("TEST_ONLY write failure")).when(items).flush();
+        var service=new FoodDiaryService(meals,items,mock(FoodRepository.class),mock(RecognitionItemRepository.class),mock(UserSettingsRepository.class),new NutritionCalculator());
+        assertThrows(IllegalStateException.class,()->service.deleteItem(new User(7L),12L,34L));verify(meals,never()).delete(any());
+        assertNotNull(FoodDiaryService.class.getMethod("deleteItem",User.class,Long.class,Long.class).getAnnotation(org.springframework.transaction.annotation.Transactional.class));
+        assertEquals(jakarta.persistence.LockModeType.PESSIMISTIC_WRITE,
+                DiaryMealRepository.class.getMethod("findOwnedForUpdate",Long.class,Long.class).getAnnotation(org.springframework.data.jpa.repository.Lock.class).value());
+    }
     @Test
     void rejectsEmptyMealPatchBeforeDatabaseAccess() {
         DiaryMealRepository meals = mock(DiaryMealRepository.class);
@@ -41,7 +88,7 @@ class FoodDiaryServiceTest {
         User user = new User(7L);
         DiaryMeal meal = new DiaryMeal();
         meal.setUser(user);
-        when(meals.findByIdAndUserId(99L, 7L)).thenReturn(Optional.of(meal));
+        when(meals.findOwnedForUpdate(99L, 7L)).thenReturn(Optional.of(meal));
         FoodDiaryService service = new FoodDiaryService(meals, items, mock(FoodRepository.class),
                 mock(RecognitionItemRepository.class), mock(UserSettingsRepository.class),
                 new NutritionCalculator());

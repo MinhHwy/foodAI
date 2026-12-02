@@ -74,7 +74,7 @@ class CookHomeSingleDishTest {
     }
 
     @Test
-    void addsAllergyWarningAndUnverifiedDisclaimerForAllergicUser() {
+    void rejectsRecipeMatchingDeclaredAllergyInsteadOfOnlyWarning() {
         var source = new Provenance("QA", "qa", "https://example.invalid/qa", "QA_ONLY", true, NOW, NOW);
         var ing = new Ingredient("qa-shrimp", "Tôm tươi", FoodState.RAW, source);
         var recipe = new Recipe("qa-2", 13L, "Canh chua tôm", new BigDecimal("2"),
@@ -96,9 +96,8 @@ class CookHomeSingleDishTest {
         when(allergyRepo.findByUserIdOrderByIdAsc(5L)).thenReturn(List.of(new UserAllergy(user, "seafood", "Hải sản")));
 
         var service = new CookHomeService(adapter, new CookHomePriceCatalog("QA", List.of()), allergyRepo, profileRepo, Clock.fixed(NOW, ZoneOffset.UTC));
-        var res = service.dish(5L, new CookHomeDishContract.Request(13L, 9L, 1, "VN", List.of(), true));
-
-        assertTrue(res.notices().stream().anyMatch(n -> n.contains("CẢNH BÁO DỊ ỨNG")));
-        assertTrue(res.notices().stream().anyMatch(n -> n.contains("không cam kết")));
+        var failure=assertThrows(RecommendationController.Failure.class,
+                ()->service.dish(5L,new CookHomeDishContract.Request(13L,9L,1,"VN",List.of(),true)));
+        assertEquals(403,failure.status);assertEquals("ALLERGY_EXCLUDED",failure.code);
     }
 }

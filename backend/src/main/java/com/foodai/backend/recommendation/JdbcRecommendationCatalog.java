@@ -104,12 +104,17 @@ public class JdbcRecommendationCatalog implements RecommendationCatalog {
     }
     private Catalog loadSelected(String region,PricingMode mode,Instant now,ChainPriceCatalog.Registry registry,String chainId,String selectedChannel,List<Long> recipeIds){
         final int[] chainColumns={0};
+        final boolean[] adminMetadata={false};
         boolean metadata=Boolean.TRUE.equals(jdbc.execute((ConnectionCallback<Boolean>) connection -> {
             URI uri=URI.create(connection.getMetaData().getURL().substring(5));
             if (!"mysql".equals(uri.getScheme()) || !"127.0.0.1".equals(uri.getHost()) || uri.getPort()!=3306
                     || !"/foodai_staging".equals(uri.getPath())) throw new IllegalStateException("REC01 staging scope required");
             try(var statement=connection.createStatement();var row=statement.executeQuery("SELECT DATABASE()")) {
                 if(!row.next() || !"foodai_staging".equals(row.getString(1))) throw new IllegalStateException("REC01 database scope required");
+            }
+            try(var statement=connection.createStatement();var rows=statement.executeQuery("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE() AND table_name='admin_catalog_metadata'")){
+                if(!rows.next())throw new IllegalStateException("Admin price admission metadata unavailable");
+                adminMetadata[0]=rows.getInt(1)==1;
             }
             try(var statement=connection.createStatement();var columns=statement.executeQuery(
                     "SELECT COUNT(*) FROM information_schema.columns WHERE table_schema=DATABASE() AND table_name='ingredient_reference_prices' AND column_name IN ('cost_basis','amount_upper','valid_until','price_conditions')")) {
@@ -130,8 +135,9 @@ public class JdbcRecommendationCatalog implements RecommendationCatalog {
         if(scoped){if(chainColumns[0]!=5||registry==null||chainId==null)throw new RecommendationController.Failure(503,"RECOMMENDATIONS_NOT_CONFIGURED");
             PriceBatchImporter.verifyChainSchema(jdbc);extra+=",p.chain_id,p.chain_registry_sha256,p.price_channel,p.price_scope,p.source_policy_sha256";}
         String eligible="";
+        if(adminMetadata[0])eligible=" AND NOT EXISTS (SELECT 1 FROM admin_catalog_metadata am WHERE am.resource_type='prices' AND am.resource_id=px.id AND (COALESCE(JSON_UNQUOTE(JSON_EXTRACT(am.metadata_json,'$.approvalStatus')),'PENDING')<>'APPROVED' OR COALESCE(JSON_UNQUOTE(JSON_EXTRACT(am.metadata_json,'$.runtimePromoted')),'false')<>'true'))";
         if(metadata){
-            eligible=" AND px.observed_at<=? AND px.observed_at>=? AND (px.valid_until IS NULL OR px.valid_until>?)"+
+            eligible+=" AND px.observed_at<=? AND px.observed_at>=? AND (px.valid_until IS NULL OR px.valid_until>?)"+
                 " AND px.amount>=0 AND px.basis_quantity>0 AND (px.amount_upper IS NULL OR px.amount_upper>=px.amount)"+
                 " AND (px.price_conditions IS NULL OR px.price_conditions='REGULAR_RETAIL' OR (px.price_conditions='UNCONDITIONAL_PROMOTION' AND px.valid_until IS NOT NULL))"+
                 " AND px.unit_code IN ('G','KG','ML','L') AND ((px.unit_code IN ('G','KG') AND ri.unit_code IN ('G','KG')) OR (px.unit_code IN ('ML','L') AND ri.unit_code IN ('ML','L')))"+

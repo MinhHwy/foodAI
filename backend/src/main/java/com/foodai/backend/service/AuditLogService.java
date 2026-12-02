@@ -13,6 +13,15 @@ import java.util.Map;
  */
 public interface AuditLogService {
 
+    enum HealthAction {
+        PROFILE_READ, PROFILE_WRITE, SETTINGS_WRITE, GOALS_WRITE,
+        DIARY_CREATE, DIARY_READ, DIARY_HISTORY, DIARY_UPDATE, DIARY_DELETE,
+        DIARY_ITEM_UPDATE, DIARY_ITEM_DELETE, NEXT_MEAL, COOK_HOME, UNKNOWN_ROUTE
+    }
+
+    /** Internal access authorization receipt, never accepts arbitrary request details. */
+    void recordHealthAccess(Long actorId, HealthAction action, Long objectId, String requestId, boolean allowed);
+
     /**
      * Ghi nhật ký thao tác nhạy cảm với cơ chế khử trùng dữ liệu bí mật (Sanitization)
      */

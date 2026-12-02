@@ -9,6 +9,22 @@ import static org.junit.jupiter.api.Assertions.*;
 import static com.foodai.backend.recommendation.CookHomeCostCalculator.*;
 
 class CookHomePriceCatalogEligibilityTest {
+    @Test void packagedCatalogMatchesExistingApprovalReceiptAndNeverPromotesEstimatedQuote() throws Exception {
+        try(var stream=getClass().getResourceAsStream("/data/cook-home-prices.v1.json")) {
+            assertNotNull(stream);
+            byte[] bytes=stream.readAllBytes();
+            // Existing COOK-HOME-02 approval receipt; not a newly computed approval.
+            String approvedPin="aa530b81edee445768b45eb5986b2a90dc9ace33c3ad99ec0710583da23bf722";
+            assertEquals(approvedPin,java.util.HexFormat.of().formatHex(
+                    java.security.MessageDigest.getInstance("SHA-256").digest(bytes)));
+            var catalog=CookHomePriceCatalog.read(bytes,approvedPin);
+            assertTrue(catalog.available());
+            var quote=catalog.find(7L,"data03-hmong-mustard-greens","RAW","DN_PILOT",Instant.parse("2026-12-02T00:00:00Z")).orElseThrow();
+            assertEquals(Verification.ESTIMATED,quote.verificationStatus());
+            assertThrows(IllegalArgumentException.class,()->CookHomePriceCatalog.read(bytes,"0".repeat(64)));
+            assertThrows(IllegalArgumentException.class,()->CookHomePriceCatalog.read(bytes,""));
+        }
+    }
     private static CookHomePriceCatalog.Quote estimatedQuote(Instant updatedAt, Instant validUntil) {
         var source = new CookHomePriceCatalog.Source(
                 "ESTIMATION", "FoodAI Vietnam Market Estimate", null, null,
