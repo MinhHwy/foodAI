@@ -22,7 +22,28 @@ public class DataAlgorithmPriceSource {
             "data03b-salt", "data03b-sugar", "data03b-tofu");
     private final JdbcTemplate jdbc;
     private final ObjectProvider<CookHomePriceCatalog> catalogs;
-    public DataAlgorithmPriceSource(JdbcTemplate jdbc,ObjectProvider<CookHomePriceCatalog> catalogs) { this.jdbc=jdbc;this.catalogs=catalogs; }
+    private final String defaultPriceRegion;
+
+    public DataAlgorithmPriceSource(JdbcTemplate jdbc,ObjectProvider<CookHomePriceCatalog> catalogs) {
+        this(jdbc, catalogs, "");
+    }
+
+    @org.springframework.beans.factory.annotation.Autowired
+    public DataAlgorithmPriceSource(JdbcTemplate jdbc, ObjectProvider<CookHomePriceCatalog> catalogs,
+            @org.springframework.beans.factory.annotation.Value("${foodai.admin.price-region:}") String defaultPriceRegion) {
+        this.jdbc=jdbc;this.catalogs=catalogs;
+        this.defaultPriceRegion = defaultPriceRegion == null || defaultPriceRegion.isBlank() ? null : defaultPriceRegion.strip();
+    }
+
+    public static String resolveRegion(String requestedRegion, String configuredDefaultRegion) {
+        if (requestedRegion != null && !requestedRegion.isBlank()) return requestedRegion.strip();
+        if (configuredDefaultRegion != null && !configuredDefaultRegion.isBlank()) return configuredDefaultRegion.strip();
+        return null;
+    }
+
+    public String resolveEffectiveRegion(String requestedRegion) {
+        return resolveRegion(requestedRegion, defaultPriceRegion);
+    }
     public static java.util.Optional<CookHomePriceCatalog.Quote> findQuote(
             CookHomePriceCatalog catalog, long id, String key, String state, String region, Instant now) {
         if (catalog == null) return java.util.Optional.empty();

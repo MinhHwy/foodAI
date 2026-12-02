@@ -83,7 +83,9 @@ class DataAlgorithmContractTest {
             var response=service(age,List.of(candidate(1,true)),Map.of("test-1",quote(1,"20000")))
                     .recommend(7L,request(1,"30000",DataAlgorithmAssessment.Basis.CONSUMPTION,true));
             assertNull(response.context().targetDailyCaloriesKcal());
-            assertNull(response.discoveryDishes().getFirst().balanceScore());
+            assertEquals("PROFILE_INCOMPLETE_FALLBACK", response.status());
+            assertNull(response.dishes().getFirst().balanceScore());
+            assertFalse(response.dishes().getFirst().eligibility().nutritionQualified());
             assertNull(response.context().remainingMacrosG().protein());
         }
     }

@@ -23,7 +23,8 @@ public class CookHomeConfiguration {
             CookHomeCatalogAdapter catalog,
             CookHomePriceCatalog prices,
             com.foodai.backend.repository.UserAllergyRepository allergies,
-            com.foodai.backend.repository.UserProfileRepository profiles) {
-        return new CookHomeService(catalog, prices, allergies, profiles, Clock.systemUTC());
+            com.foodai.backend.repository.UserProfileRepository profiles,
+            @Value("${foodai.admin.price-region:}") String defaultPriceRegion) {
+        return new CookHomeService(catalog, prices, allergies, profiles, Clock.systemUTC(), defaultPriceRegion);
     }
 }

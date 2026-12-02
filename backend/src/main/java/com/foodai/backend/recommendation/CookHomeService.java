@@ -18,18 +18,25 @@ public class CookHomeService {
     private final UserAllergyRepository allergies;
     private final UserProfileRepository profiles;
     private final Clock clock;
+    private final String defaultPriceRegion;
 
     public CookHomeService(CookHomeCatalogAdapter catalog, CookHomePriceCatalog prices, Clock clock) {
-        this(catalog, prices, null, null, clock);
+        this(catalog, prices, null, null, clock, "");
     }
 
     public CookHomeService(CookHomeCatalogAdapter catalog, CookHomePriceCatalog prices,
             UserAllergyRepository allergies, UserProfileRepository profiles, Clock clock) {
+        this(catalog, prices, allergies, profiles, clock, "");
+    }
+
+    public CookHomeService(CookHomeCatalogAdapter catalog, CookHomePriceCatalog prices,
+            UserAllergyRepository allergies, UserProfileRepository profiles, Clock clock, String defaultPriceRegion) {
         this.catalog = catalog;
         this.prices = prices;
         this.allergies = allergies;
         this.profiles = profiles;
         this.clock = clock;
+        this.defaultPriceRegion = defaultPriceRegion == null || defaultPriceRegion.isBlank() ? null : defaultPriceRegion.strip();
     }
     static Map<String,Object> object(Object... pairs){var m=new LinkedHashMap<String,Object>();for(int i=0;i<pairs.length;i+=2)m.put((String)pairs[i],pairs[i+1]);return m;}
     private record Line(String id,long ingredientId,String key,String name,String state,Unit unit,BigDecimal quantity,CookHomePriceCatalog.Quote quote,Amount cost) {}
@@ -210,9 +217,10 @@ public class CookHomeService {
             throw new RecommendationController.Failure(503, "RECOMMENDATIONS_NOT_CONFIGURED");
         }
         Instant now = clock.instant();
-        String region = request.region() == null ? "VN" : request.region();
+        String region = DataAlgorithmPriceSource.resolveRegion(request.region(), defaultPriceRegion);
+        String catalogRegion = region == null ? "VN" : region;
         var dummyReq = new CookHomeContract.Request(
-                new BigDecimal("1000000"), request.effectivePeople(), 1, 1, region,
+                new BigDecimal("1000000"), request.effectivePeople(), 1, 1, catalogRegion,
                 BigDecimal.ZERO, "CONSUMPTION", request.effectiveAllowUnverifiedCost(),
                 Set.of(), Set.of(), Set.of(), List.of(), null);
         var snapshot = catalog.load(dummyReq, now);

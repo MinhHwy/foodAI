@@ -406,6 +406,7 @@ function nextMealSectionHtml() {
 
  const allDishes = nm?.dishes || [];
  const discoveryDishes = nm?.discoveryDishes || [];
+ const effectiveRegion = allDishes[0]?.costData?.region || discoveryDishes[0]?.costData?.region || '';
  const start = allDishes.length > 3 ? (nextMealState.offset % allDishes.length) : 0;
  const rotated = allDishes.length > 3
   ? [...allDishes.slice(start), ...allDishes.slice(0, start)].slice(0, 6)
@@ -415,6 +416,12 @@ function nextMealSectionHtml() {
  const discoveryHtml = discoveryDishes.length
   ? `<div class="next-meal-discovery" style="margin-top:16px"><h3>Khám phá thêm (chưa đủ dữ liệu để xác nhận ngân sách/dinh dưỡng)</h3><div class="dish-grid">${discoveryDishes.slice(0, 6).map(d => renderNextMealDishCard(d, true)).join('')}</div></div>`
   : '';
+ const discReasons = new Set(discoveryDishes.flatMap(d => d?.budgetAssessment?.reasonCodes || []));
+ const missingPriceOnly = (discReasons.has('MISSING_OR_INELIGIBLE_PRICE') || discReasons.has('INCOMPLETE_COST')) && !discReasons.has('KNOWN_LOWER_EXCEEDS_BUDGET');
+ const emptyTitle = missingPriceOnly ? 'Chưa đủ dữ liệu giá cho vùng hiện tại' : 'Chưa có món phù hợp';
+ const emptyHint = missingPriceOnly
+  ? 'Chưa có dữ liệu giá tham khảo cho vùng hoặc cấu hình hiện tại; bạn có thể xem nhóm Khám phá thêm bên dưới.'
+  : 'Thử tăng ngân sách hoặc bỏ bớt bộ lọc để xem thêm gợi ý.';
 
  const ic = typeof icon === 'function' ? icon : () => '';
  const presets = [50000, 100000, 200000];
@@ -434,8 +441,9 @@ function nextMealSectionHtml() {
    ${presets.map(p => `<button type="button" class="chip ${Number(nextMealState.maxBudgetVnd) === p ? 'is-selected' : ''}" data-action="nm-budget-preset" data-budget="${p}">≤ ${(p / 1000)}k đ</button>`).join('')}
    <button type="button" class="chip ${!nextMealState.maxBudgetVnd ? 'is-selected' : ''}" data-action="nm-budget-preset" data-budget="">Không giới hạn</button>
   </div>
-  <p class="metric-note">Lưu ý ăn ngoài: Chưa xác minh thực đơn, giá bán hoặc dinh dưỡng tại quán.</p>
+  <p class="metric-note">Lưu ý ăn ngoài: Chưa xác minh thực đơn, giá bán hoặc dinh dưỡng tại quán.${effectiveRegion ? ` Vùng giá ước tính: ${esc(effectiveRegion)} (không phải giá bán thực tế tại vị trí GPS của bạn).` : ''}</p>
   ${contextBanner}
+  ${nm?.status === 'PROFILE_INCOMPLETE_FALLBACK' ? `<div class="notice notice-warn" style="margin-top:8px">${ic('info', 15)}<span>Đang hiển thị gợi ý bữa ăn thông thường theo ngân sách; chưa áp dụng cá nhân hóa dinh dưỡng do hồ sơ/mục tiêu chưa đầy đủ hoặc cần bảo vệ độ tuổi.</span></div>` : ''}
   ${nm?.allergySafetyNotice ? `<div class="notice notice-warn" style="margin-top:8px">${ic('shield-alert', 15)}<span>${esc(nm.allergySafetyNotice)}</span></div>` : ''}
   ${nextMealState.error ? (typeof errorState === 'function' ? errorState('Không tải được gợi ý', nextMealState.error, 'next-meal-refresh') : `<p role="alert">${esc(nextMealState.error)}</p>`) : ''}
   ${(nm?.notices || []).filter(n => n !== nm?.allergySafetyNotice).map(n => `<p class="metric-note">${esc(n)}</p>`).join('')}
@@ -443,7 +451,7 @@ function nextMealSectionHtml() {
    ? (typeof skeletonCard === 'function' ? `<div class="next-meal-grid">${skeletonCard(3)}${skeletonCard(3)}${skeletonCard(3)}</div>` : '<p>Đang tải...</p>')
    : `${dishesHtml
     ? `<div class="next-meal-grid">${dishesHtml}</div>`
-    : (typeof emptyState === 'function' ? emptyState('utensils', 'Chưa có món phù hợp', 'Thử tăng ngân sách hoặc bỏ bớt bộ lọc để xem thêm gợi ý.', button('Xem tất cả món', 'nm-budget-preset', 'secondary', 'refresh-cw')) : '<p class="metric-note">Chưa có món phù hợp.</p>')}${discoveryHtml}`}
+    : (typeof emptyState === 'function' ? emptyState('utensils', emptyTitle, emptyHint, button('Xem tất cả món', 'nm-budget-preset', 'secondary', 'refresh-cw')) : `<p class="metric-note">${esc(emptyTitle)}.</p>`)}${discoveryHtml}`}
  </section>`;
 }
 

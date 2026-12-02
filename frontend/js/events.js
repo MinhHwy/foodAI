@@ -280,10 +280,14 @@ app.addEventListener("click", async (event) => {
         const foodId = target.dataset.foodId ? Number(target.dataset.foodId) : null;
         const recipeId = target.dataset.recipeId ? Number(target.dataset.recipeId) : null;
         const dishName = target.dataset.dishName || 'Món gợi ý';
+        const matchedDish = typeof nextMealState !== 'undefined'
+            ? (nextMealState.result?.dishes || nextMealState.result?.discoveryDishes || []).find(d => (recipeId && d.recipeId === recipeId) || (foodId && d.foodId === foodId))
+            : null;
+        const effectiveRegion = matchedDish?.costData?.region || (typeof nextMealState !== 'undefined' && nextMealState.region ? nextMealState.region : undefined);
         state.selectedCookDish = { foodId, recipeId, dishName, loading: true, result: null, error: null };
         navigate('cook-home', false);
         if (typeof nextMealApi !== 'undefined' && typeof nextMealApi?.cookHomeDish === 'function' && (foodId || recipeId)) {
-            nextMealApi.cookHomeDish({ foodId, recipeId, people: 1 }).then(res => {
+            nextMealApi.cookHomeDish({ foodId, recipeId, people: 1, ...(effectiveRegion ? { region: effectiveRegion } : {}) }).then(res => {
                 if (state.selectedCookDish) {
                     state.selectedCookDish.loading = false;
                     state.selectedCookDish.result = res;

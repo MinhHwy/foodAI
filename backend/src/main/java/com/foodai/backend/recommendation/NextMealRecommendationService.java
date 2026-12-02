@@ -130,9 +130,12 @@ public class NextMealRecommendationService {
                 remainingMacros
         );
 
-        RecommendationContract.Catalog snapshot = catalog.load(req.region(), RecommendationContract.PricingMode.PRICE_AWARE_V1, clock.instant());
+        String effectiveRegion = DataAlgorithmPriceSource.resolveRegion(
+                req.region(),
+                priceSource != null ? priceSource.resolveEffectiveRegion(null) : null);
+        RecommendationContract.Catalog snapshot = catalog.load(effectiveRegion, RecommendationContract.PricingMode.PRICE_AWARE_V1, clock.instant());
         var priceSnapshot=priceSource==null?DataAlgorithmPriceSource.Snapshot.unavailable()
-                :priceSource.load(snapshot.candidates(),req.region(),clock.instant(),req.maxBudgetVnd()!=null);
+                :priceSource.load(snapshot.candidates(),effectiveRegion,clock.instant(),req.maxBudgetVnd()!=null);
         Set<Long> excludedFoods = new HashSet<>(req.excludedFoodIds());
         Set<String> excludedIngs = new HashSet<>(req.excludedIngredientKeys());
         Set<String> pantryKeys = new HashSet<>(req.pantryIngredientKeys());
@@ -156,12 +159,12 @@ public class NextMealRecommendationService {
             if (recipe.ingredients().stream().anyMatch(l -> excludedIngs.contains(l.ingredientKey()))) continue;
             if (!userAllergies.isEmpty() && RecommendationSafety.matchesAllergy(recipe, userAllergies)) continue;
 
-            RecipeCalculator.Result calc = computeRecipeMetrics(candidate, req.region());
+            RecipeCalculator.Result calc = computeRecipeMetrics(candidate, effectiveRegion);
             BigDecimal estimatedCostLower = calc == null ? null : metricPerServing(calc, "costVnd");
             if (estimatedCostLower != null) {
                 estimatedCostLower = estimatedCostLower.multiply(BigDecimal.valueOf(req.effectivePeople())).setScale(0, RoundingMode.HALF_UP);
             }
-            var costData=DataAlgorithmMetadata.costs(candidate,req.effectivePeople(),req.region(),clock.instant(),
+            var costData=DataAlgorithmMetadata.costs(candidate,req.effectivePeople(),effectiveRegion,clock.instant(),
                     priceSnapshot.quotes(),java.util.Map.of(),priceSnapshot.catalogVersion());
             var budget=DataAlgorithmAssessment.assess(costData.consumption(),costData.purchase(),req.effectiveBudgetBasis(),
                     req.maxBudgetVnd(),req.effectivePeople(),BigDecimal.ZERO);
@@ -186,15 +189,19 @@ public class NextMealRecommendationService {
 
             List<String> reasons = new ArrayList<>();
             boolean nutritionQualified=hasNutrition&&profileConfigured&&goalConfigured&&!isMinor&&!ageUnspecified;
-            var placement=DataAlgorithmAssessment.placement(false,nutritionQualified,budget,Boolean.TRUE.equals(req.includeDiscovery()));
+            var placement=DataAlgorithmAssessment.placement(false,hasNutrition,budget,Boolean.TRUE.equals(req.includeDiscovery()));
             if(req.optIn()&&placement==DataAlgorithmAssessment.Placement.EXCLUDED)continue;
-            double score;
-            if(req.optIn()&&!nutritionQualified) {
-                score=Math.min(7,pantryHits*3.5);
-                reasons.add("Khám phá công thức; chưa đủ căn cứ xác nhận phù hợp dinh dưỡng.");
-            } else score=scoreCandidate(mealType,targetMealKcal,nutritionPerServing,pantryHits,
+            double score=scoreCandidate(mealType,targetMealKcal,nutritionPerServing,pantryHits,
                     (budget.qualified()||budget.estimatedAcceptable())?costData.consumption().lower():null,
                     (budget.qualified()||budget.estimatedAcceptable())?req.maxBudgetVnd():null,reasons);
+            if(req.optIn()&&!nutritionQualified&&hasNutrition) {
+                reasons.add(isMinor||ageUnspecified
+                        ?"Gợi ý bữa ăn thông thường an toàn theo ngân sách; không áp dụng mục tiêu cân nặng."
+                        :"Gợi ý theo ngân sách và loại bữa; hãy hoàn thiện hồ sơ để cá nhân hóa dinh dưỡng.");
+            } else if(req.optIn()&&!hasNutrition) {
+                score=Math.min(7,pantryHits*3.5);
+                reasons.add("Khám phá công thức; chưa đủ căn cứ xác nhận dinh dưỡng.");
+            }
             var safePrefs=isMinor||ageUnspecified?userPrefs.stream().filter(p->!java.util.Set.of("high_protein","low_carb").contains(p.getPreferenceKey())).toList():userPrefs;
             score += applyPreferenceBoost(recipe, nutritionPerServing, safePrefs, reasons);
 
@@ -265,7 +272,7 @@ public class NextMealRecommendationService {
         String status;
         if (limited.isEmpty()) {
             status = "NO_ELIGIBLE_DISHES";
-        } else if (!profileConfigured || !goalConfigured) {
+        } else if (!profileConfigured || !goalConfigured || isMinor || ageUnspecified) {
             status = "PROFILE_INCOMPLETE_FALLBACK";
         } else {
             status = "RECOMMENDED";
