@@ -344,15 +344,36 @@ function renderNextMealDishCard(d, isDiscovery = false) {
     ].filter(Boolean).join(' · ')
   : 'Chưa có dữ liệu dinh dưỡng';
  const costObj = d.costData?.consumption || d.estimatedCookCostVnd;
+ const purchaseObj = d.costData?.purchase;
  const budgetStatus = d.budgetAssessment?.status;
- const costText = costObj?.lower != null
-  ? `Ước tính tự nấu: ${fmtInt(costObj.lower)}${costObj.upper != null && costObj.upper !== costObj.lower ? ` – ${fmtInt(costObj.upper)}` : ''} đ${budgetStatus === 'QUALIFIED' ? ' · Đạt ngân sách' : ''}`
+ const fmtCostRange = (obj) => obj?.lower != null
+  ? `${fmtInt(obj.lower)}${obj.upper != null && obj.upper !== obj.lower ? ` – ${fmtInt(obj.upper)}` : ''} đ`
+  : null;
+ const consumptionRange = fmtCostRange(costObj);
+ const purchaseRange = fmtCostRange(purchaseObj);
+ const statusLabel = budgetStatus === 'QUALIFIED'
+  ? 'Đạt ngân sách (Đã xác minh)'
+  : budgetStatus === 'ESTIMATED_WITHIN_BUDGET'
+   ? 'Chi phí ước tính'
+   : budgetStatus === 'ESTIMATED_MAY_EXCEED'
+    ? 'Chi phí ước tính · Có thể vượt ngân sách'
+    : '';
+ const costText = consumptionRange
+  ? `Ước tính tự nấu (nguyên liệu): ${consumptionRange}${purchaseRange ? ` · Mua sắm: ${purchaseRange}` : ''}${statusLabel ? ` · ${statusLabel}` : ''}`
   : (isDiscovery || budgetStatus === 'UNKNOWN' ? 'Chưa đủ dữ liệu giá (khám phá)' : 'Chưa có dữ liệu giá nguyên liệu');
  const photo = typeof foodImageSrc === 'function' ? foodImageSrc(d) : 'images/food-placeholder.svg';
  const metaHtml = parsed.metaTags.length
   ? `<div class="dish-meta-tags">${parsed.metaTags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>`
   : '';
- const discoveryBadge = isDiscovery ? `<span class="tag">Khám phá · chưa đủ dữ liệu</span>` : '';
+ const discoveryBadge = isDiscovery
+  ? `<span class="tag">Khám phá · chưa đủ dữ liệu</span>`
+  : budgetStatus === 'ESTIMATED_MAY_EXCEED'
+   ? `<span class="tag">Chi phí ước tính</span><span class="tag">Có thể vượt ngân sách</span>`
+   : budgetStatus === 'ESTIMATED_WITHIN_BUDGET'
+    ? `<span class="tag">Chi phí ước tính</span>`
+    : budgetStatus === 'QUALIFIED'
+     ? `<span class="tag">Đạt ngân sách (Đã xác minh)</span>`
+     : '';
  return `<article class="dish-card card-enter">
   <div class="bento-dish-photo">
    <img src="${esc(photo)}" alt="${esc(parsed.displayName)}" loading="lazy" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='images/food-placeholder.svg';}">

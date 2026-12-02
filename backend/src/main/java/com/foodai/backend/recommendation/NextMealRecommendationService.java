@@ -193,7 +193,8 @@ public class NextMealRecommendationService {
                 score=Math.min(7,pantryHits*3.5);
                 reasons.add("Khám phá công thức; chưa đủ căn cứ xác nhận phù hợp dinh dưỡng.");
             } else score=scoreCandidate(mealType,targetMealKcal,nutritionPerServing,pantryHits,
-                    budget.qualified()?costData.consumption().lower():null,budget.qualified()?req.maxBudgetVnd():null,reasons);
+                    (budget.qualified()||budget.estimatedAcceptable())?costData.consumption().lower():null,
+                    (budget.qualified()||budget.estimatedAcceptable())?req.maxBudgetVnd():null,reasons);
             var safePrefs=isMinor||ageUnspecified?userPrefs.stream().filter(p->!java.util.Set.of("high_protein","low_carb").contains(p.getPreferenceKey())).toList():userPrefs;
             score += applyPreferenceBoost(recipe, nutritionPerServing, safePrefs, reasons);
 
@@ -229,7 +230,17 @@ public class NextMealRecommendationService {
             ));
         }
 
-        Comparator<NextMealContract.Dish> order=Comparator.comparingDouble((NextMealContract.Dish row)->row.rankingScore()!=null?row.rankingScore():row.balanceScore()==null?0:row.balanceScore()).reversed()
+        Comparator<NextMealContract.Dish> order=Comparator
+                .<NextMealContract.Dish>comparingInt(row->{
+                    if(row.budgetAssessment()==null)return 3;
+                    return switch(row.budgetAssessment().status()){
+                        case QUALIFIED,NOT_REQUESTED->0;
+                        case ESTIMATED_WITHIN_BUDGET->1;
+                        case ESTIMATED_MAY_EXCEED->2;
+                        default->3;
+                    };
+                })
+                .thenComparing(Comparator.comparingDouble((NextMealContract.Dish row)->row.rankingScore()!=null?row.rankingScore():row.balanceScore()==null?0:row.balanceScore()).reversed())
                 .thenComparing(NextMealContract.Dish::nameVi).thenComparing(NextMealContract.Dish::recipeId);
         scored.sort(order);
         discovery.sort(order);
@@ -383,7 +394,7 @@ public class NextMealRecommendationService {
                         line.quantity(),
                         line.unit(),
                         data.ingredient().state(),
-                        null,
+                        DataAlgorithmConversions.forIngredient(line.ingredientKey(), line.unit()),
                         data.nutrition(),
                         data.price()));
             }

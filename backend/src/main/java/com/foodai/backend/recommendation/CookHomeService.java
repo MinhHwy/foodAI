@@ -53,7 +53,7 @@ public class CookHomeService {
         for(var p:request.pantry()){
             var identity=snapshot.byId().get(p.ingredientId());CookHomeContract.require(identity!=null);
             // PACK/count cross-dimensional conversions require reviewed quote metadata.
-            var q=prices.find(identity.id(),identity.key(),identity.state(),request.region(),now).orElse(null);
+            var q=DataAlgorithmPriceSource.findQuote(prices,identity.id(),identity.key(),identity.state(),request.region(),now).orElse(null);
             BigDecimal quantity;
             if(p.unit()==Unit.PACK){CookHomeContract.require(q!=null&&q.packSize()!=null);quantity=p.quantity().multiply(q.packSize());}
             else {
@@ -86,7 +86,7 @@ public class CookHomeService {
                 var ingredient=candidate.ingredients().get(input.ingredientKey());if(ingredient==null)throw new IllegalStateException("Missing ingredient definition");
                 var identity=snapshot.byKey().get(input.ingredientKey());if(identity==null||!identity.state().equals(ingredient.ingredient().state().name()))throw new IllegalStateException("Identity state mismatch");
                 Unit inputUnit=Unit.valueOf(input.unit().name()),unit=base(inputUnit);
-                var quote=prices.find(identity.id(),identity.key(),identity.state(),request.region(),now).orElse(null);
+                var quote=DataAlgorithmPriceSource.findQuote(prices,identity.id(),identity.key(),identity.state(),request.region(),now).orElse(null);
                 if(quote!=null&&quote.unit()!=unit&&!quote.conversionFactors().containsKey(unit))quote=null;
                 BigDecimal canonical=quote==null?canonical(input.quantity(),inputUnit):quote.quantity(input.quantity(),inputUnit);
                 BigDecimal quantity=scaled(canonical,recipe.servings(),request.people());
@@ -132,7 +132,7 @@ public class CookHomeService {
                 var dish=object("recipeId",evaluated.candidate.id(),"recipeKey",r.key(),"title",r.title(),"servings",request.people(),"ingredients",ingredientLines,"steps",r.steps(),"consumptionCost",evaluated.consumption.present(),"source",r.provenance());
                 if(request.optIn()){
                     var inputs=r.ingredients().stream().map(l->{var d=evaluated.candidate.ingredients().get(l.ingredientKey());
-                        return new com.foodai.backend.datafoundation.RecipeCalculator.Input(l.quantity(),l.unit(),d.ingredient().state(),null,d.nutrition(),d.price());}).toList();
+                        return new com.foodai.backend.datafoundation.RecipeCalculator.Input(l.quantity(),l.unit(),d.ingredient().state(),DataAlgorithmConversions.forIngredient(l.ingredientKey(),l.unit()),d.nutrition(),d.price());}).toList();
                     var calculation=new com.foodai.backend.datafoundation.RecipeCalculator().calculate(inputs,r.servings(),request.region(),now,Duration.ofDays(7));
                     var nutrition=DataAlgorithmMetadata.nutrition(evaluated.candidate,calculation,request.people());
                     dish.put("nameVi",r.title());dish.put("preparationMinutes",null);dish.put("nutritionData",nutrition);
@@ -256,7 +256,7 @@ public class CookHomeService {
             Unit baseUnit = base(inputUnit);
 
             var quote = identity == null ? null
-                    : prices.find(identity.id(), identity.key(), identity.state(), region, now).orElse(null);
+                    : DataAlgorithmPriceSource.findQuote(prices, identity.id(), identity.key(), identity.state(), region, now).orElse(null);
             if (quote != null && quote.unit() != baseUnit && !quote.conversionFactors().containsKey(baseUnit)) {
                 quote = null;
             }
@@ -328,7 +328,9 @@ public class CookHomeService {
                 var data = match.ingredients().get(input.ingredientKey());
                 if (data != null) {
                     calcInputs.add(new com.foodai.backend.datafoundation.RecipeCalculator.Input(
-                            input.quantity(), input.unit(), data.ingredient().state(), null, data.nutrition(), data.price()));
+                            input.quantity(), input.unit(), data.ingredient().state(),
+                            DataAlgorithmConversions.forIngredient(input.ingredientKey(), input.unit()),
+                            data.nutrition(), data.price()));
                 }
             }
             var calc = calcInputs.size() == recipe.ingredients().size()

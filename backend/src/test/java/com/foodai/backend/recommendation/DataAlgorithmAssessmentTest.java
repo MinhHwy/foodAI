@@ -36,7 +36,19 @@ class DataAlgorithmAssessmentTest {
     }
 
     @Test void completeEstimatedCostCannotBecomeVerifiedByOptInOrCoverage() {
-        assertEquals(BudgetStatus.UNKNOWN, assess(complete("20000", "30000", Verification.ESTIMATED), "50000").status());
+        var within = assess(complete("20000", "30000", Verification.ESTIMATED), "50000");
+        assertEquals(BudgetStatus.ESTIMATED_WITHIN_BUDGET, within.status());
+        assertFalse(within.qualified());
+        assertEquals(Placement.ESTIMATED_RECOMMENDATION, DataAlgorithmAssessment.placement(false, true, within, true));
+
+        var mayExceed = assess(complete("20000", "60000", Verification.ESTIMATED), "50000");
+        assertEquals(BudgetStatus.ESTIMATED_MAY_EXCEED, mayExceed.status());
+        assertFalse(mayExceed.qualified());
+        assertEquals(Placement.ESTIMATED_RECOMMENDATION, DataAlgorithmAssessment.placement(false, true, mayExceed, true));
+
+        var over = assess(complete("60000", "80000", Verification.ESTIMATED), "50000");
+        assertEquals(BudgetStatus.OVER_BUDGET, over.status());
+        assertEquals(Placement.EXCLUDED, DataAlgorithmAssessment.placement(false, true, over, true));
     }
 
     @Test void verifiedUpperAndReserveDetermineQualification() {

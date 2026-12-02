@@ -186,6 +186,13 @@ function openDiaryActionModal(title, bodyHtml) {
 		</section>
 	</div>`;
 	document.body.insertAdjacentHTML("beforeend", html);
+	const overlay = document.body.querySelector(".diary-action-overlay");
+	overlay?.addEventListener("click", (e) => {
+		const target = e.target;
+		if (target === overlay || target?.closest?.('[data-action="diary-modal-close"]')) {
+			closeDiaryModal();
+		}
+	});
 	if (window.lucide?.createIcons) window.lucide.createIcons();
 }
 

@@ -98,8 +98,20 @@ public class AdminReadService {
         for(String bound:List.of("from","to"))if(parameters.containsKey(bound)){
             var date=utcInput(parameters.get(bound)[0]);
             // Existing audit rows have mixed history; a verified source offset is mandatory.
-            ZoneOffset offset=sourceOffset();where.append(" AND t.created_at").append(bound.equals("from")?">= ?":"<= ?");
-            args.add(date.toInstant().atOffset(offset).toLocalDateTime().toString().replace('T',' '));
+            ZoneOffset offset=sourceOffset();
+            String op=bound.equals("from")?">= ?":"<= ?";
+            var fmt=java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss.SSS");
+            String opBound=date.toInstant().atOffset(offset).toLocalDateTime().format(fmt);
+            if(resource==Resource.audit_logs){
+                String utcBound=date.toInstant().atOffset(ZoneOffset.UTC).toLocalDateTime().format(fmt);
+                where.append(" AND ((JSON_UNQUOTE(JSON_EXTRACT(t.details_json,'$.clockBasis'))='UTC' AND t.created_at").append(op)
+                     .append(") OR (COALESCE(JSON_UNQUOTE(JSON_EXTRACT(t.details_json,'$.clockBasis')),'')<>'UTC' AND t.created_at").append(op).append("))");
+                args.add(utcBound);
+                args.add(opBound);
+            } else {
+                where.append(" AND t.created_at").append(op);
+                args.add(opBound);
+            }
         }
         if(parameters.containsKey("from")&&parameters.containsKey("to")&&utcInput(parameters.get("from")[0]).isAfter(utcInput(parameters.get("to")[0])))throw new AdminFailure(400,"INVALID_ADMIN_REQUEST");
         return where.toString();
@@ -160,6 +172,10 @@ public class AdminReadService {
         @SuppressWarnings("unchecked") Map<String,Object>value=mapper.readValue(rows.getFirst().get("payload").toString(),Map.class);
         return value;
     }
+    tools.jackson.databind.node.ObjectNode createObjectNode(){return mapper.createObjectNode();}
+    @SuppressWarnings("unchecked") Map<String,Object> toMap(tools.jackson.databind.JsonNode node){return mapper.convertValue(node,Map.class);}
+    @SuppressWarnings("unchecked") Map<String,Object> readMap(String json){return mapper.readValue(json,Map.class);}
+    String writeJson(Object value){return mapper.writeValueAsString(value);}
     String hash(Object value){
         try{return java.util.HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(mapper.writeValueAsBytes(canonical(value))));}
         catch(java.security.NoSuchAlgorithmException unavailable){throw new IllegalStateException("SHA-256 unavailable",unavailable);}

@@ -72,16 +72,14 @@ public class SecurityConfig {
 						.anyRequest().authenticated())
 				.exceptionHandling(handling -> handling.authenticationEntryPoint(unauthorizedEntryPoint())
 						.accessDeniedHandler((request, response, failure) -> {
-							if (!request.getRequestURI().substring(request.getContextPath().length()).startsWith("/api/v1/admin/")) {
-								new org.springframework.security.web.access.AccessDeniedHandlerImpl().handle(request, response, failure);
-								return;
-							}
+							boolean adminPath = request.getRequestURI().substring(request.getContextPath().length()).startsWith("/api/v1/admin/");
 							response.setStatus(403);
 							response.setContentType("application/json");
 							response.setCharacterEncoding("UTF-8");
 							response.setHeader("Cache-Control", "no-store");
-							objectMapper.writeValue(response.getWriter(),
-									com.foodai.backend.admin.AdminResponse.error("ADMIN_REQUIRED", "Admin access required."));
+							objectMapper.writeValue(response.getWriter(), adminPath
+									? com.foodai.backend.admin.AdminResponse.error("ADMIN_REQUIRED", "Admin access required.")
+									: com.foodai.backend.admin.AdminResponse.error("FORBIDDEN", "Access denied."));
 						}))
 				.addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
 		return http.build();

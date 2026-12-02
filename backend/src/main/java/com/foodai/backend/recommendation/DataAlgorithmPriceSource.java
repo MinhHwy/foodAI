@@ -17,9 +17,22 @@ public class DataAlgorithmPriceSource {
         public Snapshot { quotes=Map.copyOf(quotes); }
         public static Snapshot unavailable() { return new Snapshot(null,Map.of()); }
     }
+    private static final Set<String> RAW_STAPLE_KEYS = Set.of(
+            "data03-water", "data03b-cooking-oil", "data03b-rice-vinegar",
+            "data03b-salt", "data03b-sugar", "data03b-tofu");
     private final JdbcTemplate jdbc;
     private final ObjectProvider<CookHomePriceCatalog> catalogs;
     public DataAlgorithmPriceSource(JdbcTemplate jdbc,ObjectProvider<CookHomePriceCatalog> catalogs) { this.jdbc=jdbc;this.catalogs=catalogs; }
+    public static java.util.Optional<CookHomePriceCatalog.Quote> findQuote(
+            CookHomePriceCatalog catalog, long id, String key, String state, String region, Instant now) {
+        if (catalog == null) return java.util.Optional.empty();
+        var found = catalog.find(id, key, state, region, now);
+        if (found.isEmpty() && "RAW".equals(state) && RAW_STAPLE_KEYS.contains(key)) {
+            found = catalog.find(id, key, "UNKNOWN", region, now);
+        }
+        return found;
+    }
+
     public Snapshot load(List<RecommendationContract.Candidate> candidates,String region,Instant now,boolean required) {
         var catalog=catalogs.getIfAvailable();
         if(catalog==null||!catalog.available()) {
@@ -32,7 +45,7 @@ public class DataAlgorithmPriceSource {
         Map<String,CookHomePriceCatalog.Quote> quotes=new LinkedHashMap<>();
         jdbc.query("SELECT id,ingredient_key,food_state FROM ingredients WHERE ingredient_key IN ("+placeholders+")", row->{
             String key=row.getString("ingredient_key");
-            catalog.find(row.getLong("id"),key,row.getString("food_state"),region,now).ifPresent(q->quotes.put(key,q));
+            findQuote(catalog,row.getLong("id"),key,row.getString("food_state"),region,now).ifPresent(q->quotes.put(key,q));
         },keys.toArray());
         return new Snapshot(catalog.version(),quotes);
     }

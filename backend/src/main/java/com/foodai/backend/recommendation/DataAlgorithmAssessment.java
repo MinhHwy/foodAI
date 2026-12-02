@@ -12,8 +12,8 @@ public final class DataAlgorithmAssessment {
     public enum Coverage { COMPLETE, PARTIAL, UNKNOWN }
     public enum Verification { VERIFIED, ESTIMATED, UNKNOWN }
     public enum Basis { CONSUMPTION, PURCHASE }
-    public enum BudgetStatus { QUALIFIED, OVER_BUDGET, UNKNOWN, NOT_REQUESTED }
-    public enum Placement { QUALIFIED_RECOMMENDATION, DISCOVERY, EXCLUDED }
+    public enum BudgetStatus { QUALIFIED, ESTIMATED_WITHIN_BUDGET, ESTIMATED_MAY_EXCEED, OVER_BUDGET, UNKNOWN, NOT_REQUESTED }
+    public enum Placement { QUALIFIED_RECOMMENDATION, ESTIMATED_RECOMMENDATION, DISCOVERY, EXCLUDED }
 
     public record Bounds(BigDecimal lower, BigDecimal upper) {
         public Bounds {
@@ -62,6 +62,9 @@ public final class DataAlgorithmAssessment {
                                    BudgetStatus status, List<String> reasonCodes) {
         public BudgetAssessment { reasonCodes = List.copyOf(reasonCodes); }
         public boolean qualified() { return status == BudgetStatus.QUALIFIED; }
+        public boolean estimatedAcceptable() {
+            return status == BudgetStatus.ESTIMATED_WITHIN_BUDGET || status == BudgetStatus.ESTIMATED_MAY_EXCEED;
+        }
     }
 
     public static BudgetAssessment assess(Cost consumption, Cost purchase, Basis basis,
@@ -84,12 +87,23 @@ public final class DataAlgorithmAssessment {
             return new BudgetAssessment(basis, budget, people, BudgetStatus.OVER_BUDGET, List.of("KNOWN_LOWER_EXCEEDS_BUDGET"));
         if (selected.status() != Coverage.COMPLETE) {
             reasons.add("INCOMPLETE_COST");
-        } else if (selected.verificationStatus() != Verification.VERIFIED) {
-            reasons.add("UNVERIFIED_COST");
-        } else if (selected.upper().multiply(reserve).compareTo(budget) <= 0) {
-            return new BudgetAssessment(basis, budget, people, BudgetStatus.QUALIFIED, List.of());
-        } else {
+        } else if (selected.verificationStatus() == Verification.VERIFIED) {
+            if (selected.upper().multiply(reserve).compareTo(budget) <= 0) {
+                return new BudgetAssessment(basis, budget, people, BudgetStatus.QUALIFIED, List.of());
+            }
             reasons.add("BUDGET_WITHIN_UNCERTAIN_RANGE");
+        } else if (selected.verificationStatus() == Verification.ESTIMATED) {
+            if (selected.upper().multiply(reserve).compareTo(budget) <= 0) {
+                reasons.add("ESTIMATED_COST");
+                return new BudgetAssessment(basis, budget, people, BudgetStatus.ESTIMATED_WITHIN_BUDGET, reasons.stream().distinct().toList());
+            }
+            if (selected.lower().multiply(reserve).compareTo(budget) <= 0) {
+                reasons.add("ESTIMATED_COST");
+                reasons.add("MAY_EXCEED_BUDGET");
+                return new BudgetAssessment(basis, budget, people, BudgetStatus.ESTIMATED_MAY_EXCEED, reasons.stream().distinct().toList());
+            }
+        } else {
+            reasons.add("UNVERIFIED_COST");
         }
         return new BudgetAssessment(basis, budget, people, BudgetStatus.UNKNOWN, reasons.stream().distinct().toList());
     }
@@ -100,9 +114,11 @@ public final class DataAlgorithmAssessment {
         Objects.requireNonNull(budget);
         if (excludedOrAllergyMatch || budget.status() == BudgetStatus.OVER_BUDGET)
             return Placement.EXCLUDED;
-        boolean budgetSatisfied = budget.status() == BudgetStatus.NOT_REQUESTED || budget.qualified();
-        if (nutritionQualified && budgetSatisfied)
+        boolean verifiedSatisfied = budget.status() == BudgetStatus.NOT_REQUESTED || budget.qualified();
+        if (nutritionQualified && verifiedSatisfied)
             return Placement.QUALIFIED_RECOMMENDATION;
+        if (nutritionQualified && budget.estimatedAcceptable())
+            return Placement.ESTIMATED_RECOMMENDATION;
         return includeDiscovery ? Placement.DISCOVERY : Placement.EXCLUDED;
     }
 

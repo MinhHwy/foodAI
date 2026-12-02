@@ -40,7 +40,9 @@ public final class DataAlgorithmMetadata {
             var n = data == null ? null : data.nutrition();
             if (n == null || n.kcal()==null || n.protein()==null || n.carbs()==null || n.fat()==null
                     || n.state()!=data.ingredient().state() || n.state()==com.foodai.backend.datafoundation.DataModel.FoodState.UNKNOWN
-                    || line.unit()!=com.foodai.backend.datafoundation.DataModel.Unit.G && line.unit()!=com.foodai.backend.datafoundation.DataModel.Unit.KG)
+                    || (line.unit()!=com.foodai.backend.datafoundation.DataModel.Unit.G
+                        && line.unit()!=com.foodai.backend.datafoundation.DataModel.Unit.KG
+                        && DataAlgorithmConversions.forIngredient(line.ingredientKey(), line.unit()) == null))
                 missing.add(line.ingredientKey());
             if(n!=null) sources.add(source(n.provenance()));
         }
@@ -67,11 +69,26 @@ public final class DataAlgorithmMetadata {
             Unit from=Unit.valueOf(input.unit().name()),unit=base(from);
             BigDecimal quantity=canonical(input.quantity(),from).multiply(BigDecimal.valueOf(people))
                     .divide(candidate.recipe().servings(),18,RoundingMode.CEILING);
+            boolean stateMatches = quote != null && data != null && (quote.state().equals(data.ingredient().state().name())
+                    || ("UNKNOWN".equals(quote.state()) && data.ingredient().state() == com.foodai.backend.datafoundation.DataModel.FoodState.RAW
+                        && java.util.Set.of("data03-water", "data03b-cooking-oil", "data03b-rice-vinegar", "data03b-salt", "data03b-sugar", "data03b-tofu").contains(key)));
             boolean compatible=quote!=null && data!=null && quote.ingredientKey().equals(key)
-                    && quote.state().equals(data.ingredient().state().name()) && quote.eligible(region,now);
+                    && stateMatches && quote.eligible(region,now);
             if(compatible && quote.unit()!=unit) {
-                if(!quote.conversionFactors().containsKey(unit)) compatible=false;
-                else { quantity=quantity.multiply(quote.conversionFactors().get(unit)); unit=quote.unit(); }
+                if(quote.conversionFactors().containsKey(unit)) {
+                    quantity=quantity.multiply(quote.conversionFactors().get(unit)); unit=quote.unit();
+                } else {
+                    BigDecimal perMl = DataAlgorithmConversions.gramsPerMl(key);
+                    if (perMl != null && unit == Unit.G && quote.unit() == Unit.ML) {
+                        quantity = quantity.divide(perMl, 12, RoundingMode.HALF_UP);
+                        unit = Unit.ML;
+                    } else if (perMl != null && unit == Unit.ML && quote.unit() == Unit.G) {
+                        quantity = quantity.multiply(perMl);
+                        unit = Unit.G;
+                    } else {
+                        compatible = false;
+                    }
+                }
             }
             Amount consumed=compatible?price(quantity,quote.basisQuantity(),quote.prices(),quote.verificationStatus()):unknown("MISSING_OR_INELIGIBLE_PRICE");
             consumption.add(consumed);

@@ -73,7 +73,7 @@ public class AdminDashboardService {
         for(var candidate:snapshot.candidates()){
             var inputs=candidate.recipe().ingredients().stream().map(line->{var d=candidate.ingredients().get(line.ingredientKey());
                 if(d==null)throw new AdminFailure(503,"ADMIN_DATA_UNAVAILABLE");
-                return new com.foodai.backend.datafoundation.RecipeCalculator.Input(line.quantity(),line.unit(),d.ingredient().state(),null,d.nutrition(),null);}).toList();
+                return new com.foodai.backend.datafoundation.RecipeCalculator.Input(line.quantity(),line.unit(),d.ingredient().state(),com.foodai.backend.recommendation.DataAlgorithmConversions.forIngredient(line.ingredientKey(),line.unit()),d.nutrition(),null);}).toList();
             var calculated=new com.foodai.backend.datafoundation.RecipeCalculator().calculate(inputs,candidate.recipe().servings(),region==null?"VN":region,now,java.time.Duration.ofDays(7));
             var n=com.foodai.backend.recommendation.DataAlgorithmMetadata.nutrition(candidate,calculated,1);
             if(n.status().equals("COMPLETE"))nutritionReady++;

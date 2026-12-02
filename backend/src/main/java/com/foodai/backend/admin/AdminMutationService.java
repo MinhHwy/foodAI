@@ -30,7 +30,10 @@ public class AdminMutationService {
     @Transactional
     public Result create(CurrentUser actor,AdminResourcePolicy.Resource resource,JsonNode body,String key){return mutate(actor,resource,null,body,key,null,"POST");}
     @Transactional
-    public Result delete(CurrentUser actor,AdminResourcePolicy.Resource resource,long id,String key,String ifMatch){return mutate(actor,resource,id,reads.mapper.createObjectNode(),key,ifMatch,"DELETE");}
+    public Result delete(CurrentUser actor,AdminResourcePolicy.Resource resource,long id,String key,String ifMatch){
+        AdminAuthorization.require(actor);AdminResourcePolicy.method(resource,"DELETE");
+        return mutate(actor,resource,id,reads.createObjectNode(),key,ifMatch,"DELETE");
+    }
 
     private Result mutate(CurrentUser actor,AdminResourcePolicy.Resource resource,Long id,JsonNode body,String key,String ifMatch,String method){
         AdminAuthorization.require(actor);AdminResourcePolicy.method(resource,method);
@@ -50,7 +53,7 @@ public class AdminMutationService {
             audit.denied(actor);throw new AdminFailure(403,"ADMIN_REQUIRED");
         }
         String path="/api/v1/admin/"+resource.path()+(id==null?"":"/"+id);
-        String pathHash=reads.hash(path),payloadHash=reads.hash(Map.of("body",reads.mapper.convertValue(body,Map.class),"ifMatch",ifMatch==null?"":ifMatch));
+        String pathHash=reads.hash(path),payloadHash=reads.hash(Map.of("body",reads.toMap(body),"ifMatch",ifMatch==null?"":ifMatch));
         Instant now=Instant.now().truncatedTo(ChronoUnit.MILLIS);
         var previous=jdbc.queryForList("SELECT id,payload_hash,status,http_status,CAST(response_json AS CHAR) AS payload,CAST(expires_at AS CHAR) AS expires_at FROM admin_request_receipts WHERE actor_id=? AND method=? AND canonical_path_hash=? AND idempotency_key=? FOR UPDATE",
                 actor.userId(),method,pathHash,normalizedKey);
@@ -59,7 +62,7 @@ public class AdminMutationService {
             if(expiry.isAfter(now)){
                 if(!payloadHash.equals(receipt.get("payload_hash")))throw new AdminFailure(409,"IDEMPOTENCY_CONFLICT");
                 if(!"COMPLETED".equals(receipt.get("status")))throw new AdminFailure(409,"REQUEST_IN_PROGRESS");
-                @SuppressWarnings("unchecked") Map<String,Object>cached=reads.mapper.readValue(receipt.get("payload").toString(),Map.class);
+                Map<String,Object>cached=reads.readMap(receipt.get("payload").toString());
                 return new Result(((Number)receipt.get("http_status")).intValue(),cached);
             }
             jdbc.update("DELETE FROM admin_request_receipts WHERE id=?",receipt.get("id"));
@@ -92,7 +95,7 @@ public class AdminMutationService {
             var metadata=new LinkedHashMap<>(reads.metadata(resource,id));metadata.put("approvalStatus",approval);
             // Admin approval alone never promotes a quote into a pinned runtime catalog.
             metadata.put("runtimePromoted",false);
-            String json=reads.mapper.writeValueAsString(metadata);
+            String json=reads.writeJson(metadata);
             jdbc.update("INSERT INTO admin_catalog_metadata(resource_type,resource_id,revision,metadata_json,updated_at) VALUES('prices',?,1,?,?) ON DUPLICATE KEY UPDATE revision=revision+1,metadata_json=VALUES(metadata_json),updated_at=VALUES(updated_at)",id,json,utc(now));
             jdbc.update("INSERT INTO admin_catalog_metadata_history(resource_type,resource_id,revision,metadata_json,actor_id,created_at) SELECT resource_type,resource_id,revision,metadata_json,?,? FROM admin_catalog_metadata WHERE resource_type='prices' AND resource_id=?",actor.userId(),utc(now),id);
         }else{if(catalog==null)throw new AdminFailure(503,"ADMIN_DATA_UNAVAILABLE");catalog.patch(resource,id,body,before,actor.userId(),now);}
@@ -101,7 +104,7 @@ public class AdminMutationService {
         audit.success(actor,"ADMIN_"+resource.name().toUpperCase(java.util.Locale.ROOT)+"_"+operation,resource.path(),id);
         int status=method.equals("POST")?201:200;
         jdbc.update("UPDATE admin_request_receipts SET status='COMPLETED',http_status=?,response_json=? WHERE actor_id=? AND method=? AND canonical_path_hash=? AND idempotency_key=?",
-                status,reads.mapper.writeValueAsString(result),actor.userId(),method,pathHash,normalizedKey);
+                status,reads.writeJson(result),actor.userId(),method,pathHash,normalizedKey);
         return new Result(status,result);
     }
     void requireSchema(){

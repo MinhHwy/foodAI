@@ -32,7 +32,7 @@ public class AdminCatalogService {
         if(body==null||!body.isObject()||body.isEmpty()||body.propertyNames().stream().anyMatch(k->!createFields(resource).contains(k)))invalid();
     }
     public long create(Resource resource,JsonNode body,Long actorId,Instant now){
-        validateCreate(resource,body);Map<String,Object> row=reads.mapper.convertValue(body,Map.class);
+        validateCreate(resource,body);Map<String,Object> row=reads.toMap(body);
         Map<String,Object>columns=columns(resource,row,true);
         if(resource!=Resource.foods)columns.putAll(source(row,resource));
         else source(row,resource); // A food nutrition claim also requires an admitted source.
@@ -48,7 +48,7 @@ public class AdminCatalogService {
     }
     public void patch(Resource resource,long id,JsonNode body,Map<String,Object>before,Long actorId,Instant now){
         AdminResourcePolicy.patch(resource,body);
-        Map<String,Object>row=new LinkedHashMap<>(before);row.putAll(reads.mapper.convertValue(body,Map.class));
+        Map<String,Object>row=new LinkedHashMap<>(before);row.putAll(reads.toMap(body));
         source(row,resource);
         Map<String,Object>columns=columns(resource,row,false);
         if(resource!=Resource.foods)columns.putAll(source(row,resource));
@@ -163,7 +163,7 @@ public class AdminCatalogService {
         var metadata=new LinkedHashMap<>(reads.metadata(resource,id));metadata.put("sourceMetadata",row.get("sourceMetadata"));
         if(resource==Resource.recipes)metadata.put("preparationMinutes",row.get("preparationMinutes"));
         if(resource==Resource.prices){metadata.put("approvalStatus","PENDING");metadata.put("runtimePromoted",false);metadata.put("verificationStatus",row.get("verificationStatus"));metadata.put("packSize",row.get("packSize"));}
-        String json=reads.mapper.writeValueAsString(metadata);
+        String json=reads.writeJson(metadata);
         jdbc.update("INSERT INTO admin_catalog_metadata(resource_type,resource_id,revision,metadata_json,updated_at) VALUES(?,?,1,?,?) ON DUPLICATE KEY UPDATE revision=revision+1,metadata_json=VALUES(metadata_json),updated_at=VALUES(updated_at)",resource.path(),id,json,AdminMutationService.utc(now));
         jdbc.update("INSERT INTO admin_catalog_metadata_history(resource_type,resource_id,revision,metadata_json,actor_id,created_at) SELECT resource_type,resource_id,revision,metadata_json,?,? FROM admin_catalog_metadata WHERE resource_type=? AND resource_id=?",actorId,AdminMutationService.utc(now),resource.path(),id);
     }

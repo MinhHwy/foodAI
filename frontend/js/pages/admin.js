@@ -16,6 +16,7 @@ const adminState = {
 	days: 30,
 	loading: false,
 	error: "",
+	trendsError: "",
 	summary: null,
 	trends: null,
 	staticStoresCount: null,
@@ -29,16 +30,22 @@ async function loadAdminSection() {
 	if (state.user?.role !== "ADMIN") return;
 	adminState.loading = true;
 	adminState.error = "";
+	adminState.trendsError = "";
 	if (state.view === "admin" || state.view.startsWith("admin-")) render();
 	try {
 		if (adminState.tab === "dashboard") {
-			const [summary, trends, localCatalog] = await Promise.all([
+			const [summaryRes, trendsRes, localCatalogRes] = await Promise.allSettled([
 				adminApi.summary(),
 				adminApi.trends(adminState.days),
-				window.FoodAILocalStores?.load?.().catch(() => null)
+				window.FoodAILocalStores?.load?.()
 			]);
-			adminState.summary = summary;
-			adminState.trends = trends;
+			if (summaryRes.status !== "fulfilled") throw summaryRes.reason;
+			adminState.summary = summaryRes.value;
+			adminState.trends = trendsRes.status === "fulfilled" ? trendsRes.value : null;
+			adminState.trendsError = trendsRes.status === "rejected"
+				? (trendsRes.reason?.message || "Không tải được dữ liệu xu hướng.")
+				: "";
+			const localCatalog = localCatalogRes.status === "fulfilled" ? localCatalogRes.value : null;
 			adminState.staticStoresCount = Array.isArray(localCatalog?.stores) ? localCatalog.stores.length : null;
 		} else if (adminState.tab === "stores") {
 			const catalog = await window.FoodAILocalStores?.load?.();
@@ -165,17 +172,20 @@ function adminDashboardHtml() {
 		["Cần bổ sung", fmt((nc.missing || 0) + (pc.missing || 0)), "Dinh dưỡng + Giá thiếu"]
 	];
 	const points = adminState.trends?.points || [];
+	const trendsNoticeHtml = adminState.trendsError
+		? `<p class="metric-note" role="alert">Không tải được dữ liệu xu hướng (${esc(adminState.trendsError)}).</p>`
+		: "";
 	return `<div class="admin-kpi-grid">${kpis.map(([label, val, note]) => `<article class="surface admin-kpi-card"><span>${esc(label)}</span><strong>${esc(val)}</strong><small>${esc(note)}</small></article>`).join("")}</div>
 	<div class="admin-charts-grid">
 		<section class="surface surface-pad">
 			<div class="section-title"><h2>Xu hướng tăng trưởng (${adminState.days} ngày)</h2>
 				<div class="chip-group">${[7, 14, 30].map((d) => `<button type="button" class="chip ${adminState.days === d ? "is-selected" : ""}" data-action="admin-days" data-days="${d}">${d}N</button>`).join("")}</div>
 			</div>
-			${adminLineChartSvg(points)}
+			${trendsNoticeHtml || adminLineChartSvg(points)}
 		</section>
 		<section class="surface surface-pad">
 			<div class="section-title"><h2>Phân bổ phiên nhận diện (14 ngày gần nhất)</h2></div>
-			${adminBarChartSvg(points)}
+			${trendsNoticeHtml || adminBarChartSvg(points)}
 		</section>
 	</div>`;
 }

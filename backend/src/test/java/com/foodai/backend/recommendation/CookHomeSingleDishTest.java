@@ -100,4 +100,51 @@ class CookHomeSingleDishTest {
                 ()->service.dish(5L,new CookHomeDishContract.Request(13L,9L,1,"VN",List.of(),true)));
         assertEquals(403,failure.status);assertEquals("ALLERGY_EXCLUDED",failure.code);
     }
+
+    @Test
+    void resolvesSixRawStaplesWithUnknownQuoteStateAndRejectsArbitraryMismatch() {
+        var source = new Provenance("QA", "qa", "https://example.invalid/qa", "QA_ONLY", true, NOW, NOW);
+        var water = new Ingredient("data03-water", "Nước", FoodState.RAW, source);
+        var nonStaple = new Ingredient("qa-nonstaple", "Rau khác", FoodState.RAW, source);
+        var recipeOk = new Recipe("qa-3", null, "Nước luộc", new BigDecimal("1"),
+                List.of(new RecipeLine("data03-water", new BigDecimal("500"), Unit.ML)),
+                List.of("Đun sôi."), source);
+        var recipeMissing = new Recipe("qa-4", null, "Món thiếu", new BigDecimal("1"),
+                List.of(new RecipeLine("qa-nonstaple", new BigDecimal("100"), Unit.G)),
+                List.of("Chế biến."), source);
+
+        var candOk = new Candidate(10L, true, recipeOk, Map.of("data03-water", new IngredientData(water, null, null)));
+        var candMissing = new Candidate(11L, true, recipeMissing, Map.of("qa-nonstaple", new IngredientData(nonStaple, null, null)));
+
+        var idWater = new CookHomeCatalogAdapter.Identity(8L, "data03-water", "RAW");
+        var idNon = new CookHomeCatalogAdapter.Identity(99L, "qa-nonstaple", "RAW");
+        var adapter = mock(CookHomeCatalogAdapter.class);
+        when(adapter.load(any(), any())).thenReturn(new CookHomeCatalogAdapter.Snapshot(
+                new Catalog(List.of(candOk, candMissing), false),
+                Map.of("data03-water", idWater, "qa-nonstaple", idNon),
+                Map.of(8L, idWater, 99L, idNon)));
+
+        var src = new CookHomePriceCatalog.Source("ESTIMATION", "QA", null, null, "QA_ONLY", false, null, NOW);
+        var waterQuote = new CookHomePriceCatalog.Quote(8L, "data03-water", "UNKNOWN", CookHomeCostCalculator.Unit.ML,
+                new BigDecimal("1000"), new CookHomeCostCalculator.Range(BigDecimal.ZERO, BigDecimal.ZERO, new BigDecimal("5000")),
+                "DN_PILOT", "PURCHASE_MASS_ESTIMATE", "ESTIMATED", Verification.ESTIMATED, "MEDIUM",
+                NOW, NOW.plusSeconds(3600), List.of(src), new BigDecimal("1000"), "STAPLES");
+        var nonStapleUnknownQuote = new CookHomePriceCatalog.Quote(99L, "qa-nonstaple", "UNKNOWN", CookHomeCostCalculator.Unit.G,
+                new BigDecimal("100"), new CookHomeCostCalculator.Range(new BigDecimal("1000"), new BigDecimal("1500"), new BigDecimal("2000")),
+                "DN_PILOT", "PURCHASE_MASS_ESTIMATE", "ESTIMATED", Verification.ESTIMATED, "MEDIUM",
+                NOW, NOW.plusSeconds(3600), List.of(src), new BigDecimal("100"), "VEG");
+
+        var catalog = new CookHomePriceCatalog("COOK_HOME_ESTIMATED_V1", List.of(waterQuote, nonStapleUnknownQuote));
+        var service = new CookHomeService(adapter, catalog, Clock.fixed(NOW, ZoneOffset.UTC));
+
+        var okRes = service.dish(1L, new CookHomeDishContract.Request(null, 10L, 1, "DN_PILOT", List.of(), false, DataAlgorithmMetadata.VERSION));
+        var okCost = okRes.metadata().costData();
+        assertEquals(DataAlgorithmAssessment.Coverage.COMPLETE, okCost.consumption().status());
+        assertEquals(DataAlgorithmAssessment.Coverage.COMPLETE, okCost.purchase().status());
+        assertEquals(0, BigDecimal.ZERO.compareTo(okCost.consumption().lower()));
+
+        var missRes = service.dish(1L, new CookHomeDishContract.Request(null, 11L, 1, "DN_PILOT", List.of(), false, DataAlgorithmMetadata.VERSION));
+        var missCost = missRes.metadata().costData();
+        assertEquals(DataAlgorithmAssessment.Coverage.UNKNOWN, missCost.consumption().status());
+    }
 }
