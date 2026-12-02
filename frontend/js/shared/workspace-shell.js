@@ -41,9 +41,13 @@ function appShell(content) {
 		"setup-health": "Hồ sơ sức khỏe",
 		"setup-goal": "Mục tiêu dinh dưỡng",
 		"setup-calories": "Điều chỉnh calo & macro",
-		nearby: "Địa điểm gần tôi"
+		nearby: "Địa điểm gần tôi",
+		admin: "Bảng điều khiển Quản trị"
 	};
-	const activeNav = state.view.startsWith("recognition")
+	const isAdmin = state.user?.role === "ADMIN";
+	const activeNav = state.view.startsWith("admin")
+		? "admin"
+		: state.view.startsWith("recognition")
 		? "recognition-upload"
 		: state.view.startsWith("recommend") || state.view === "cook-home"
 			? "recommendations"
@@ -70,6 +74,7 @@ function appShell(content) {
 				<button type="button" class="nav-link ${activeNav === "recommendations" ? "is-active" : ""}" data-action="recommendations">${icon("sparkles")}<span>Gợi ý &amp; Nấu ăn</span></button>
 				<button type="button" class="nav-link ${activeNav === "nearby" ? "is-active" : ""}" data-action="nearby">${icon("map-pin")}<span>Quán ăn &amp; Mua sắm</span></button>
 				<button type="button" class="nav-link ${activeNav === "profile" ? "is-active" : ""}" data-action="profile">${icon("user-round")}<span>Hồ sơ cá nhân</span></button>
+				${isAdmin ? `<button type="button" class="nav-link ${activeNav === "admin" ? "is-active" : ""}" data-action="admin">${icon("shield-check")}<span>Quản trị hệ thống</span></button>` : ""}
 			</nav>
 			<button type="button" class="sidebar-profile" data-action="profile">
 				<span class="avatar">${esc(initials(state.user?.fullName))}</span>

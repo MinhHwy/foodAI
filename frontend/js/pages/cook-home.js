@@ -27,15 +27,21 @@ function cookHomeView(){
             const ic = typeof icon === 'function' ? icon : () => '';
             const fmtInt = (v) => (typeof fmtNumber === 'function' ? fmtNumber(v) : String(Math.round(Number(v))));
             const fmtDec = (v) => (typeof formatDecimalVi === 'function' ? formatDecimalVi(v, '', 2) : String(v));
-            const nut = d.nutritionPerServing;
+            const nut = d.nutritionData?.perServing || d.nutritionPerServing;
             const nutLine = nut?.caloriesKcal != null
-                ? `${fmtInt(nut.caloriesKcal)} kcal · Đạm ${fmtInt(nut.proteinG || 0)}g · Tinh bột ${fmtInt(nut.carbsG || 0)}g · Béo ${fmtInt(nut.fatG || 0)}g`
+                ? [
+                    `${fmtInt(nut.caloriesKcal)} kcal`,
+                    nut.proteinG != null ? `Đạm ${fmtInt(nut.proteinG)}g` : null,
+                    nut.carbsG != null ? `Tinh bột ${fmtInt(nut.carbsG)}g` : null,
+                    nut.fatG != null ? `Béo ${fmtInt(nut.fatG)}g` : null
+                  ].filter(Boolean).join(' · ')
                 : 'Chưa có dữ liệu dinh dưỡng xác minh';
-            const costLine = d.shoppingSummary?.estimatedTotalCostVnd?.lower != null
-                ? `${fmtInt(d.shoppingSummary.estimatedTotalCostVnd.lower)} – ${fmtInt(d.shoppingSummary.estimatedTotalCostVnd.upper)} đ`
+            const costObj = d.costData?.consumption || d.shoppingSummary?.estimatedTotalCostVnd;
+            const costLine = costObj?.lower != null
+                ? `${fmtInt(costObj.lower)}${costObj.upper != null && costObj.upper !== costObj.lower ? ` – ${fmtInt(costObj.upper)}` : ''} đ`
                 : 'Chưa có dữ liệu giá';
             const imgUrl = typeof foodImageSrc === 'function' ? foodImageSrc({ ...d, nameVi: parsed.displayName }) : 'images/food-placeholder.svg';
-            const totalMin = d.totalMinutes ?? ((d.prepMinutes || 0) + (d.cookMinutes || 0) || null);
+            const totalMin = d.preparationMinutes ?? d.totalMinutes ?? ((d.prepMinutes != null || d.cookMinutes != null) ? ((d.prepMinutes || 0) + (d.cookMinutes || 0) || null) : null);
             const sourceMeta = [
                 ...(parsed.metaTags || []),
                 ...(d.notices || [])

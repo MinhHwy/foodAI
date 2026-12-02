@@ -1,9 +1,21 @@
 // Consent and POI state are memory-only. No automatic provider searches or persistent cache.
 function createNearbyPlaces({ location = window.FoodAILocation,
-    request = (body, signal) => {
+    request = async (body, signal) => {
         if (body.mode === 'grocery') {
             if (!window.FoodAILocalStores) throw new Error('Catalog cửa hàng chưa khả dụng.');
-            return window.FoodAILocalStores.request(body, signal);
+            const localResult = await window.FoodAILocalStores.request(body, signal);
+            if (localResult?.places?.length || body.chainId != null || body.consent !== true || typeof apiFetch !== 'function') {
+                return localResult;
+            }
+            try {
+                const remoteResult = await apiFetch('/api/v1/places/nearby', { method: 'POST', body, signal, timeoutMs: 9000 });
+                if (Array.isArray(remoteResult?.places) && remoteResult.places.length > 0) {
+                    return remoteResult;
+                }
+            } catch (err) {
+                if (signal?.aborted) throw err;
+            }
+            return localResult;
         }
         return apiFetch('/api/v1/places/nearby', { method: 'POST', body, signal, timeoutMs: 9000 });
     }, now = () => Date.now(), setTimer = (fn, ms) => setTimeout(fn, ms),

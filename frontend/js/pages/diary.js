@@ -80,7 +80,7 @@ function renderDiaryItemRow(item, meal) {
 					<button type="button" class="diary-menu-item" role="menuitem" data-action="diary-edit-grams" data-meal-id="${esc(mealId)}" data-item-id="${esc(item.id)}" data-food-name="${esc(item.foodName)}" data-grams="${esc(item.consumedGrams ?? "")}">${ic("scale", 14)}<span>Sửa khối lượng</span></button>
 					<button type="button" class="diary-menu-item" role="menuitem" data-action="diary-swap-food" data-meal-id="${esc(mealId)}" data-item-id="${esc(item.id)}" data-food-name="${esc(item.foodName)}" data-grams="${esc(item.consumedGrams ?? "")}">${ic("repeat-2", 14)}<span>Đổi món ăn</span></button>
 					<button type="button" class="diary-menu-item" role="menuitem" data-action="diary-move-meal" data-meal-id="${esc(mealId)}" data-meal-type="${esc(mealType)}" data-food-name="${esc(item.foodName)}">${ic("arrow-right-left", 14)}<span>Chuyển sang bữa khác</span></button>
-					<button type="button" class="diary-menu-item is-danger" role="menuitem" data-action="diary-delete-meal" data-meal-id="${esc(mealId)}" data-item-count="${esc(mealItemCount)}" data-food-name="${esc(item.foodName)}">${ic("trash-2", 14)}<span>Xóa món</span></button>
+					<button type="button" class="diary-menu-item is-danger" role="menuitem" data-action="diary-delete-meal" data-meal-id="${esc(mealId)}" data-item-id="${esc(item.id)}" data-item-count="${esc(mealItemCount)}" data-food-name="${esc(item.foodName)}">${ic("trash-2", 14)}<span>Xóa món</span></button>
 				</div>
 			</details>
 		</div>
@@ -314,20 +314,26 @@ async function handleDiaryItemAction(action, target) {
 	}
 	if (action === "diary-delete-meal") {
 		const itemCount = Number(target.dataset.itemCount || 1);
-		const multiNote = itemCount > 1 ? `<p class="notice notice-warn">Bữa ăn này có ${itemCount} món; xóa sẽ xóa toàn bộ bữa ăn khỏi nhật ký.</p>` : "";
+		const lastItemNote = itemCount <= 1
+			? `<p class="notice notice-warn">Đây là món cuối cùng trong bữa. Xóa món này cũng sẽ xóa bữa ăn khỏi nhật ký.</p>`
+			: `<p class="metric-note">Chỉ xóa món <strong>${esc(foodName)}</strong>; các món còn lại trong bữa vẫn được giữ nguyên.</p>`;
 		openDiaryActionModal("Xác nhận xóa món", `
 			<p>Bạn có chắc muốn xóa <strong>${esc(foodName)}</strong> khỏi nhật ký ngày ${esc(state.diaryDate)}?</p>
-			${multiNote}
+			${lastItemNote}
 			<div class="dialog-actions" style="margin-top:14px;display:flex;gap:8px;justify-content:flex-end">
 				<button type="button" class="secondary-button" data-action="diary-modal-close">Hủy</button>
-				<button type="button" class="primary-button" id="diary-confirm-delete-btn" style="background:#b91c1c;border-color:#b91c1c">Xóa khỏi nhật ký</button>
+				<button type="button" class="primary-button" id="diary-confirm-delete-btn" style="background:#b91c1c;border-color:#b91c1c">Xác nhận xóa</button>
 			</div>`);
 		document.getElementById("diary-confirm-delete-btn")?.addEventListener("click", async () => {
 			try {
-				await diaryApi.deleteMeal(mealId);
+				if (typeof diaryApi?.deleteItem === "function" && Number.isFinite(itemId) && itemId > 0) {
+					await diaryApi.deleteItem(mealId, itemId);
+				} else {
+					await diaryApi.deleteMeal(mealId);
+				}
 				invalidateDiaryAndDashboard();
 				closeDiaryModal();
-				showToast("Đã xóa khỏi nhật ký.");
+				showToast("Đã xóa món khỏi nhật ký.");
 				await loadDiaryForDate(state.diaryDate);
 			} catch (err) {
 				showToast(err.message || "Không thể xóa món.", "error");

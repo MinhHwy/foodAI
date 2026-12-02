@@ -1,5 +1,292 @@
-function adminView(edit = false) {
-	if (edit) return `${pageHeading("Thêm món ăn mới", "Quản lý thông tin món ăn và dữ liệu dinh dưỡng trong cơ sở dữ liệu.", `<button class="text-button" data-action="admin">${icon("arrow-left", 14)} Quay lại danh sách</button>`)}<section class="surface surface-pad"><div class="form-grid"><div class="field"><label>Tên món ăn (Tiếng Việt)</label><input value="Phở gà ức bỏ da nước trong"></div><div class="field"><label>Tên quốc tế (English)</label><input value="Skinless Chicken Breast Pho"></div><div class="field"><label>Danh mục</label><select><option>Món nước / Ăn sáng</option><option>Món chính</option></select></div><div class="field"><label>Vùng miền văn hóa</label><select><option>Miền Bắc (Hà Nội Style)</option><option>Miền Nam</option></select></div><div class="field"><label>Năng lượng (kcal)</label><input type="number" value="420"></div><div class="field"><label>Khẩu phần chuẩn (g)</label><input type="number" value="350"></div><div class="field"><label>Protein (g)</label><input type="number" value="38"></div><div class="field"><label>Carbs (g)</label><input type="number" value="52"></div><div class="field"><label>Fat (g)</label><input type="number" value="12"></div><div class="field"><label>AI Vision confidence</label><input value="98.4%"></div><div class="field field-full"><label>Mô tả và thành phần</label><textarea>Phở gà truyền thống với ức gà bỏ da, rau thơm và nước dùng trong.</textarea></div></div><div class="wizard-actions">${button("Hủy", "admin", "secondary")}${button("Lưu món ăn", "admin-save", "primary", "save")}</div></section>`;
-	const rows = foods.slice(0, 4).map((food, index) => `<tr><td>#FD-${1082 + index}</td><td>${esc(food.name)}</td><td>${index % 2 ? "Món chính · Miền Nam" : "Món nước · Miền Bắc"}</td><td>${nutritionText(food.calories)} kcal</td><td>${nutritionText(food.protein)}g Đạm · ${nutritionText(food.carbs)}g Carb · ${nutritionText(food.fat)}g Béo</td><td><span class="status-pill">✓ ${index === 2 ? "97.8" : "98.4"}%</span></td><td><button class="text-button" data-action="admin-edit">Sửa</button></td></tr>`).join("");
-	return `${pageHeading("Quản trị cơ sở dữ liệu món ăn", "Hệ thống phân loại, vector hóa dữ liệu và kiểm soát định mức chuyên hóa năng lượng.", button("Thêm món ăn mới", "admin-edit", "primary", "plus"))}<div class="admin-stats">${metric("Tổng món ăn CSDL", "2,485", "+12 món", "Cập nhật hôm nay", 82)}${metric("Chuẩn hóa AI Vision", "2,340", "94.2%", "Dữ liệu chất lượng", 94)}${metric("Chờ chuyên gia duyệt", "18", "hồ sơ", "Cần xác minh", 18, "#f59e0b")}${metric("Lượt quét AI hôm nay", "48,210", "+18.4%", "Tăng so với tuần trước", 86, "#5b54db")}</div><div class="admin-toolbar"><input class="search-input" type="search" placeholder="Tìm kiếm dữ liệu món ăn, nhãn calo..." data-admin-search>${button("Xuất file Excel / JSON", "export", "secondary", "download")}</div><section class="surface admin-table-wrap"><table class="admin-table"><thead><tr><th>Mã ID</th><th>Tên món</th><th>Danh mục</th><th>Năng lượng</th><th>Tỷ lệ Macro (P / C / F)</th><th>AI Vision</th><th>Trạng thái</th></tr></thead><tbody>${rows}</tbody></table></section>`;
+const ADMIN_TABS = [
+	{ id: "dashboard", label: "Tổng quan KPI", icon: "bar-chart-3" },
+	{ id: "foods", label: "Món ăn", icon: "utensils" },
+	{ id: "recipes", label: "Công thức", icon: "chef-hat" },
+	{ id: "ingredients", label: "Nguyên liệu", icon: "carrot" },
+	{ id: "nutrition", label: "Dinh dưỡng", icon: "activity" },
+	{ id: "prices", label: "Giá tham khảo", icon: "coins" },
+	{ id: "stores", label: "Cửa hàng (Read-Only)", icon: "store" },
+	{ id: "images", label: "Hình ảnh (Read-Only)", icon: "image" },
+	{ id: "users", label: "Người dùng", icon: "users" },
+	{ id: "audit-logs", label: "Audit Logs", icon: "file-clock" }
+];
+
+const adminState = {
+	tab: "dashboard",
+	days: 30,
+	loading: false,
+	error: "",
+	summary: null,
+	trends: null,
+	staticStoresCount: null,
+	list: { items: [], page: 0, size: 20, totalElements: 0, totalPages: 0 },
+	q: "",
+	statusFilter: ""
+};
+if (typeof window !== "undefined") window.FoodAIAdminState = adminState;
+
+async function loadAdminSection() {
+	if (state.user?.role !== "ADMIN") return;
+	adminState.loading = true;
+	adminState.error = "";
+	if (state.view === "admin" || state.view.startsWith("admin-")) render();
+	try {
+		if (adminState.tab === "dashboard") {
+			const [summary, trends, localCatalog] = await Promise.all([
+				adminApi.summary(),
+				adminApi.trends(adminState.days),
+				window.FoodAILocalStores?.load?.().catch(() => null)
+			]);
+			adminState.summary = summary;
+			adminState.trends = trends;
+			adminState.staticStoresCount = Array.isArray(localCatalog?.stores) ? localCatalog.stores.length : null;
+		} else if (adminState.tab === "stores") {
+			const catalog = await window.FoodAILocalStores?.load?.();
+			const all = Array.isArray(catalog?.stores) ? catalog.stores : [];
+			const q = adminState.q.trim().toLowerCase();
+			const filtered = q ? all.filter((s) => `${s.name} ${s.address} ${s.chainId}`.toLowerCase().includes(q)) : all;
+			const start = adminState.list.page * adminState.list.size;
+			adminState.list = {
+				items: filtered.slice(start, start + adminState.list.size),
+				page: adminState.list.page,
+				size: adminState.list.size,
+				totalElements: filtered.length,
+				totalPages: Math.max(1, Math.ceil(filtered.length / adminState.list.size))
+			};
+		} else if (adminState.tab === "images") {
+			const byKey = (typeof FOOD_IMAGE_BY_KEY !== "undefined" ? FOOD_IMAGE_BY_KEY : window.FOOD_IMAGE_BY_KEY) || {};
+			const nameIdx = (typeof FOOD_IMAGE_BY_NAME_INDEX !== "undefined" ? FOOD_IMAGE_BY_NAME_INDEX : window.FOOD_IMAGE_BY_NAME_INDEX) || [];
+			const all = nameIdx.map((entry) => ({
+				key: entry.key,
+				nameVi: entry.name,
+				url: byKey[entry.key] || "images/food-placeholder.svg",
+				sourceType: String(byKey[entry.key] || "").startsWith("images/") ? "Local Asset" : "Wikimedia Commons"
+			}));
+			const q = adminState.q.trim().toLowerCase();
+			const filtered = q ? all.filter((i) => `${i.key} ${i.nameVi}`.toLowerCase().includes(q)) : all;
+			const start = adminState.list.page * adminState.list.size;
+			adminState.list = {
+				items: filtered.slice(start, start + adminState.list.size),
+				page: adminState.list.page,
+				size: adminState.list.size,
+				totalElements: filtered.length,
+				totalPages: Math.max(1, Math.ceil(filtered.length / adminState.list.size))
+			};
+		} else {
+			const params = { q: adminState.q, page: adminState.list.page, size: adminState.list.size };
+			if (adminState.statusFilter) params.status = adminState.statusFilter;
+			const data = await adminApi.list(adminState.tab, params);
+			adminState.list = {
+				items: Array.isArray(data?.items) ? data.items : [],
+				page: Number(data?.page ?? 0),
+				size: Number(data?.size ?? 20),
+				totalElements: Number(data?.totalElements ?? 0),
+				totalPages: Number(data?.totalPages ?? 0)
+			};
+		}
+	} catch (err) {
+		adminState.error = err?.message || "Không tải được dữ liệu quản trị.";
+	} finally {
+		adminState.loading = false;
+		if (state.view === "admin" || state.view.startsWith("admin-")) render();
+	}
+}
+
+function adminLineChartSvg(points) {
+	if (!Array.isArray(points) || !points.length) return `<p class="metric-note">Chưa có dữ liệu chuỗi thời gian.</p>`;
+	const w = 560, h = 190, padL = 36, padR = 16, padT = 16, padB = 28;
+	const innerW = w - padL - padR, innerH = h - padT - padB;
+	const maxVal = Math.max(1, ...points.flatMap((p) => [Number(p.recognitions || 0), Number(p.usersCreated || 0)]));
+	const xAt = (i) => padL + (points.length === 1 ? innerW / 2 : (i / (points.length - 1)) * innerW);
+	const yAt = (v) => padT + innerH - (Number(v || 0) / maxVal) * innerH;
+	const poly = (key) => points.map((p, i) => `${xAt(i).toFixed(1)},${yAt(p[key]).toFixed(1)}`).join(" ");
+	const grid = [0, 0.5, 1].map((r) => {
+		const y = (padT + innerH * (1 - r)).toFixed(1);
+		const label = Math.round(maxVal * r);
+		return `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="#e5e7eb" stroke-dasharray="3 3"/><text x="${padL - 6}" y="${Number(y) + 4}" text-anchor="end" font-size="10" fill="#6b7280">${label}</text>`;
+	}).join("");
+	const firstDate = points[0]?.date || "";
+	const lastDate = points[points.length - 1]?.date || "";
+	return `<svg class="admin-svg-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="Biểu đồ đường xu hướng nhận diện và người dùng mới">
+		${grid}
+		<polyline fill="none" stroke="#059669" stroke-width="2.5" points="${poly("recognitions")}"/>
+		<polyline fill="none" stroke="#0284c7" stroke-width="2" points="${poly("usersCreated")}"/>
+		<text x="${padL}" y="${h - 6}" font-size="10" fill="#6b7280">${esc(firstDate)}</text>
+		<text x="${w - padR}" y="${h - 6}" text-anchor="end" font-size="10" fill="#6b7280">${esc(lastDate)}</text>
+	</svg>
+	<div class="admin-chart-legend"><span><i style="background:#059669"></i>Lượt nhận diện</span><span><i style="background:#0284c7"></i>Người dùng mới</span></div>`;
+}
+
+function adminBarChartSvg(points) {
+	if (!Array.isArray(points) || !points.length) return `<p class="metric-note">Chưa có dữ liệu cột.</p>`;
+	const slice = points.slice(-14);
+	const w = 560, h = 190, padL = 36, padR = 16, padT = 16, padB = 28;
+	const innerW = w - padL - padR, innerH = h - padT - padB;
+	const maxVal = Math.max(1, ...slice.map((p) => Number(p.success || 0) + Number(p.failure || 0) + Number(p.pending || 0)));
+	const slotW = innerW / slice.length;
+	const barW = Math.max(4, Math.min(20, slotW * 0.62));
+	const bars = slice.map((p, i) => {
+		const x = padL + i * slotW + (slotW - barW) / 2;
+		const sH = (Number(p.success || 0) / maxVal) * innerH;
+		const fH = (Number(p.failure || 0) / maxVal) * innerH;
+		const pH = (Number(p.pending || 0) / maxVal) * innerH;
+		const yS = padT + innerH - sH;
+		const yF = yS - fH;
+		const yP = yF - pH;
+		return `<rect x="${x.toFixed(1)}" y="${yS.toFixed(1)}" width="${barW.toFixed(1)}" height="${sH.toFixed(1)}" fill="#059669" rx="2"/>
+			<rect x="${x.toFixed(1)}" y="${yF.toFixed(1)}" width="${barW.toFixed(1)}" height="${fH.toFixed(1)}" fill="#dc2626"/>
+			<rect x="${x.toFixed(1)}" y="${yP.toFixed(1)}" width="${barW.toFixed(1)}" height="${pH.toFixed(1)}" fill="#d97706"/>`;
+	}).join("");
+	return `<svg class="admin-svg-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="Biểu đồ cột trạng thái phiên nhận diện">
+		<line x1="${padL}" y1="${padT + innerH}" x2="${w - padR}" y2="${padT + innerH}" stroke="#e5e7eb"/>
+		${bars}
+		<text x="${padL}" y="${h - 6}" font-size="10" fill="#6b7280">${esc(slice[0]?.date || "")}</text>
+		<text x="${w - padR}" y="${h - 6}" text-anchor="end" font-size="10" fill="#6b7280">${esc(slice[slice.length - 1]?.date || "")}</text>
+	</svg>
+	<div class="admin-chart-legend"><span><i style="background:#059669"></i>Thành công</span><span><i style="background:#dc2626"></i>Thất bại</span><span><i style="background:#d97706"></i>Đang chờ</span></div>`;
+}
+
+function adminDashboardHtml() {
+	const s = adminState.summary;
+	if (!s) return typeof emptyState === "function" ? emptyState("bar-chart-3", "Chưa có dữ liệu KPI", "Kiểm tra kết nối Admin API để tải số liệu thực tế.") : "<p>Chưa có dữ liệu KPI.</p>";
+	const c = s.counts || {};
+	const nc = s.nutritionCoverage || {};
+	const pc = s.priceCoverage || {};
+	const fmt = (v) => (v != null && Number.isFinite(Number(v)) ? (typeof fmtNumber === "function" ? fmtNumber(v) : String(v)) : "—");
+	const imgCount = Object.keys((typeof FOOD_IMAGE_BY_KEY !== "undefined" ? FOOD_IMAGE_BY_KEY : window.FOOD_IMAGE_BY_KEY) || {}).length;
+	const kpis = [
+		["Người dùng", fmt(c.users), "users"],
+		["Lượt nhận diện", fmt(c.recognitions), `${fmt(c.recognitionSuccess)} thành công · ${fmt(c.recognitionFailure)} lỗi`],
+		["Món ăn (Catalog)", fmt(c.foods), `${fmt(imgCount)} ảnh catalog`],
+		["Công thức", fmt(c.recipes), "Đang quản trị"],
+		["Phủ dinh dưỡng", `${fmt(nc.eligible)} / ${fmt(nc.total)}`, `Thiếu: ${fmt(nc.missing)}`],
+		["Phủ giá nguyên liệu", `${fmt(pc.eligible)} / ${fmt(pc.total)}`, pc.region || "Chưa chọn vùng"],
+		["Cửa hàng Local (OSM)", fmt(adminState.staticStoresCount), "Static catalog DN_PILOT"],
+		["Cần bổ sung", fmt((nc.missing || 0) + (pc.missing || 0)), "Dinh dưỡng + Giá thiếu"]
+	];
+	const points = adminState.trends?.points || [];
+	return `<div class="admin-kpi-grid">${kpis.map(([label, val, note]) => `<article class="surface admin-kpi-card"><span>${esc(label)}</span><strong>${esc(val)}</strong><small>${esc(note)}</small></article>`).join("")}</div>
+	<div class="admin-charts-grid">
+		<section class="surface surface-pad">
+			<div class="section-title"><h2>Xu hướng tăng trưởng (${adminState.days} ngày)</h2>
+				<div class="chip-group">${[7, 14, 30].map((d) => `<button type="button" class="chip ${adminState.days === d ? "is-selected" : ""}" data-action="admin-days" data-days="${d}">${d}N</button>`).join("")}</div>
+			</div>
+			${adminLineChartSvg(points)}
+		</section>
+		<section class="surface surface-pad">
+			<div class="section-title"><h2>Phân bổ phiên nhận diện (14 ngày gần nhất)</h2></div>
+			${adminBarChartSvg(points)}
+		</section>
+	</div>`;
+}
+
+function adminTableHtml() {
+	const tab = adminState.tab;
+	const items = adminState.list.items || [];
+	const readOnly = ["stores", "images", "audit-logs"].includes(tab);
+	const canEdit = ["foods", "recipes", "ingredients", "nutrition", "prices", "users"].includes(tab);
+	const filterOpts = tab === "foods" || tab === "nutrition" ? ["PENDING", "AVAILABLE"]
+		: tab === "recipes" ? ["DRAFT", "PUBLISHED"]
+		: tab === "prices" ? ["PENDING", "APPROVED", "REJECTED"]
+		: tab === "users" ? ["ACTIVE", "SUSPENDED", "DELETED"] : [];
+
+	const rowsHtml = !items.length
+		? (typeof emptyState === "function" ? emptyState("database", "Không có bản ghi phù hợp", "Thử thay đổi từ khóa tìm kiếm hoặc bộ lọc trạng thái.") : "<p>Không có dữ liệu.</p>")
+		: `<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>ID / Key</th><th>Tên / Mô tả</th><th>Trạng thái / Chi tiết</th><th>Thao tác</th></tr></thead><tbody>
+			${items.map((r) => {
+				const id = r.id ?? r.key ?? "";
+				const title = r.nameVi || r.title || r.name || r.email || r.action || "—";
+				const sub = r.key || r.address || r.url || r.resourceType || "";
+				const statusVal = r.nutritionStatus || r.status || r.approvalStatus || r.type || r.outcome || r.sourceType || "—";
+				const extra = r.role ? ` · ${r.role}` : (r.caloriesKcal != null ? ` · ${r.caloriesKcal} kcal` : "");
+				return `<tr>
+					<td><code>${esc(id)}</code></td>
+					<td><strong>${esc(title)}</strong>${sub ? `<small class="admin-sub">${esc(sub)}</small>` : ""}</td>
+					<td><span class="tag">${esc(statusVal)}${esc(extra)}</span></td>
+					<td>${canEdit ? `<button type="button" class="secondary-button" data-action="admin-edit-row" data-row-id="${esc(id)}">Sửa</button>` : `<span class="metric-note">${readOnly ? "Chỉ đọc" : "—"}</span>`}</td>
+				</tr>`;
+			}).join("")}
+		</tbody></table></div>`;
+
+	const p = adminState.list.page, tp = adminState.list.totalPages;
+	return `<section class="surface surface-pad">
+		<div class="admin-toolbar">
+			<input id="admin-search-input" type="search" value="${esc(adminState.q)}" placeholder="Tìm kiếm trong ${esc(tab)}...">
+			${filterOpts.length ? `<select id="admin-status-filter"><option value="">Tất cả trạng thái</option>${filterOpts.map((o) => `<option value="${o}" ${adminState.statusFilter === o ? "selected" : ""}>${o}</option>`).join("")}</select>` : ""}
+			<button type="button" class="primary-button" data-action="admin-search-submit">Tìm</button>
+		</div>
+		${readOnly ? `<p class="metric-note" style="margin-bottom:10px">Chế độ chỉ đọc (không cho phép sửa/xóa trực tiếp từ màn hình này).</p>` : ""}
+		${rowsHtml}
+		<div class="admin-pagination">
+			<span>Tổng: ${esc(adminState.list.totalElements)} bản ghi · Trang ${p + 1}/${Math.max(1, tp)}</span>
+			<div>
+				<button type="button" class="secondary-button" data-action="admin-page-prev" ${p <= 0 ? "disabled" : ""}>Trang trước</button>
+				<button type="button" class="secondary-button" data-action="admin-page-next" ${p + 1 >= tp ? "disabled" : ""}>Trang sau</button>
+			</div>
+		</div>
+	</section>`;
+}
+
+function adminView() {
+	if (state.user?.role !== "ADMIN") return typeof dashboardView === "function" ? dashboardView() : "";
+	const ic = typeof icon === "function" ? icon : () => "";
+	const tabsHtml = `<div class="admin-tabs" role="tablist">${ADMIN_TABS.map((t) => `<button type="button" class="chip ${adminState.tab === t.id ? "is-selected" : ""}" data-action="admin-tab" data-tab="${t.id}">${ic(t.icon, 14)}<span>${esc(t.label)}</span></button>`).join("")}</div>`;
+	let body = "";
+	if (adminState.loading) body = typeof skeletonCard === "function" ? `${skeletonCard(4)}${skeletonCard(4)}` : "<p>Đang tải...</p>";
+	else if (adminState.error) body = typeof errorState === "function" ? errorState("Không tải được dữ liệu Quản trị", adminState.error, "admin") : `<p role="alert">${esc(adminState.error)}</p>`;
+	else body = adminState.tab === "dashboard" ? adminDashboardHtml() : adminTableHtml();
+
+	return `<div class="admin-page">${pageHeading("Quản trị hệ thống FoodAI", "Theo dõi KPI thật, xu hướng hệ thống và quản lý danh mục dữ liệu.", `<button type="button" class="secondary-button" data-action="admin-refresh">${ic("refresh-cw", 14)}<span>Làm mới</span></button>`)}${tabsHtml}${body}</div>`;
+}
+
+async function handleAdminAction(action, target) {
+	if (state.user?.role !== "ADMIN") return false;
+	if (action === "admin-refresh") { await loadAdminSection(); return true; }
+	if (action === "admin-tab") {
+		adminState.tab = target.dataset.tab || "dashboard";
+		adminState.list.page = 0;
+		adminState.q = "";
+		adminState.statusFilter = "";
+		await loadAdminSection();
+		return true;
+	}
+	if (action === "admin-days") {
+		adminState.days = Number(target.dataset.days || 30);
+		await loadAdminSection();
+		return true;
+	}
+	if (action === "admin-search-submit") {
+		adminState.q = document.getElementById("admin-search-input")?.value?.trim() || "";
+		adminState.statusFilter = document.getElementById("admin-status-filter")?.value || "";
+		adminState.list.page = 0;
+		await loadAdminSection();
+		return true;
+	}
+	if (action === "admin-page-prev" && adminState.list.page > 0) {
+		adminState.list.page--;
+		await loadAdminSection();
+		return true;
+	}
+	if (action === "admin-page-next" && adminState.list.page + 1 < adminState.list.totalPages) {
+		adminState.list.page++;
+		await loadAdminSection();
+		return true;
+	}
+	if (action === "admin-edit-row") {
+		const rowId = target.dataset.rowId;
+		try {
+			const { data: row, etag } = await adminApi.get(adminState.tab, rowId);
+			const fieldName = adminState.tab === "users" ? "status" : (adminState.tab === "prices" ? "approvalStatus" : (adminState.tab === "recipes" ? "title" : "nameVi"));
+			const curVal = row?.[fieldName] ?? "";
+			const newVal = typeof window.prompt === "function" ? window.prompt(`Cập nhật ${fieldName} cho #${rowId}:`, String(curVal)) : null;
+			if (newVal === null || newVal === String(curVal)) return true;
+			await adminApi.patch(adminState.tab, rowId, { [fieldName]: newVal }, etag);
+			showToast("Đã cập nhật bản ghi.");
+			await loadAdminSection();
+		} catch (err) {
+			showToast(err?.message || "Không thể cập nhật bản ghi.", "error");
+		}
+		return true;
+	}
+	return false;
 }
