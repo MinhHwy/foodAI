@@ -457,29 +457,8 @@ function nextMealSectionHtml() {
 
 function recommendationsView() {
  if (recommendationState.token !== getToken()) resetRecommendations();
- if (recommendationState.result && window.FoodAIMealShopping?.getSnapshot().mealCount === 0)
-  window.FoodAIMealShopping.replaceResult(recommendationState.result);
- const ic = typeof icon === 'function' ? icon : () => '';
- const s = recommendationState, v = {budgetVnd:'100000',people:'2',mealCount:'1',dishesPerMeal:'1',priceChannel:'RETAIL',...s.input};
- const field = (key,label,min,max,step='1') => `<div class="field"><label for="rec-${key}">${label}</label><input id="rec-${key}" name="${key}" type="number" min="${min}" max="${max}" step="${step}" value="${esc(v[key])}" required></div>`;
- const unverifiedFallbackBtn = (s.result?.status === 'INSUFFICIENT_COST_DATA' || s.result?.status === 'UNVERIFIED_COST')
-  ? `<div class="notice notice-warn" style="margin-top:10px">${ic('info', 15)}<span>Bảng giá tham khảo hiện chưa đủ dữ liệu để xác nhận ngân sách.</span><button type="button" class="secondary-button" data-action="rec-allow-unverified">Khám phá thực đơn chưa xác minh giá</button></div>`
-  : '';
- return `${pageHeading('Gợi ý bữa ăn & Thực đơn','Cá nhân hóa theo hồ sơ, sở thích, dị ứng và ngân sách của bạn.')}
- ${nextMealSectionHtml()}
- <details class="surface surface-pad" style="margin-top:16px"><summary style="cursor:pointer;font-weight:700">${ic('calendar-range', 15)} Lập thực đơn nhiều bữa theo ngân sách</summary>
- <form id="recommendation-form" aria-busy="${s.loading}" style="margin-top:12px"><fieldset ${s.loading ? 'disabled' : ''}>
- <div class="chip-group" style="margin-bottom:10px">${[100000, 200000, 350000, 500000].map(b => `<button type="button" class="chip" data-action="rec-budget-preset" data-budget="${b}">${(b/1000)}k đ</button>`).join('')}</div>
- <div class="rec-form-grid">
- ${field('budgetVnd','Ngân sách tổng (VND)',1,100000000,'0.01')}${field('people','Số người ăn',1,20)}${field('mealCount','Số bữa',1,7)}${field('dishesPerMeal','Số món mỗi bữa',1,3)}
- <div class="field"><label for="rec-region">Khu vực (tùy chọn)</label><input id="rec-region" name="region" maxlength="100" placeholder="Ví dụ: Toàn quốc" value="${esc(v.region || '')}"></div></div>
- <input type="hidden" name="excludedFoodIds" value="${esc(v.excludedFoodIds || '')}">
- <input type="hidden" name="excludedIngredientKeys" value="${esc(v.excludedIngredientKeys || '')}">
- <label class="rec-opt"><input type="checkbox" name="allowUnverifiedCost" ${v.allowUnverifiedCost ? 'checked' : ''}> Cho phép khám phá thực đơn khi giá nguyên liệu chưa xác minh</label>
- <button class="primary-button" type="submit">${s.loading ? 'Đang tìm thực đơn…' : 'Đề xuất thực đơn nhiều bữa'}</button></fieldset></form>
- <p id="rec-feedback" tabindex="-1" role="${s.error ? 'alert' : 'status'}" aria-live="polite">${esc(s.error || '')}</p>
- ${unverifiedFallbackBtn}
- ${recommendationChainComparison(s.result)}${recommendationResults(s.result)}</details>`;
+ return `${pageHeading('Gợi ý bữa ăn & Nấu ăn','Cá nhân hóa theo hồ sơ, sở thích, dị ứng và ngân sách của bạn.')}
+ ${nextMealSectionHtml()}`;
 }
 function focusRecommendationFeedback() {
  document.getElementById?.(recommendationState.error ? 'rec-feedback' : 'rec-result-status')?.focus();

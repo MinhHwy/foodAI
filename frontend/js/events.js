@@ -255,6 +255,79 @@ async function uploadAndCreateRecognitionSession(file) {
 	}
 }
 
+let cookDishRequestSeq = 0;
+
+function executeCookHomeDishFetch({ foodId, recipeId, dishName, people = 1, region = undefined, pantryMap = {}, preserveResult = false }) {
+	cookDishRequestSeq += 1;
+	const reqId = cookDishRequestSeq;
+	const reqToken = typeof getToken === 'function' ? getToken() : null;
+	const reqUserId = state.user?.id ?? state.user?.userId ?? state.user?.email ?? null;
+	const existing = preserveResult && state.selectedCookDish?.result ? state.selectedCookDish.result : null;
+	const pantry = Object.entries(pantryMap || {})
+		.map(([ingredientKey, item]) => ({
+			ingredientKey,
+			quantity: Number(item?.quantity),
+			unit: item?.unit
+		}))
+		.filter(p => p.ingredientKey && Number.isFinite(p.quantity) && p.quantity > 0 && p.unit);
+
+	state.selectedCookDish = {
+		foodId,
+		recipeId,
+		dishName,
+		people,
+		region,
+		pantryMap: pantryMap || {},
+		requestId: reqId,
+		loading: !existing,
+		recalculating: !!existing,
+		result: existing,
+		error: null,
+		recalcError: null
+	};
+
+	const isCurrentContext = () => {
+		const curToken = typeof getToken === 'function' ? getToken() : null;
+		const curUserId = state.user?.id ?? state.user?.userId ?? state.user?.email ?? null;
+		return Boolean(
+			state.authenticated
+			&& curToken === reqToken
+			&& curUserId === reqUserId
+			&& state.selectedCookDish
+			&& state.selectedCookDish.requestId === reqId
+		);
+	};
+
+	if (typeof nextMealApi !== 'undefined' && typeof nextMealApi?.cookHomeDish === 'function' && (foodId || recipeId)) {
+		return nextMealApi.cookHomeDish({
+			foodId,
+			recipeId,
+			people,
+			...(region ? { region } : {}),
+			...(pantry.length ? { pantry } : {})
+		}).then(res => {
+			if (!isCurrentContext()) return null;
+			state.selectedCookDish.loading = false;
+			state.selectedCookDish.recalculating = false;
+			state.selectedCookDish.result = res;
+			state.selectedCookDish.error = null;
+			state.selectedCookDish.recalcError = null;
+			if (state.view === 'cook-home') render();
+			return res;
+		}).catch(err => {
+			if (!isCurrentContext()) return null;
+			state.selectedCookDish.loading = false;
+			state.selectedCookDish.recalculating = false;
+			const msg = err?.message || 'Chưa tải được công thức cho món này.';
+			if (state.selectedCookDish.result) state.selectedCookDish.recalcError = msg;
+			else state.selectedCookDish.error = msg;
+			if (state.view === 'cook-home') render();
+			return null;
+		});
+	}
+	return Promise.resolve(null);
+}
+
 function initializeEvents() {
 app.addEventListener('submit',event=>{
     if(event.target.id==='cook-home-form'){event.preventDefault();void window.FoodAICookHome.recompute(true);}
@@ -269,7 +342,16 @@ app.addEventListener("click", async (event) => {
 	}
 	if (!target) return;
 	const action = target.dataset.action;
-    if(action==='cook-open'){state.selectedCookDish=null;navigate('cook-home',false);return;}
+    if(action==='cook-open'){cookDishRequestSeq+=1;state.selectedCookDish=null;navigate('cook-home',false);return;}
+    if(action==='discovery'){
+        state.view='discovery';
+        if(typeof history!=='undefined'&&typeof history.replaceState==='function')history.replaceState(null,'','#discovery');
+        if(typeof app!=='undefined'&&typeof appShell==='function'&&typeof discoveryComingSoonHtml==='function'){
+            app.innerHTML=appShell(discoveryComingSoonHtml());
+            if(typeof window!=='undefined'&&window.lucide?.createIcons)window.lucide.createIcons();
+        }
+        return;
+    }
     if(action==='next-meal-refresh'){
         nextMealState.mealType = document.getElementById('nm-meal-type')?.value || '';
         nextMealState.maxBudgetVnd = document.getElementById('nm-budget')?.value || '';
@@ -284,23 +366,35 @@ app.addEventListener("click", async (event) => {
             ? (nextMealState.result?.dishes || nextMealState.result?.discoveryDishes || []).find(d => (recipeId && d.recipeId === recipeId) || (foodId && d.foodId === foodId))
             : null;
         const effectiveRegion = matchedDish?.costData?.region || (typeof nextMealState !== 'undefined' && nextMealState.region ? nextMealState.region : undefined);
-        state.selectedCookDish = { foodId, recipeId, dishName, loading: true, result: null, error: null };
+        void executeCookHomeDishFetch({ foodId, recipeId, dishName, people: 1, region: effectiveRegion, pantryMap: {}, preserveResult: false });
         navigate('cook-home', false);
-        if (typeof nextMealApi !== 'undefined' && typeof nextMealApi?.cookHomeDish === 'function' && (foodId || recipeId)) {
-            nextMealApi.cookHomeDish({ foodId, recipeId, people: 1, ...(effectiveRegion ? { region: effectiveRegion } : {}) }).then(res => {
-                if (state.selectedCookDish) {
-                    state.selectedCookDish.loading = false;
-                    state.selectedCookDish.result = res;
-                    if (state.view === 'cook-home') render();
-                }
-            }).catch(err => {
-                if (state.selectedCookDish) {
-                    state.selectedCookDish.loading = false;
-                    state.selectedCookDish.error = err?.message || 'Chưa tải được công thức cho món này.';
-                    if (state.view === 'cook-home') render();
-                }
+        return;
+    }
+    if(action==='cook-single-recalc'){
+        const single = state.selectedCookDish;
+        if (!single) return;
+        const peopleEl = typeof document !== 'undefined' ? document.getElementById('cook-people-input') : null;
+        const parsedPeople = Math.min(20, Math.max(1, Number(peopleEl?.value || single.people || 1) || 1));
+        const nextPantry = { ...(single.pantryMap || {}) };
+        if (typeof document !== 'undefined') {
+            document.querySelectorAll('[data-cook-pantry-key]').forEach(el => {
+                const key = el.dataset.cookPantryKey;
+                const unit = el.dataset.cookPantryUnit;
+                const qty = Number(el.value);
+                if (key && Number.isFinite(qty) && qty > 0) nextPantry[key] = { quantity: qty, unit };
+                else if (key) delete nextPantry[key];
             });
         }
+        void executeCookHomeDishFetch({
+            foodId: single.foodId,
+            recipeId: single.recipeId,
+            dishName: single.dishName,
+            people: parsedPeople,
+            region: single.region,
+            pantryMap: nextPantry,
+            preserveResult: true
+        });
+        render();
         return;
     }
     if(action==='handoff-eat-out'){
@@ -692,6 +786,21 @@ app.addEventListener("submit", async (event) => {
 });
 
 app.addEventListener("input", (event) => {
+    if (event.target.closest('#cook-single-controls') && state.selectedCookDish) {
+        const input = event.target;
+        if (input.dataset.cookPeople !== undefined) {
+            const p = Math.min(20, Math.max(1, Number(input.value) || 1));
+            state.selectedCookDish.people = p;
+        } else if (input.dataset.cookPantryKey) {
+            const key = input.dataset.cookPantryKey;
+            const unit = input.dataset.cookPantryUnit;
+            const qty = Number(input.value);
+            if (!state.selectedCookDish.pantryMap) state.selectedCookDish.pantryMap = {};
+            if (Number.isFinite(qty) && qty > 0) state.selectedCookDish.pantryMap[key] = { quantity: qty, unit };
+            else delete state.selectedCookDish.pantryMap[key];
+        }
+        return;
+    }
     if(event.target.closest('#cook-home-form')){
         const input=event.target;
         if(input.dataset.cookPantry){
@@ -776,6 +885,12 @@ app.addEventListener("input", (event) => {
 
 app.addEventListener("change", (event) => {
 	if (event.target.dataset.cookCheckItem !== undefined) {
+		const single = state.selectedCookDish;
+		const d = single?.result;
+		if (typeof toggleCookChecklistItem === 'function' && typeof resolveCookAccountScope === 'function' && typeof resolveCookDishKey === 'function') {
+			const dishKey = resolveCookDishKey(single, d);
+			toggleCookChecklistItem(resolveCookAccountScope(), dishKey, event.target.dataset.cookCheckItem, Boolean(event.target.checked));
+		}
 		const checks = [...document.querySelectorAll("[data-cook-check-item]")];
 		const doneCount = checks.filter((c) => c.checked).length;
 		const badge = document.querySelector("[data-cook-checklist-progress]");

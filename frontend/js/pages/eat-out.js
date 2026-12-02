@@ -90,24 +90,33 @@ function eatOutView() {
         || (cat?.items || []).find((i) => i.nameVi.toLowerCase() === parsed.displayName.toLowerCase())
         || null;
     const priceText = entry ? eo.formatEatOutPriceRange(entry) : 'Chưa có dữ liệu giá ăn ngoài tham khảo';
+    const queryMeta = eo?.normalizeDishSearchQuery
+        ? eo.normalizeDishSearchQuery(cleanSearchName, cat)
+        : { queryDish: cleanSearchName, matchType: 'exact' };
+    const isExactMatch = Boolean(entry) || queryMeta.matchType === 'exact';
+    const searchBadge = isExactMatch ? 'Tìm đúng món phổ biến' : 'Tìm quán có món tương tự';
     const mapsUrl = eo
-        ? eo.buildGoogleMapsDishSearchUrl({ dishName: cleanSearchName, region: window.FoodAIEatOutPage?.getRegion?.() || '' })
-        : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${cleanSearchName} gần đây`)}`;
+        ? eo.buildGoogleMapsDishSearchUrl({ dishName: queryMeta.queryDish || cleanSearchName, region: window.FoodAIEatOutPage?.getRegion?.() || '' })
+        : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${queryMeta.queryDish || cleanSearchName} gần đây`)}`;
     const imgUrl = typeof foodImageSrc === 'function'
         ? foodImageSrc({ foodId: selected.foodId, nameVi: parsed.displayName })
         : 'images/food-placeholder.svg';
 
     return `<div class="rec-page">${header}
-        <article class="surface eat-out-selected-card card-enter">
-            <div class="eat-out-selected-photo">
+        <article class="surface eat-out-selected-card cook-recipe-hero card-enter">
+            <div class="eat-out-selected-photo cook-recipe-photo">
                 <img src="${esc(imgUrl)}" alt="${esc(parsed.displayName)}" loading="lazy" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='images/food-placeholder.svg';}">
             </div>
-            <div class="eat-out-selected-body">
+            <div class="eat-out-selected-body cook-recipe-summary">
                 <span class="eyebrow">${ic('map-pin', 13)} MÓN ĐÃ CHỌN ĐỂ ĂN NGOÀI</span>
                 <h2>${esc(parsed.displayName)}</h2>
+                <div class="chip-group" style="margin:6px 0 10px">
+                    <span class="tag">${esc(searchBadge)}</span>
+                    ${queryMeta.queryDish ? `<span class="tag">Từ khóa Maps: ${esc(queryMeta.queryDish)}</span>` : ''}
+                </div>
                 <p class="metric-note">Giá tham khảo: <strong>${esc(priceText)}</strong></p>
-                <p class="metric-note">FoodAI chưa xác minh quán cụ thể có bán món này tại thời điểm hiện tại. Hãy kiểm tra đánh giá và giờ mở cửa trên Google Maps.</p>
-                <div class="hero-actions">
+                <p class="metric-note">FoodAI chưa xác minh quán cụ thể có phục vụ món này tại thời điểm hiện tại. Hãy kiểm tra thực đơn, đánh giá và giờ mở cửa trực tiếp trên Google Maps.</p>
+                <div class="hero-actions" style="margin-top:12px">
                     <a class="primary-button" href="${esc(mapsUrl)}" target="_blank" rel="noopener noreferrer">${ic('external-link', 15)}<span>Tìm trên Google Maps</span></a>
                 </div>
             </div>

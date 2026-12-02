@@ -90,10 +90,16 @@ function fixture(post) {
   }};
 }
 test('U3 response selection is independent of unsent form and replaced before invalid submit',async()=>{
- const f=fixture();await f.load();await f.click('meal-select',0);
- assert.match(f.app.innerHTML,/aria-pressed="true"/);assert.match(f.app.innerHTML,/Tìm cửa hàng thực phẩm/);
- f.run("recommendationState.input.people='20'");await f.click('meal-find-stores',0);
- assert.match(f.app.innerHTML,/125 G/);assert.match(f.app.innerHTML,/3 khẩu phần/);assert.doesNotMatch(f.app.innerHTML,/2500 G|0 kcal|0 đ/);
+ const f=fixture();await f.load();
+ f.c.state.selectedCookDish={
+  recipeId:101,foodId:5,dishName:'Phở bò',people:3,
+  result:{recipeId:101,foodId:5,nameVi:'Phở bò',servings:3,ingredients:[{ingredientKey:'beef',ingredientId:1,nameVi:'Thịt bò',requiredQuantity:200,toBuyQuantity:125,unit:'G'}],steps:[]}
+ };
+ f.run("recommendationState.input.people='20'");
+ await f.handlers.click({target:{closest:()=>({dataset:{action:'cook-home-find-stores'}})},isTrusted:true});
+ assert.equal(f.c.state.view,'nearby');
+ assert.equal(f.c.state.cookHomeShoppingHandoff.ingredients[0].toBuyQuantity,125);
+ assert.doesNotMatch(f.app.innerHTML,/2500 G|0 kcal|0 đ/);
  const r=f.run('window.FoodAIMealShopping.getSnapshot().revision');f.c.form.data.people='0';await f.run('submitRecommendation(form)');
  assert.equal(f.run('window.FoodAIMealShopping.getSnapshot().meal'),null);
  assert.equal(f.run(`selectRecommendationMeal(${r},0)`),false);
@@ -133,11 +139,24 @@ test('U7 token replacement/action, logout and exit clear context; recipe survive
  const f=fixture();await f.load();await f.click('meal-select');f.setToken('replacement');await f.click('meal-find-stores');assert.equal(f.run('window.FoodAIMealShopping.getSnapshot().meal'),null);
 });
 test('U3 returning to recommendations permits a fresh explicit selection without reviving old selection',async()=>{
- const f=fixture();await f.load();await f.click('meal-find-stores');const old=f.run('window.FoodAIMealShopping.getSnapshot().revision');
+ const f=fixture();await f.load();
+ f.c.state.selectedCookDish={
+  recipeId:101,foodId:5,dishName:'Phở bò',people:1,
+  result:{recipeId:101,foodId:5,nameVi:'Phở bò',servings:1,ingredients:[{ingredientKey:'beef',nameVi:'Thịt bò',requiredQuantity:150,toBuyQuantity:100,unit:'G'}],steps:[]}
+ };
+ await f.handlers.click({target:{closest:()=>({dataset:{action:'cook-home-find-stores'}})},isTrusted:true});
+ assert.equal(f.c.state.cookHomeShoppingHandoff.recipeId,101);
+ const old=f.run('window.FoodAIMealShopping.getSnapshot().revision');
  f.run("navigate('diary'); navigate('recommendations')");
+ assert.equal(f.c.state.cookHomeShoppingHandoff,null);
  assert.equal(f.run('window.FoodAIMealShopping.getSnapshot().meal'),null);
  assert.equal(f.run(`selectRecommendationMeal(${old},0)`),false);
- await f.click('meal-select',1);assert.equal(f.run('window.FoodAIMealShopping.getSnapshot().selectedIndex'),1);
+ f.c.state.selectedCookDish={
+  recipeId:202,foodId:6,dishName:'Bún chả',people:2,
+  result:{recipeId:202,foodId:6,nameVi:'Bún chả',servings:2,ingredients:[{ingredientKey:'pork',nameVi:'Thịt heo',requiredQuantity:250,toBuyQuantity:250,unit:'G'}],steps:[]}
+ };
+ await f.handlers.click({target:{closest:()=>({dataset:{action:'cook-home-find-stores'}})},isTrusted:true});
+ assert.equal(f.c.state.cookHomeShoppingHandoff.recipeId,202);
 });
 test('U3/U7 late result after reset/token change cannot repopulate context',async()=>{
  for(const changedToken of [false,true]){
@@ -266,14 +285,20 @@ test('REC03 U6 real handoff uses all scope; legacy meal click narrows it; Eat Ou
 
 test('REC03 U6 delegated shopping controls reject stale/hostile scope and handoff the displayed list',async()=>{
  const f=fixture(async()=>shoppingMenu([[amount(100)],[amount(250)]]));await f.load();
- await f.click('meal-select',1);const revision=f.run('window.FoodAIMealShopping.getSnapshot().revision');
- const click=(action,scope,rev=revision)=>{const target={dataset:{action,shoppingScope:scope,shoppingRevision:String(rev)}};return f.handlers.click({target:{closest:()=>target},isTrusted:true});};
- await click('shopping-scope','all');assert.equal(f.run('window.FoodAIMealShopping.getShoppingSnapshot().scope'),'all');
- assert.match(f.app.innerHTML,/350 G/);
- await click('shopping-scope','meal',revision-1);await click('shopping-scope','bad"]');
+ const revision=f.run('window.FoodAIMealShopping.getSnapshot().revision');
+ assert.equal(f.run(`setRecommendationShoppingScope(${revision},'all')`),true);
+ assert.equal(f.run(`setRecommendationShoppingScope(${revision-1},'meal')`),false);
+ assert.equal(f.run(`setRecommendationShoppingScope(${revision},'bad"]')`),false);
  assert.equal(f.run('window.FoodAIMealShopping.getShoppingSnapshot().scope'),'all');
- await click('shopping-find-stores');assert.equal(f.c.state.view,'nearby');assert.match(f.app.innerHTML,/350 G/);
+ f.c.state.selectedCookDish={
+  recipeId:202,foodId:6,dishName:'Bún chả',people:2,
+  result:{recipeId:202,foodId:6,nameVi:'Bún chả',servings:2,ingredients:[{ingredientKey:'pork',nameVi:'Thịt heo',requiredQuantity:350,toBuyQuantity:250,unit:'G'}],steps:[]}
+ };
+ await f.handlers.click({target:{closest:()=>({dataset:{action:'cook-home-find-stores'}})},isTrusted:true});
+ assert.equal(f.c.state.view,'nearby');
+ assert.equal(f.c.state.cookHomeShoppingHandoff.ingredients[0].toBuyQuantity,250);
  assert.equal(f.calls.gps,0);assert.equal(f.calls.places,0);assert.equal(f.run('window.FoodAINearby.getSnapshot().consent'),false);
- f.run("navigate('recommendations')");f.setToken('qa-replacement');await click('shopping-find-stores');
- assert.equal(f.c.state.view,'recommendations');assert.equal(f.run('window.FoodAIMealShopping.getShoppingSnapshot().rows.length'),0);
+ f.run("navigate('recommendations')");f.setToken('qa-replacement');f.run('render()');
+ assert.equal(f.c.state.cookHomeShoppingHandoff,null);
+ assert.equal(f.run('window.FoodAIMealShopping.getShoppingSnapshot().rows.length'),0);
 });
