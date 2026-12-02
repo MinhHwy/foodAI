@@ -1,17 +1,16 @@
 function authView(view) {
+	if (!['auth-login', 'auth-register'].includes(view)) view = 'auth-login';
 	const configs = {
 		"auth-login": ["TÀI KHOẢN FOODAI", "Chào mừng trở lại", "Đăng nhập để tiếp tục hành trình ăn uống lành mạnh cùng FoodAI."],
 		"auth-register": ["BƯỚC 1 · TẠO TÀI KHOẢN", "Tạo tài khoản mới", "Chỉ mất vài giây để bắt đầu theo dõi dinh dưỡng và gợi ý món Việt."],
-		"auth-forgot": ["KHÔI PHỤC TÀI KHOẢN", "Quên mật khẩu?", "Nhập email đã đăng ký để nhận mã xác thực và đặt lại mật khẩu."],
-		"auth-verify": ["BƯỚC 2 · XÁC THỰC EMAIL", "Xác thực email", "Mã xác thực gồm 6 chữ số đã được gửi đến email của bạn."],
-		"auth-reset": ["BƯỚC 3 · MẬT KHẨU MỚI", "Đặt lại mật khẩu", "Tạo mật khẩu mới an toàn cho tài khoản của bạn."]
 	};
 	const [step, title, description] = configs[view] || configs["auth-login"];
 	let fields = "";
 	if (view === "auth-login") {
 		fields = `<div class="field"><label for="auth-email">Email</label><input id="auth-email" type="email" name="email" placeholder="minhanh@gmail.com" autocomplete="email" required></div>
 		<div class="field"><label for="auth-password">Mật khẩu</label><input id="auth-password" type="password" name="password" placeholder="Nhập mật khẩu" autocomplete="current-password" required></div>
-		<div class="auth-row"><label class="auth-check"><input type="checkbox" checked><span>Ghi nhớ đăng nhập</span></label><button type="button" class="text-button" data-action="auth-forgot">Quên mật khẩu?</button></div>
+		<div class="auth-row"><label class="auth-check"><input type="checkbox" checked><span>Ghi nhớ đăng nhập</span></label></div>
+		<p class="metric-note">Khôi phục mật khẩu hiện chưa được hỗ trợ.</p>
 		<button class="primary-button auth-submit" type="submit">${icon("log-in", 16)}<span>Đăng nhập</span></button>`;
 	} else if (view === "auth-register") {
 		fields = `<div class="field"><label for="reg-name">Họ và tên</label><input id="reg-name" name="name" placeholder="Nguyễn Minh Anh" autocomplete="name" required></div>
@@ -20,19 +19,6 @@ function authView(view) {
 		<div class="field"><label for="reg-confirm">Xác nhận mật khẩu</label><input id="reg-confirm" type="password" name="confirm" placeholder="Nhập lại mật khẩu" autocomplete="new-password" required></div>
 		<label class="auth-check"><input type="checkbox" required><span>Tôi đồng ý với Điều khoản sử dụng và Chính sách bảo mật.</span></label>
 		<button class="primary-button auth-submit" type="submit">${icon("user-plus", 16)}<span>Tạo tài khoản</span></button>`;
-	} else if (view === "auth-forgot") {
-		fields = `<div class="field"><label>Email</label><input type="email" name="email" placeholder="Nhập email đã đăng ký" required></div>
-		<button class="primary-button auth-submit" type="submit">${icon("send", 15)}<span>Gửi mã xác thực</span></button>`;
-	} else if (view === "auth-verify") {
-		fields = `<div class="notice notice-info" style="justify-content:center">${icon("mail", 15)}<span>Kiểm tra hộp thư của bạn để lấy mã 6 chữ số.</span></div>
-		<div class="field"><label>Nhập mã gồm 6 chữ số</label><div class="otp-inputs">${Array.from({ length: 6 }, (_, i) => `<input aria-label="Chữ số ${i + 1}" inputmode="numeric" maxlength="1" ${i === 0 ? "autofocus" : ""}>`).join("")}</div></div>
-		<button class="primary-button auth-submit" type="submit">Xác nhận</button>
-		<button class="secondary-button auth-submit" type="button" data-action="resend-code">Gửi lại mã</button>`;
-	} else {
-		fields = `<div class="field"><label>Mật khẩu mới</label><input type="password" name="password" minlength="8" placeholder="Ít nhất 8 ký tự" required></div>
-		<div class="field"><label>Xác nhận mật khẩu mới</label><input type="password" name="confirm" minlength="8" placeholder="Nhập lại mật khẩu" required></div>
-		<div class="tag">${icon("shield-check", 13)} Ít nhất 8 ký tự · Chữ cái · Chữ số</div>
-		<button class="primary-button auth-submit" type="submit">Đặt lại mật khẩu</button>`;
 	}
 
 	const mediaCfg = (typeof window !== "undefined" && window.AUTH_MEDIA_CONFIG) || {

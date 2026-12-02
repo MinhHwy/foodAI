@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "test:core-stability": "node --test tests/core-stability-01.test.cjs",
     "vendor:leaflet": "node tools/vendor-leaflet.cjs",
     "test": "node --test tests/eat-out.test.cjs tests/chain-pricing.test.cjs ../Database/tests/fc01-chain-schema.test.cjs tests/local-stores.test.cjs tests/catalog-nutrition.test.cjs tests/mvp-integration.test.cjs tests/geolocation.test.cjs tests/nearby-places.test.cjs tests/nearby-ux.test.cjs tests/recommendations.test.cjs tests/meal-shopping-context.test.cjs tests/places-scenarios.test.cjs ../Database/tests/bootstrap-schema.test.cjs tests/cook-home.test.cjs",
     "test:places:browser": "node tests/places-browser.cjs",

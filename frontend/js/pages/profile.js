@@ -13,10 +13,10 @@ function profileView(settings) {
 		return `${pageHeading("Cài đặt tài khoản", "Quản lý đơn vị đo lường và thông báo nhắc nhở hằng ngày.")}
 		<div class="profile-columns">
 			<section class="surface surface-pad">
-				<div class="section-title"><h2>Tùy chọn cá nhân</h2></div>
+				<div class="section-title"><h2>Tùy chọn cá nhân</h2></div><p class="metric-note">Hiện hiển thị theo kcal và kg. Tùy chọn đơn vị cũ được bảo toàn, không tự chuyển đổi dữ liệu.</p>
 				<div class="form-grid">
-					<div class="field"><label>Đơn vị năng lượng</label><select data-setting="energyUnit"><option value="KCAL" ${energy === "KCAL" ? "selected" : ""}>Kcal</option><option value="KJ" ${energy === "KJ" ? "selected" : ""}>KJ</option></select></div>
-					<div class="field"><label>Đơn vị cân nặng</label><select data-setting="weightUnit"><option value="KG" ${weightUnit === "KG" ? "selected" : ""}>Kilogram (kg)</option><option value="LB" ${weightUnit === "LB" ? "selected" : ""}>Pound (lb)</option></select></div>
+					<div class="field"><label>Đơn vị năng lượng</label><select data-setting="energyUnit"><option value="KCAL" ${energy === "KCAL" ? "selected" : ""}>Kcal</option></select></div>
+					<div class="field"><label>Đơn vị cân nặng</label><select data-setting="weightUnit"><option value="KG" ${weightUnit === "KG" ? "selected" : ""}>Kilogram (kg)</option></select></div>
 					<div class="field field-full"><label>Thông báo dinh dưỡng</label><select data-setting="dailyRemindersEnabled"><option value="on" ${reminders ? "selected" : ""}>Bật nhắc nhở hằng ngày</option><option value="off" ${!reminders ? "selected" : ""}>Tắt nhắc nhở</option></select></div>
 				</div>
 			</section>

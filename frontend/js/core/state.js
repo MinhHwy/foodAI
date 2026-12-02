@@ -1,8 +1,16 @@
-function localDateInputValue(date = new Date()) {
-	const year = date.getFullYear();
-	const month = String(date.getMonth() + 1).padStart(2, "0");
-	const day = String(date.getDate()).padStart(2, "0");
-	return `${year}-${month}-${day}`;
+function localDateInputValue(date = new Date(), timezoneName) {
+	const zone = timezoneName ?? state.me?.settings?.timezoneName ?? 'Asia/Ho_Chi_Minh';
+	const parts = new Intl.DateTimeFormat('en-US', { timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(date);
+	const part = key => parts.find(p => p.type === key).value;
+	return `${part('year')}-${part('month')}-${part('day')}`;
+}
+
+function shiftCalendarDate(day, offset) {
+	if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) throw new Error('Ngày nhật ký không hợp lệ.');
+	const [year, month, date] = day.split('-').map(Number);
+	const stamp = Date.UTC(year, month - 1, date);
+	if (new Date(stamp).toISOString().slice(0, 10) !== day) throw new Error('Ngày nhật ký không hợp lệ.');
+	return new Date(Date.UTC(year, month - 1, date + offset)).toISOString().slice(0, 10);
 }
 
 const state = {
@@ -22,7 +30,7 @@ const state = {
 	me: null,
 	authenticated: false,
 	setupGoal: null,
-	diaryDate: localDateInputValue(),
+	diaryDate: localDateInputValue(new Date(), 'Asia/Ho_Chi_Minh'),
 	diaryMeals: [],
 	diaryTotal: null,
 	diaryLoading: false,

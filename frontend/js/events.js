@@ -194,12 +194,33 @@ async function loadRecognitionNutrition(session) {
 }
 
 function localOffsetDateTime(dateValue) {
-	const date = new Date(`${dateValue}T12:00:00`);
-	const offsetMinutes = -date.getTimezoneOffset();
-	const sign = offsetMinutes >= 0 ? "+" : "-";
-	const offset = Math.abs(offsetMinutes);
-	const pad = (value) => String(value).padStart(2, "0");
-	return `${dateValue}T12:00:00${sign}${pad(Math.floor(offset / 60))}:${pad(offset % 60)}`;
+	shiftCalendarDate(dateValue, 0); // Validate the selected calendar day, never normalize it.
+	const zone = state.me?.settings?.timezoneName ?? 'Asia/Ho_Chi_Minh';
+	const formatter = new Intl.DateTimeFormat('en-US', {
+		timeZone: zone, calendar: 'iso8601', numberingSystem: 'latn',
+		year: 'numeric', month: '2-digit', day: '2-digit',
+		hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
+	});
+	// Preserve the existing selected-day noon convention, in the profile's zone.
+	// Resolve the offset at that instant rather than reusing today's/browser offset.
+	const wallNoon = Date.parse(`${dateValue}T12:00:00Z`);
+	let instant = wallNoon;
+	for (let attempt = 0; attempt < 4; attempt += 1) {
+		const parts = formatter.formatToParts(new Date(instant));
+		const part = key => Number(parts.find(p => p.type === key).value);
+		const renderedWall = Date.UTC(part('year'), part('month') - 1, part('day'), part('hour'), part('minute'), part('second'));
+		const correction = wallNoon - renderedWall;
+		if (correction === 0) {
+			const offsetMinutes = (wallNoon - instant) / 60000;
+			if (!Number.isInteger(offsetMinutes) || Math.abs(offsetMinutes) > 18 * 60) break;
+			const sign = offsetMinutes >= 0 ? '+' : '-';
+			const offset = Math.abs(offsetMinutes);
+			const pad = value => String(value).padStart(2, '0');
+			return `${dateValue}T12:00:00${sign}${pad(Math.floor(offset / 60))}:${pad(offset % 60)}`;
+		}
+		instant += correction;
+	}
+	throw new Error('Ngày đã chọn không khả dụng trong múi giờ hồ sơ.');
 }
 
 function selectedMealType() {
@@ -454,6 +475,7 @@ app.addEventListener("click", async (event) => {
 			const date = dateInput?.value || localDateInputValue();
 			const mealType = selectedMealType();
 			if (!mealType) throw new Error("Hãy chọn loại bữa ăn hợp lệ.");
+			const eatenAt = localOffsetDateTime(date);
 
             for (const item of items.filter(i => i.status !== "REJECTED" && i.includeInDiary !== false)) {
                 const raw = Object.hasOwn(item, "userGrams") ? item.userGrams : item.estimatedGrams;
@@ -486,11 +508,12 @@ app.addEventListener("click", async (event) => {
 
 			await saveRecognitionMeal({
 				mealType,
-				eatenAt: localOffsetDateTime(date),
+				eatenAt,
 				items: diaryItems
 			});
 			state.dashboardSummary = null;
 			state.dashboardMeals = null;
+			if (typeof invalidateDashboardContext === 'function') invalidateDashboardContext();
 			if (typeof refreshStreakDays === "function") refreshStreakDays().catch(() => {});
 			document.querySelector(".modal-overlay")?.remove();
 			state.diaryDate = date;
@@ -512,9 +535,7 @@ app.addEventListener("click", async (event) => {
 		return;
 	}
 	if (action === "date-prev" || action === "date-next") {
-		const date = new Date(`${state.diaryDate}T12:00:00`);
-		date.setDate(date.getDate() + (action === "date-prev" ? -1 : 1));
-		await loadDiaryForDate(localDateInputValue(date));
+		await loadDiaryForDate(shiftCalendarDate(state.diaryDate, action === "date-prev" ? -1 : 1));
 		return;
 	}
 	if (action === "diary-date-picker") {
@@ -642,7 +663,7 @@ app.addEventListener("click", async (event) => {
 	if (action === "apply-recommendation") { state.mealChoice = "Bữa tối"; navigate("recognition-save"); return; }
 	if (action === "connect") { showToast("Tính năng đồng bộ sẽ được kết nối với backend."); return; }
 	if (action === "notifications") { showToast("Bạn đã cập nhật nhật ký hôm nay."); return; }
-	if (action === "resend-code") { showToast("Mã xác thực mới đã được gửi."); return; }
+	if (action === "resend-code") { showToast("Khôi phục mật khẩu hiện chưa được hỗ trợ."); return; }
 	if (action === "export") { showToast("Bản xuất dữ liệu mẫu đã sẵn sàng."); return; }
 	if (action === "diary" || action === "trends") { navigate(action); return; }
 	if (action === "setup-goal" && state.view === "setup-health") { const saved = await saveSetupHealth(); if (saved) navigate("setup-goal"); return; }
@@ -663,11 +684,8 @@ app.addEventListener("submit", async (event) => {
 			showToast("Đăng ký thành công! Hãy đăng nhập với email vừa tạo.");
 			navigate("auth-login", false);
 		} catch (error) { showToast(error.message); }
-	} else if (view === "auth-forgot") { showToast("Tính năng khôi phục mật khẩu sẽ kết nối backend ở giai đoạn sau."); navigate("auth-verify"); }
-	else if (view === "auth-verify") navigate("auth-reset");
-	else if (view === "auth-reset") {
-		if (data.get("password") !== data.get("confirm")) { showToast("Mật khẩu xác nhận chưa trùng khớp."); return; }
-		showToast("Đặt lại mật khẩu thành công."); navigate("auth-login");
+	} else if (["auth-forgot", "auth-verify", "auth-reset"].includes(view)) {
+		showToast("Khôi phục mật khẩu hiện chưa được hỗ trợ."); navigate("auth-login");
 	} else {
 		if (!data.get("email") || !data.get("password")) { showToast("Hãy nhập email và mật khẩu."); return; }
 		try {
@@ -797,6 +815,9 @@ app.addEventListener("change", (event) => {
 	const select = event.target.closest("[data-setting]");
 	if (!select) return;
 	if (!getToken()) { showToast("Đăng nhập để đồng bộ cài đặt với FoodAI."); return; }
+	if ((select.dataset.setting === "energyUnit" && select.value !== "KCAL") || (select.dataset.setting === "weightUnit" && select.value !== "KG")) {
+		showToast("Hiện chỉ hỗ trợ hiển thị kcal và kg."); return;
+	}
 	const payload = {};
 	if (select.dataset.setting === "energyUnit") payload.energyUnit = select.value;
 	else if (select.dataset.setting === "weightUnit") payload.weightUnit = select.value;
