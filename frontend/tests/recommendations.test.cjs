@@ -1,4 +1,4 @@
-﻿const {test} = require('node:test');
+const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
@@ -225,9 +225,9 @@ test('both recommendation routes finish loading, retain pending request across a
  for(const route of ['recommendations','recommend-detail']) {
   let resolve,signal;const c=routerContext((p,b,o)=>{signal=o.signal;return new Promise(r=>resolve=r);});c.form=form();
   run(c,`navigate('${route}')`);const pending=run(c,'submitRecommendation(form)');
-  assert.equal(run(c,'recommendationState.loading'),true);assert.match(c.app.innerHTML,/disabled/);
+  assert.equal(run(c,'recommendationState.loading'),true);assert.match(c.app.innerHTML,/next-meal-toolbar/);assert.doesNotMatch(c.app.innerHTML,/id="recommendation-form"/);
   run(c,`navigate('${route==='recommendations'?'recommend-detail':'recommendations'}')`);assert.equal(signal.aborted,false);
-  resolve(menu());await pending;assert.equal(run(c,'recommendationState.loading'),false);assert.match(c.app.innerHTML,/Test-only ingredient/);
+  resolve(menu());await pending;assert.equal(run(c,'recommendationState.loading'),false);assert.equal(run(c,'recommendationState.result.meals[0].dishes[0].ingredients[0].name'),'Test-only ingredient');
   const second=run(c,'submitRecommendation(form)');run(c,"navigate('diary')");assert.equal(signal.aborted,true);
   resolve(menu());await second;assert.equal(run(c,'recommendationState.result'),null);
   assert.ok(c.calls.map>0);assert.ok(c.calls.location>0);assert.ok(c.calls.poll>0);assert.ok(c.calls.camera>0);
@@ -274,7 +274,7 @@ test('US02 U1 Eat Out stays outside disabled REC form for absent, empty, error a
   if(kind==='loading')run(c,'recommendationState.loading=true');
   const html=run(c,'recommendationsView()');
   assert.match(html,/<button type="button"[^>]*data-action="recommendation-eat-out"/);
-  assert.ok(html.indexOf('data-action="recommendation-eat-out"')<html.indexOf('<form id="recommendation-form"'));
+  assert.doesNotMatch(html,/<form id="recommendation-form"/);
   assert.doesNotMatch(html.match(/<button[^>]*data-action="recommendation-eat-out"[^>]*>/)[0],/disabled/);
   assert.match(html,/Chưa xác minh thực đơn, giá bán hoặc dinh dưỡng tại quán/);
  }
@@ -361,11 +361,12 @@ test('US02 U3 switching to Eat Out invalidates pending grocery work and rejects 
 test('REC03 U4 summary uses response metadata, unsent inputs never rescale quantities',()=>{
  const c=eatOutContext();c.result={...menu(),people:2,mealCount:1,region:'QA-REGION'};
  run(c,'recommendationState.result=result;window.FoodAIMealShopping.replaceResult(result);recommendationState.input.people=20');
- let html=run(c,'recommendationsView()');assert.match(html,/2 người theo kết quả/);assert.match(html,/100 G/);assert.doesNotMatch(html,/2000 G/);
+ let viewHtml=run(c,'recommendationsView()');assert.match(viewHtml,/next-meal-toolbar/);assert.doesNotMatch(viewHtml,/Lập thực đơn nhiều bữa theo ngân sách/);
+ let html=run(c,'recommendationShoppingSummary(window.FoodAIMealShopping.getShoppingSnapshot())');assert.match(html,/2 người theo kết quả/);assert.match(html,/100 G/);assert.doesNotMatch(html,/2000 G/);
  assert.match(html,/QA-REGION/);const r=c.window.FoodAIMealShopping.getSnapshot().revision;
  assert.equal(run(c,`setRecommendationShoppingScope(${r},'meal')`),false);
  assert.equal(run(c,`setRecommendationShoppingScope(${r-1},'all')`),false);
- run(c,'resetRecommendations()');html=run(c,'recommendationsView()');assert.doesNotMatch(html,/Danh sách nguyên liệu cần mua/);
+ run(c,'resetRecommendations()');html=run(c,'recommendationShoppingSummary(window.FoodAIMealShopping.getShoppingSnapshot())');assert.doesNotMatch(html,/Danh sách nguyên liệu cần mua/);
 });
 test('REC03 U5 menu estimates never become ingredient prices or a selected meal total',()=>{
  const c=eatOutContext();c.result=menu();c.result.estimates={costVnd:{status:'PARTIAL',total:null,knownSubtotal:987654}};

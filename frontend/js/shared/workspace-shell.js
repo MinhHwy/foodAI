@@ -1,3 +1,13 @@
+function discoveryComingSoonHtml() {
+	const header = typeof pageHeading === "function"
+		? pageHeading("Khám phá", "Tính năng khám phá món ăn mới sẽ ra mắt ở đợt DISCOVERY-01.", typeof button === "function" ? button("Về Gợi ý & Nấu ăn", "recommendations", "primary", "sparkles") : "")
+		: "<h1>Khám phá</h1>";
+	const body = typeof emptyState === "function"
+		? emptyState("compass", "Sắp ra mắt ở DISCOVERY-01", "FoodAI đang hoàn thiện trải nghiệm Khám phá món ăn mới. Không hiển thị dữ liệu quán ăn hay gợi ý giả trong giai đoạn này.", typeof button === "function" ? button("Mở Gợi ý & Nấu ăn", "recommendations", "primary", "sparkles") : "")
+		: "<p>Tính năng Khám phá sẽ ra mắt ở DISCOVERY-01.</p>";
+	return `<div class="rec-page">${header}<section class="surface surface-pad card-enter">${body}</section></div>`;
+}
+
 function mobileNavigation() {
 	return `<nav class="mobile-nav" aria-label="Điều hướng chính">
 		<button type="button" data-action="dashboard" class="${state.view === "dashboard" ? "is-active" : ""}">${icon("house", 18)}<span>Trang chủ</span></button>
@@ -42,6 +52,7 @@ function appShell(content) {
 		"setup-goal": "Mục tiêu dinh dưỡng",
 		"setup-calories": "Điều chỉnh calo & macro",
 		nearby: "Địa điểm gần tôi",
+		discovery: "Khám phá",
 		admin: "Bảng điều khiển Quản trị"
 	};
 	const isAdmin = state.user?.role === "ADMIN";
@@ -53,10 +64,10 @@ function appShell(content) {
 			? "recommendations"
 			: state.view === "diary" || state.view === "trends"
 				? "diary"
-				: state.view.startsWith("setup") || state.view === "profile" || state.view === "settings" || state.view === "onboarding"
-					? "profile"
-					: state.view === "nearby" || state.view === "eat-out"
-						? "nearby"
+				: state.view === "discovery"
+					? "discovery"
+					: state.view.startsWith("setup") || state.view === "profile" || state.view === "settings" || state.view === "onboarding"
+						? "profile"
 						: "dashboard";
 
 	const goalTag = state.me?.goals?.goalType ? (GOAL_LABELS[state.me.goals.goalType] || "Đang hoạt động") : "Chưa đặt mục tiêu";
@@ -72,7 +83,7 @@ function appShell(content) {
 				<button type="button" class="nav-link ${activeNav === "recognition-upload" ? "is-active" : ""}" data-action="recognition-upload">${icon("scan-line")}<span>Quét món AI</span></button>
 				<button type="button" class="nav-link ${activeNav === "diary" ? "is-active" : ""}" data-action="diary">${icon("notebook-tabs")}<span>Nhật ký ăn uống</span></button>
 				<button type="button" class="nav-link ${activeNav === "recommendations" ? "is-active" : ""}" data-action="recommendations">${icon("sparkles")}<span>Gợi ý &amp; Nấu ăn</span></button>
-				<button type="button" class="nav-link ${activeNav === "nearby" ? "is-active" : ""}" data-action="nearby">${icon("map-pin")}<span>Quán ăn &amp; Mua sắm</span></button>
+				<button type="button" class="nav-link ${activeNav === "discovery" ? "is-active" : ""}" data-action="discovery">${icon("compass")}<span>Khám phá</span></button>
 				<button type="button" class="nav-link ${activeNav === "profile" ? "is-active" : ""}" data-action="profile">${icon("user-round")}<span>Hồ sơ cá nhân</span></button>
 				${isAdmin ? `<button type="button" class="nav-link ${activeNav === "admin" ? "is-active" : ""}" data-action="admin">${icon("shield-check")}<span>Quản trị hệ thống</span></button>` : ""}
 			</nav>

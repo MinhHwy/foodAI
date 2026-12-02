@@ -32,15 +32,33 @@ test('canonical backend golden snapshot drives Cook UI without recalculating cos
  f.c.window.FoodAICookHome=f.service;
  f.c.esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
  f.c.pageHeading=(title,text)=>`<h1>${title}</h1><p>${text}</p>`;
+ f.c.button=(label,action)=>`<button type="button" data-action="${action}">${label}</button>`;
+ f.c.emptyState=(ic,title,desc,cta='')=>`<div><h2>${title}</h2><p>${desc}</p>${cta}</div>`;
+ f.c.fmtNumber=n=>String(Math.round(Number(n)));
+ f.c.formatDecimalVi=n=>String(n);
+ f.c.state={view:'cook-home',selectedCookDish:null,user:{id:1}};
  vm.runInContext(fs.readFileSync(path.join(__dirname,'../js/pages/cook-home.js'),'utf8'),f.c);
+ const emptyHtml=vm.runInContext('cookHomeView()',f.c);
+ assert.match(emptyHtml,/Chưa chọn món để nấu/);assert.doesNotMatch(emptyHtml,/id="cook-home-form"/);
+ f.c.state.selectedCookDish={
+  recipeId:1,foodId:1,dishName:'QA recipe',people:2,pantryMap:{salt:{quantity:5,unit:'G'}},
+  result:{
+   recipeId:1,foodId:1,nameVi:'QA recipe',servings:2,
+   ingredients:[{ingredientKey:'salt',ingredientId:42,nameVi:'Muối',requiredQuantity:10,toBuyQuantity:5,unit:'G'}],
+   steps:[{instruction:'Nấu chín'}],
+   costData:{
+    consumption:{lower:72,upper:72,status:'COMPLETE',verificationStatus:'ESTIMATED'},
+    purchase:{lower:100,upper:120,status:'COMPLETE',verificationStatus:'ESTIMATED'}
+   }
+  }
+ };
  const html=vm.runInContext('cookHomeView()',f.c);
- assert.match(html,/72/);assert.match(html,/ESTIMATED/);assert.match(html,/QA recipe/);assert.match(html,/data-cook-pantry="42"/);
+ assert.match(html,/72 đ/);assert.match(html,/100 – 120 đ/);assert.match(html,/Chi phí ước tính/);assert.match(html,/QA recipe/);assert.match(html,/data-cook-pantry-key="salt"/);
  assert.doesNotMatch(html,/Pantry JSON|origin=|apiKey=/);
 });
 test('Cook UI integrates Eat Out directly on recommended dishes with region, ESTIMATED/UNKNOWN and Google Maps URL',async()=>{
  const golden=JSON.parse(fs.readFileSync(path.join(__dirname,'../../backend/src/test/resources/cook-home-contract-fixtures.json'),'utf8'));
  golden.request.region='Đà Nẵng';
- golden.meals[0].dishes.push({...golden.meals[0].dishes[0],title:'Phở bò',foodId:39});
  const f=fixture(()=>structuredClone(golden));f.service.change({budgetVnd:'1000',region:'Đà Nẵng',allowUnverifiedCost:true});
  assert.equal(await f.service.recompute(true),true);
  const eatOutCore=require('../js/core/eat-out.js');
@@ -51,10 +69,10 @@ test('Cook UI integrates Eat Out directly on recommended dishes with region, EST
  f.c.esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
  f.c.pageHeading=(title,text)=>`<h1>${title}</h1><p>${text}</p>`;
  vm.runInContext(fs.readFileSync(path.join(__dirname,'../js/pages/cook-home.js'),'utf8'),f.c);
- const html=vm.runInContext('cookHomeView()',f.c);
- assert.match(html,/Phở bò/);
- assert.match(html,/35\.000–70\.000 VND \/ 1 tô · ESTIMATED/);
- assert.match(html,/UNKNOWN \(chưa có giá ăn ngoài tham khảo\)/);
- assert.match(html,/https:\/\/www\.google\.com\/maps\/search\/\?api=1&amp;query=qu%C3%A1n%20Ph%E1%BB%9F%20b%C3%B2%20%C4%90%C3%A0%20N%E1%BA%B5ng/);
- assert.doesNotMatch(html,/\/api\/v1\/places\/nearby/);
+ const htmlKnown=vm.runInContext("cookHomeDishEatOutHtml({title:'Phở bò',foodId:39},'Đà Nẵng')",f.c);
+ const htmlUnknown=vm.runInContext("cookHomeDishEatOutHtml({title:'QA recipe',foodId:999},'Đà Nẵng')",f.c);
+ assert.match(htmlKnown,/35\.000–70\.000 VND \/ 1 tô · ESTIMATED/);
+ assert.match(htmlUnknown,/UNKNOWN \(chưa có giá ăn ngoài tham khảo\)/);
+ assert.match(htmlKnown,/https:\/\/www\.google\.com\/maps\/search\/\?api=1&amp;query=qu%C3%A1n%20Ph%E1%BB%9F%20b%C3%B2%20%C4%90%C3%A0%20N%E1%BA%B5ng/);
+ assert.doesNotMatch(htmlKnown+htmlUnknown,/\/api\/v1\/places\/nearby/);
 });

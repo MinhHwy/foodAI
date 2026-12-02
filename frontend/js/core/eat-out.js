@@ -9,8 +9,56 @@
             : '';
     }
 
+    function normalizeDishSearchQuery(dishName, catalog = null) {
+        const raw = normalizeText(dishName);
+        if (!raw) return { queryDish: '', matchType: 'exact' };
+        const hasParenOrClause = /\([^)]*\)|,/.test(raw);
+        let cleaned = raw
+            .replace(/\([^)]*\)/g, ' ')
+            .replace(/,.*$/, '')
+            .replace(/\s+/g, ' ')
+            .trim();
+        if (!cleaned) return { queryDish: '', matchType: 'exact' };
+
+        const activeCatalog = catalog || cachedCatalog;
+        const lower = cleaned.toLowerCase();
+        const exactItem = (activeCatalog?.items || []).find(i => normalizeText(i.nameVi).toLowerCase() === lower);
+        if (exactItem) {
+            return { queryDish: exactItem.nameVi, matchType: 'exact' };
+        }
+
+        const familyMarkerRe = /\s+(?:nấu kiểu|kiểu miền|kiểu bắc|kiểu nam|kiểu huế|gia đình|công thức|tại nhà|ít đường|ít dầu|không đường|chay kiểu|với\s+|cùng\s+|kèm\s+)/i;
+        const markerMatch = familyMarkerRe.exec(cleaned);
+        if (markerMatch && markerMatch.index > 0) {
+            const core = cleaned.slice(0, markerMatch.index).trim();
+            if (core) {
+                return { queryDish: core, matchType: 'similar' };
+            }
+        }
+
+        const mealPrefixRe = /^(?:cơm sáng|bữa sáng|bữa trưa|bữa tối|món sáng|món trưa|món tối)\s+/i;
+        if (mealPrefixRe.test(cleaned)) {
+            const withoutPrefix = cleaned.replace(mealPrefixRe, '').trim();
+            const prefixWords = withoutPrefix.split(' ').filter(Boolean);
+            return {
+                queryDish: prefixWords.length > 4 ? prefixWords.slice(0, 4).join(' ') : withoutPrefix,
+                matchType: 'similar'
+            };
+        }
+
+        const words = cleaned.split(' ').filter(Boolean);
+        if (hasParenOrClause) {
+            return { queryDish: words.length > 4 ? words.slice(0, 4).join(' ') : cleaned, matchType: 'similar' };
+        }
+        if (words.length > 4) {
+            return { queryDish: words.slice(0, 4).join(' '), matchType: 'similar' };
+        }
+        return { queryDish: cleaned, matchType: 'exact' };
+    }
+
     function buildGoogleMapsDishSearchUrl({ dishName = '', region = '' } = {}) {
-        const cleanDish = normalizeText(dishName);
+        const { queryDish } = normalizeDishSearchQuery(dishName);
+        const cleanDish = queryDish || normalizeText(dishName);
         const cleanRegion = normalizeText(region);
         let query;
         if (cleanDish && cleanRegion) {
@@ -103,6 +151,7 @@
     }
 
     const api = Object.freeze({
+        normalizeDishSearchQuery,
         buildGoogleMapsDishSearchUrl,
         validateEatOutPriceCatalog,
         getEatOutPrice,
