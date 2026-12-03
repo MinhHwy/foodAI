@@ -49,6 +49,19 @@ target/
 *.log
 
 # =========================
+# Python / AI Service
+# =========================
+
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+venv/
+.venv/
+foodai-ai-service/runs/
+foodai-ai-service/datasets/
+
+# =========================
 # OS
 # =========================
 

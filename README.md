@@ -13,7 +13,7 @@ Set-Location .\backend
 
 The launcher uses only `127.0.0.1:3306/foodai_staging`, verifies resolved configuration and the actual DataSource with SELECT, keeps `ddl-auto=validate`, and never initializes/migrates the database. It reads ignored `config/credentials.local.properties` and `config/application.properties`; these must never be committed. See [backend setup](backend/README.md) for a new checkout.
 
-Start real FastAPI separately using its own README, with `FOODAI_AI_BASE_URL` pointing to `/predict`. Serve `frontend` over HTTP, for example `python -m http.server 5500 --bind 127.0.0.1 --directory frontend` from the repository root. No frontend build is required. Cloudinary/JWT are private local/environment settings, never tracked defaults.
+Start the integrated FastAPI AI service using [AI service setup](foodai-ai-service/README.md), with `FOODAI_AI_BASE_URL` pointing to `http://127.0.0.1:8000` (backend calls `/predict`). Serve `frontend` over HTTP, for example `python -m http.server 5500 --bind 127.0.0.1 --directory frontend` from the repository root. No frontend build is required. Cloudinary/JWT are private local/environment settings, never tracked defaults.
 
 ## Database and verification
 
