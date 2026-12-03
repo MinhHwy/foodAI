@@ -2,7 +2,21 @@
 
 One-food flow: static frontend ? Spring Boot ? real Cloudinary ? real FastAPI YOLO ? user confirmation ? MySQL staging ? reload diary. Missing nutrition stays NULL; no automatic diary save.
 
-## Start locally
+## Quick start (one-click)
+
+Prerequisites: JDK 21, MySQL 8 running on port 3306, Python with the AI service venv.
+
+Double-click **`START_FOODAI.bat`** to launch all services and open the browser. Use **`STATUS_FOODAI.bat`** to check health and **`STOP_FOODAI.bat`** to shut down only the services started by the launcher.
+
+| Script | What it does |
+|---|---|
+| `START_FOODAI.bat` | Checks MySQL, starts AI Service (8000), Backend (8080), Frontend (5500), opens browser |
+| `STOP_FOODAI.bat` | Stops only FoodAI-managed processes; does not kill MySQL or unrelated apps |
+| `STATUS_FOODAI.bat` | Shows port, PID, and health status of each service |
+
+The launcher auto-detects the project root, reuses the existing Python venv, and writes logs to `tools/launcher/logs/`. It will not start duplicate processes or kill ports owned by other applications.
+
+## Start manually
 
 Requires JDK 21, MySQL 8, and the matching separate AI service. Existing local credentials/JWT are preserved; no password re-entry is needed:
 
@@ -11,7 +25,7 @@ Set-Location .\backend
 .\config\Start-Local.ps1
 ```
 
-The launcher uses only `127.0.0.1:3306/foodai_staging`, verifies resolved configuration and the actual DataSource with SELECT, keeps `ddl-auto=validate`, and never initializes/migrates the database. It reads ignored `config/credentials.local.properties` and `config/application.properties`; these must never be committed. See [backend setup](backend/README.md) for a new checkout.
+The backend launcher uses only `127.0.0.1:3306/foodai_staging`, verifies resolved configuration and the actual DataSource with SELECT, keeps `ddl-auto=validate`, and never initializes/migrates the database. It reads ignored `config/credentials.local.properties` and `config/application.properties`; these must never be committed. See [backend setup](backend/README.md) for a new checkout.
 
 Start the integrated FastAPI AI service using [AI service setup](foodai-ai-service/README.md), with `FOODAI_AI_BASE_URL` pointing to `http://127.0.0.1:8000` (backend calls `/predict`). Serve `frontend` over HTTP, for example `python -m http.server 5500 --bind 127.0.0.1 --directory frontend` from the repository root. No frontend build is required. Cloudinary/JWT are private local/environment settings, never tracked defaults.
 

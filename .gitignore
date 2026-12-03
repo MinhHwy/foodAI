@@ -62,6 +62,13 @@ foodai-ai-service/runs/
 foodai-ai-service/datasets/
 
 # =========================
+# Launcher runtime
+# =========================
+
+/tools/launcher/.foodai-pids.json
+/tools/launcher/logs/
+
+# =========================
 # OS
 # =========================
 
