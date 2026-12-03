@@ -365,12 +365,60 @@ app.addEventListener("click", async (event) => {
 	const action = target.dataset.action;
     if(action==='cook-open'){cookDishRequestSeq+=1;state.selectedCookDish=null;navigate('cook-home',false);return;}
     if(action==='discovery'){
-        state.view='discovery';
-        if(typeof history!=='undefined'&&typeof history.replaceState==='function')history.replaceState(null,'','#discovery');
-        if(typeof app!=='undefined'&&typeof appShell==='function'&&typeof discoveryComingSoonHtml==='function'){
-            app.innerHTML=appShell(discoveryComingSoonHtml());
-            if(typeof window!=='undefined'&&window.lucide?.createIcons)window.lucide.createIcons();
+        navigate('discovery', false);
+        return;
+    }
+    if(action==='discovery-tab'){
+        window.FoodAIDiscoveryPage?.setTab(target.dataset.tab);
+        return;
+    }
+    if(action==='discovery-locate'){
+        if(state.authenticated && state.view==='discovery'){
+            await window.FoodAILocation?.requestCurrentPosition({ userInitiated: event.isTrusted });
+            void window.FoodAIDiscoveryPage?.loadPlaces();
         }
+        return;
+    }
+    if(action==='discovery-places-search'||action==='discovery-places-retry'){
+        window.FoodAIDiscoveryPage?.setPlaceFilters({
+            q: document.getElementById('discovery-place-q')?.value ?? '',
+            category: document.getElementById('discovery-place-category')?.value ?? 'ALL',
+            radiusMeters: Number(document.getElementById('discovery-place-radius')?.value || 2000),
+            area: document.getElementById('discovery-place-area')?.value ?? ''
+        }, true);
+        return;
+    }
+    if(action==='discovery-places-more'){
+        window.FoodAIDiscoveryPage?.loadMorePlaces();
+        return;
+    }
+    if(action==='discovery-places-reset'){
+        window.FoodAIDiscoveryPage?.resetPlaceFilters();
+        return;
+    }
+    if(action==='discovery-dishes-search'||action==='discovery-dishes-retry'){
+        window.FoodAIDiscoveryPage?.setDishFilters({
+            q: document.getElementById('discovery-dish-q')?.value ?? '',
+            mealType: document.getElementById('discovery-dish-meal')?.value ?? 'ALL',
+            mode: document.getElementById('discovery-dish-mode')?.value ?? 'ALL',
+            budgetVnd: document.getElementById('discovery-dish-budget')?.value ?? ''
+        }, true);
+        return;
+    }
+    if(action==='discovery-reset-dish-filters'){
+        window.FoodAIDiscoveryPage?.resetDishFilters();
+        return;
+    }
+    if(action==='discovery-find-dish-places'){
+        window.FoodAIDiscoveryPage?.findPlacesForDish(target.dataset.queryDish || '');
+        return;
+    }
+    if(action==='gacha-spin'){
+        window.FoodAIDiscoveryPage?.spinGacha();
+        return;
+    }
+    if(action==='gacha-pref-tag'){
+        window.FoodAIDiscoveryPage?.togglePreferredTag(target.dataset.tag || '');
         return;
     }
     if(action==='next-meal-refresh'){

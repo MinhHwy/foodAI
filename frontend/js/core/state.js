@@ -35,7 +35,13 @@ const state = {
 	diaryTotal: null,
 	diaryLoading: false,
 	diaryError: null,
-	diaryRequestId: 0
+	diaryRequestId: 0,
+	discoveryTab: "places",
+	discoveryDishQuery: "",
+	discoveryPlaceQuery: "",
+	discoveryPlaceCategory: "ALL",
+	discoveryPlaceRadius: 2000,
+	discoveryPlaceArea: ""
 };
 
 const mealNames = ["Bữa sáng", "Bữa trưa", "Bữa tối", "Bữa phụ / Ăn vặt"];

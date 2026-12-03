@@ -9,6 +9,8 @@
             : '';
     }
 
+    let cachedSearchMeta = null;
+
     function normalizeDishSearchQuery(dishName, catalog = null) {
         const raw = normalizeText(dishName);
         if (!raw) return { queryDish: '', matchType: 'exact' };
@@ -20,8 +22,15 @@
             .trim();
         if (!cleaned) return { queryDish: '', matchType: 'exact' };
 
-        const activeCatalog = catalog || cachedCatalog;
         const lower = cleaned.toLowerCase();
+        const metaEntry = (cachedSearchMeta?.entries || []).find(
+            e => normalizeText(e.name).toLowerCase() === lower
+        );
+        if (metaEntry) {
+            return { queryDish: metaEntry.queryDish, matchType: metaEntry.matchType || 'exact' };
+        }
+
+        const activeCatalog = catalog || cachedCatalog;
         const exactItem = (activeCatalog?.items || []).find(i => normalizeText(i.nameVi).toLowerCase() === lower);
         if (exactItem) {
             return { queryDish: exactItem.nameVi, matchType: 'exact' };
@@ -150,6 +159,18 @@
         }
     }
 
+    async function loadDishSearchMeta(fetcher = (...args) => fetch(...args)) {
+        if (cachedSearchMeta) return cachedSearchMeta;
+        try {
+            const response = await fetcher('data/dish-search-meta.v1.json', { credentials: 'omit' });
+            if (!response.ok) return null;
+            cachedSearchMeta = await response.json();
+            return cachedSearchMeta;
+        } catch (_) {
+            return null;
+        }
+    }
+
     const api = Object.freeze({
         normalizeDishSearchQuery,
         buildGoogleMapsDishSearchUrl,
@@ -157,6 +178,8 @@
         getEatOutPrice,
         formatEatOutPriceRange,
         loadEatOutPrices,
+        loadDishSearchMeta,
+        setDishSearchMeta: meta => { cachedSearchMeta = meta; },
         getCachedCatalog: () => cachedCatalog
     });
 

@@ -6,7 +6,7 @@ function render() {
 	if (state.authenticated && state.view === "nearby" && typeof updateNearbyView === "function" && updateNearbyView()) return;
 	window.FoodAINearbyMap?.destroy();
 	if (!state.authenticated && !state.view.startsWith("auth-")) state.view = "auth-login";
-	if (!state.authenticated || state.view !== "nearby") window.FoodAILocation?.clear();
+	if (!state.authenticated || !["nearby", "discovery"].includes(state.view)) window.FoodAILocation?.clear();
 
 	const auth = state.view.startsWith("auth-");
 	const standalone = auth || state.view === "onboarding";
@@ -24,6 +24,7 @@ function render() {
 	else if (state.view === "settings") content = settingsView();
 	else if (state.view.startsWith("setup-")) content = setupView(state.view);
 	else if (state.view === "nearby") content = nearbyView();
+	else if (state.view === "discovery") content = typeof discoveryView === "function" ? discoveryView() : dashboardView();
 	else if (state.view === "admin" || state.view.startsWith("admin-")) content = typeof adminView === "function" ? adminView(state.view) : dashboardView();
 	else content = dashboardView();
 
@@ -59,7 +60,7 @@ function navigate(view, mobilePreview = state.mobilePreview) {
 		mobilePreview = false;
 	}
 	state.view = view;
-	if (view !== "nearby") window.FoodAILocation?.clear();
+	if (!["nearby", "discovery"].includes(view)) window.FoodAILocation?.clear();
 	state.mobilePreview = mobilePreview;
 	state.selectedImage = state.selectedImage || null;
 	history.replaceState(null, "", `#${view}`);

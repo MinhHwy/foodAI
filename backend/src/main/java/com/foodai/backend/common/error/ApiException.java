@@ -44,4 +44,10 @@ public class ApiException extends RuntimeException {
 			super(HttpStatus.CONFLICT, message);
 		}
 	}
+
+	public static class ServiceUnavailableException extends ApiException {
+		public ServiceUnavailableException(String message) {
+			super(HttpStatus.SERVICE_UNAVAILABLE, message);
+		}
+	}
 }

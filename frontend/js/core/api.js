@@ -69,6 +69,9 @@ async function apiFetch(path, options = {}) {
 		const message = (payload && (payload.message || payload.detail || payload.title)) || `Lỗi ${response.status} từ máy chủ.`;
 		const error = new Error(message);
 		error.status = response.status;
+		if (path.split("?")[0] === "/api/v1/discovery/places" && typeof payload?.error === "string") {
+			error.code = payload.error;
+		}
 		throw error;
 	}
 	if (payload?.success === false) throw new Error(payload.message || "Yêu cầu không thành công.");
@@ -169,6 +172,44 @@ const nextMealApi = {
 	cookHomeDish: (body = {}, options = {}) => apiFetch("/api/v1/recommendations/cook-home/dish", {
 		method: "POST", body: { contractVersion: "DATA_ALGORITHM_V1", ...body }, signal: options.signal
 	})
+};
+
+const discoveryApi = {
+	feed: (params = {}, options = {}) => {
+		const qs = new URLSearchParams();
+		if (params.q) qs.set("q", params.q);
+		if (params.mealType && params.mealType !== "ALL") qs.set("mealType", params.mealType);
+		if (params.mode && params.mode !== "ALL") qs.set("mode", params.mode);
+		if (params.category && params.category !== "ALL") qs.set("category", params.category);
+		if (params.maxBudgetVnd) qs.set("maxBudgetVnd", String(params.maxBudgetVnd));
+		if (params.region) qs.set("region", params.region);
+		if (Number.isInteger(params.page)) qs.set("page", String(params.page));
+		if (Number.isInteger(params.size)) qs.set("size", String(params.size));
+		const query = qs.toString();
+		return apiFetch(`/api/v1/discovery/feed${query ? `?${query}` : ""}`, { signal: options.signal });
+	},
+	gacha: (body = {}, options = {}) => apiFetch("/api/v1/discovery/gacha", {
+		method: "POST",
+		body,
+		signal: options.signal
+	}),
+	places: (params = {}, options = {}) => {
+		const qs = new URLSearchParams();
+		if (params.q) qs.set("q", String(params.q).trim());
+		if (params.category && params.category !== "ALL") qs.set("category", params.category);
+		if (params.area) qs.set("area", String(params.area).trim());
+		if (params.consent === true && Number.isFinite(params.lat) && Number.isFinite(params.lon)) {
+			qs.set("lat", String(params.lat));
+			qs.set("lon", String(params.lon));
+			qs.set("consent", "true");
+			if (Number.isFinite(params.radiusMeters)) qs.set("radiusMeters", String(params.radiusMeters));
+		}
+		if (params.cursor) qs.set("cursor", String(params.cursor));
+		const limit = Number.isFinite(params.limit) ? Math.min(20, Math.max(1, Math.trunc(params.limit))) : 20;
+		qs.set("limit", String(limit));
+		const query = qs.toString();
+		return apiFetch(`/api/v1/discovery/places${query ? `?${query}` : ""}`, { signal: options.signal });
+	}
 };
 
 function newIdempotencyKey() {

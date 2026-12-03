@@ -9,13 +9,13 @@ import java.util.Locale;
 /**
  * Shared allergy-matching and minor-safety helpers for NextMeal and CookHome services.
  */
-final class RecommendationSafety {
+public final class RecommendationSafety {
 
-    static final String UNVERIFIED_ALLERGY_DISCLAIMER =
+    public static final String UNVERIFIED_ALLERGY_DISCLAIMER =
             "Lưu ý: Đã áp dụng bộ lọc dị ứng đã khai báo. FoodAI không cam kết món ăn an toàn tuyệt đối nếu thành phần chưa được xác minh đầy đủ.";
-    static final String UNDECLARED_ALLERGY_NOTICE =
+    public static final String UNDECLARED_ALLERGY_NOTICE =
             "Bạn chưa khai báo dị ứng thực phẩm. Hãy cập nhật trong Hồ sơ để gợi ý phù hợp hơn.";
-    static final String MINOR_SAFETY_NOTICE =
+    public static final String MINOR_SAFETY_NOTICE =
             "Chế độ gợi ý an toàn cho độ tuổi dưới 18: ưu tiên bữa ăn đầy đủ năng lượng và đa dạng dinh dưỡng, không áp dụng cắt giảm calo.";
 
     private RecommendationSafety() {}
@@ -33,7 +33,7 @@ final class RecommendationSafety {
                 && (profile.getAgeGroup() == null || profile.getAgeGroup() == UserProfile.AgeGroup.UNSPECIFIED);
     }
 
-    static boolean matchesAllergy(DataModel.Recipe recipe, List<UserAllergy> allergies) {
+    public static boolean matchesAllergy(DataModel.Recipe recipe, List<UserAllergy> allergies) {
         if (recipe == null || allergies == null || allergies.isEmpty()) return false;
         String title = recipe.title() == null ? "" : recipe.title().toLowerCase(Locale.ROOT);
         for (UserAllergy allergy : allergies) {
@@ -53,7 +53,7 @@ final class RecommendationSafety {
         return false;
     }
 
-    static List<String> allergenTokens(String key, String label) {
+    public static List<String> allergenTokens(String key, String label) {
         return switch (key) {
             case "seafood" -> List.of("hải sản", "tôm", "cua", "cá", "mực", "nghêu", "hàu", "shrimp", "fish", "crab", "squid");
             case "shellfish" -> List.of("tôm", "cua", "ghẹ", "nghêu", "sò", "ốc", "hàu", "shrimp", "crab", "shellfish");
@@ -67,7 +67,7 @@ final class RecommendationSafety {
         };
     }
 
-    static String allergySafetyNotice(UserProfile.AllergyDeclarationStatus status, List<UserAllergy> allergies) {
+    public static String allergySafetyNotice(UserProfile.AllergyDeclarationStatus status, List<UserAllergy> allergies) {
         if (status == UserProfile.AllergyDeclarationStatus.HAS_ALLERGIES || (allergies != null && !allergies.isEmpty())) {
             return UNVERIFIED_ALLERGY_DISCLAIMER;
         }
