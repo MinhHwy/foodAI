@@ -167,9 +167,24 @@ public class NextMealRecommendationService {
                 diaryCompleteness
         );
 
+        // Load eat out price catalog
+        EatOutPriceCatalog eatOutCatalog = null;
+        try { eatOutCatalog = EatOutPriceCatalog.loadDefault(); } catch (Exception ignored) {}
+
         String effectiveRegion = DataAlgorithmPriceSource.resolveRegion(
                 req.region(),
                 priceSource != null ? priceSource.resolveEffectiveRegion(null) : null);
+        boolean referenceFallback = false;
+        if (effectiveRegion == null) {
+            Set<String> referenceRegions = priceSource == null ? Set.of() : priceSource.eligibleReferenceRegions(clock.instant());
+            if (referenceRegions.size() == 1) {
+                effectiveRegion = referenceRegions.iterator().next();
+            } else if (referenceRegions.isEmpty() && eatOutCatalog != null
+                    && !clock.instant().isBefore(eatOutCatalog.updatedAt()) && clock.instant().isBefore(eatOutCatalog.validUntil())) {
+                effectiveRegion = eatOutCatalog.region();
+            }
+            referenceFallback = effectiveRegion != null;
+        }
         RecommendationContract.Catalog snapshot = catalog.load(effectiveRegion, RecommendationContract.PricingMode.PRICE_AWARE_V1, clock.instant());
         var priceSnapshot = priceSource == null ? DataAlgorithmPriceSource.Snapshot.unavailable()
                 : priceSource.load(snapshot.candidates(), effectiveRegion, clock.instant(), req.maxBudgetVnd() != null);
@@ -188,9 +203,6 @@ public class NextMealRecommendationService {
                 || !userAllergies.isEmpty();
         boolean isVegetarian = userPrefs.stream().anyMatch(p -> "vegetarian".equals(p.getPreferenceKey()));
 
-        // Load eat out price catalog
-        EatOutPriceCatalog eatOutCatalog = null;
-        try { eatOutCatalog = EatOutPriceCatalog.loadDefault(); } catch (Exception ignored) {}
 
         // Load today's diary food IDs for diversity penalty
         Set<Long> todayFoodIds = loadTodayFoodIds(userId, now.toLocalDate());
@@ -227,8 +239,24 @@ public class NextMealRecommendationService {
                     priceSnapshot.quotes(), java.util.Map.of(), priceSnapshot.catalogVersion());
             var budget = DataAlgorithmAssessment.assess(costData.consumption(), costData.purchase(), req.effectiveBudgetBasis(),
                     req.maxBudgetVnd(), req.effectivePeople(), BigDecimal.ZERO);
-            if (req.maxBudgetVnd() != null && !budget.qualified() && !budget.estimatedAcceptable()) {
-                if (!(req.optIn() && Boolean.TRUE.equals(req.includeDiscovery()))) continue;
+
+
+            // Eat Out price range
+            NextMealContract.EatOutPriceRange eatOutPrice = null;
+            DataAlgorithmAssessment.BudgetAssessment eatOutBudget = assessEatOutBudget(null, req.maxBudgetVnd(), req.effectivePeople());
+            if (eatOutCatalog != null) {
+                String lookupKey = recipe.key() != null ? recipe.key() : recipe.title();
+                var eatOutQuote = eatOutCatalog.find(lookupKey, effectiveRegion, clock.instant());
+                if (eatOutQuote.isEmpty() && recipe.foodId() != null) {
+                    String foodName = foodNameById.get(recipe.foodId());
+                    if (foodName != null) eatOutQuote = eatOutCatalog.find(foodName, effectiveRegion, clock.instant());
+                }
+                if (eatOutQuote.isPresent()) {
+                    var q = eatOutQuote.get();
+                    eatOutPrice = new NextMealContract.EatOutPriceRange(
+                            q.prices().min(), q.prices().max(), "VND", EatOutPriceCatalog.SOURCE);
+                    eatOutBudget = assessEatOutBudget(q.prices(), req.maxBudgetVnd(), req.effectivePeople());
+                }
             }
 
             BigDecimal kcal = calc == null ? null : metricPerServing(calc, "kcal");
@@ -251,7 +279,13 @@ public class NextMealRecommendationService {
             List<String> reasons = new ArrayList<>();
             boolean nutritionQualified = hasNutrition && profileConfigured && isAdultWithGoal;
             var placement = DataAlgorithmAssessment.placement(false, hasNutrition, budget, Boolean.TRUE.equals(req.includeDiscovery()));
+            if (eatOutBudget != null) {
+                var eatPlacement = DataAlgorithmAssessment.placement(false, hasNutrition, eatOutBudget, Boolean.TRUE.equals(req.includeDiscovery()));
+                if (eatPlacement.ordinal() < placement.ordinal()) placement = eatPlacement;
+            }
             if (req.optIn() && placement == DataAlgorithmAssessment.Placement.EXCLUDED) continue;
+            if (!req.optIn() && req.maxBudgetVnd()!=null && !budget.qualified() && !budget.estimatedAcceptable()
+                    && (eatOutBudget==null || !eatOutBudget.estimatedAcceptable())) continue;
 
             double score = scoreCandidate(mealType, targetMealKcal, nutritionPerServing, remainingMacros,
                     pantryHits, (budget.qualified() || budget.estimatedAcceptable()) ? costData.consumption().lower() : null,
@@ -280,23 +314,6 @@ public class NextMealRecommendationService {
             var cookCost = estimatedCostLower == null ? null
                     : new NextMealContract.CookCostRange(estimatedCostLower, estimatedCostLower, "COMPLETE");
 
-            // Eat Out price range
-            NextMealContract.EatOutPriceRange eatOutPrice = null;
-            DataAlgorithmAssessment.BudgetAssessment eatOutBudget = null;
-            if (eatOutCatalog != null) {
-                String lookupKey = recipe.key() != null ? recipe.key() : recipe.title();
-                var eatOutQuote = eatOutCatalog.find(lookupKey, EatOutPriceCatalog.REGION, clock.instant());
-                if (eatOutQuote.isEmpty() && recipe.foodId() != null) {
-                    String foodName = foodNameById.get(recipe.foodId());
-                    if (foodName != null) eatOutQuote = eatOutCatalog.find(foodName, EatOutPriceCatalog.REGION, clock.instant());
-                }
-                if (eatOutQuote.isPresent()) {
-                    var q = eatOutQuote.get();
-                    eatOutPrice = new NextMealContract.EatOutPriceRange(
-                            q.prices().min(), q.prices().max(), "VND", EatOutPriceCatalog.SOURCE);
-                    eatOutBudget = assessEatOutBudget(q.prices(), req.maxBudgetVnd());
-                }
-            }
 
             String dishAllergyStatus = RecommendationSafety.allergyCheckStatus(recipe, candidate.ingredients(), allergyStatus);
             String imageId = candidate.imageUrl();
@@ -386,12 +403,6 @@ public class NextMealRecommendationService {
             notices.add("Một số món đã ghi hôm nay thiếu dữ liệu dinh dưỡng; tổng calo còn lại chỉ mang tính tham khảo.");
         }
 
-        if (effectiveRegion != null && priceSource != null) {
-            String configDefault = priceSource.resolveEffectiveRegion(null);
-            if (effectiveRegion.equals(configDefault) && (req.region() == null || req.region().isBlank())) {
-                notices.add("Giá tham khảo dựa trên khu vực Đà Nẵng. Giá tại địa phương có thể khác.");
-            }
-        }
         if (limited.stream().anyMatch(d -> d.estimatedCookCostVnd() != null)) {
             notices.add("Giá nguyên liệu là ước tính tham khảo, không phải báo giá cửa hàng.");
         }
@@ -407,6 +418,13 @@ public class NextMealRecommendationService {
         if (eatOutCatalog != null) {
             regionNotice = eatOutCatalog.regionNotice(effectiveRegion != null ? effectiveRegion : EatOutPriceCatalog.REGION);
             catalogExpiryNotice = eatOutCatalog.catalogExpiryNotice(clock.instant());
+        }
+
+        if (referenceFallback) {
+            regionNotice = "Chưa xác định vùng của bạn; đang dùng giá tham khảo ước tính tại " + effectiveRegion
+                    + ", không phải giá đã xác minh tại vị trí của bạn.";
+        } else if (effectiveRegion == null) {
+            regionNotice = "Chưa xác định được vùng giá tham khảo phù hợp; chưa thể xác nhận ngân sách.";
         }
 
         // Assumed defaults
@@ -599,29 +617,29 @@ public class NextMealRecommendationService {
     }
 
     private static DataAlgorithmAssessment.BudgetAssessment assessEatOutBudget(
-            com.foodai.backend.datafoundation.DataModel.EatOutPriceRange prices, BigDecimal maxBudgetVnd) {
+            com.foodai.backend.datafoundation.DataModel.EatOutPriceRange prices, BigDecimal maxBudgetVnd, int people) {
         if (maxBudgetVnd == null) {
             return new DataAlgorithmAssessment.BudgetAssessment(
-                    DataAlgorithmAssessment.Basis.CONSUMPTION, null, 1,
+                    DataAlgorithmAssessment.Basis.CONSUMPTION, null, people,
                     DataAlgorithmAssessment.BudgetStatus.NOT_REQUESTED, List.of());
         }
         if (prices == null) {
             return new DataAlgorithmAssessment.BudgetAssessment(
-                    DataAlgorithmAssessment.Basis.CONSUMPTION, maxBudgetVnd, 1,
+                    DataAlgorithmAssessment.Basis.CONSUMPTION, maxBudgetVnd, people,
                     DataAlgorithmAssessment.BudgetStatus.UNKNOWN, List.of("MISSING_EAT_OUT_PRICE"));
         }
-        if (prices.min().compareTo(maxBudgetVnd) > 0) {
+        if (prices.min().multiply(BigDecimal.valueOf(people)).compareTo(maxBudgetVnd) > 0) {
             return new DataAlgorithmAssessment.BudgetAssessment(
-                    DataAlgorithmAssessment.Basis.CONSUMPTION, maxBudgetVnd, 1,
+                    DataAlgorithmAssessment.Basis.CONSUMPTION, maxBudgetVnd, people,
                     DataAlgorithmAssessment.BudgetStatus.OVER_BUDGET, List.of("ESTIMATED_PRICE_CATALOG"));
         }
-        if (prices.max().compareTo(maxBudgetVnd) <= 0) {
+        if (prices.max().multiply(BigDecimal.valueOf(people)).compareTo(maxBudgetVnd) <= 0) {
             return new DataAlgorithmAssessment.BudgetAssessment(
-                    DataAlgorithmAssessment.Basis.CONSUMPTION, maxBudgetVnd, 1,
+                    DataAlgorithmAssessment.Basis.CONSUMPTION, maxBudgetVnd, people,
                     DataAlgorithmAssessment.BudgetStatus.ESTIMATED_WITHIN_BUDGET, List.of("ESTIMATED_PRICE_CATALOG"));
         }
         return new DataAlgorithmAssessment.BudgetAssessment(
-                DataAlgorithmAssessment.Basis.CONSUMPTION, maxBudgetVnd, 1,
+                DataAlgorithmAssessment.Basis.CONSUMPTION, maxBudgetVnd, people,
                 DataAlgorithmAssessment.BudgetStatus.ESTIMATED_MAY_EXCEED, List.of("ESTIMATED_PRICE_CATALOG"));
     }
 
@@ -741,7 +759,7 @@ public class NextMealRecommendationService {
         if (foodRepo == null || eatOutCatalog == null || userHasAllergies || isVegetarian) {
             return new ArrayList<>();
         }
-        String lookupRegion = effectiveRegion != null ? effectiveRegion : EatOutPriceCatalog.REGION;
+        String lookupRegion = effectiveRegion;
         String dishAllergyStatus = allergyStatus == UserProfile.AllergyDeclarationStatus.UNDECLARED
                 ? "UNDECLARED" : "UNKNOWN_ALLERGEN_DATA";
         List<NextMealContract.Dish> result = new ArrayList<>();
@@ -755,7 +773,7 @@ public class NextMealRecommendationService {
             var q = quoteOpt.get();
             var eatOutPrice = new NextMealContract.EatOutPriceRange(
                     q.prices().min(), q.prices().max(), "VND", EatOutPriceCatalog.SOURCE);
-            var eatOutBudget = assessEatOutBudget(q.prices(), req.maxBudgetVnd());
+            var eatOutBudget = assessEatOutBudget(q.prices(), req.maxBudgetVnd(), req.effectivePeople());
             boolean withinOrMayExceed = eatOutBudget.status() == DataAlgorithmAssessment.BudgetStatus.ESTIMATED_WITHIN_BUDGET
                     || eatOutBudget.status() == DataAlgorithmAssessment.BudgetStatus.ESTIMATED_MAY_EXCEED
                     || eatOutBudget.status() == DataAlgorithmAssessment.BudgetStatus.NOT_REQUESTED;

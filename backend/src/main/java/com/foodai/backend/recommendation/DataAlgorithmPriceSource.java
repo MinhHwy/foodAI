@@ -44,6 +44,10 @@ public class DataAlgorithmPriceSource {
     public String resolveEffectiveRegion(String requestedRegion) {
         return resolveRegion(requestedRegion, defaultPriceRegion);
     }
+    public Set<String> eligibleReferenceRegions(Instant now) {
+        var catalog=catalogs.getIfAvailable();
+        return catalog==null||!catalog.available()?Set.of():catalog.eligibleReferenceRegions(now);
+    }
     public static java.util.Optional<CookHomePriceCatalog.Quote> findQuote(
             CookHomePriceCatalog catalog, long id, String key, String state, String region, Instant now) {
         if (catalog == null) return java.util.Optional.empty();

@@ -30,6 +30,96 @@ import java.util.Optional;
 import org.junit.jupiter.api.Test;
 
 class NextMealRecommendationServiceTest {
+    @Test void missingCookCostKeepsEatOutBudgetPathAndDefaultReferenceRegion() {
+        var catalog=mock(RecommendationCatalog.class);
+        when(catalog.load(any(),any(),any())).thenReturn(new Catalog(List.of(dish(1L,39L,"Phở bò","250")),false));
+        var food=mock(com.foodai.backend.entity.Food.class);
+        when(food.getId()).thenReturn(39L);when(food.getNameVi()).thenReturn("Phở bò");
+        var foods=mock(com.foodai.backend.repository.FoodRepository.class);when(foods.findAll()).thenReturn(List.of(food));
+        var service=new NextMealRecommendationService(catalog,null,null,null,null,null,null,null,foods,
+                Clock.fixed(Instant.parse("2026-12-05T05:00:00Z"),ZoneOffset.UTC),null);
+        for(String region:new String[]{null,"DN_PILOT"}) {
+            var res=service.recommend(1L,new NextMealContract.Request(null,null,1,new BigDecimal("100000"),region,
+                    List.of(),List.of(),List.of(),9,"DATA_ALGORITHM_V1",null,true));
+            assertEquals(1,res.dishes().size(),"Eat Out must survive missing Cook cost");
+            var row=res.dishes().getFirst();assertTrue(row.cookHomeAvailable());assertNotNull(row.estimatedEatOutPriceVnd());
+            assertEquals(DataAlgorithmAssessment.BudgetStatus.UNKNOWN,row.budgetAssessment().status());
+            assertEquals(DataAlgorithmAssessment.BudgetStatus.ESTIMATED_MAY_EXCEED,row.eatOutBudgetAssessment().status());
+            assertEquals("DN_PILOT",res.effectiveRegion());
+            if(region==null)assertNotNull(res.regionNotice());
+        }
+    }
+    private NextMealRecommendationService pricedService(boolean cookPrice, boolean eatPrice) {
+        var catalog=mock(RecommendationCatalog.class);
+        when(catalog.load(any(),any(),any())).thenReturn(new Catalog(List.of(dish(1L,39L,"Recipe","250")),false));
+        var food=mock(com.foodai.backend.entity.Food.class);when(food.getId()).thenReturn(39L);
+        when(food.getNameVi()).thenReturn(eatPrice?"Phở bò":"NO_QUOTE");
+        var foods=mock(com.foodai.backend.repository.FoodRepository.class);when(foods.findAll()).thenReturn(List.of(food));
+        var source=mock(DataAlgorithmPriceSource.class);
+        when(source.eligibleReferenceRegions(any())).thenReturn(java.util.Set.of("DN_PILOT"));
+        var quote=new CookHomePriceCatalog.Quote(1,"ing-1","RAW",CookHomeCostCalculator.Unit.G,new BigDecimal("1000"),
+                new CookHomeCostCalculator.Range(new BigDecimal("10000"),new BigDecimal("15000"),new BigDecimal("20000")),
+                "DN_PILOT","PURCHASE_MASS_ESTIMATE","AI_ASSISTED_ESTIMATE",CookHomeCostCalculator.Verification.ESTIMATED,
+                "LOW",Instant.parse("2026-12-04T00:00:00Z"),Instant.parse("2026-12-31T23:59:59Z"),List.of(),new BigDecimal("1000"),"STAPLES");
+        when(source.load(any(),any(),any(),anyBoolean())).thenReturn(new DataAlgorithmPriceSource.Snapshot("QA",cookPrice?Map.of("ing-1",quote):Map.of()));
+        return new NextMealRecommendationService(catalog,null,null,null,null,null,null,null,foods,
+                Clock.fixed(Instant.parse("2026-12-05T05:00:00Z"),ZoneOffset.UTC),source);
+    }
+    @Test void independentModesSurviveMissingCounterpartAtBudgetCaps() {
+        for(boolean cook:new boolean[]{true,false})for(int cap:new int[]{50000,100000}) {
+            var service=pricedService(cook,!cook);
+            var res=service.recommend(1L,new NextMealContract.Request(null,null,1,new BigDecimal(cap),null,
+                    List.of(),List.of(),List.of(),9,"DATA_ALGORITHM_V1",null,true));
+            assertEquals(1,res.dishes().size());assertTrue(res.discoveryDishes().isEmpty());
+            var row=res.dishes().getFirst();
+            assertEquals(cook?DataAlgorithmAssessment.BudgetStatus.ESTIMATED_WITHIN_BUDGET:DataAlgorithmAssessment.BudgetStatus.UNKNOWN,row.budgetAssessment().status());
+            assertEquals(!cook,row.estimatedEatOutPriceVnd()!=null);
+        }
+    }
+    @Test void unsupportedExplicitRegionNeverUsesReferenceQuote() {
+        var res=pricedService(true,true).recommend(1L,new NextMealContract.Request(null,null,1,new BigDecimal("50000"),"UNSUPPORTED",
+                List.of(),List.of(),List.of(),9,"DATA_ALGORITHM_V1",null,true));
+        assertEquals("UNSUPPORTED",res.effectiveRegion());assertTrue(res.dishes().isEmpty());
+        var row=res.discoveryDishes().getFirst();assertNull(row.estimatedCookCostVnd());assertNull(row.estimatedEatOutPriceVnd());
+    }
+    @Test void eatOutBudgetScalesPeopleWhileQuoteStaysPerServing() {
+        var res=pricedService(false,true).recommend(1L,new NextMealContract.Request(null,null,3,new BigDecimal("100000"),"DN_PILOT",
+                List.of(),List.of(),List.of(),9,"DATA_ALGORITHM_V1",null,true));
+        assertTrue(res.dishes().isEmpty());
+        var row=res.discoveryDishes().getFirst();
+        assertEquals(3,row.eatOutBudgetAssessment().people());
+        assertEquals(DataAlgorithmAssessment.BudgetStatus.OVER_BUDGET,row.eatOutBudgetAssessment().status());
+        assertEquals(new BigDecimal("40000"),row.estimatedEatOutPriceVnd().min());
+    }
+    @Test void unknownBothModesCannotClaimBudgetAndExclusionsStillWin() {
+        var service=pricedService(false,false);
+        var res=service.recommend(1L,new NextMealContract.Request(null,null,1,new BigDecimal("50000"),null,
+                List.of(),List.of(),List.of(),9,"DATA_ALGORITHM_V1",null,true));
+        assertTrue(res.dishes().isEmpty());assertEquals(1,res.discoveryDishes().size());
+        var excluded=service.recommend(1L,new NextMealContract.Request(null,null,1,new BigDecimal("50000"),null,
+                List.of(),List.of(39L),List.of(),9,"DATA_ALGORITHM_V1",null,true));
+        assertTrue(excluded.dishes().isEmpty());assertTrue(excluded.discoveryDishes().isEmpty());
+    }
+    @Test void bothModesOverBudgetExcludedButUnknownCounterpartStaysHonestDiscovery() {
+        for(boolean eatPrice:new boolean[]{true,false}) {
+            var res=pricedService(true,eatPrice).recommend(1L,new NextMealContract.Request(null,null,1,new BigDecimal("1000"),null,
+                    List.of(),List.of(),List.of(),9,"DATA_ALGORITHM_V1",null,true));
+            assertTrue(res.dishes().isEmpty());
+            assertEquals(eatPrice?0:1,res.discoveryDishes().size());
+            if(!eatPrice)assertEquals(DataAlgorithmAssessment.BudgetStatus.UNKNOWN,res.discoveryDishes().getFirst().eatOutBudgetAssessment().status());
+        }
+    }
+    @Test void ambiguousReferenceDoesNotFallThroughToPilotAndConfiguredRegionWins() {
+        var catalog=mock(RecommendationCatalog.class);when(catalog.load(any(),any(),any())).thenReturn(new Catalog(List.of(),false));
+        var source=mock(DataAlgorithmPriceSource.class);when(source.eligibleReferenceRegions(any())).thenReturn(java.util.Set.of("A","B"));
+        when(source.load(any(),any(),any(),anyBoolean())).thenReturn(DataAlgorithmPriceSource.Snapshot.unavailable());
+        var service=new NextMealRecommendationService(catalog,null,null,null,null,null,null,
+                Clock.fixed(Instant.parse("2026-12-05T05:00:00Z"),ZoneOffset.UTC),source);
+        var req=new NextMealContract.Request(null,null,1,null,null,List.of(),List.of(),List.of(),9,"DATA_ALGORITHM_V1",null,true);
+        assertNull(service.recommend(1L,req).effectiveRegion());
+        when(source.resolveEffectiveRegion(null)).thenReturn("CONFIGURED");
+        assertEquals("CONFIGURED",service.recommend(1L,req).effectiveRegion());
+    }
     private static final Instant NOW = Instant.parse("2026-12-01T05:00:00Z"); // 12:00 Asia/Bangkok -> LUNCH
 
     @Test void missingCostCannotEnterBudgetQualifiedResults() {

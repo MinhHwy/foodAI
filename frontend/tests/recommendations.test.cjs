@@ -8,6 +8,21 @@ function context(post = async () => ({status:'NO_ELIGIBLE_RECIPES',meals:[]})) {
 }
 const run = (c,s)=>vm.runInContext(s,c);
 const valid = {budgetVnd:'100000',people:'2',mealCount:'1',dishesPerMeal:'1'};
+test('regression Discovery reuses main grid and missing images use a contained placeholder',()=>{
+ const c=context();
+ run(c,"nextMealState.result={dishes:[],discoveryDishes:[{foodId:32,recipeId:64,nameVi:'Cơm gà',cookHomeAvailable:true}],notices:[]}");
+ assert.match(run(c,'nextMealSectionHtml()'),/next-meal-discovery[^]*class="next-meal-grid"/);
+ c.d={nameVi:'Món',cookHomeAvailable:true};
+ assert.match(run(c,'renderNextMealDishCard(d)'),/is-placeholder/);
+});
+test('regression each mode keeps its own budget warning without claiming an unknown total',()=>{
+ const c=context();c.dish={costData:{consumption:{status:'UNKNOWN',lower:null,upper:null}},budgetAssessment:{status:'UNKNOWN'},eatOutBudgetAssessment:{status:'ESTIMATED_MAY_EXCEED'},estimatedEatOutPriceVnd:{min:40000,max:120000,currency:'VND'}};
+ const html=run(c,'recommendationDishCosts(dish)');
+ assert.match(html,/Chưa đủ dữ liệu xác nhận ngân sách/);assert.match(html,/Ước tính có thể vượt ngân sách/);
+ assert.doesNotMatch(html,/Ước tính trong ngân sách/);
+ const css=fs.readFileSync('css/pages/recommendations.css','utf8');
+ assert.match(css,/\.next-meal-grid \.bento-dish-photo img\.is-placeholder\s*\{[^}]*object-fit:\s*contain/);
+});
 const rec04Fixtures = JSON.parse(fs.readFileSync('tests/fixtures/rec04-pricing.json','utf8'));
 
 test('FE-CARD-PRICE AC1 AC2 AC4 shows serving costs, rounds VND and preserves purchase data',()=>{
@@ -17,7 +32,7 @@ test('FE-CARD-PRICE AC1 AC2 AC4 shows serving costs, rounds VND and preserves pu
  assert.match(html,/<strong>Ăn ngoài:<\/strong><span>45\.000 – 65\.000 đ/);
  assert.match(html,/<small>Chưa trừ nguyên liệu có sẵn tại nhà\.<\/small>/);
  assert.match(html,/<small>Giá thực tế tại quán có thể thay đổi\.<\/small>/);
- assert.doesNotMatch(html,/consumption|purchase|Tự nấu|người|ngân sách|987|999/);
+ assert.doesNotMatch(html,/consumption|purchase|Tự nấu|người|987|999/);
  assert.equal(JSON.stringify(c.dish),before);
  for(const value of [24499,24500,24501,0]){
   c.dish={estimatedCookCostVnd:{lower:value,upper:value}};

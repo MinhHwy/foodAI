@@ -50,6 +50,10 @@ public final class CookHomePriceCatalog {
     static CookHomePriceCatalog unavailable(){return new CookHomePriceCatalog("UNAVAILABLE",List.of(),false);}
     public boolean available(){return available;}
     public String version(){return version;}
+    public Set<String> eligibleReferenceRegions(Instant now) {
+        return quotes.stream().filter(q->q.eligible(q.region(),now)).map(Quote::region)
+                .collect(java.util.stream.Collectors.toUnmodifiableSet());
+    }
     public Optional<Quote> find(long id,String key,String state,String region,Instant now) {
         return quotes.stream().filter(q->q.ingredientId==id && q.ingredientKey.equals(key) && q.state.equals(state) && q.eligible(region,now)).findFirst();
     }

@@ -353,11 +353,16 @@ function recommendationAllergyLabel(status) {
 function recommendationDishCosts(d) {
  const money = v => esc((Math.round(v / 1000) * 1000).toLocaleString('vi-VN'));
  const range = v => v && Number.isFinite(v.lower) && Number.isFinite(v.upper) && v.lower >= 0 && v.upper >= v.lower && v.status !== 'UNKNOWN' ? `${money(v.lower)} – ${money(v.upper)} đ${v.status === 'PARTIAL' ? ' (ước tính)' : ''}` : 'Chưa có giá tham khảo';
+ const budgetNote = assessment => {
+  if (!assessment || assessment.status === 'NOT_REQUESTED') return '';
+  const label = ({QUALIFIED:'Đủ dữ liệu xác nhận ngân sách',ESTIMATED_WITHIN_BUDGET:'Ước tính trong ngân sách',ESTIMATED_MAY_EXCEED:'Ước tính có thể vượt ngân sách',OVER_BUDGET:'Vượt ngân sách',UNKNOWN:'Chưa đủ dữ liệu xác nhận ngân sách'})[assessment.status];
+  return label ? `<small class="rec-mode-budget">${esc(label)}</small>` : '';
+ };
  const price = d.estimatedEatOutPriceVnd;
  const eatOutKnown = price && price.currency === 'VND' && Number.isFinite(price.min) && Number.isFinite(price.max) && price.min > 0 && price.max >= price.min;
  return `<div class="rec-dish-costs">
- <div><p><strong>Nấu ăn:</strong><span>${range(d.costData ? d.costData.consumption : d.estimatedCookCostVnd)}</span></p><small>Chưa trừ nguyên liệu có sẵn tại nhà.</small></div>
- <div><p><strong>Ăn ngoài:</strong><span>${eatOutKnown ? `${money(price.min)} – ${money(price.max)} đ` : 'Chưa có giá tham khảo'}</span></p><small>Giá thực tế tại quán có thể thay đổi.</small></div>
+ <div><p><strong>Nấu ăn:</strong><span>${range(d.costData ? d.costData.consumption : d.estimatedCookCostVnd)}</span></p><small>Chưa trừ nguyên liệu có sẵn tại nhà.</small>${budgetNote(d.budgetAssessment)}</div>
+ <div><p><strong>Ăn ngoài:</strong><span>${eatOutKnown ? `${money(price.min)} – ${money(price.max)} đ` : 'Chưa có giá tham khảo'}</span></p><small>Giá thực tế tại quán có thể thay đổi.</small>${budgetNote(d.eatOutBudgetAssessment)}</div>
  </div>`;
 }
 
@@ -378,7 +383,7 @@ function renderNextMealDishCard(d, isDiscovery = false) {
  const photo = typeof d.imageId === 'string' && /^(?:https?:\/\/|\/?images\/)/i.test(d.imageId) ? d.imageId : 'images/food-placeholder.svg';
  return `<article class="dish-card card-enter">
   <div class="bento-dish-photo">
-   <img src="${esc(photo)}" alt="${esc(parsed.displayName)}" loading="lazy" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='images/food-placeholder.svg';}">
+   <img class="${photo === 'images/food-placeholder.svg' ? 'is-placeholder' : ''}" src="${esc(photo)}" alt="${esc(parsed.displayName)}" loading="lazy" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.classList.add('is-placeholder');this.src='images/food-placeholder.svg';}">
   </div>
   <div class="dish-card-inner">
    <h3>${esc(parsed.displayName)}</h3>
@@ -420,10 +425,11 @@ function nextMealSectionHtml() {
 
  const dishesHtml = rotated.map(d => renderNextMealDishCard(d, false)).join('');
  const discoveryHtml = discoveryDishes.length
-  ? `<div class="next-meal-discovery" style="margin-top:16px"><h3>Khám phá thêm (chưa đủ dữ liệu để xác nhận ngân sách/dinh dưỡng)</h3><div class="dish-grid">${discoveryDishes.slice(0, 6).map(d => renderNextMealDishCard(d, true)).join('')}</div></div>`
+  ? `<div class="next-meal-discovery" style="margin-top:16px"><h3>Khám phá thêm (chưa đủ dữ liệu để xác nhận ngân sách/dinh dưỡng)</h3><div class="next-meal-grid">${discoveryDishes.slice(0, 6).map(d => renderNextMealDishCard(d, true)).join('')}</div></div>`
   : '';
  const discReasons = new Set(discoveryDishes.flatMap(d => d?.budgetAssessment?.reasonCodes || []));
- const missingPriceOnly = (discReasons.has('MISSING_OR_INELIGIBLE_PRICE') || discReasons.has('INCOMPLETE_COST')) && !discReasons.has('KNOWN_LOWER_EXCEEDS_BUDGET');
+ const hasEatOutQuote = discoveryDishes.some(d => Number.isFinite(d?.estimatedEatOutPriceVnd?.min));
+ const missingPriceOnly = !hasEatOutQuote && (discReasons.has('MISSING_OR_INELIGIBLE_PRICE') || discReasons.has('INCOMPLETE_COST')) && !discReasons.has('KNOWN_LOWER_EXCEEDS_BUDGET');
  const emptyTitle = missingPriceOnly ? 'Chưa đủ dữ liệu giá cho vùng hiện tại' : 'Chưa có món phù hợp';
  const emptyHint = missingPriceOnly
   ? 'Chưa có dữ liệu giá tham khảo cho vùng hoặc cấu hình hiện tại; bạn có thể xem nhóm Khám phá thêm bên dưới.'

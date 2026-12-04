@@ -203,3 +203,11 @@
 	.dish-card-inner { padding: 12px 14px; gap: 6px; }
 	.bento-dish-photo { max-height: 150px; }
 }
+
+/* Share the existing main grid with Discovery; contain only fallback artwork. */
+.next-meal-grid .bento-dish-photo img.is-placeholder {
+ object-fit: contain;
+ padding: 22px;
+ box-sizing: border-box;
+}
+.rec-dish-costs .rec-mode-budget { display: block; }
