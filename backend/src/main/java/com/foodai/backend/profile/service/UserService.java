@@ -233,9 +233,9 @@ public class UserService {
 			throw new BadRequestException(
 					"Cần giới tính sinh học (MALE/FEMALE) để tính BMR theo Mifflin-St Jeor. Hãy PATCH /api/v1/me/profile.");
 		}
-		if (request.goalType() == UserGoal.GoalType.LOSE && isMinor(profile)) {
+		if (isMinor(profile) || isAgeUnspecified(profile)) {
 			throw new BadRequestException(
-					"Không áp dụng mục tiêu giảm cân hoặc hạn chế calo dành cho người trưởng thành đối với người dùng chưa thành niên.");
+					"Không sử dụng công thức người trưởng thành (Mifflin-St Jeor) để tạo mục tiêu calo/macro cho người dưới 18 tuổi hoặc chưa xác định độ tuổi.");
 		}
 
 		BigDecimal bmr = calculateBmr(profile);
@@ -479,6 +479,11 @@ public class UserService {
 		}
 		return profile.getAgeGroup() == UserProfile.AgeGroup.CHILD
 				|| profile.getAgeGroup() == UserProfile.AgeGroup.TEEN;
+	}
+
+	private static boolean isAgeUnspecified(UserProfile profile) {
+		return profile.getAgeYears() == null
+				&& (profile.getAgeGroup() == null || profile.getAgeGroup() == UserProfile.AgeGroup.UNSPECIFIED);
 	}
 
 	private static UserProfile.AgeGroup ageGroupForYears(int ageYears) {

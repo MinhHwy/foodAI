@@ -1,6 +1,7 @@
 package com.foodai.backend.recommendation;
 
 import com.foodai.backend.datafoundation.DataModel.Nutrition;
+import com.foodai.backend.datafoundation.EatOutPriceCatalog;
 import com.foodai.backend.datafoundation.RecipeCalculator;
 import com.foodai.backend.entity.DiaryItem;
 import com.foodai.backend.entity.DiaryMeal;
@@ -8,12 +9,14 @@ import com.foodai.backend.entity.UserAllergy;
 import com.foodai.backend.entity.UserDietaryPreference;
 import com.foodai.backend.entity.UserGoal;
 import com.foodai.backend.entity.UserProfile;
+import com.foodai.backend.entity.UserSettings;
 import com.foodai.backend.repository.DiaryItemRepository;
 import com.foodai.backend.repository.DiaryMealRepository;
 import com.foodai.backend.repository.UserAllergyRepository;
 import com.foodai.backend.repository.UserDietaryPreferenceRepository;
 import com.foodai.backend.repository.UserGoalRepository;
 import com.foodai.backend.repository.UserProfileRepository;
+import com.foodai.backend.repository.UserSettingsRepository;
 import java.util.Locale;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -30,14 +33,12 @@ import java.util.Optional;
 import java.util.Set;
 import org.springframework.transaction.annotation.Transactional;
 
-/**
- * Personalized Next-Meal Recommendation Engine reading Profile, Goals, Diary and time-of-day.
- * Never fabricates missing nutrition (keeps PENDING fields null) and never encourages skipping meals.
- */
 public class NextMealRecommendationService {
     private static final ZoneId DEFAULT_ZONE = ZoneId.of("Asia/Bangkok");
     private static final BigDecimal MAIN_MEAL_MIN_KCAL = new BigDecimal("300");
     private static final BigDecimal SNACK_MIN_KCAL = new BigDecimal("150");
+    private static final double DIVERSITY_PENALTY = -8.0;
+    private static final double MACRO_SCORE_MAX = 15.0;
 
     private final RecommendationCatalog catalog;
     private final UserProfileRepository profiles;
@@ -46,6 +47,7 @@ public class NextMealRecommendationService {
     private final DiaryItemRepository diaryItems;
     private final UserAllergyRepository allergies;
     private final UserDietaryPreferenceRepository preferences;
+    private final UserSettingsRepository settingsRepo;
     private final Clock clock;
     private final DataAlgorithmPriceSource priceSource;
 
@@ -68,12 +70,19 @@ public class NextMealRecommendationService {
             UserAllergyRepository allergies,
             UserDietaryPreferenceRepository preferences,
             Clock clock) {
-        this(catalog,profiles,goals,diaryMeals,diaryItems,allergies,preferences,clock,null);
+        this(catalog, profiles, goals, diaryMeals, diaryItems, allergies, preferences, clock, null);
     }
 
-    public NextMealRecommendationService(RecommendationCatalog catalog,UserProfileRepository profiles,UserGoalRepository goals,
-            DiaryMealRepository diaryMeals,DiaryItemRepository diaryItems,UserAllergyRepository allergies,
-            UserDietaryPreferenceRepository preferences,Clock clock,DataAlgorithmPriceSource priceSource) {
+    public NextMealRecommendationService(RecommendationCatalog catalog, UserProfileRepository profiles, UserGoalRepository goals,
+            DiaryMealRepository diaryMeals, DiaryItemRepository diaryItems, UserAllergyRepository allergies,
+            UserDietaryPreferenceRepository preferences, Clock clock, DataAlgorithmPriceSource priceSource) {
+        this(catalog, profiles, goals, diaryMeals, diaryItems, allergies, preferences, null, clock, priceSource);
+    }
+
+    public NextMealRecommendationService(RecommendationCatalog catalog, UserProfileRepository profiles, UserGoalRepository goals,
+            DiaryMealRepository diaryMeals, DiaryItemRepository diaryItems, UserAllergyRepository allergies,
+            UserDietaryPreferenceRepository preferences, UserSettingsRepository settingsRepo,
+            Clock clock, DataAlgorithmPriceSource priceSource) {
         this.catalog = catalog;
         this.profiles = profiles;
         this.goals = goals;
@@ -81,6 +90,7 @@ public class NextMealRecommendationService {
         this.diaryItems = diaryItems;
         this.allergies = allergies;
         this.preferences = preferences;
+        this.settingsRepo = settingsRepo;
         this.clock = clock;
         this.priceSource = priceSource;
     }
@@ -91,7 +101,8 @@ public class NextMealRecommendationService {
                 ? new NextMealContract.Request(null, null, null, null, null, null, null, null, null)
                 : request;
 
-        var now = req.targetAt() != null ? req.targetAt().atZoneSameInstant(DEFAULT_ZONE) : clock.instant().atZone(DEFAULT_ZONE);
+        ZoneId userZone = resolveUserTimezone(userId);
+        var now = req.targetAt() != null ? req.targetAt().atZoneSameInstant(userZone) : clock.instant().atZone(userZone);
         NextMealContract.MealType mealType = req.mealType() != null ? req.mealType() : inferMealType(now.toLocalTime());
 
         Optional<UserProfile> profileOpt = profiles != null && userId != null ? profiles.findById(userId) : Optional.empty();
@@ -106,19 +117,31 @@ public class NextMealRecommendationService {
         UserProfile profile = profileOpt.orElse(null);
         boolean isMinor = RecommendationSafety.isMinor(profile);
         boolean ageUnspecified = RecommendationSafety.isAgeUnspecified(profile);
+        boolean isAdultWithGoal = !isMinor && !ageUnspecified && goalConfigured;
+        boolean activityAssumed = !isMinor && !ageUnspecified && profileConfigured
+                && profile != null && profile.getActivityLevel() == null;
+
+        // Ignore old goals for minor/unspecified per Contract §3.1
+        if (isMinor || ageUnspecified) {
+            goalOpt = Optional.empty();
+            goalConfigured = false;
+        }
 
         DiaryTotals consumed = loadConsumedToday(userId, now.toLocalDate());
+        String diaryCompleteness = computeDiaryCompleteness(userId, now.toLocalDate());
 
-        BigDecimal targetDailyKcal = isMinor || ageUnspecified ? null : goalOpt.map(UserGoal::getDailyCaloriesKcal).orElse(null);
+        BigDecimal targetDailyKcal = isAdultWithGoal ? goalOpt.map(UserGoal::getDailyCaloriesKcal).orElse(null) : null;
         BigDecimal remainingKcal = targetDailyKcal == null ? null
                 : targetDailyKcal.subtract(consumed.calories).setScale(1, RoundingMode.HALF_UP);
-        BigDecimal targetMealKcal = isMinor||ageUnspecified?null:computeTargetMealKcal(mealType,targetDailyKcal,remainingKcal,false,false);
+        BigDecimal targetMealKcal = isMinor || ageUnspecified ? null : computeTargetMealKcal(mealType, targetDailyKcal, remainingKcal, false, false);
 
-        NextMealContract.MacroSummary remainingMacros = (isMinor || ageUnspecified ? Optional.<UserGoal>empty() : goalOpt).map(g -> new NextMealContract.MacroSummary(
-                nonNegativeDiff(g.getProteinTargetG(), consumed.protein),
-                nonNegativeDiff(g.getCarbsTargetG(), consumed.carbs),
-                nonNegativeDiff(g.getFatTargetG(), consumed.fat)
-        )).orElse(new NextMealContract.MacroSummary(null, null, null));
+        NextMealContract.MacroSummary remainingMacros = isAdultWithGoal
+                ? goalOpt.map(g -> new NextMealContract.MacroSummary(
+                        nonNegativeDiff(g.getProteinTargetG(), consumed.protein),
+                        nonNegativeDiff(g.getCarbsTargetG(), consumed.carbs),
+                        nonNegativeDiff(g.getFatTargetG(), consumed.fat)))
+                .orElse(new NextMealContract.MacroSummary(null, null, null))
+                : new NextMealContract.MacroSummary(null, null, null);
 
         var context = new NextMealContract.Context(
                 profileConfigured,
@@ -127,15 +150,16 @@ public class NextMealRecommendationService {
                 consumed.calories,
                 remainingKcal,
                 targetMealKcal,
-                remainingMacros
+                remainingMacros,
+                diaryCompleteness
         );
 
         String effectiveRegion = DataAlgorithmPriceSource.resolveRegion(
                 req.region(),
                 priceSource != null ? priceSource.resolveEffectiveRegion(null) : null);
         RecommendationContract.Catalog snapshot = catalog.load(effectiveRegion, RecommendationContract.PricingMode.PRICE_AWARE_V1, clock.instant());
-        var priceSnapshot=priceSource==null?DataAlgorithmPriceSource.Snapshot.unavailable()
-                :priceSource.load(snapshot.candidates(),effectiveRegion,clock.instant(),req.maxBudgetVnd()!=null);
+        var priceSnapshot = priceSource == null ? DataAlgorithmPriceSource.Snapshot.unavailable()
+                : priceSource.load(snapshot.candidates(), effectiveRegion, clock.instant(), req.maxBudgetVnd() != null);
         Set<Long> excludedFoods = new HashSet<>(req.excludedFoodIds());
         Set<String> excludedIngs = new HashSet<>(req.excludedIngredientKeys());
         Set<String> pantryKeys = new HashSet<>(req.pantryIngredientKeys());
@@ -147,8 +171,16 @@ public class NextMealRecommendationService {
         UserProfile.AllergyDeclarationStatus allergyStatus = profileOpt
                 .map(UserProfile::getAllergyDeclarationStatus)
                 .orElse(UserProfile.AllergyDeclarationStatus.UNDECLARED);
-        String dishAllergyStatus = allergyStatus == UserProfile.AllergyDeclarationStatus.UNDECLARED
-                ? "NOT_DECLARED" : "UNVERIFIED";
+        boolean userHasAllergies = allergyStatus == UserProfile.AllergyDeclarationStatus.HAS_ALLERGIES
+                || !userAllergies.isEmpty();
+        boolean isVegetarian = userPrefs.stream().anyMatch(p -> "vegetarian".equals(p.getPreferenceKey()));
+
+        // Load eat out price catalog
+        EatOutPriceCatalog eatOutCatalog = null;
+        try { eatOutCatalog = EatOutPriceCatalog.loadDefault(); } catch (Exception ignored) {}
+
+        // Load today's diary food IDs for diversity penalty
+        Set<Long> todayFoodIds = loadTodayFoodIds(userId, now.toLocalDate());
 
         List<NextMealContract.Dish> scored = new ArrayList<>();
         List<NextMealContract.Dish> discovery = new ArrayList<>();
@@ -157,19 +189,24 @@ public class NextMealRecommendationService {
             var recipe = candidate.recipe();
             if (recipe.foodId() != null && excludedFoods.contains(recipe.foodId())) continue;
             if (recipe.ingredients().stream().anyMatch(l -> excludedIngs.contains(l.ingredientKey()))) continue;
-            if (!userAllergies.isEmpty() && RecommendationSafety.matchesAllergy(recipe, userAllergies)) continue;
+
+            // Structured allergy check (hard exclude)
+            if (userHasAllergies && RecommendationSafety.shouldExcludeForAllergy(
+                    recipe, candidate.ingredients(), userAllergies, true)) continue;
+            // Vegetarian hard constraint
+            if (isVegetarian && RecommendationSafety.isVegetarianUnsafe(recipe, candidate.ingredients())) continue;
 
             RecipeCalculator.Result calc = computeRecipeMetrics(candidate, effectiveRegion);
             BigDecimal estimatedCostLower = calc == null ? null : metricPerServing(calc, "costVnd");
             if (estimatedCostLower != null) {
                 estimatedCostLower = estimatedCostLower.multiply(BigDecimal.valueOf(req.effectivePeople())).setScale(0, RoundingMode.HALF_UP);
             }
-            var costData=DataAlgorithmMetadata.costs(candidate,req.effectivePeople(),effectiveRegion,clock.instant(),
-                    priceSnapshot.quotes(),java.util.Map.of(),priceSnapshot.catalogVersion());
-            var budget=DataAlgorithmAssessment.assess(costData.consumption(),costData.purchase(),req.effectiveBudgetBasis(),
-                    req.maxBudgetVnd(),req.effectivePeople(),BigDecimal.ZERO);
-            if(req.maxBudgetVnd()!=null&&!budget.qualified()&&!budget.estimatedAcceptable()){
-                if(!(req.optIn()&&Boolean.TRUE.equals(req.includeDiscovery())))continue;
+            var costData = DataAlgorithmMetadata.costs(candidate, req.effectivePeople(), effectiveRegion, clock.instant(),
+                    priceSnapshot.quotes(), java.util.Map.of(), priceSnapshot.catalogVersion());
+            var budget = DataAlgorithmAssessment.assess(costData.consumption(), costData.purchase(), req.effectiveBudgetBasis(),
+                    req.maxBudgetVnd(), req.effectivePeople(), BigDecimal.ZERO);
+            if (req.maxBudgetVnd() != null && !budget.qualified() && !budget.estimatedAcceptable()) {
+                if (!(req.optIn() && Boolean.TRUE.equals(req.includeDiscovery()))) continue;
             }
 
             BigDecimal kcal = calc == null ? null : metricPerServing(calc, "kcal");
@@ -190,35 +227,63 @@ public class NextMealRecommendationService {
                     .count();
 
             List<String> reasons = new ArrayList<>();
-            boolean nutritionQualified=hasNutrition&&profileConfigured&&goalConfigured&&!isMinor&&!ageUnspecified;
-            var placement=DataAlgorithmAssessment.placement(false,hasNutrition,budget,Boolean.TRUE.equals(req.includeDiscovery()));
-            if(req.optIn()&&placement==DataAlgorithmAssessment.Placement.EXCLUDED)continue;
-            double score=scoreCandidate(mealType,targetMealKcal,nutritionPerServing,pantryHits,
-                    (budget.qualified()||budget.estimatedAcceptable())?costData.consumption().lower():null,
-                    (budget.qualified()||budget.estimatedAcceptable())?req.maxBudgetVnd():null,reasons);
-            if(req.optIn()&&!nutritionQualified&&hasNutrition) {
-                reasons.add(isMinor||ageUnspecified
-                        ?"Gợi ý bữa ăn thông thường an toàn theo ngân sách; không áp dụng mục tiêu cân nặng."
-                        :"Gợi ý theo ngân sách và loại bữa; hãy hoàn thiện hồ sơ để cá nhân hóa dinh dưỡng.");
-            } else if(req.optIn()&&!hasNutrition) {
-                score=Math.min(7,pantryHits*3.5);
+            boolean nutritionQualified = hasNutrition && profileConfigured && isAdultWithGoal;
+            var placement = DataAlgorithmAssessment.placement(false, hasNutrition, budget, Boolean.TRUE.equals(req.includeDiscovery()));
+            if (req.optIn() && placement == DataAlgorithmAssessment.Placement.EXCLUDED) continue;
+
+            double score = scoreCandidate(mealType, targetMealKcal, nutritionPerServing, remainingMacros,
+                    pantryHits, (budget.qualified() || budget.estimatedAcceptable()) ? costData.consumption().lower() : null,
+                    (budget.qualified() || budget.estimatedAcceptable()) ? req.maxBudgetVnd() : null, reasons, isAdultWithGoal);
+
+            // Diversity penalty
+            boolean eatenToday = recipe.foodId() != null && todayFoodIds.contains(recipe.foodId());
+            if (eatenToday) {
+                score += DIVERSITY_PENALTY;
+                reasons.add("Món đã ghi trong nhật ký hôm nay");
+            }
+
+            if (req.optIn() && !nutritionQualified && hasNutrition) {
+                reasons.add(isMinor || ageUnspecified
+                        ? "Gợi ý bữa ăn thông thường an toàn theo ngân sách; không áp dụng mục tiêu cân nặng."
+                        : "Gợi ý theo ngân sách và loại bữa; hãy hoàn thiện hồ sơ để cá nhân hóa dinh dưỡng.");
+            } else if (req.optIn() && !hasNutrition) {
+                score = Math.min(7, pantryHits * 3.5);
                 reasons.add("Khám phá công thức; chưa đủ căn cứ xác nhận dinh dưỡng.");
             }
-            var safePrefs=isMinor||ageUnspecified?userPrefs.stream().filter(p->!java.util.Set.of("high_protein","low_carb").contains(p.getPreferenceKey())).toList():userPrefs;
-            score += applyPreferenceBoost(recipe, nutritionPerServing, safePrefs, reasons);
+            var safePrefs = isMinor || ageUnspecified
+                    ? userPrefs.stream().filter(p -> !java.util.Set.of("high_protein", "low_carb").contains(p.getPreferenceKey())).toList()
+                    : userPrefs;
+            score += applyPreferenceBoost(recipe, nutritionPerServing, safePrefs, budget, reasons);
 
             var cookCost = estimatedCostLower == null ? null
                     : new NextMealContract.CookCostRange(estimatedCostLower, estimatedCostLower, "COMPLETE");
 
-            if(req.optIn()) {
-                cookCost=costData.consumption().status()==DataAlgorithmAssessment.Coverage.COMPLETE
-                        ?new NextMealContract.CookCostRange(costData.consumption().lower(),costData.consumption().upper(),"COMPLETE"):null;
-                var row=new NextMealContract.Dish(recipe.foodId(),candidate.id(),recipe.title(),null,nutritionStatus,nutritionPerServing,
-                        nutritionQualified?Math.round(score*10.0)/10.0:null,List.copyOf(reasons),true,true,cookCost,null,dishAllergyStatus,
-                        DataAlgorithmMetadata.nutrition(candidate,calc,req.effectivePeople()),costData,budget,
-                        new DataAlgorithmMetadata.Eligibility(placement.name(),nutritionQualified,budget.qualified(),dishAllergyStatus,
-                                budget.reasonCodes()),Math.round(score*10.0)/10.0);
-                (placement==DataAlgorithmAssessment.Placement.DISCOVERY?discovery:scored).add(row);
+            // Eat Out price range
+            NextMealContract.EatOutPriceRange eatOutPrice = null;
+            DataAlgorithmAssessment.BudgetAssessment eatOutBudget = null;
+            if (eatOutCatalog != null) {
+                String lookupKey = recipe.key() != null ? recipe.key() : recipe.title();
+                var eatOutQuote = eatOutCatalog.find(lookupKey, EatOutPriceCatalog.REGION, clock.instant());
+                if (eatOutQuote.isPresent()) {
+                    var q = eatOutQuote.get();
+                    eatOutPrice = new NextMealContract.EatOutPriceRange(
+                            q.prices().min(), q.prices().max(), "VND", EatOutPriceCatalog.SOURCE);
+                    eatOutBudget = assessEatOutBudget(q.prices(), req.maxBudgetVnd());
+                }
+            }
+
+            String dishAllergyStatus = RecommendationSafety.allergyCheckStatus(recipe, candidate.ingredients(), allergyStatus);
+            String imageId = candidate.imageUrl();
+
+            if (req.optIn()) {
+                cookCost = costData.consumption().status() == DataAlgorithmAssessment.Coverage.COMPLETE
+                        ? new NextMealContract.CookCostRange(costData.consumption().lower(), costData.consumption().upper(), "COMPLETE") : null;
+                var row = new NextMealContract.Dish(recipe.foodId(), candidate.id(), recipe.title(), imageId, nutritionStatus, nutritionPerServing,
+                        nutritionQualified ? Math.round(score * 10.0) / 10.0 : null, List.copyOf(reasons), true, true, cookCost, eatOutPrice, dishAllergyStatus,
+                        DataAlgorithmMetadata.nutrition(candidate, calc, req.effectivePeople()), costData, budget,
+                        new DataAlgorithmMetadata.Eligibility(placement.name(), nutritionQualified, budget.qualified(), dishAllergyStatus,
+                                budget.reasonCodes()), Math.round(score * 10.0) / 10.0, eatOutBudget);
+                (placement == DataAlgorithmAssessment.Placement.DISCOVERY ? discovery : scored).add(row);
                 continue;
             }
 
@@ -226,7 +291,7 @@ public class NextMealRecommendationService {
                     recipe.foodId(),
                     candidate.id(),
                     recipe.title(),
-                    null,
+                    imageId,
                     nutritionStatus,
                     nutritionPerServing,
                     Math.round(score * 10.0) / 10.0,
@@ -234,36 +299,42 @@ public class NextMealRecommendationService {
                     true,
                     true,
                     cookCost,
-                    null,
-                    dishAllergyStatus
+                    eatOutPrice,
+                    dishAllergyStatus,
+                    null, null, null, null, null, eatOutBudget
             ));
         }
 
-        Comparator<NextMealContract.Dish> order=Comparator
-                .<NextMealContract.Dish>comparingInt(row->{
-                    if(row.budgetAssessment()==null)return 3;
-                    return switch(row.budgetAssessment().status()){
-                        case QUALIFIED,NOT_REQUESTED->0;
-                        case ESTIMATED_WITHIN_BUDGET->1;
-                        case ESTIMATED_MAY_EXCEED->2;
-                        default->3;
+        Comparator<NextMealContract.Dish> order = Comparator
+                .<NextMealContract.Dish>comparingInt(row -> {
+                    if (row.budgetAssessment() == null) return 3;
+                    return switch (row.budgetAssessment().status()) {
+                        case QUALIFIED, NOT_REQUESTED -> 0;
+                        case ESTIMATED_WITHIN_BUDGET -> 1;
+                        case ESTIMATED_MAY_EXCEED -> 2;
+                        default -> 3;
                     };
                 })
-                .thenComparing(Comparator.comparingDouble((NextMealContract.Dish row)->row.rankingScore()!=null?row.rankingScore():row.balanceScore()==null?0:row.balanceScore()).reversed())
+                .thenComparing(Comparator.comparingDouble((NextMealContract.Dish row) -> row.rankingScore() != null ? row.rankingScore() : row.balanceScore() == null ? 0 : row.balanceScore()).reversed())
                 .thenComparing(NextMealContract.Dish::nameVi).thenComparing(NextMealContract.Dish::recipeId);
         scored.sort(order);
         discovery.sort(order);
 
         List<NextMealContract.Dish> limited = scored.stream().limit(req.effectiveLimit()).toList();
         List<String> notices = new ArrayList<>();
-        if(req.optIn()&&!discovery.isEmpty())notices.add("Kết quả khám phá chưa được xác nhận đáp ứng ngân sách hoặc dinh dưỡng.");
+        if (req.optIn() && !discovery.isEmpty()) notices.add("Kết quả khám phá chưa được xác nhận đáp ứng ngân sách hoặc dinh dưỡng.");
         if (isMinor) {
             notices.add(RecommendationSafety.MINOR_SAFETY_NOTICE);
+        } else if (ageUnspecified) {
+            notices.add("Hãy hoàn thiện thông tin tuổi để cá nhân hóa gợi ý dinh dưỡng.");
         } else if (!profileConfigured || !goalConfigured) {
             notices.add("Hãy hoàn thiện hồ sơ sức khỏe và mục tiêu để gợi ý sát nhu cầu hơn.");
         }
-        if (!isMinor && remainingKcal != null && remainingKcal.compareTo(MAIN_MEAL_MIN_KCAL) < 0) {
+        if (!isMinor && !ageUnspecified && remainingKcal != null && remainingKcal.compareTo(MAIN_MEAL_MIN_KCAL) < 0) {
             notices.add("Năng lượng còn lại trong ngày khá thấp; hệ thống vẫn ưu tiên bữa ăn nhẹ cân đối, không khuyến khích bỏ bữa.");
+        }
+        if ("PARTIAL".equals(diaryCompleteness) || "UNKNOWN".equals(diaryCompleteness)) {
+            notices.add("Một số món đã ghi hôm nay thiếu dữ liệu dinh dưỡng; tổng calo còn lại chỉ mang tính tham khảo.");
         }
 
         if (effectiveRegion != null && priceSource != null) {
@@ -281,6 +352,25 @@ public class NextMealRecommendationService {
             notices.add(allergySafetyNotice);
         }
 
+        // Eat Out region/expiry notices
+        String regionNotice = null;
+        String catalogExpiryNotice = null;
+        if (eatOutCatalog != null) {
+            regionNotice = eatOutCatalog.regionNotice(effectiveRegion != null ? effectiveRegion : EatOutPriceCatalog.REGION);
+            catalogExpiryNotice = eatOutCatalog.catalogExpiryNotice(clock.instant());
+        }
+
+        // Assumed defaults
+        List<String> assumedDefaults = new ArrayList<>();
+        if (activityAssumed) {
+            assumedDefaults.add("activityLevel mặc định SEDENTARY do chưa cấu hình");
+        }
+        boolean timezoneFallback = settingsRepo == null || (userId != null
+                && settingsRepo.findById(userId).map(UserSettings::getTimezoneName).isEmpty());
+        if (timezoneFallback && userZone.equals(DEFAULT_ZONE)) {
+            assumedDefaults.add("Timezone mặc định Asia/Bangkok do chưa cấu hình");
+        }
+
         String status;
         if (limited.isEmpty()) {
             status = "NO_ELIGIBLE_DISHES";
@@ -290,8 +380,24 @@ public class NextMealRecommendationService {
             status = "RECOMMENDED";
         }
 
-        return new NextMealContract.Response(req.optIn()?DataAlgorithmMetadata.VERSION:"NEXT_MEAL_V1", mealType, status, context, limited,
-                List.copyOf(notices),allergySafetyNotice,req.optIn()?discovery.stream().limit(req.effectiveLimit()).toList():null);
+        return new NextMealContract.Response(
+                req.optIn() ? DataAlgorithmMetadata.VERSION : "NEXT_MEAL_V1", mealType, status, context, limited,
+                List.copyOf(notices), allergySafetyNotice,
+                req.optIn() ? discovery.stream().limit(req.effectiveLimit()).toList() : null,
+                effectiveRegion, regionNotice, catalogExpiryNotice,
+                activityAssumed ? Boolean.TRUE : null,
+                assumedDefaults.isEmpty() ? null : List.copyOf(assumedDefaults));
+    }
+
+    private ZoneId resolveUserTimezone(Long userId) {
+        if (settingsRepo == null || userId == null) return DEFAULT_ZONE;
+        return settingsRepo.findById(userId)
+                .map(UserSettings::getTimezoneName)
+                .map(name -> {
+                    try { return ZoneId.of(name); }
+                    catch (Exception e) { return DEFAULT_ZONE; }
+                })
+                .orElse(DEFAULT_ZONE);
     }
 
     static NextMealContract.MealType inferMealType(LocalTime time) {
@@ -315,7 +421,6 @@ public class NextMealRecommendationService {
             case SNACK -> new BigDecimal("0.15");
         };
         if (isMinor) {
-            // Never apply adult calorie deficit / weight-loss floor to CHILD or TEEN
             return mealType == NextMealContract.MealType.SNACK ? new BigDecimal("200") : new BigDecimal("500");
         }
         BigDecimal floor = mealType == NextMealContract.MealType.SNACK
@@ -338,10 +443,12 @@ public class NextMealRecommendationService {
             NextMealContract.MealType mealType,
             BigDecimal targetMealKcal,
             NextMealContract.NutritionPerServing nutrition,
+            NextMealContract.MacroSummary remainingMacros,
             long pantryHits,
             BigDecimal cookCost,
             BigDecimal maxBudget,
-            List<String> reasons) {
+            List<String> reasons,
+            boolean isAdultWithGoal) {
         double score = 60.0;
         if (nutrition.caloriesKcal() != null && targetMealKcal != null && targetMealKcal.signum() > 0) {
             double diffRatio = nutrition.caloriesKcal().subtract(targetMealKcal).abs()
@@ -352,10 +459,21 @@ public class NextMealRecommendationService {
         } else {
             reasons.add(String.format("Gợi ý cho %s (chưa đủ dữ liệu dinh dưỡng)", mealLabel(mealType)));
         }
-        if (nutrition.proteinG() != null && nutrition.proteinG().compareTo(new BigDecimal("15")) >= 0) {
+
+        // Macro scoring mềm (only for ADULT with valid goal and remaining macros)
+        if (isAdultWithGoal && remainingMacros != null
+                && remainingMacros.protein() != null && remainingMacros.carbs() != null && remainingMacros.fat() != null
+                && nutrition.proteinG() != null && nutrition.carbsG() != null && nutrition.fatG() != null) {
+            double macroScore = computeMacroScore(nutrition, remainingMacros);
+            score += macroScore;
+            if (macroScore > 5.0) {
+                reasons.add("Bổ sung tốt cho dinh dưỡng còn thiếu hôm nay");
+            }
+        } else if (nutrition.proteinG() != null && nutrition.proteinG().compareTo(new BigDecimal("15")) >= 0) {
             score += 8.0;
             reasons.add("Có thông tin protein từ nguyên liệu tham chiếu");
         }
+
         if (pantryHits > 0) {
             score += Math.min(7.0, pantryHits * 3.5);
             reasons.add("Tận dụng " + pantryHits + " nguyên liệu sẵn có");
@@ -365,6 +483,28 @@ public class NextMealRecommendationService {
             reasons.add("Trong ngân sách dự kiến");
         }
         return Math.min(100.0, score);
+    }
+
+    private static double computeMacroScore(NextMealContract.NutritionPerServing nutrition,
+            NextMealContract.MacroSummary remaining) {
+        double totalRemaining = remaining.protein().doubleValue() + remaining.carbs().doubleValue() + remaining.fat().doubleValue();
+        if (totalRemaining <= 0) return 0;
+
+        double proteinFit = Math.min(1.0, nutrition.proteinG().doubleValue() / Math.max(1, remaining.protein().doubleValue()));
+        double carbsFit = Math.min(1.0, nutrition.carbsG().doubleValue() / Math.max(1, remaining.carbs().doubleValue()));
+        double fatFit = Math.min(1.0, nutrition.fatG().doubleValue() / Math.max(1, remaining.fat().doubleValue()));
+
+        double proteinWeight = remaining.protein().doubleValue() / totalRemaining;
+        double carbsWeight = remaining.carbs().doubleValue() / totalRemaining;
+        double fatWeight = remaining.fat().doubleValue() / totalRemaining;
+
+        double weightedFit = proteinFit * proteinWeight + carbsFit * carbsWeight + fatFit * fatWeight;
+        double overPenalty = 0;
+        if (nutrition.proteinG().doubleValue() > remaining.protein().doubleValue() * 1.5) overPenalty += 2;
+        if (nutrition.carbsG().doubleValue() > remaining.carbs().doubleValue() * 1.5) overPenalty += 2;
+        if (nutrition.fatG().doubleValue() > remaining.fat().doubleValue() * 1.5) overPenalty += 2;
+
+        return Math.max(0, MACRO_SCORE_MAX * weightedFit - overPenalty);
     }
 
     private String mealLabel(NextMealContract.MealType type) {
@@ -380,6 +520,7 @@ public class NextMealRecommendationService {
             com.foodai.backend.datafoundation.DataModel.Recipe recipe,
             NextMealContract.NutritionPerServing nutrition,
             List<UserDietaryPreference> prefs,
+            DataAlgorithmAssessment.BudgetAssessment budget,
             List<String> reasons) {
         if (prefs == null || prefs.isEmpty()) return 0.0;
         double boost = 0.0;
@@ -393,13 +534,46 @@ public class NextMealRecommendationService {
                 reasons.add("Ít tinh bột theo sở thích");
             } else if ("vietnamese_home".equals(key)) {
                 boost += 3.0;
-                if (reasons.size() < 3) reasons.add("Chuẩn vị cơm nhà Việt");
+                if (reasons.size() < 4) reasons.add("Chuẩn vị cơm nhà Việt");
             } else if ("quick_meal".equals(key) && recipe.steps().size() <= 5) {
                 boost += 4.0;
                 reasons.add("Nấu nhanh gọn");
+            } else if ("budget_friendly".equals(key)) {
+                if (budget != null && (budget.qualified() || budget.estimatedAcceptable())) {
+                    boost += 5.0;
+                    reasons.add("Tiết kiệm chi phí");
+                }
             }
+            // vegetarian is handled as hard constraint, not boost
         }
         return boost;
+    }
+
+    private static DataAlgorithmAssessment.BudgetAssessment assessEatOutBudget(
+            com.foodai.backend.datafoundation.DataModel.EatOutPriceRange prices, BigDecimal maxBudgetVnd) {
+        if (maxBudgetVnd == null) {
+            return new DataAlgorithmAssessment.BudgetAssessment(
+                    DataAlgorithmAssessment.Basis.CONSUMPTION, null, 1,
+                    DataAlgorithmAssessment.BudgetStatus.NOT_REQUESTED, List.of());
+        }
+        if (prices == null) {
+            return new DataAlgorithmAssessment.BudgetAssessment(
+                    DataAlgorithmAssessment.Basis.CONSUMPTION, maxBudgetVnd, 1,
+                    DataAlgorithmAssessment.BudgetStatus.UNKNOWN, List.of("MISSING_EAT_OUT_PRICE"));
+        }
+        if (prices.min().compareTo(maxBudgetVnd) > 0) {
+            return new DataAlgorithmAssessment.BudgetAssessment(
+                    DataAlgorithmAssessment.Basis.CONSUMPTION, maxBudgetVnd, 1,
+                    DataAlgorithmAssessment.BudgetStatus.OVER_BUDGET, List.of("ESTIMATED_PRICE_CATALOG"));
+        }
+        if (prices.max().compareTo(maxBudgetVnd) <= 0) {
+            return new DataAlgorithmAssessment.BudgetAssessment(
+                    DataAlgorithmAssessment.Basis.CONSUMPTION, maxBudgetVnd, 1,
+                    DataAlgorithmAssessment.BudgetStatus.ESTIMATED_WITHIN_BUDGET, List.of("ESTIMATED_PRICE_CATALOG"));
+        }
+        return new DataAlgorithmAssessment.BudgetAssessment(
+                DataAlgorithmAssessment.Basis.CONSUMPTION, maxBudgetVnd, 1,
+                DataAlgorithmAssessment.BudgetStatus.ESTIMATED_MAY_EXCEED, List.of("ESTIMATED_PRICE_CATALOG"));
     }
 
     private RecipeCalculator.Result computeRecipeMetrics(RecommendationContract.Candidate candidate, String region) {
@@ -432,6 +606,36 @@ public class NextMealRecommendationService {
         var metric = result.metrics().get(key);
         if (metric == null || metric.status() != RecipeCalculator.Coverage.COMPLETE) return null;
         return metric.perServing();
+    }
+
+    private String computeDiaryCompleteness(Long userId, LocalDate today) {
+        if (userId == null || diaryMeals == null || diaryItems == null) return null;
+        List<DiaryMeal> todays = diaryMeals.findByUserIdAndLocalMealDateBetweenOrderByEatenAtUtcDesc(userId, today, today);
+        if (todays.isEmpty()) return "EMPTY";
+        List<Long> mealIds = todays.stream().map(DiaryMeal::getId).filter(Objects::nonNull).toList();
+        if (mealIds.isEmpty()) return "EMPTY";
+        List<DiaryItem> items = diaryItems.findByMealIdInOrderByIdAsc(mealIds);
+        if (items.isEmpty()) return "EMPTY";
+        boolean anyNull = items.stream().anyMatch(i -> i.getCaloriesKcal() == null);
+        boolean anyPresent = items.stream().anyMatch(i -> i.getCaloriesKcal() != null);
+        if (!anyPresent) return "UNKNOWN";
+        return anyNull ? "PARTIAL" : "COMPLETE";
+    }
+
+    private Set<Long> loadTodayFoodIds(Long userId, LocalDate today) {
+        if (userId == null || diaryItems == null || diaryMeals == null) return Set.of();
+        List<DiaryMeal> todays = diaryMeals.findByUserIdAndLocalMealDateBetweenOrderByEatenAtUtcDesc(userId, today, today);
+        if (todays.isEmpty()) return Set.of();
+        List<Long> mealIds = todays.stream().map(DiaryMeal::getId).filter(Objects::nonNull).toList();
+        if (mealIds.isEmpty()) return Set.of();
+        List<DiaryItem> items = diaryItems.findByMealIdInOrderByIdAsc(mealIds);
+        Set<Long> foodIds = new HashSet<>();
+        for (DiaryItem item : items) {
+            if (item.getFood() != null && item.getFood().getId() != null) {
+                foodIds.add(item.getFood().getId());
+            }
+        }
+        return foodIds;
     }
 
     private DiaryTotals loadConsumedToday(Long userId, LocalDate today) {
