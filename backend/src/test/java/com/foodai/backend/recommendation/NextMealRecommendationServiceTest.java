@@ -45,7 +45,12 @@ class NextMealRecommendationServiceTest {
     }
 
     private static Candidate dish(long id, Long foodId, String title, String kcalPer100g) {
-        Ingredient ing = new Ingredient("ing-" + id, "Nguyen lieu " + id, FoodState.RAW, source());
+        return dishWithAllergen(id, foodId, title, kcalPer100g, List.of(), AllergenStatus.UNKNOWN);
+    }
+
+    private static Candidate dishWithAllergen(long id, Long foodId, String title, String kcalPer100g,
+            List<String> allergenTags, AllergenStatus allergenStatus) {
+        Ingredient ing = new Ingredient("ing-" + id, "Nguyen lieu " + id, FoodState.RAW, source(), allergenTags, allergenStatus);
         Nutrition nut = kcalPer100g == null ? null
                 : new Nutrition(new BigDecimal(kcalPer100g), new BigDecimal("20"), new BigDecimal("5"), new BigDecimal("30"),
                         FoodState.RAW, "LEGACY", source());
@@ -132,10 +137,17 @@ class NextMealRecommendationServiceTest {
     void filtersDeclaredAllergensAndEmitsSafetyNotice() {
         var catalog = mock(RecommendationCatalog.class);
         when(catalog.load(any(), any(), any())).thenReturn(new Catalog(
-                List.of(dish(1L, 10L, "Canh chua tôm", "200"), dish(2L, 11L, "Thịt kho trứng", "260")), false));
+                List.of(
+                        dishWithAllergen(1L, 10L, "Canh chua tôm", "200", List.of("seafood", "shellfish"), AllergenStatus.VERIFIED_TAGGED),
+                        dishWithAllergen(2L, 11L, "Thịt kho trứng", "260", List.of("NONE"), AllergenStatus.VERIFIED_TAGGED),
+                        dishWithAllergen(3L, 12L, "Món chưa rõ dị ứng", "220", List.of(), AllergenStatus.UNKNOWN),
+                        dishWithAllergen(4L, 13L, "Món gia vị tổng hợp", "230", List.of("soy"), AllergenStatus.COMPOUND_MAY_CONTAIN)),
+                false));
 
         var user = new User();
         var profile = new UserProfile();
+        profile.setAgeYears(28);
+        profile.setAgeGroup(UserProfile.AgeGroup.ADULT);
         profile.setHeightCm(new BigDecimal("168"));
         profile.setCurrentWeightKg(new BigDecimal("60"));
         profile.setAllergyDeclarationStatus(UserProfile.AllergyDeclarationStatus.HAS_ALLERGIES);
@@ -161,7 +173,7 @@ class NextMealRecommendationServiceTest {
 
         assertEquals(1, res.dishes().size());
         assertEquals("Thịt kho trứng", res.dishes().get(0).nameVi());
-        assertEquals("UNVERIFIED", res.dishes().get(0).allergyCheckStatus());
+        assertEquals("CLEAR_STRUCTURED", res.dishes().get(0).allergyCheckStatus());
         assertNotNull(res.allergySafetyNotice());
         assertTrue(res.allergySafetyNotice().contains("không cam kết"));
     }
@@ -196,5 +208,95 @@ class NextMealRecommendationServiceTest {
         assertNull(res.context().targetDailyCaloriesKcal());
         assertNull(res.context().targetMealCaloriesKcal());
         assertTrue(res.notices().stream().anyMatch(n -> n.contains("dưới 18")));
+    }
+
+    @Test
+    void vegetarianUserExcludesMeatAndKeepsVegetarianDishes() {
+        var catalog = mock(RecommendationCatalog.class);
+        when(catalog.load(any(), any(), any())).thenReturn(new Catalog(
+                List.of(
+                        dishWithAllergen(1L, 10L, "Thịt kho trứng", "260", List.of("egg"), AllergenStatus.VERIFIED_TAGGED),
+                        dishWithAllergen(2L, 11L, "Canh chua tôm", "200", List.of("seafood"), AllergenStatus.VERIFIED_TAGGED),
+                        dishWithAllergen(3L, 12L, "Cà rốt xào nấm mỡ", "180", List.of("NONE"), AllergenStatus.VERIFIED_TAGGED)),
+                false));
+
+        var user = new User();
+        var profile = new UserProfile();
+        profile.setAgeYears(27);
+        profile.setAgeGroup(UserProfile.AgeGroup.ADULT);
+        profile.setHeightCm(new BigDecimal("165"));
+        profile.setCurrentWeightKg(new BigDecimal("58"));
+        var profiles = mock(UserProfileRepository.class);
+        when(profiles.findById(5L)).thenReturn(Optional.of(profile));
+
+        var goals = mock(UserGoalRepository.class);
+        var goal = new UserGoal();
+        goal.setDailyCaloriesKcal(new BigDecimal("1850"));
+        when(goals.findFirstByUser_IdAndEffectiveToIsNullOrderByEffectiveFromDesc(5L)).thenReturn(Optional.of(goal));
+
+        var diaryMeals = mock(DiaryMealRepository.class);
+        when(diaryMeals.findByUserIdAndLocalMealDateBetweenOrderByEatenAtUtcDesc(any(), any(), any())).thenReturn(List.of());
+        var diaryItems = mock(DiaryItemRepository.class);
+        var allergyRepo = mock(UserAllergyRepository.class);
+        when(allergyRepo.findByUserIdOrderByIdAsc(5L)).thenReturn(List.of());
+        var prefRepo = mock(UserDietaryPreferenceRepository.class);
+        when(prefRepo.findByUserIdOrderByIdAsc(5L)).thenReturn(List.of(new UserDietaryPreference(user, "vegetarian", "Ăn chay")));
+
+        var service = new NextMealRecommendationService(catalog, profiles, goals, diaryMeals, diaryItems,
+                allergyRepo, prefRepo, Clock.fixed(NOW, ZoneOffset.UTC));
+        var res = service.recommend(5L, null);
+
+        assertEquals(1, res.dishes().size());
+        assertEquals("Cà rốt xào nấm mỡ", res.dishes().get(0).nameVi());
+    }
+
+    @Test
+    void minorOptInWithEatOutLeavesBalanceScoreNullWithoutNpe() {
+        var catalog = mock(RecommendationCatalog.class);
+        when(catalog.load(any(), any(), any())).thenReturn(new Catalog(
+                List.of(dishWithAllergen(1L, 10L, "Cơm gà", "260", List.of("NONE"), AllergenStatus.VERIFIED_TAGGED)), false));
+
+        var profile = new UserProfile();
+        profile.setAgeYears(15);
+        profile.setAgeGroup(UserProfile.AgeGroup.TEEN);
+        profile.setHeightCm(new BigDecimal("162"));
+        profile.setCurrentWeightKg(new BigDecimal("54"));
+        var profiles = mock(UserProfileRepository.class);
+        when(profiles.findById(6L)).thenReturn(Optional.of(profile));
+
+        var goals = mock(UserGoalRepository.class);
+        when(goals.findFirstByUser_IdAndEffectiveToIsNullOrderByEffectiveFromDesc(6L)).thenReturn(Optional.empty());
+        var diaryMeals = mock(DiaryMealRepository.class);
+        when(diaryMeals.findByUserIdAndLocalMealDateBetweenOrderByEatenAtUtcDesc(any(), any(), any())).thenReturn(List.of());
+        var diaryItems = mock(DiaryItemRepository.class);
+        var allergies = mock(UserAllergyRepository.class);
+        when(allergies.findByUserIdOrderByIdAsc(6L)).thenReturn(List.of());
+        var prefs = mock(UserDietaryPreferenceRepository.class);
+        when(prefs.findByUserIdOrderByIdAsc(6L)).thenReturn(List.of());
+
+        var food = mock(com.foodai.backend.entity.Food.class);
+        when(food.getId()).thenReturn(39L);
+        when(food.getNameVi()).thenReturn("Phở bò");
+        when(food.getCatalogStatus()).thenReturn(com.foodai.backend.entity.Food.CatalogStatus.PUBLISHED);
+        when(food.hasNutrition()).thenReturn(true);
+        when(food.getStandardServingGrams()).thenReturn(new BigDecimal("550"));
+        when(food.getCaloriesPer100gKcal()).thenReturn(new BigDecimal("72"));
+        when(food.getProteinPer100gG()).thenReturn(new BigDecimal("4.3"));
+        when(food.getCarbsPer100gG()).thenReturn(new BigDecimal("9.6"));
+        when(food.getFatPer100gG()).thenReturn(new BigDecimal("1.5"));
+        var foodRepo = mock(com.foodai.backend.repository.FoodRepository.class);
+        when(foodRepo.findAll()).thenReturn(List.of(food));
+
+        var service = new NextMealRecommendationService(catalog, profiles, goals, diaryMeals, diaryItems,
+                allergies, prefs, null, foodRepo, Clock.fixed(Instant.parse("2026-12-04T12:00:00Z"), ZoneOffset.UTC), null);
+        var req = new NextMealContract.Request(NextMealContract.MealType.LUNCH, null, 1, null, "DN_PILOT",
+                List.of(), List.of(), List.of(), 6, "DATA_ALGORITHM_V1", null, false);
+        var res = service.recommend(6L, req);
+
+        assertEquals(2, res.dishes().size());
+        assertTrue(res.dishes().stream().allMatch(d -> d.balanceScore() == null));
+        assertTrue(res.dishes().stream().anyMatch(d -> !d.cookHomeAvailable() && d.eatOutAvailable() && "Phở bò".equals(d.nameVi())));
+        assertNull(res.context().targetDailyCaloriesKcal());
+        assertNull(res.context().targetMealCaloriesKcal());
     }
 }

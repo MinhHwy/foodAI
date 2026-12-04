@@ -54,7 +54,17 @@ public class JdbcRecommendationCatalog implements RecommendationCatalog {
                 row.getString("n_source_url"),row.getString("n_license_code"),row.getBoolean("n_permission_verified"),
                 writerInstant(row,"n_source_updated_at"),writerInstant(row,"n_retrieved_at"));
     }
-    private record Header(long id,String key,Long foodId,String title,java.math.BigDecimal yield,Provenance source) {}
+    private static List<String> allergenTags(String raw) {
+        if (raw == null || raw.isBlank()) return List.of();
+        return Arrays.stream(raw.split(",")).map(String::strip).filter(s -> !s.isEmpty())
+                .map(s -> s.equalsIgnoreCase("NONE") ? "NONE" : s.toLowerCase(Locale.ROOT)).distinct().toList();
+    }
+    private static AllergenStatus allergenStatus(String raw) {
+        if (raw == null) return AllergenStatus.UNKNOWN;
+        try { return AllergenStatus.valueOf(raw); }
+        catch (IllegalArgumentException invalid) { return AllergenStatus.UNKNOWN; }
+    }
+    private record Header(long id,String key,Long foodId,String title,java.math.BigDecimal yield,Provenance source,String imageUrl) {}
     private record Line(RecipeLine line,IngredientData ingredient) {}
     @Override @Transactional(readOnly=true,isolation=org.springframework.transaction.annotation.Isolation.REPEATABLE_READ)
     public Catalog loadChain(String region,String channel,String chainId,ChainPriceCatalog.Registry registry,Instant now,List<Long> recipeIds){
@@ -148,17 +158,17 @@ public class JdbcRecommendationCatalog implements RecommendationCatalog {
                 " AND px.cost_basis IN ('PURCHASE_MASS_ESTIMATE','EDIBLE_MASS_REFERENCE') AND px.amount_upper IS NOT NULL AND px.price_conditions IS NOT NULL";
         else if(chainColumns[0]==5)eligible+=" AND px.chain_id IS NULL AND px.chain_registry_sha256 IS NULL AND px.price_channel IS NULL AND px.price_scope IS NULL AND px.source_policy_sha256 IS NULL";
         String restriction=recipeIds.isEmpty()?"":" AND r.id IN ("+String.join(",",Collections.nCopies(recipeIds.size(),"?"))+")";
-        List<Header> headers=jdbc.query("SELECT r.id,r.recipe_key,r.food_id,r.title,r.yield_servings,"+projection("r")+
+        List<Header> headers=jdbc.query("SELECT r.id,r.recipe_key,r.food_id,r.title,r.yield_servings,f.image_url,"+projection("r")+
                 " FROM recipes r LEFT JOIN foods f ON f.id=r.food_id WHERE r.status='PUBLISHED' AND r.permission_verified=1"+
                 " AND (r.food_id IS NULL OR f.catalog_status='PUBLISHED')"+restriction+" ORDER BY r.id LIMIT 31",(row,n)->
-                new Header(row.getLong("id"),row.getString("recipe_key"),row.getObject("food_id",Long.class),row.getString("title"),row.getBigDecimal("yield_servings"),source(row,"r")),recipeIds.toArray());
+                new Header(row.getLong("id"),row.getString("recipe_key"),row.getObject("food_id",Long.class),row.getString("title"),row.getBigDecimal("yield_servings"),source(row,"r"),row.getString("image_url")),recipeIds.toArray());
         List<Candidate> result=new ArrayList<>();
         for (Header header:headers.stream().limit(RecommendationEngine.CANDIDATE_LIMIT).toList()) {
             try {
                 var parameters=new ArrayList<Object>();parameters.add(region);
                 if(metadata){parameters.add(java.time.LocalDateTime.ofInstant(now,java.time.ZoneOffset.UTC));parameters.add(java.time.LocalDateTime.ofInstant(now.minus(java.time.Duration.ofDays(7)),java.time.ZoneOffset.UTC));parameters.add(java.time.LocalDateTime.ofInstant(now,java.time.ZoneOffset.UTC));}
                 if(scoped){parameters.add(chainId);parameters.add(registry.hash());parameters.add(selectedChannel);}parameters.add(header.id());
-                List<Line> lines=jdbc.query("SELECT ri.quantity,ri.unit_code,i.ingredient_key,i.name_vi,i.food_state,"+projection("i")+
+                List<Line> lines=jdbc.query("SELECT ri.quantity,ri.unit_code,i.ingredient_key,i.name_vi,i.food_state,i.allergen_tags,i.allergen_status,"+projection("i")+
                         ",n.id AS nutrition_id,n.kcal,n.protein_g,n.fat_g,n.carbs_g,n.food_state AS nutrition_state,n.energy_method,"+projection("n")+
                         ",p.id AS price_id,p.amount,p.basis_quantity,p.unit_code AS price_unit,p.currency_code,p.region_code,p.observed_at,"+projection("p")+extra+
                         " FROM recipe_ingredients ri JOIN ingredients i ON i.id=ri.ingredient_id"+
@@ -168,7 +178,7 @@ public class JdbcRecommendationCatalog implements RecommendationCatalog {
                         " AND px.permission_verified=1 AND px.reference_only=1 AND px.currency_code='VND' AND px.region_code=?"+
                         eligible+" ORDER BY px.observed_at DESC,px.id DESC LIMIT 1) WHERE ri.recipe_id=? ORDER BY ri.id LIMIT 101",
                         (row,n)-> {
-                            var ingredient=new Ingredient(row.getString("ingredient_key"),row.getString("name_vi"),FoodState.valueOf(row.getString("food_state")),ingredientSource(row));
+                            var ingredient=new Ingredient(row.getString("ingredient_key"),row.getString("name_vi"),FoodState.valueOf(row.getString("food_state")),ingredientSource(row),allergenTags(row.getString("allergen_tags")),allergenStatus(row.getString("allergen_status")));
                             Nutrition nutrition=null; Price price=null;RecommendationPricing.Quote quote=null;
                             if (row.getObject("nutrition_id")!=null) {
                                 var value=new Nutrition(row.getBigDecimal("kcal"),row.getBigDecimal("protein_g"),row.getBigDecimal("fat_g"),row.getBigDecimal("carbs_g"),
@@ -202,7 +212,7 @@ public class JdbcRecommendationCatalog implements RecommendationCatalog {
                 if(lines.size()>100 || steps.size()>100) continue;
                 Map<String,IngredientData> ingredients=new LinkedHashMap<>(); lines.forEach(line->ingredients.put(line.line().ingredientKey(),line.ingredient()));
                 var recipe=new Recipe(header.key(),header.foodId(),header.title(),header.yield(),lines.stream().map(Line::line).toList(),steps,header.source());
-                recipe.validate(); result.add(new Candidate(header.id(),true,recipe,ingredients));
+                recipe.validate(); result.add(new Candidate(header.id(),true,recipe,ingredients,header.imageUrl()));
             } catch(IllegalArgumentException invalid) { /* Invalid catalog records never become mock recipes. */ }
         }
         return new Catalog(result,headers.size()>RecommendationEngine.CANDIDATE_LIMIT);

@@ -13,14 +13,17 @@ public class RecommendationConfiguration {
     @Bean RecommendationEngine recommendationEngine(Validator validator) { return new RecommendationEngine(Clock.systemUTC(),Duration.ofDays(7),validator); }
     @Bean RecommendationService recommendationService(RecommendationCatalog catalog,RecommendationEngine engine,Validator validator,
             @org.springframework.beans.factory.annotation.Value("${foodai.rec04.enabled:false}") boolean enabled,
-            @org.springframework.beans.factory.annotation.Value("${foodai.fc01.enabled:false}") boolean chainEnabled) throws java.io.IOException {
-        if(!chainEnabled)return new RecommendationService(catalog,engine,validator,enabled);
+            @org.springframework.beans.factory.annotation.Value("${foodai.fc01.enabled:false}") boolean chainEnabled,
+            com.foodai.backend.repository.UserAllergyRepository allergies,
+            com.foodai.backend.repository.UserDietaryPreferenceRepository preferences,
+            com.foodai.backend.repository.UserProfileRepository profiles) throws java.io.IOException {
+        if(!chainEnabled)return new RecommendationService(catalog,engine,validator,enabled,null,allergies,preferences,profiles);
         com.foodai.backend.datafoundation.ChainPriceCatalog.Registry registry;
         try(var input=getClass().getResourceAsStream("/data/chain-registry.v1.json")){
             if(input==null)throw new IllegalStateException("Chain registry missing");
             registry=com.foodai.backend.datafoundation.ChainPriceCatalog.registry(input.readAllBytes(),Clock.systemUTC());
         }
-        return new RecommendationService(catalog,engine,validator,enabled,new ChainPricingService(catalog,registry,Clock.systemUTC(),chainEnabled));
+        return new RecommendationService(catalog,engine,validator,enabled,new ChainPricingService(catalog,registry,Clock.systemUTC(),chainEnabled),allergies,preferences,profiles);
     }
 
     @Bean NextMealRecommendationService nextMealRecommendationService(
@@ -31,7 +34,9 @@ public class RecommendationConfiguration {
             com.foodai.backend.repository.DiaryItemRepository diaryItems,
             com.foodai.backend.repository.UserAllergyRepository allergies,
             com.foodai.backend.repository.UserDietaryPreferenceRepository preferences,
+            com.foodai.backend.repository.UserSettingsRepository settingsRepo,
+            com.foodai.backend.repository.FoodRepository foodRepo,
             DataAlgorithmPriceSource priceSource) {
-        return new NextMealRecommendationService(catalog, profiles, goals, diaryMeals, diaryItems, allergies, preferences, Clock.systemUTC(),priceSource);
+        return new NextMealRecommendationService(catalog, profiles, goals, diaryMeals, diaryItems, allergies, preferences, settingsRepo, foodRepo, Clock.systemUTC(), priceSource);
     }
 }

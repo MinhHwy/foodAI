@@ -1,0 +1,237 @@
+{
+  "catalogVersion": "EAT_OUT_ESTIMATED_V1",
+  "region": "DN_PILOT",
+  "source": "ESTIMATED_DISH_CATALOG",
+  "verificationStatus": "ESTIMATED",
+  "updatedAt": "2026-12-04T00:00:00Z",
+  "validUntil": "2026-12-31T16:59:59Z",
+  "limitations": "Dish-level ESTIMATED references for the stated unit/portion, never verified market prices or restaurant quotes. Portion size is not standardized. Excludes delivery, drinks, extras; tax inclusivity may be unspecified by sources. Source dates may predate retrieval. No claim that every portion forms a complete meal. Missing dishes remain UNKNOWN.",
+  "entries": [
+    {
+      "dishKey": "banh_bao",
+      "nameVi": "Bánh bao",
+      "min": 10000,
+      "max": 30000,
+      "currency": "VND",
+      "source": "ESTIMATED_DISH_CATALOG",
+      "verificationStatus": "ESTIMATED",
+      "servings": 1,
+      "servingUnit": "PIECE",
+      "estimationBasis": "Da Nang column: street bun 10,000-15,000; bakery 15,000-22,000; convenience bun 20,000-30,000 VND. Envelope for one filled steamed bun, not a full meal.",
+      "sourceUrl": "https://www.vietnamtourism.com/vi/banh-bao-mon-banh-hap-cua-viet-nam-nhan-banh-va-noi-thuong-t",
+      "retrievedOn": "2026-12-04",
+      "region": "DN_PILOT",
+      "validUntil": "2026-12-31T16:59:59Z"
+    },
+    {
+      "dishKey": "banh_can",
+      "nameVi": "Bánh căn",
+      "min": 15000,
+      "max": 25000,
+      "currency": "VND",
+      "source": "ESTIMATED_DISH_CATALOG",
+      "verificationStatus": "ESTIMATED",
+      "servings": 1,
+      "servingUnit": "PORTION",
+      "estimationBasis": "Local guide reports 15,000-20,000 VND per portion and 25,000 VND for a six-cake portion. One vendor portion, not one cake; count varies. Excludes extra sausage and large combos.",
+      "sourceUrl": "https://khamphadanang.vn/quan-banh-can-da-nang/",
+      "retrievedOn": "2026-12-04",
+      "region": "DN_PILOT",
+      "validUntil": "2026-12-31T16:59:59Z"
+    },
+    {
+      "dishKey": "banh_cuon",
+      "nameVi": "Bánh cuốn",
+      "min": 15000,
+      "max": 35000,
+      "currency": "VND",
+      "source": "ESTIMATED_DISH_CATALOG",
+      "verificationStatus": "ESTIMATED",
+      "servings": 1,
+      "servingUnit": "PORTION",
+      "estimationBasis": "Guide states 15,000-35,000 VND for one ordinary filled rice-roll portion in Da Nang; excludes separately ordered sausage and extras.",
+      "sourceUrl": "https://daivietourist.vn/quan-banh-cuon-da-nang/",
+      "retrievedOn": "2026-12-04",
+      "region": "DN_PILOT",
+      "validUntil": "2026-12-31T16:59:59Z"
+    },
+    {
+      "dishKey": "banh_mi",
+      "nameVi": "Bánh mì",
+      "min": 10000,
+      "max": 30000,
+      "currency": "VND",
+      "source": "ESTIMATED_DISH_CATALOG",
+      "verificationStatus": "ESTIMATED",
+      "servings": 1,
+      "servingUnit": "SANDWICH",
+      "estimationBasis": "Guide lists traditional filled banh mi at 10,000-30,000 VND; one sandwich is one serving.",
+      "sourceUrl": "https://www.vietnamairlines.com/at/vi/plan-book/travel/travel-guide/best-banh-mi-da-nang",
+      "retrievedOn": "2026-12-04",
+      "region": "DN_PILOT",
+      "validUntil": "2026-12-31T16:59:59Z"
+    },
+    {
+      "dishKey": "banh_xeo",
+      "nameVi": "Bánh xèo",
+      "min": 99000,
+      "max": 135000,
+      "currency": "VND",
+      "source": "ESTIMATED_DISH_CATALOG",
+      "verificationStatus": "ESTIMATED",
+      "servings": 1,
+      "servingUnit": "PORTION",
+      "estimationBasis": "Public transcription of May 2026 menu: pancake orders 99,000-135,000 VND. One menu portion/order, NOT one small pancake or a guaranteed single-person meal; portion count and tax inclusivity unspecified. Tourist-restaurant reference, not city-wide street pricing.",
+      "sourceUrl": "https://huvi.ai/biz/bep-cuon/thuc-don",
+      "retrievedOn": "2026-12-04",
+      "region": "DN_PILOT",
+      "validUntil": "2026-12-31T16:59:59Z"
+    },
+    {
+      "dishKey": "bun_bo",
+      "nameVi": "Bún bò",
+      "min": 20000,
+      "max": 75000,
+      "currency": "VND",
+      "source": "ESTIMATED_DISH_CATALOG",
+      "verificationStatus": "ESTIMATED",
+      "servings": 1,
+      "servingUnit": "BOWL",
+      "estimationBasis": "Guide dated 2025-09-06 lists bowl ranges 20,000-33,000, 35,000-65,000 and 30,000-75,000 VND. Envelope for one ordinary beef-noodle bowl; older published estimate, not a current confirmed quote.",
+      "sourceUrl": "https://mia.vn/cam-nang-du-lich/bun-bo-da-nang-ngon-19223",
+      "retrievedOn": "2026-12-04",
+      "region": "DN_PILOT",
+      "validUntil": "2026-12-31T16:59:59Z"
+    },
+    {
+      "dishKey": "chao_long",
+      "nameVi": "Cháo lòng",
+      "min": 15000,
+      "max": 40000,
+      "currency": "VND",
+      "source": "ESTIMATED_DISH_CATALOG",
+      "verificationStatus": "ESTIMATED",
+      "servings": 1,
+      "servingUnit": "BOWL",
+      "estimationBasis": "Guide explicitly lists offal-congee servings at 15,000-35,000, 25,000-30,000 and 15,000-40,000 VND. One bowl including offal; excludes separate offal platters and plain congee.",
+      "sourceUrl": "https://daivietourist.vn/quan-chao-long-da-nang/",
+      "retrievedOn": "2026-12-04",
+      "region": "DN_PILOT",
+      "validUntil": "2026-12-31T16:59:59Z"
+    },
+    {
+      "dishKey": "com_ga",
+      "nameVi": "Cơm gà",
+      "min": 20000,
+      "max": 65000,
+      "currency": "VND",
+      "source": "ESTIMATED_DISH_CATALOG",
+      "verificationStatus": "ESTIMATED",
+      "servings": 1,
+      "servingUnit": "PORTION",
+      "estimationBasis": "Ordinary rice-and-chicken portions listed at 20,000-35,000, 22,000-50,000 and 45,000-65,000 VND. Envelope for one individual rice portion; excludes whole chicken and mixed menu-wide ranges.",
+      "sourceUrl": "https://danangbest.com/top-10-quan-com-ga-da-nang-dac-san-mien-trung.html",
+      "retrievedOn": "2026-12-04",
+      "region": "DN_PILOT",
+      "validUntil": "2026-12-31T16:59:59Z"
+    },
+    {
+      "dishKey": "com_tam",
+      "nameVi": "Cơm tấm",
+      "min": 30000,
+      "max": 60000,
+      "currency": "VND",
+      "source": "ESTIMATED_DISH_CATALOG",
+      "verificationStatus": "ESTIMATED",
+      "servings": 1,
+      "servingUnit": "PORTION",
+      "estimationBasis": "Guide updated 2026-07-27 states 30,000-60,000 VND per ordinary broken-rice portion. One individual rice plate; premium ribs and extra toppings excluded.",
+      "sourceUrl": "https://danangbest.com/com-tam-da-nang-am-thuc-doc-dao-va-dam-chat-dia-phuong.html",
+      "retrievedOn": "2026-12-04",
+      "region": "DN_PILOT",
+      "validUntil": "2026-12-31T16:59:59Z"
+    },
+    {
+      "dishKey": "mi_quang",
+      "nameVi": "Mì Quảng",
+      "min": 25000,
+      "max": 40000,
+      "currency": "VND",
+      "source": "ESTIMATED_DISH_CATALOG",
+      "verificationStatus": "ESTIMATED",
+      "servings": 1,
+      "servingUnit": "BOWL",
+      "estimationBasis": "Guide lists Mi Quang at 25,000-40,000 VND per bowl.",
+      "sourceUrl": "https://www.vietnamairlines.com/vn/vi/plan-book/travel/travel-guide/dac-san-da-nang",
+      "retrievedOn": "2026-12-04",
+      "region": "DN_PILOT",
+      "validUntil": "2026-12-31T16:59:59Z"
+    },
+    {
+      "dishKey": "pho_bo",
+      "nameVi": "Phở bò",
+      "min": 40000,
+      "max": 120000,
+      "currency": "VND",
+      "source": "ESTIMATED_DISH_CATALOG",
+      "verificationStatus": "ESTIMATED",
+      "servings": 1,
+      "servingUnit": "BOWL",
+      "estimationBasis": "Envelope of the guide’s ordinary beef pho ranges (40,000-120,000 VND/bowl); excludes premium additions.",
+      "sourceUrl": "https://www.vietnamairlines.com/vn/vi/plan-book/travel/travel-guide/best-pho-da-nang",
+      "retrievedOn": "2026-12-04",
+      "region": "DN_PILOT",
+      "validUntil": "2026-12-31T16:59:59Z"
+    },
+    {
+      "dishKey": "xoi_man",
+      "nameVi": "Xôi mặn",
+      "min": 15000,
+      "max": 30000,
+      "currency": "VND",
+      "source": "ESTIMATED_DISH_CATALOG",
+      "verificationStatus": "ESTIMATED",
+      "servings": 1,
+      "servingUnit": "PORTION",
+      "estimationBasis": "Guide dated 2026-08-26 describes savory mixed-topping sticky rice and gives 15,000-30,000 VND per breakfast portion. One ordinary packet/portion; not a catering tray or premium combo.",
+      "sourceUrl": "https://www.novotel-danang-premier.com/vi/news/breakfast-da-nang/",
+      "retrievedOn": "2026-12-04",
+      "region": "DN_PILOT",
+      "validUntil": "2026-12-31T16:59:59Z"
+    }
+  ],
+  "unpricedDishes": [
+    {
+      "dishKey": "banh_khot",
+      "reason": "UNKNOWN: no sufficiently clear dish identity, serving basis and local reference range established in this targeted review."
+    },
+    {
+      "dishKey": "bun_cha",
+      "reason": "UNKNOWN: no sufficiently clear dish identity, serving basis and local reference range established in this targeted review."
+    },
+    {
+      "dishKey": "ca_chien",
+      "reason": "UNKNOWN: no sufficiently clear dish identity, serving basis and local reference range established in this targeted review."
+    },
+    {
+      "dishKey": "ga_nuong",
+      "reason": "UNKNOWN: no sufficiently clear dish identity, serving basis and local reference range established in this targeted review."
+    },
+    {
+      "dishKey": "ga_ran",
+      "reason": "UNKNOWN: no sufficiently clear dish identity, serving basis and local reference range established in this targeted review."
+    },
+    {
+      "dishKey": "goi_cuon",
+      "reason": "UNKNOWN: no sufficiently clear dish identity, serving basis and local reference range established in this targeted review."
+    },
+    {
+      "dishKey": "nem_nuong",
+      "reason": "UNKNOWN: no sufficiently clear dish identity, serving basis and local reference range established in this targeted review."
+    },
+    {
+      "dishKey": "thit_kho_trung",
+      "reason": "UNKNOWN: no sufficiently clear dish identity, serving basis and local reference range established in this targeted review."
+    }
+  ]
+}
