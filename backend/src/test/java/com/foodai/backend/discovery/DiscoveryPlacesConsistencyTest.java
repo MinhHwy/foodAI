@@ -29,7 +29,7 @@ class DiscoveryPlacesConsistencyTest {
 
     @BeforeEach void setUp() {
         search = mock(PoiSearchService.class);
-        when(search.search(any(), any(), any(), any(), any(), anyInt(), anyBoolean(), any(), anyInt()))
+        when(search.search(any(), any(), any(), any(), any(), any(), anyInt(), anyBoolean(), any(), anyInt()))
                 .thenReturn(new PoiSearchService.SearchResult(List.of(), null, 0, false, "2026-11-18.0", "hash"));
         mvc = MockMvcBuilders.standaloneSetup(new DiscoveryController(mock(DiscoveryService.class), search, new ObjectMapper()))
                 .setControllerAdvice(new ApiExceptionHandler())
@@ -63,7 +63,7 @@ class DiscoveryPlacesConsistencyTest {
     }
 
     @Test void providerFailureHasContractCode() throws Exception {
-        when(search.search(any(), any(), any(), any(), any(), anyInt(), anyBoolean(), any(), anyInt()))
+        when(search.search(any(), any(), any(), any(), any(), any(), anyInt(), anyBoolean(), any(), anyInt()))
                 .thenThrow(new IllegalStateException("private database detail"));
         mvc.perform(get("/api/v1/discovery/places"))
                 .andExpect(status().isServiceUnavailable()).andExpect(jsonPath("$.error").value("PROVIDER_UNAVAILABLE"))
@@ -84,11 +84,11 @@ class DiscoveryPlacesConsistencyTest {
                 .andExpect(jsonPath("$.places").isEmpty()).andExpect(jsonPath("$.pagination.totalApprox").value(0))
                 .andExpect(jsonPath("$.googleMapsFallback.label").value("Tìm trên Google Maps"))
                 .andExpect(header().string("Cache-Control", "no-store"));
-        verify(search).search(eq("phở"), any(), eq("Hải Châu"), isNull(), isNull(), eq(2000), eq(false), isNull(), eq(20));
+        verify(search).search(eq("phở"), any(), eq("Hải Châu"), isNull(), isNull(), isNull(), eq(2000), eq(false), isNull(), eq(20));
     }
 
     @Test void staleCursorUsesContractEnvelope() throws Exception {
-        when(search.search(any(), any(), any(), any(), any(), anyInt(), anyBoolean(), any(), anyInt()))
+        when(search.search(any(), any(), any(), any(), any(), any(), anyInt(), anyBoolean(), any(), anyInt()))
                 .thenThrow(PoiPlacesException.badRequest("STALE_CURSOR", "Search again"));
         mvc.perform(get("/api/v1/discovery/places?cursor=old"))
                 .andExpect(status().isBadRequest()).andExpect(jsonPath("$.error").value("STALE_CURSOR"))

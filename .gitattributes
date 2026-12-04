@@ -1,1 +1,2 @@
 *.pt filter=lfs diff=lfs merge=lfs -text
+backend/src/main/resources/data/*.json text eol=lf

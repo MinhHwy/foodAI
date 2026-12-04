@@ -176,7 +176,8 @@ function recommendationDishEatOutHtml(dish, region) {
  const cat = eo.getCachedCatalog();
  const title = String(dish?.title || '').trim();
  const entry = (dish?.foodId ? eo.getEatOutPrice(dish.foodId, cat) : null) || (cat?.items || []).find(i => i.nameVi.toLowerCase() === title.toLowerCase()) || null;
- const priceText = entry ? `${eo.formatEatOutPriceRange(entry)} · ${entry.verificationStatus} (Giá thực tế tại quán có thể thay đổi)` : 'UNKNOWN (chưa có giá ăn ngoài tham khảo)';
+ const verifLabel = typeof formatTechnicalLabel === 'function' ? formatTechnicalLabel(entry?.verificationStatus, 'Ước tính') : 'Ước tính';
+ const priceText = entry ? `${eo.formatEatOutPriceRange(entry)} · ${verifLabel} (Giá thực tế tại quán có thể thay đổi)` : 'Chưa có giá ăn ngoài tham khảo';
  const url = eo.buildGoogleMapsDishSearchUrl({ dishName: title, region: region || '' });
  return `<div class="rec-dish-eat-out"><p>Ăn ngoài tham khảo: ${esc(priceText)}</p><a class="secondary-button" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Eat Out · Tìm trên Google Maps ↗</a></div>`;
 }
@@ -294,6 +295,15 @@ async function recommendationChainAction(action, target) {
 }
 const nextMealState = { mealType: '', maxBudgetVnd: '', region: '', offset: 0, loading: false, result: null, error: '', requestId: 0, controller: null };
 
+function invalidateNextMealRecommendations() {
+ nextMealState.controller?.abort?.();
+ nextMealState.controller = null;
+ nextMealState.loading = false;
+ nextMealState.result = null;
+ nextMealState.error = '';
+ nextMealState.offset = 0;
+}
+
 async function loadNextMealRecommendations(overrides = {}) {
  if (typeof nextMealApi === 'undefined' || typeof nextMealApi?.recommend !== 'function') return;
  if (!getToken()) return;
@@ -383,12 +393,12 @@ function renderNextMealDishCard(d, isDiscovery = false) {
    ${discoveryBadge || metaHtml ? `<div class="dish-meta-tags">${discoveryBadge}${parsed.metaTags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>` : ''}
    <p class="metric-note">${esc(nutParts)}</p>
    <p class="metric-note">${esc(costText)}</p>
-   ${(d.matchReasons || []).length ? `<ul class="dish-reasons">${d.matchReasons.slice(0, 3).map(r => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}
+   ${(d.matchReasons || []).length ? `<p class="metric-note dish-reason-lead">${esc(d.matchReasons[0])}</p>${d.matchReasons.length > 1 ? `<details class="dish-reasons-details"><summary>Xem thêm lý do (${d.matchReasons.length - 1})</summary><ul class="dish-reasons">${d.matchReasons.slice(1, 4).map(r => `<li>${esc(r)}</li>`).join('')}</ul></details>` : ''}` : ''}
    <div class="dish-card-actions">
     ${d.cookHomeAvailable
      ? `<button type="button" class="primary-button" data-action="handoff-cook-home" data-food-id="${d.foodId ?? ''}" data-recipe-id="${d.recipeId ?? ''}" data-dish-name="${esc(parsed.displayName)}">Nấu tại nhà</button>`
      : `<span class="tag" title="Chưa có công thức nấu tại nhà cho món này">Chưa có công thức</span>`}
-    <button type="button" class="secondary-button" data-action="handoff-eat-out" data-food-id="${d.foodId ?? ''}" data-dish-name="${esc(parsed.searchName)}">Ăn ngoài</button>
+    <button type="button" class="secondary-button" data-action="handoff-eat-out" data-food-id="${d.foodId ?? ''}" data-dish-name="${esc(parsed.searchName)}">Tìm quán ăn</button>
    </div>
   </div>
  </article>`;
@@ -426,32 +436,37 @@ function nextMealSectionHtml() {
  const ic = typeof icon === 'function' ? icon : () => '';
  const presets = [50000, 100000, 200000];
  return `<section class="surface surface-pad card-enter">
-  <div class="rec-mode-tabs" role="tablist" aria-label="Chế độ gợi ý">
-   <button type="button" class="chip is-selected" data-action="recommendations">${ic('sparkles', 14)}<span>Gợi ý món</span></button>
-   <button type="button" class="chip" data-action="cook-home">${ic('chef-hat', 14)}<span>Nấu tại nhà</span></button>
-   <button type="button" class="chip" data-action="recommendation-eat-out">${ic('map-pin', 14)}<span>Ăn ngoài</span></button>
+  <div class="nm-compact-header">
+   <div class="rec-mode-tabs" role="tablist" aria-label="Chế độ gợi ý">
+    <button type="button" class="chip is-selected" data-action="recommendations">${ic('sparkles', 14)}<span>Gợi ý món</span></button>
+    <button type="button" class="chip" data-action="cook-home">${ic('chef-hat', 14)}<span>Nấu tại nhà</span></button>
+    <button type="button" class="chip" data-action="recommendation-eat-out">${ic('map-pin', 14)}<span>Ăn ngoài</span></button>
+   </div>
+   <div class="chip-group nm-budget-chips">
+    ${presets.map(p => `<button type="button" class="chip ${Number(nextMealState.maxBudgetVnd) === p ? 'is-selected' : ''}" data-action="nm-budget-preset" data-budget="${p}">≤ ${(p / 1000)}k</button>`).join('')}
+    <button type="button" class="chip ${!nextMealState.maxBudgetVnd ? 'is-selected' : ''}" data-action="nm-budget-preset" data-budget="">Tất cả</button>
+    ${allDishes.length > 3 ? `<button type="button" class="secondary-button nm-swap-btn" data-action="next-meal-swap">${ic('shuffle', 14)}<span>Đổi món</span></button>` : ''}
+   </div>
   </div>
-  <div class="next-meal-toolbar">
-   <div class="field"><label for="nm-meal-type">Bữa ăn</label><select id="nm-meal-type"><option value="" ${!nextMealState.mealType ? 'selected' : ''}>Tự động theo giờ</option><option value="BREAKFAST" ${nextMealState.mealType === 'BREAKFAST' ? 'selected' : ''}>Bữa sáng</option><option value="LUNCH" ${nextMealState.mealType === 'LUNCH' ? 'selected' : ''}>Bữa trưa</option><option value="DINNER" ${nextMealState.mealType === 'DINNER' ? 'selected' : ''}>Bữa tối</option><option value="SNACK" ${nextMealState.mealType === 'SNACK' ? 'selected' : ''}>Bữa phụ</option></select></div>
-   <div class="field"><label for="nm-budget">Ngân sách tối đa (VND)</label><input id="nm-budget" type="number" min="1" max="100000000" placeholder="Ví dụ: 100000" value="${esc(nextMealState.maxBudgetVnd)}"></div>
-   <button type="button" class="primary-button" data-action="next-meal-refresh">${ic('refresh-cw', 14)}<span>${nextMealState.loading ? 'Đang gợi ý...' : 'Cập nhật gợi ý'}</span></button>
-   ${allDishes.length > 3 ? `<button type="button" class="secondary-button" data-action="next-meal-swap">${ic('shuffle', 14)}<span>Đổi gợi ý</span></button>` : ''}
-  </div>
-  <div class="chip-group" style="margin-bottom:10px">
-   ${presets.map(p => `<button type="button" class="chip ${Number(nextMealState.maxBudgetVnd) === p ? 'is-selected' : ''}" data-action="nm-budget-preset" data-budget="${p}">≤ ${(p / 1000)}k đ</button>`).join('')}
-   <button type="button" class="chip ${!nextMealState.maxBudgetVnd ? 'is-selected' : ''}" data-action="nm-budget-preset" data-budget="">Không giới hạn</button>
-  </div>
-  <p class="metric-note">Lưu ý ăn ngoài: Chưa xác minh thực đơn, giá bán hoặc dinh dưỡng tại quán.${effectiveRegion ? ` Vùng giá ước tính: ${esc(effectiveRegion)} (không phải giá bán thực tế tại vị trí GPS của bạn).` : ''}</p>
+  <details class="nm-advanced-filters">
+   <summary>${ic('sliders-horizontal', 14)} Tùy chọn bữa ăn &amp; ngân sách tùy chỉnh</summary>
+   <div class="next-meal-toolbar">
+    <div class="field"><label for="nm-meal-type">Bữa ăn</label><select id="nm-meal-type"><option value="" ${!nextMealState.mealType ? 'selected' : ''}>Tự động theo giờ</option><option value="BREAKFAST" ${nextMealState.mealType === 'BREAKFAST' ? 'selected' : ''}>Bữa sáng</option><option value="LUNCH" ${nextMealState.mealType === 'LUNCH' ? 'selected' : ''}>Bữa trưa</option><option value="DINNER" ${nextMealState.mealType === 'DINNER' ? 'selected' : ''}>Bữa tối</option><option value="SNACK" ${nextMealState.mealType === 'SNACK' ? 'selected' : ''}>Bữa phụ</option></select></div>
+    <div class="field"><label for="nm-budget">Ngân sách tối đa (VND)</label><input id="nm-budget" type="number" min="1" max="100000000" placeholder="Ví dụ: 100000" value="${esc(nextMealState.maxBudgetVnd)}"></div>
+    <button type="button" class="primary-button" data-action="next-meal-refresh">${ic('refresh-cw', 14)}<span>${nextMealState.loading ? 'Đang gợi ý...' : 'Cập nhật gợi ý'}</span></button>
+   </div>
+   <p class="metric-note">Lưu ý ăn ngoài: Chưa xác minh thực đơn, giá bán hoặc dinh dưỡng tại quán.${effectiveRegion ? ` Vùng giá ước tính: ${esc(effectiveRegion)}.` : ''}</p>
+  </details>
   ${contextBanner}
-  ${nm?.status === 'PROFILE_INCOMPLETE_FALLBACK' ? `<div class="notice notice-warn" style="margin-top:8px">${ic('info', 15)}<span>Đang hiển thị gợi ý bữa ăn thông thường theo ngân sách; chưa áp dụng cá nhân hóa dinh dưỡng do hồ sơ/mục tiêu chưa đầy đủ hoặc cần bảo vệ độ tuổi.</span></div>` : ''}
-  ${nm?.allergySafetyNotice ? `<div class="notice notice-warn" style="margin-top:8px">${ic('shield-alert', 15)}<span>${esc(nm.allergySafetyNotice)}</span></div>` : ''}
-  ${nextMealState.error ? (typeof errorState === 'function' ? errorState('Không tải được gợi ý', nextMealState.error, 'next-meal-refresh') : `<p role="alert">${esc(nextMealState.error)}</p>`) : ''}
-  ${(nm?.notices || []).filter(n => n !== nm?.allergySafetyNotice).map(n => `<p class="metric-note">${esc(n)}</p>`).join('')}
+  ${nm?.status === 'PROFILE_INCOMPLETE_FALLBACK' ? `<div class="notice notice-warn nm-compact-notice">${ic('info', 14)}<span>Đang gợi ý thông thường theo ngân sách — hoàn thiện hồ sơ để cá nhân hóa dinh dưỡng &amp; bảo vệ độ tuổi.</span></div>` : ''}
+  ${nm?.allergySafetyNotice ? `<div class="notice notice-warn nm-compact-notice">${ic('shield-alert', 14)}<span>${esc(nm.allergySafetyNotice)}</span></div>` : ''}
   ${nextMealState.loading
    ? (typeof skeletonCard === 'function' ? `<div class="next-meal-grid">${skeletonCard(3)}${skeletonCard(3)}${skeletonCard(3)}</div>` : '<p>Đang tải...</p>')
-   : `${dishesHtml
-    ? `<div class="next-meal-grid">${dishesHtml}</div>`
-    : (typeof emptyState === 'function' ? emptyState('utensils', emptyTitle, emptyHint, button('Xem tất cả món', 'nm-budget-preset', 'secondary', 'refresh-cw')) : `<p class="metric-note">${esc(emptyTitle)}.</p>`)}${discoveryHtml}`}
+   : nextMealState.error
+    ? (typeof errorState === 'function' ? errorState('Không tải được gợi ý', nextMealState.error, 'next-meal-refresh') : `<p role="alert">${esc(typeof formatUserFacingError === 'function' ? formatUserFacingError(nextMealState.error) : nextMealState.error)}</p>`)
+    : `${(nm?.notices || []).filter(n => n !== nm?.allergySafetyNotice).map(n => `<p class="metric-note">${esc(n)}</p>`).join('')}${dishesHtml
+     ? `<div class="next-meal-grid">${dishesHtml}</div>`
+     : (typeof emptyState === 'function' ? emptyState('utensils', emptyTitle, emptyHint, button('Xem tất cả món', 'nm-budget-preset', 'secondary', 'refresh-cw')) : `<p class="metric-note">${esc(emptyTitle)}.</p>`)}${discoveryHtml}`}
  </section>`;
 }
 

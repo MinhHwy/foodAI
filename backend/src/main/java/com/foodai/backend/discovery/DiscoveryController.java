@@ -93,6 +93,7 @@ public class DiscoveryController {
             @RequestParam(required = false) String q,
             @RequestParam(defaultValue = "ALL") DiscoveryContract.PoiCategory category,
             @RequestParam(required = false) String area,
+            @RequestParam(required = false) String dishQuery,
             @RequestParam(required = false) Double lat,
             @RequestParam(required = false) Double lon,
             @RequestParam(defaultValue = "2000") int radiusMeters,
@@ -105,6 +106,7 @@ public class DiscoveryController {
         }
 
         if ((q != null && q.length() > 100) || (area != null && area.length() > 100)
+                || (dishQuery != null && dishQuery.length() > 100)
                 || limit < 1 || limit > 20 || radiusMeters < 100 || radiusMeters > 5000) {
             throw PoiPlacesException.badRequest("INVALID_FILTER", "Bộ lọc không hợp lệ.");
         }
@@ -127,7 +129,7 @@ public class DiscoveryController {
 
         try {
             PoiSearchService.SearchResult result = poiSearchService.search(
-                    q, dbCategory, area, lat, lon, radiusMeters, consent, cursor, limit);
+                    q, dbCategory, area, dishQuery, lat, lon, radiusMeters, consent, cursor, limit);
 
             List<DiscoveryContract.CanonicalPoi> places = new ArrayList<>();
             for (PoiSearchService.ScoredPoi sp : result.places()) {
@@ -243,6 +245,8 @@ public class DiscoveryController {
                 gmapsUrl,
                 "SOURCE_BACKED",
                 attribution,
-                optionalFields);
+                optionalFields,
+                sp.matchType(),
+                sp.matchDisclaimer());
     }
 }

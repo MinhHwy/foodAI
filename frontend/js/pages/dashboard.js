@@ -177,7 +177,7 @@ function dashboardView() {
 					${d.cookHomeAvailable
 						? `<button type="button" class="primary-button" data-action="handoff-cook-home" data-food-id="${d.foodId ?? ""}" data-recipe-id="${d.recipeId ?? ""}" data-dish-name="${esc(parsedName.displayName)}">Nấu tại nhà</button>`
 						: `<span class="tag" title="Món này chưa có công thức nấu tại nhà">Chưa có công thức</span>`}
-					<button type="button" class="secondary-button" data-action="handoff-eat-out" data-food-id="${d.foodId ?? ""}" data-dish-name="${esc(parsedName.searchName)}">Ăn ngoài</button>
+					<button type="button" class="secondary-button" data-action="handoff-eat-out" data-food-id="${d.foodId ?? ""}" data-dish-name="${esc(parsedName.searchName)}">Tìm quán ăn</button>
 				</div>
 			</div>
 		</article>`;
@@ -220,12 +220,15 @@ function dashboardView() {
 					${button("Xem tất cả gợi ý", "recommendations", "secondary", "arrow-right")}
 				</div>
 			</div>
-			${state.dashboardNextMealError ? `<p role="alert">${esc(state.dashboardNextMealError)}</p>` : ''}
-			${nextDishes
-				? `<div class="bento-dish-grid">${nextDishes}</div>`
-				: (typeof emptyState === "function"
-					? emptyState("sparkles", "Chưa có gợi ý bữa ăn", "Mở mục Gợi ý & Nấu ăn để chọn theo ngân sách, số người và sở thích của bạn.", button("Khám phá gợi ý", "recommendations", "primary", "sparkles"))
-					: `<p class="metric-note">Mở mục Gợi ý thực đơn để xem các món phù hợp với mục tiêu và lượng calo còn lại hôm nay.</p>`)}
+			${state.dashboardNextMealError
+				? (typeof errorState === "function"
+					? errorState("Không tải được gợi ý", state.dashboardNextMealError, "recommendations")
+					: `<p role="alert">${esc(typeof formatUserFacingError === "function" ? formatUserFacingError(state.dashboardNextMealError) : state.dashboardNextMealError)}</p>`)
+				: (nextDishes
+					? `<div class="bento-dish-grid">${nextDishes}</div>`
+					: (typeof emptyState === "function"
+						? emptyState("sparkles", "Chưa có gợi ý bữa ăn", "Mở mục Gợi ý & Nấu ăn để chọn theo ngân sách, số người và sở thích của bạn.", button("Khám phá gợi ý", "recommendations", "primary", "sparkles"))
+						: `<p class="metric-note">Mở mục Gợi ý thực đơn để xem các món phù hợp với mục tiêu và lượng calo còn lại hôm nay.</p>`))}
 		</section>
 	</div>`;
 }

@@ -168,7 +168,9 @@ public class NextMealRecommendationService {
                     priceSnapshot.quotes(),java.util.Map.of(),priceSnapshot.catalogVersion());
             var budget=DataAlgorithmAssessment.assess(costData.consumption(),costData.purchase(),req.effectiveBudgetBasis(),
                     req.maxBudgetVnd(),req.effectivePeople(),BigDecimal.ZERO);
-            if(!req.optIn()&&req.maxBudgetVnd()!=null&&!budget.qualified())continue;
+            if(req.maxBudgetVnd()!=null&&!budget.qualified()&&!budget.estimatedAcceptable()){
+                if(!(req.optIn()&&Boolean.TRUE.equals(req.includeDiscovery())))continue;
+            }
 
             BigDecimal kcal = calc == null ? null : metricPerServing(calc, "kcal");
             BigDecimal prot = calc == null ? null : metricPerServing(calc, "proteinG");
@@ -262,6 +264,16 @@ public class NextMealRecommendationService {
         }
         if (!isMinor && remainingKcal != null && remainingKcal.compareTo(MAIN_MEAL_MIN_KCAL) < 0) {
             notices.add("Năng lượng còn lại trong ngày khá thấp; hệ thống vẫn ưu tiên bữa ăn nhẹ cân đối, không khuyến khích bỏ bữa.");
+        }
+
+        if (effectiveRegion != null && priceSource != null) {
+            String configDefault = priceSource.resolveEffectiveRegion(null);
+            if (effectiveRegion.equals(configDefault) && (req.region() == null || req.region().isBlank())) {
+                notices.add("Giá tham khảo dựa trên khu vực Đà Nẵng. Giá tại địa phương có thể khác.");
+            }
+        }
+        if (limited.stream().anyMatch(d -> d.estimatedCookCostVnd() != null)) {
+            notices.add("Giá nguyên liệu là ước tính tham khảo, không phải báo giá cửa hàng.");
         }
 
         String allergySafetyNotice = RecommendationSafety.allergySafetyNotice(allergyStatus, userAllergies);

@@ -55,8 +55,10 @@ class CookHomeServiceTest {
     @Test void catalogPinFailureNeverPromotesCandidate(){
         assertThrows(IllegalArgumentException.class,()->CookHomePriceCatalog.read("{\"approved\":false}".getBytes(),"0".repeat(64)));
         var adapter=mock(CookHomeCatalogAdapter.class);
-        var failure=assertThrows(RecommendationController.Failure.class,()->new CookHomeService(adapter,CookHomePriceCatalog.unavailable(),Clock.fixed(NOW,ZoneOffset.UTC)).recommend(request("")));
-        assertEquals(503,failure.status);verifyNoInteractions(adapter);
+        var identity=new CookHomeCatalogAdapter.Identity(42,"qa-rice","RAW");
+        when(adapter.load(any(),any())).thenReturn(new CookHomeCatalogAdapter.Snapshot(new Catalog(List.of(recipe(1)),false),Map.of("qa-rice",identity),Map.of(42L,identity)));
+        var response=new CookHomeService(adapter,CookHomePriceCatalog.unavailable(),Clock.fixed(NOW,ZoneOffset.UTC)).recommend(request(""));
+        assertEquals("INSUFFICIENT_COST_DATA",response.get("status"));
     }
     @Test void approvedSyntheticCatalogValidatesExpiryAndNeverPromotesEstimate() throws Exception {
         var source=new CookHomePriceCatalog.Source("ESTIMATION","QA ONLY",null,null,"SYNTHETIC TEST ONLY; QA PACK 100G",false,null,NOW);

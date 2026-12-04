@@ -89,6 +89,9 @@
                     if (res.dish.dishKey && !excludeDishKeys.includes(res.dish.dishKey)) {
                         excludeDishKeys.push(res.dish.dishKey);
                     }
+                    if (remainingUnseenCount === 0) {
+                        excludeDishKeys = [];
+                    }
                 }
             } catch (err) {
                 if (seq !== spinSeq) return getSnapshot();

@@ -146,7 +146,9 @@ public final class DiscoveryContract {
             String googleMapsUrl,
             String dataQualityTier,
             PoiAttribution sourceAttribution,
-            PoiOptionalFields optionalFields
+            PoiOptionalFields optionalFields,
+            String matchType,
+            String matchDisclaimer
     ) {}
 
     @JsonInclude(JsonInclude.Include.ALWAYS)

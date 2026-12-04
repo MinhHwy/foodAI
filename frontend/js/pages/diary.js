@@ -198,6 +198,8 @@ function closeDiaryModal() {
 
 function invalidateDiaryAndDashboard() {
 	if (typeof invalidateDashboardContext === 'function') invalidateDashboardContext();
+	if (typeof invalidateNextMealRecommendations === 'function') invalidateNextMealRecommendations();
+	if (typeof window !== 'undefined' && window.FoodAIDiscoveryPage?.invalidate) window.FoodAIDiscoveryPage.invalidate();
 	state.dashboardSummary = null;
 	state.dashboardMeals = null;
 	if (typeof refreshStreakDays === "function") refreshStreakDays().catch(() => {});

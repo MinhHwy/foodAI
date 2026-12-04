@@ -145,7 +145,7 @@
 
 .toast-region { position: fixed; z-index: 80; right: 18px; bottom: 18px; display: grid; gap: 8px; }
 
-.toast { display: flex; max-width: min(380px, calc(100vw - 36px)); align-items: center; gap: 9px; padding: 11px 14px; border: 1px solid #c9ecd8; border-radius: 8px; background: white; box-shadow: var(--shadow); color: #075d3b; font-size: 10px; animation: dialog-in .18s ease-out; }
+.toast { display: flex; max-width: min(380px, calc(100vw - 36px)); align-items: center; gap: 9px; padding: 11px 14px; border: 1px solid #c9ecd8; border-radius: 8px; background: white; box-shadow: var(--shadow); color: #075d3b; font-size: 13px; animation: dialog-in .18s ease-out; }
 
 .text-button { padding: 0; border: 0; background: transparent; color: var(--color-primary); cursor: pointer; font-size: inherit; font-weight: 700; }
 
@@ -189,7 +189,7 @@
 
 /* DISCOVERY-GACHA-FOUNDATION-01: Bento Discovery & Food Gacha */
 .discovery-page { display: flex; flex-direction: column; gap: var(--space-4); }
-.discovery-bento-hero { display: grid; grid-template-columns: 1.35fr 1fr; gap: var(--space-4); align-items: stretch; }
+.discovery-bento-hero { display: grid; grid-template-columns: 1.35fr 1fr; gap: var(--space-4); align-items: start; }
 .discovery-gacha-card { background: linear-gradient(135deg, var(--color-primary-soft) 0%, var(--color-surface) 65%); border: 1px solid var(--color-border); display: flex; flex-direction: column; gap: var(--space-3); }
 .discovery-gacha-head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
 .discovery-gacha-head h2 { margin: 4px 0 0; font-size: 1.35rem; }

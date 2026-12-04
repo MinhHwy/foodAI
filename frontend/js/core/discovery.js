@@ -238,6 +238,7 @@
         try {
             const raw = await placesApi({
                 q: query.q || '',
+                dishQuery: query.dishQuery || '',
                 category: query.category || 'ALL',
                 area: query.area || '',
                 lat: query.lat,

@@ -278,7 +278,7 @@ async function uploadAndCreateRecognitionSession(file) {
 
 let cookDishRequestSeq = 0;
 
-function executeCookHomeDishFetch({ foodId, recipeId, dishName, people = 1, region = undefined, pantryMap = {}, preserveResult = false }) {
+function executeCookHomeDishFetch({ foodId, recipeId, dishName, people = 1, region = undefined, pantryMap = {}, preserveResult = false, backTarget = 'recommendations' }) {
 	cookDishRequestSeq += 1;
 	const reqId = cookDishRequestSeq;
 	const reqToken = typeof getToken === 'function' ? getToken() : null;
@@ -304,7 +304,8 @@ function executeCookHomeDishFetch({ foodId, recipeId, dishName, people = 1, regi
 		recalculating: !!existing,
 		result: existing,
 		error: null,
-		recalcError: null
+		recalcError: null,
+		backTarget: backTarget || 'recommendations'
 	};
 
 	const isCurrentContext = () => {
@@ -410,7 +411,17 @@ app.addEventListener("click", async (event) => {
         return;
     }
     if(action==='discovery-find-dish-places'){
-        window.FoodAIDiscoveryPage?.findPlacesForDish(target.dataset.queryDish || '');
+        window.FoodAIDiscoveryPage?.findPlacesForDish(target.dataset.queryDish || '', {
+            foodId: target.dataset.foodId ? Number(target.dataset.foodId) : null,
+            dishName: target.dataset.dishName || target.dataset.queryDish || '',
+            backTarget: state.view || 'discovery',
+            effectiveRegion: typeof nextMealState !== 'undefined' ? (nextMealState.region || '') : ''
+        });
+        if (state.view !== 'discovery') navigate('discovery', false);
+        return;
+    }
+    if(action==='discovery-clear-dish-context'){
+        window.FoodAIDiscoveryPage?.clearDishContext();
         return;
     }
     if(action==='gacha-spin'){
@@ -435,7 +446,8 @@ app.addEventListener("click", async (event) => {
             ? (nextMealState.result?.dishes || nextMealState.result?.discoveryDishes || []).find(d => (recipeId && d.recipeId === recipeId) || (foodId && d.foodId === foodId))
             : null;
         const effectiveRegion = matchedDish?.costData?.region || (typeof nextMealState !== 'undefined' && nextMealState.region ? nextMealState.region : undefined);
-        void executeCookHomeDishFetch({ foodId, recipeId, dishName, people: 1, region: effectiveRegion, pantryMap: {}, preserveResult: false });
+        const backTarget = state.view || 'recommendations';
+        void executeCookHomeDishFetch({ foodId, recipeId, dishName, people: 1, region: effectiveRegion, pantryMap: {}, preserveResult: false, backTarget });
         navigate('cook-home', false);
         return;
     }
@@ -472,9 +484,24 @@ app.addEventListener("click", async (event) => {
         const parsed = typeof splitDishNameAndMeta === 'function'
             ? splitDishNameAndMeta(rawDish)
             : { displayName: rawDish, searchName: rawDish };
-        state.selectedEatOutDish = { foodId, dishName: parsed.displayName, searchName: parsed.searchName, source: 'recommendation' };
-        window.FoodAINearby?.setFilters?.({ mode: 'restaurant', category: 'all' });
-        navigate('eat-out', false);
+        const matchedDish = typeof nextMealState !== 'undefined'
+            ? (nextMealState.result?.dishes || nextMealState.result?.discoveryDishes || []).find(d => foodId && d.foodId === foodId)
+            : null;
+        const effectiveRegion = matchedDish?.costData?.region || (typeof nextMealState !== 'undefined' ? (nextMealState.region || '') : '');
+        const backTarget = state.view || 'recommendations';
+        state.selectedEatOutDish = { foodId, dishName: parsed.displayName, searchName: parsed.searchName, source: 'recommendation', backTarget, effectiveRegion };
+        if (window.FoodAIDiscoveryPage?.findPlacesForDish) {
+            window.FoodAIDiscoveryPage.findPlacesForDish(parsed.searchName || parsed.displayName, {
+                foodId,
+                dishName: parsed.displayName,
+                backTarget,
+                effectiveRegion
+            });
+            navigate('discovery', false);
+        } else {
+            window.FoodAINearby?.setFilters?.({ mode: 'restaurant', category: 'all' });
+            navigate('eat-out', false);
+        }
         return;
     }
     if(action==='cook-home-find-stores'){

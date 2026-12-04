@@ -30,7 +30,7 @@ public final class RecipeCalculator {
     }
     private static int dimension(Unit unit) { return switch (unit) { case G, KG -> 0; case L, ML -> 1; case PIECE -> 2; }; }
     public Result calculate(List<Input> lines, BigDecimal servings, String region, Instant now, Duration priceMaxAge) {
-        positive(servings); required(region);
+        positive(servings);
         if (now == null || priceMaxAge == null || priceMaxAge.isNegative() || priceMaxAge.isZero() || lines.size() > 100) throw invalid();
         Map<String,List<BigDecimal>> values = new LinkedHashMap<>();
         for (String key : List.of("kcal","proteinG","fatG","carbsG","costVnd")) values.put(key,new ArrayList<>());
@@ -49,7 +49,7 @@ public final class RecipeCalculator {
             if (p != null) {
                 p.validate();
                 boolean fresh = !p.observedAt().isAfter(now) && !p.observedAt().isBefore(now.minus(priceMaxAge));
-                if (fresh && p.region().equals(region) && dimension(p.unit()) == dimension(line.unit()))
+                if (fresh && region != null && p.region().equals(region) && dimension(p.unit()) == dimension(line.unit()))
                     cost = canonical(line.quantity(),line.unit()).multiply(p.amount()).divide(canonical(p.basisQuantity(),p.unit()),12,RoundingMode.HALF_UP);
             }
             values.get("costVnd").add(cost);

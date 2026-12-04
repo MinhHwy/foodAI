@@ -1,7 +1,11 @@
 function render() {
 	if (typeof dashboardContextKey === 'function' && state.dashboardContext && state.dashboardContext !== dashboardContextKey()) invalidateDashboardContext();
 	if (state.view !== "cook-home" || !state.authenticated) window.FoodAICookHome?.clear();
-	if (typeof recommendationState !== "undefined" && (!state.authenticated || recommendationState.token !== getToken())) resetRecommendations();
+	if (typeof recommendationState !== "undefined" && (!state.authenticated || recommendationState.token !== getToken())) {
+		resetRecommendations();
+		if (typeof invalidateNextMealRecommendations === "function") invalidateNextMealRecommendations();
+		window.FoodAIDiscoveryPage?.invalidate?.();
+	}
 	if (!["recommendations", "recommend-detail", "nearby"].includes(state.view)) window.FoodAIMealShopping?.clear();
 	if (state.authenticated && state.view === "nearby" && typeof updateNearbyView === "function" && updateNearbyView()) return;
 	window.FoodAINearbyMap?.destroy();

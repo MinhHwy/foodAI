@@ -54,7 +54,6 @@ public class CookHomeService {
     public Map<String,Object> recommend(Long userId, CookHomeContract.Request request){
         List<UserAllergy> userAllergies = (allergies != null && userId != null)
                 ? allergies.findByUserIdOrderByIdAsc(userId) : List.of();
-        if(!prices.available())throw new RecommendationController.Failure(503,"RECOMMENDATIONS_NOT_CONFIGURED");
         Instant now=clock.instant();var snapshot=catalog.load(request,now);
         var pantry=new HashMap<Long,BigDecimal>();
         for(var p:request.pantry()){
@@ -213,9 +212,6 @@ public class CookHomeService {
         if (request == null || (request.foodId() == null && request.recipeId() == null)) {
             throw new IllegalArgumentException("INVALID_RECOMMENDATION_REQUEST");
         }
-        if (!prices.available()) {
-            throw new RecommendationController.Failure(503, "RECOMMENDATIONS_NOT_CONFIGURED");
-        }
         Instant now = clock.instant();
         String region = DataAlgorithmPriceSource.resolveRegion(request.region(), defaultPriceRegion);
         String catalogRegion = region == null ? "VN" : region;
@@ -363,7 +359,15 @@ public class CookHomeService {
         }
 
         List<String> notices = new ArrayList<>();
-        notices.add("Giá nguyên liệu là ước tính tham khảo, không phải báo giá cửa hàng.");
+        if (region != null && defaultPriceRegion != null && region.equals(defaultPriceRegion)
+                && (request.region() == null || request.region().isBlank())) {
+            notices.add("Giá tham khảo dựa trên khu vực " + region + ". Giá tại địa phương có thể khác.");
+        }
+        if (region == null) {
+            notices.add("Chưa có dữ liệu giá tham khảo cho khu vực này. Công thức và dinh dưỡng vẫn hiển thị.");
+        } else {
+            notices.add("Giá nguyên liệu là ước tính tham khảo, không phải báo giá cửa hàng.");
+        }
         String allergyCheckStatus="NOT_DECLARED";
         if (userId != null) {
             List<UserAllergy> userAllergies = allergies != null ? allergies.findByUserIdOrderByIdAsc(userId) : List.of();

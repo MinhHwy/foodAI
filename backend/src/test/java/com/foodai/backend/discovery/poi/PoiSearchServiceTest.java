@@ -14,13 +14,15 @@ class PoiSearchServiceTest {
 
     private OverturePoiRepository poiRepository;
     private PoiNormalizer normalizer;
+    private DishSearchNormalizer dishNormalizer;
     private PoiSearchService searchService;
 
     @BeforeEach
     void setUp() {
         poiRepository = mock(OverturePoiRepository.class);
         normalizer = new PoiNormalizer();
-        searchService = new PoiSearchService(poiRepository, normalizer);
+        dishNormalizer = new DishSearchNormalizer(normalizer);
+        searchService = new PoiSearchService(poiRepository, normalizer, dishNormalizer);
     }
 
     private OverturePoi poi(long id, String name, String nameFolded, BigDecimal lat, BigDecimal lon, BigDecimal confidence) {
@@ -199,6 +201,7 @@ class PoiSearchServiceTest {
         when(poiRepository.findAssessedByCategory(any())).thenReturn(List.of(a, b));
         var first = searchService.search(null, null, null, null, 2000, false, null, 1);
         b.setSourceConfidence(new BigDecimal("0.99"));
+        searchService.invalidateSnapshotCache();
         var ex = assertThrows(PoiPlacesException.class, () -> searchService.search(
                 null, null, null, null, 2000, false, first.nextCursor(), 1));
         assertEquals("STALE_CURSOR", ex.getCode());

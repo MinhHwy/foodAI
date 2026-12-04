@@ -136,7 +136,12 @@ public class DiscoveryService {
             );
         }
 
-        Set<String> excluded = new HashSet<>(req.excludeDishKeys());
+        List<String> effectiveExcluded = req.excludeDishKeys();
+        if (effectiveExcluded.size() > eligiblePool.size()) {
+            effectiveExcluded = effectiveExcluded.subList(
+                    effectiveExcluded.size() - eligiblePool.size(), effectiveExcluded.size());
+        }
+        Set<String> excluded = new HashSet<>(effectiveExcluded);
         List<DiscoveryContract.DiscoveryDish> unseen = eligiblePool.stream()
                 .filter(d -> !excluded.contains(d.dishKey()))
                 .toList();
@@ -197,14 +202,43 @@ public class DiscoveryService {
         return weighted.get(random.nextInt(weighted.size()));
     }
 
+    private static final Set<String> VIETNAMESE_HOME_CATEGORIES = Set.of(
+            "rice_dish", "braised_dish", "home_cooked_soup", "noodle_soup", "banh_street_food", "grilled_meat");
+    private static final Set<String> HIGH_CARB_CATEGORIES = Set.of("rice_dish", "noodle_soup");
+    private static final List<String> PROTEIN_NAME_HINTS = List.of("thịt", "gà", "bò", "cá", "trứng", "tôm", "sườn");
+
     private static boolean matchesPreferredTag(DiscoveryContract.DiscoveryDish dish, Set<String> tags) {
-        String name = dish.nameVi().toLowerCase(Locale.ROOT);
-        String cuisine = dish.cuisineCategory().toLowerCase(Locale.ROOT);
+        String name = dish.nameVi() != null ? dish.nameVi().toLowerCase(Locale.ROOT) : "";
+        String cuisine = dish.cuisineCategory() != null ? dish.cuisineCategory().toLowerCase(Locale.ROOT) : "";
         for (String tag : tags) {
+            switch (tag) {
+                case "vietnamese_home":
+                    if (VIETNAMESE_HOME_CATEGORIES.contains(cuisine)) return true;
+                    continue;
+                case "high_protein":
+                    for (String kw : PROTEIN_NAME_HINTS) if (name.contains(kw)) return true;
+                    continue;
+                case "low_carb":
+                    if (!cuisine.isEmpty() && !HIGH_CARB_CATEGORIES.contains(cuisine)) return true;
+                    continue;
+                case "vegetarian":
+                    if (name.contains("chay") || name.contains("rau")) return true;
+                    continue;
+                case "quick_meal":
+                    if (dish.mealTypes().contains("SNACK") || "banh_street_food".equals(cuisine)) return true;
+                    continue;
+                case "budget_friendly":
+                    if ("rice_dish".equals(cuisine) || "banh_street_food".equals(cuisine)) return true;
+                    continue;
+                default: break;
+            }
             if (tag.contains("nước") && "noodle_soup".equals(cuisine)) return true;
             if (tag.contains("cơm") && "rice_dish".equals(cuisine)) return true;
             if (tag.contains("nhẹ") && dish.mealTypes().contains("SNACK")) return true;
-            if (name.contains(tag)) return true;
+            if (tag.contains("bánh") && "banh_street_food".equals(cuisine)) return true;
+            if (tag.contains("nướng") && "grilled_meat".equals(cuisine)) return true;
+            if (tag.contains("kho") && "braised_dish".equals(cuisine)) return true;
+            if (!tag.isEmpty() && name.contains(tag)) return true;
         }
         return false;
     }

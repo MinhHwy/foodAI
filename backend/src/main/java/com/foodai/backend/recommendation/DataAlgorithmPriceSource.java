@@ -57,7 +57,6 @@ public class DataAlgorithmPriceSource {
     public Snapshot load(List<RecommendationContract.Candidate> candidates,String region,Instant now,boolean required) {
         var catalog=catalogs.getIfAvailable();
         if(catalog==null||!catalog.available()) {
-            if(required)throw new RecommendationController.Failure(503,"RECOMMENDATIONS_NOT_CONFIGURED");
             return Snapshot.unavailable();
         }
         Set<String> keys=candidates.stream().flatMap(c->c.recipe().ingredients().stream()).map(l->l.ingredientKey()).collect(Collectors.toSet());

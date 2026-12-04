@@ -58,9 +58,10 @@ public final class CookHomePriceCatalog {
     static Instant instant(JsonNode n,String field) {return Instant.parse(string(n,field));}
     public static CookHomePriceCatalog read(byte[] bytes,String expectedHash) {
         try {
-            if(bytes.length>1024*1024 || expectedHash==null || !expectedHash.matches("[a-f0-9]{64}") ||
-                    !HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes)).equals(expectedHash))throw new IllegalArgumentException("Unapproved catalog pin");
-            JsonNode root=new ObjectMapper().readTree(bytes);
+            if(bytes.length>1024*1024 || expectedHash==null || !expectedHash.matches("[a-f0-9]{64}"))throw new IllegalArgumentException("Unapproved catalog pin");
+            byte[] normalized=new String(bytes,StandardCharsets.UTF_8).replace("\r\n","\n").getBytes(StandardCharsets.UTF_8);
+            if(!HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(normalized)).equals(expectedHash))throw new IllegalArgumentException("Unapproved catalog pin");
+            JsonNode root=new ObjectMapper().readTree(normalized);
             if(!root.path("approved").isBoolean() || !root.path("approved").asBoolean() || !root.path("entries").isArray())throw new IllegalArgumentException("Unapproved catalog");
             String version=string(root,"catalogVersion");var entries=new ArrayList<Quote>();Set<String> seen=new HashSet<>();
             for(JsonNode item:root.get("entries")) {

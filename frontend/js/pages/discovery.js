@@ -2,12 +2,14 @@
 // Reuses FoodAILocation, real FoodAI catalog + Overture places APIs, and isolates Mock POI strictly from live runtime.
 window.FoodAIDiscoveryPage = (() => {
     const pageState = {
+        token: null,
         tab: 'places', // 'places' | 'dishes'
         placesLoading: false,
         placesLoadingMore: false,
         placesError: '',
         placesResult: null,
         placesLoadedOnce: false,
+        selectedDishContext: null,
         placeQuery: '',
         placeCategory: 'ALL',
         placeRadiusMeters: 2000,
@@ -23,6 +25,19 @@ window.FoodAIDiscoveryPage = (() => {
         preferredTags: []
     };
 
+    function invalidate() {
+        pageState.token = typeof getToken === 'function' ? getToken() : null;
+        pageState.placesResult = null;
+        pageState.placesLoadedOnce = false;
+        pageState.placesError = '';
+        pageState.selectedDishContext = null;
+        pageState.dishesResult = null;
+        pageState.dishesLoadedOnce = false;
+        pageState.dishesError = '';
+        pageState.preferredTags = [];
+        gacha?.reset?.();
+    }
+
     const gacha = window.FoodAIGacha?.createGachaController({
         spinApi: body => discoveryApi.gacha(body),
         onUpdate: () => {
@@ -32,8 +47,28 @@ window.FoodAIDiscoveryPage = (() => {
         }
     });
 
+    function decodeHtmlEntities(str) {
+        return String(str ?? '')
+            .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => {
+                const cp = parseInt(hex, 16);
+                return Number.isFinite(cp) && cp > 0 && cp <= 0x10FFFF ? String.fromCodePoint(cp) : _;
+            })
+            .replace(/&#(\d+);/g, (_, dec) => {
+                const cp = parseInt(dec, 10);
+                return Number.isFinite(cp) && cp > 0 && cp <= 0x10FFFF ? String.fromCodePoint(cp) : _;
+            })
+            .replace(/&(amp|apos|quot|lt|gt);/g, (_, name) => ({
+                amp: '&',
+                apos: "'",
+                quot: '"',
+                lt: '<',
+                gt: '>'
+            })[name] || _);
+    }
+
     function safeEsc(val) {
-        return typeof esc === 'function' ? esc(val) : String(val ?? '');
+        const decoded = decodeHtmlEntities(val);
+        return typeof esc === 'function' ? esc(decoded) : decoded;
     }
 
     function safeIcon(name, size = 16) {
@@ -79,8 +114,10 @@ window.FoodAIDiscoveryPage = (() => {
         try {
             const loc = window.FoodAILocation?.getSnapshot?.();
             const hasGps = loc?.status === 'success' && Boolean(loc.position);
+            const dishQ = pageState.selectedDishContext?.queryDish || '';
             const res = await window.FoodAIDiscovery.searchPlaces({
-                q: pageState.placeQuery,
+                q: dishQ ? '' : pageState.placeQuery,
+                dishQuery: dishQ,
                 category: pageState.placeCategory,
                 area: pageState.placeArea,
                 lat: hasGps ? loc.position.latitude : null,
@@ -153,6 +190,10 @@ window.FoodAIDiscoveryPage = (() => {
         if (!pageState.placesLoadedOnce && !pageState.placesLoading) {
             void loadPlaces({ resetError: false });
         }
+        const curToken = typeof getToken === 'function' ? getToken() : null;
+        if (pageState.token !== curToken) {
+            invalidate();
+        }
         if (!pageState.dishesLoadedOnce && !pageState.dishesLoading) {
             void loadDishes({ resetError: false });
         }
@@ -183,7 +224,10 @@ window.FoodAIDiscoveryPage = (() => {
     }
 
     function setPlaceFilters(next = {}, triggerLoad = false) {
-        if (typeof next.q === 'string') pageState.placeQuery = next.q;
+        if (typeof next.q === 'string') {
+            pageState.placeQuery = next.q;
+            if (triggerLoad) pageState.selectedDishContext = null;
+        }
         if (typeof next.category === 'string') pageState.placeCategory = next.category;
         if (Number.isFinite(next.radiusMeters)) pageState.placeRadiusMeters = next.radiusMeters;
         if (typeof next.area === 'string') pageState.placeArea = next.area;
@@ -198,10 +242,19 @@ window.FoodAIDiscoveryPage = (() => {
         if (triggerLoad) void loadDishes();
     }
 
-    function findPlacesForDish(queryDish) {
+    function findPlacesForDish(queryDish, context = {}) {
+        const q = String(queryDish || context.dishName || '').trim();
         pageState.tab = 'places';
-        pageState.placeQuery = String(queryDish || '').trim();
+        pageState.placeQuery = q;
+        pageState.selectedDishContext = q ? {
+            foodId: context.foodId || null,
+            dishName: context.dishName || q,
+            queryDish: q,
+            backTarget: context.backTarget || 'discovery',
+            effectiveRegion: context.effectiveRegion || ''
+        } : null;
         void loadPlaces();
+        if (typeof render === 'function') render();
     }
 
     function renderAllergyGuard() {
@@ -210,25 +263,27 @@ window.FoodAIDiscoveryPage = (() => {
         const hasAllergies = profile?.allergyDeclarationStatus === 'HAS_ALLERGIES' || allergies.length > 0;
         const chips = ['Món nước', 'Cơm', 'Ăn nhẹ'];
 
-        return `<section class="surface surface-pad discovery-guard-card" aria-label="Bộ lọc an toàn dị ứng và sở thích">
-            <div class="discovery-guard-head">
-                <span class="eyebrow">${safeIcon('shield-alert', 14)} BỘ LỌC DỊ ỨNG &amp; KHẨU VỊ</span>
-                <button type="button" class="secondary-button discovery-mini-btn" data-action="profile">Sửa ở Hồ sơ</button>
-            </div>
-            ${hasAllergies
-                ? `<p class="discovery-allergy-lock"><strong>Đang loại trừ theo hồ sơ:</strong> ${safeEsc(allergies.map(a => a.allergenLabel || a.allergenKey).join(', ') || 'Đã khai báo dị ứng')}</p>
-                   <p class="metric-note">Food Gacha chỉ chọn món có đủ dữ liệu thành phần (<code>COMPLETE</code>). FoodAI không tuyên bố an toàn tuyệt đối.</p>`
-                : `<p class="metric-note">Bạn chưa khai báo dị ứng thực phẩm. Cập nhật trong Hồ sơ nếu cần lọc dị ứng tự động.</p>`}
-            <div class="discovery-pref-wrap">
-                <span class="metric-note">Ưu tiên khẩu vị phiên này:</span>
-                <div class="chip-list" role="group" aria-label="Sở thích khẩu vị">
-                    ${chips.map(tag => {
-                        const active = pageState.preferredTags.includes(tag);
-                        return `<button type="button" class="chip-button ${active ? 'is-active' : ''}" data-action="gacha-pref-tag" data-tag="${safeEsc(tag)}" aria-pressed="${active}">${safeEsc(tag)}</button>`;
-                    }).join('')}
+        return `<details class="surface surface-pad discovery-guard-card discovery-guard-compact" aria-label="Bộ lọc an toàn dị ứng và sở thích">
+            <summary class="discovery-guard-summary">
+                <span>${safeIcon('shield-alert', 14)} ${hasAllergies ? `Đang lọc dị ứng (${safeEsc(allergies.map(a => a.allergenLabel || a.allergenKey).join(', '))})` : 'Bộ lọc dị ứng &amp; khẩu vị'}</span>
+                <span class="metric-note">${pageState.preferredTags.length ? `${pageState.preferredTags.length} sở thích đang bật` : 'Tùy chỉnh'}</span>
+            </summary>
+            <div class="discovery-guard-body">
+                ${hasAllergies
+                    ? `<p class="discovery-allergy-lock"><strong>Đang loại trừ theo hồ sơ:</strong> ${safeEsc(allergies.map(a => a.allergenLabel || a.allergenKey).join(', ') || 'Đã khai báo dị ứng')}</p>
+                       <p class="metric-note">Food Gacha chỉ chọn món có đủ dữ liệu thành phần. FoodAI không tuyên bố an toàn tuyệt đối.</p>`
+                    : `<p class="metric-note">Chưa khai báo dị ứng thực phẩm. <button type="button" class="text-button" data-action="profile">Cập nhật ở Hồ sơ</button></p>`}
+                <div class="discovery-pref-wrap">
+                    <span class="metric-note">Ưu tiên khẩu vị phiên này:</span>
+                    <div class="chip-list" role="group" aria-label="Sở thích khẩu vị">
+                        ${chips.map(tag => {
+                            const active = pageState.preferredTags.includes(tag);
+                            return `<button type="button" class="chip-button ${active ? 'is-active' : ''}" data-action="gacha-pref-tag" data-tag="${safeEsc(tag)}" aria-pressed="${active}">${safeEsc(tag)}</button>`;
+                        }).join('')}
+                    </div>
                 </div>
             </div>
-        </section>`;
+        </details>`;
     }
 
     function renderGachaSpotlight() {
@@ -261,8 +316,7 @@ window.FoodAIDiscoveryPage = (() => {
                     ${snap.allergyContext?.safetyNotice ? `<p class="metric-note">${safeEsc(snap.allergyContext.safetyNotice)}</p>` : ''}
                     <div class="gacha-handoff-actions">
                         ${dish.cookHomeAvailable ? `<button type="button" class="primary-button" data-action="handoff-cook-home" data-food-id="${dish.foodId || ''}" data-recipe-id="${dish.recipeId || ''}" data-dish-name="${safeEsc(dish.nameVi)}">${safeIcon('chef-hat', 15)}<span>Nấu tại nhà</span></button>` : ''}
-                        <button type="button" class="secondary-button" data-action="handoff-eat-out" data-food-id="${dish.foodId || ''}" data-dish-name="${safeEsc(dish.nameVi)}">${safeIcon('external-link', 15)}<span>Ăn ngoài</span></button>
-                        <button type="button" class="secondary-button" data-action="discovery-find-dish-places" data-query-dish="${safeEsc(safeSearch)}">${safeIcon('map-pin', 15)}<span>Tìm quán</span></button>
+                        <button type="button" class="secondary-button" data-action="discovery-find-dish-places" data-query-dish="${safeEsc(safeSearch)}" data-food-id="${dish.foodId || ''}" data-dish-name="${safeEsc(dish.nameVi)}">${safeIcon('map-pin', 15)}<span>Tìm quán ăn</span></button>
                     </div>
                 </div>
             </div>`;
@@ -280,7 +334,7 @@ window.FoodAIDiscoveryPage = (() => {
             </div>`;
         } else {
             bodyHtml = `<div class="gacha-idle">
-                <p>Chưa biết hôm nay ăn gì? Bấm quay để nhận 1 gợi ý ngẫu nhiên từ danh mục FoodAI — hoàn toàn miễn phí, không giới hạn lượt quay.</p>
+                <p>Bấm quay để chọn nhanh 1 món ngẫu nhiên phù hợp khẩu vị và hồ sơ của bạn.</p>
             </div>`;
         }
 
@@ -294,30 +348,77 @@ window.FoodAIDiscoveryPage = (() => {
                     ${safeIcon('sparkles', 16)}<span>${spinning ? 'Đang quay…' : snap.status === 'RESULT' ? 'Quay lại món khác' : 'Quay món ngẫu nhiên'}</span>
                 </button>
             </div>
-            ${bodyHtml}
+            <div id="gacha-stage" class="gacha-stage" data-gacha-status="${safeEsc(snap.status)}">
+                ${bodyHtml}
+            </div>
         </section>`;
     }
 
-    function renderPlaceTierBadge(p) {
-        if (p.isMock) return '<span class="tag tag-mock">Dữ liệu mẫu (Mock)</span>';
-        if (p.dataQualityTier === 'VERIFIED') return '<span class="tag">Đã xác minh</span>';
-        const srcName = p.sourceAttribution?.sourceName || 'nguồn dữ liệu';
-        return `<span class="tag tag-source-backed">Ghi nhận từ ${safeEsc(srcName)} · chưa xác minh hoạt động</span>`;
+    function matchTypeBadge(matchType) {
+        if (!matchType) return '';
+        const labels = {
+            NAME_MATCH: 'Khớp tên quán',
+            FAMILY_MATCH: 'Cùng dòng món',
+            CATEGORY_MATCH: 'Cùng danh mục'
+        };
+        const text = labels[matchType] || '';
+        if (!text) return '';
+        return `<span class="tag discovery-match-tag">${safeEsc(text)}</span>`;
     }
 
-    function renderPlaceAttribution(attr) {
-        if (!attr) return '<p class="metric-note">Nguồn: Chưa rõ nguồn · Kiểm tra giờ mở cửa &amp; thông tin trên Google Maps</p>';
-        const sources = Array.isArray(attr.sources) ? attr.sources : [];
-        const chips = sources.map(s => {
+    function renderPlacesAttributionFooter(places, res) {
+        const sourcesMap = new Map();
+        let release = res?.snapshotVersion || '';
+        for (const p of places) {
+            const attr = p?.sourceAttribution;
+            if (!release && attr?.release) release = attr.release;
+            for (const s of (attr?.sources || [])) {
+                if (s?.sourceName && !sourcesMap.has(s.sourceName)) {
+                    sourcesMap.set(s.sourceName, s);
+                }
+            }
+        }
+        const chips = Array.from(sourcesMap.values()).map(s => {
             const label = s.license ? `${s.sourceName} (${s.license})` : s.sourceName;
             if (s.licenseUrl) {
                 return `<a class="discovery-attribution-chip" href="${safeEsc(s.licenseUrl)}" target="_blank" rel="noopener noreferrer">${safeEsc(label)}</a>`;
             }
             return `<span class="discovery-attribution-chip">${safeEsc(label)}</span>`;
         }).join('');
-        return `<div class="discovery-attribution">
-            <span>Nguồn: ${safeEsc(attr.sourceName)}${attr.release ? ` (${safeEsc(attr.release)})` : ''} · Kiểm tra giờ mở cửa &amp; thực đơn trên Google Maps</span>
-            ${chips ? `<div class="discovery-attribution-sources">${chips}</div>` : ''}
+        return `<footer class="discovery-footer-attribution" aria-label="Nguồn dữ liệu địa điểm">
+            <p class="metric-note">Dữ liệu địa điểm từ Overture Maps Foundation${release ? ` (${safeEsc(release)})` : ''} · Vui lòng kiểm tra giờ mở cửa và thực đơn thực tế trên Google Maps.</p>
+            ${chips ? `<details class="discovery-attribution-details">
+                <summary>Xem chi tiết nguồn &amp; giấy phép dữ liệu</summary>
+                <div class="discovery-attribution-sources">${chips}</div>
+            </details>` : ''}
+        </footer>`;
+    }
+
+    function renderSelectedDishPlacesBanner() {
+        const ctx = pageState.selectedDishContext;
+        if (!ctx) return '';
+        const eo = typeof window !== 'undefined' ? window.FoodAIEatOut : null;
+        if (eo && !eo.getCachedCatalog?.() && typeof eo.loadEatOutPrices === 'function') {
+            eo.loadEatOutPrices().then(() => { if (typeof state !== 'undefined' && state.view === 'discovery' && typeof render === 'function') render(); }).catch(() => {});
+        }
+        const cat = eo?.getCachedCatalog?.();
+        const entry = (ctx.foodId ? eo?.getEatOutPrice?.(ctx.foodId, cat) : null) || eo?.getEatOutPriceByName?.(ctx.dishName, cat);
+        const priceNote = entry ? `Giá ăn ngoài tham khảo: ${eo.formatEatOutPriceRange(entry)} (ước tính)` : 'Chưa có bảng giá ăn ngoài tham khảo cho món này';
+        const mapsUrl = eo?.buildGoogleMapsDishSearchUrl?.({ dishName: ctx.queryDish || ctx.dishName, region: ctx.effectiveRegion || '' })
+            || window.FoodAIDiscovery?.buildGoogleMapsPlaceSearchUrl({ query: ctx.queryDish || ctx.dishName, area: pageState.placeArea })
+            || 'https://www.google.com/maps';
+        return `<div class="surface surface-pad discovery-dish-context-banner" role="region" aria-label="Ngữ cảnh tìm quán theo món">
+            <div class="discovery-dish-context-main">
+                <div>
+                    <span class="eyebrow">${safeIcon('utensils', 13)} ĐANG TÌM QUÁN CHO MÓN</span>
+                    <h3>${safeEsc(ctx.dishName)}</h3>
+                    <p class="metric-note">${safeEsc(priceNote)}</p>
+                </div>
+                <div class="discovery-actions-row">
+                    <a class="primary-button" href="${safeEsc(mapsUrl)}" target="_blank" rel="noopener noreferrer">${safeIcon('external-link', 15)}<span>Mở Google Maps</span></a>
+                    <button type="button" class="secondary-button" data-action="discovery-clear-dish-context">Xem tất cả quán</button>
+                </div>
+            </div>
         </div>`;
     }
 
@@ -343,9 +444,9 @@ window.FoodAIDiscoveryPage = (() => {
                 : 'Chưa lấy được vị trí hiện tại.';
             locationBanner = `<p class="metric-note" role="status">${safeEsc(msg)} Bạn có thể nhập khu vực thủ công hoặc tìm trực tiếp trên Google Maps.</p>`;
         } else if (hasGps) {
-            locationBanner = `<p class="metric-note" role="status">Đã nhận vị trí tạm (±${Math.ceil(loc.position.accuracy)} m, lưu RAM tối đa 5 phút).</p>`;
+            locationBanner = `<p class="metric-note" role="status">Đã nhận vị trí tạm (±${Math.ceil(loc.position.accuracy)} m, lưu RAM tối đa 5 phút) · Lọc trong bán kính ≤ ${pageState.placeRadiusMeters.toLocaleString('vi-VN')} m.</p>`;
         } else {
-            locationBanner = `<p class="metric-note">Chưa dùng GPS — nhập khu vực thủ công hoặc bấm "Dùng vị trí của tôi" khi cần.</p>`;
+            locationBanner = `<p class="metric-note">Phạm vi dữ liệu thí điểm: Đà Nẵng · Chưa dùng GPS nên chưa lọc theo bán kính — bấm "Dùng vị trí của tôi" hoặc nhập khu vực.</p>`;
         }
 
         let resultsHtml = '';
@@ -378,21 +479,22 @@ window.FoodAIDiscoveryPage = (() => {
                 ${places.map(p => `<article class="surface surface-pad discovery-place-card" data-place-id="${safeEsc(p.id)}">
                     <div class="discovery-place-top">
                         <span class="tag">${safeIcon(categoryIcon(p.canonicalCategory), 13)} ${safeEsc(categoryLabel(p.canonicalCategory))}</span>
-                        ${renderPlaceTierBadge(p)}
+                        ${p.isMock ? '<span class="tag tag-mock">Dữ liệu mẫu</span>' : matchTypeBadge(p.matchType)}
                     </div>
                     <h3>${safeEsc(p.name)}</h3>
-                    <p class="metric-note">${safeEsc(p.address || p.areaLabel || 'Chưa có địa chỉ chi tiết')}</p>
+                    <p class="metric-note">${safeEsc(p.address || p.areaLabel || 'Đà Nẵng · Chưa có địa chỉ chi tiết')}</p>
                     ${Number.isFinite(p.distanceMeters) ? `<p class="discovery-distance">Cách ~${Math.round(p.distanceMeters).toLocaleString('vi-VN')} m (đường chim bay)</p>` : ''}
-                    ${renderPlaceAttribution(p.sourceAttribution)}
+                    ${p.matchDisclaimer ? `<p class="metric-note discovery-match-disclaimer">${safeEsc(p.matchDisclaimer)}</p>` : ''}
                     <div class="discovery-card-cta">
-                        <a class="primary-button" href="${safeEsc(p.googleMapsUrl)}" target="_blank" rel="noopener noreferrer">${safeIcon('external-link', 15)}<span>Kiểm tra trên Google Maps</span></a>
+                        <a class="primary-button" href="${safeEsc(p.googleMapsUrl)}" target="_blank" rel="noopener noreferrer">${safeIcon('external-link', 15)}<span>Mở Google Maps</span></a>
                     </div>
                 </article>`).join('')}
             </div>
             <div class="discovery-pagination-bar">
                 <span class="metric-note">Hiển thị ${places.length}${Number.isFinite(pagination.totalApprox) && pagination.totalApprox > 0 ? ` / ~${pagination.totalApprox.toLocaleString('vi-VN')}` : ''} địa điểm</span>
                 ${pagination.hasMore && pagination.nextCursor ? `<button type="button" class="secondary-button" data-action="discovery-places-more" ${pageState.placesLoadingMore ? 'disabled' : ''}>${pageState.placesLoadingMore ? 'Đang tải thêm…' : 'Xem thêm địa điểm'}</button>` : ''}
-            </div>`;
+            </div>
+            ${renderPlacesAttributionFooter(places, res)}`;
         }
 
         const disclaimerHtml = res?.isMock
@@ -400,6 +502,7 @@ window.FoodAIDiscoveryPage = (() => {
             : (res?.disclaimer ? `<div class="discovery-disclaimer-banner" role="note">${safeIcon('info', 16)} <span>${safeEsc(res.disclaimer)}</span></div>` : '');
 
         return `<section class="discovery-tab-panel" aria-label="Khám phá địa điểm ăn uống">
+            ${renderSelectedDishPlacesBanner()}
             ${disclaimerHtml}
             <div class="surface surface-pad discovery-filter-bar">
                 <div class="discovery-filter-row">
@@ -414,7 +517,7 @@ window.FoodAIDiscoveryPage = (() => {
                         <option value="RICE_SHOP" ${pageState.placeCategory === 'RICE_SHOP' ? 'selected' : ''}>Quán cơm</option>
                         <option value="STREET_FOOD" ${pageState.placeCategory === 'STREET_FOOD' ? 'selected' : ''}>Bánh &amp; Ăn nhẹ</option>
                     </select></label>
-                    <label class="discovery-field"><span>Khoảng cách</span><select id="discovery-place-radius">
+                    <label class="discovery-field"><span>Bán kính (khi bật GPS)</span><select id="discovery-place-radius">
                         ${[500, 1000, 2000, 3000, 5000].map(r => `<option value="${r}" ${pageState.placeRadiusMeters === r ? 'selected' : ''}>≤ ${r.toLocaleString('vi-VN')} m</option>`).join('')}
                     </select></label>
                 </div>
@@ -455,7 +558,7 @@ window.FoodAIDiscoveryPage = (() => {
                             <h3>${safeEsc(d.nameVi)}</h3>
                             <div class="discovery-card-cta">
                                 ${d.cookHomeAvailable ? `<button type="button" class="primary-button" data-action="handoff-cook-home" data-food-id="${d.foodId || ''}" data-recipe-id="${d.recipeId || ''}" data-dish-name="${safeEsc(d.nameVi)}">Nấu tại nhà</button>` : ''}
-                                <button type="button" class="secondary-button" data-action="handoff-eat-out" data-food-id="${d.foodId || ''}" data-dish-name="${safeEsc(d.nameVi)}">Ăn ngoài</button>
+                                <button type="button" class="secondary-button" data-action="discovery-find-dish-places" data-query-dish="${safeEsc(d.dishSearchMeta?.searchAliases?.[0] || d.nameVi)}" data-food-id="${d.foodId || ''}" data-dish-name="${safeEsc(d.nameVi)}">Tìm quán ăn</button>
                             </div>
                         </div>
                     </article>`;
@@ -523,6 +626,13 @@ window.FoodAIDiscoveryPage = (() => {
         setPlaceFilters,
         setDishFilters,
         findPlacesForDish,
+        invalidate,
+        clearDishContext: () => {
+            pageState.selectedDishContext = null;
+            pageState.placeQuery = '';
+            void loadPlaces();
+            if (typeof render === 'function') render();
+        },
         resetDishFilters: () => {
             pageState.dishQuery = '';
             pageState.dishMealType = 'ALL';

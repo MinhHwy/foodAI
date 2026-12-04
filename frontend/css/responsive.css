@@ -90,13 +90,15 @@
 	.topbar { height: 58px; padding: 0 15px; }
 	.topbar-actions { gap: 7px; }
 	.topbar-actions .streak, .topbar-actions .secondary-button { display: none; }
-	.content { padding: 17px 15px 28px; }
+	.content { padding: 14px 14px 92px; }
+	.toast-region { bottom: 84px; right: 12px; }
+	.topbar-title { font-size: 13px; max-width: 190px; }
 	.page-heading { align-items: flex-start; flex-direction: column; gap: 8px; }
 	.page-heading h1 { font-size: 20px; }
-	.page-heading p { font-size: 10px; }
+	.page-heading p { font-size: 13px; line-height: 1.5; }
 	.dashboard-hero { min-height: 210px; padding: 17px; }
 	.hero-copy h1 { font-size: 22px; }
-	.hero-copy p { font-size: 10px; }
+	.hero-copy p { font-size: 13px; line-height: 1.5; }
 	.metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 	.metric-card { min-height: 90px; padding: 11px; }
 	.metric-value { font-size: 20px; }
@@ -116,7 +118,8 @@
 	.preview-image { height: 220px; }
 	.result-photo, .result-photo img { min-height: 230px; }
 	.mobile-nav { position: fixed; z-index: 30; right: 0; bottom: 0; left: 0; display: flex; height: 66px; justify-content: space-around; border-top: 1px solid #e7ecf3; background: rgba(255,255,255,.97); backdrop-filter: blur(12px); }
-	.mobile-nav button { display: grid; min-width: 52px; justify-items: center; align-content: center; gap: 3px; border: 0; background: none; color: var(--quiet); cursor: pointer; font-size: 8px; }
+	.mobile-nav button { display: grid; min-width: 52px; min-height: 44px; justify-items: center; align-content: center; gap: 3px; border: 0; background: none; color: var(--quiet); cursor: pointer; font-size: 11px; }
+	.primary-button, .secondary-button, .chip, .chip-button, .discovery-tab-btn { min-height: 44px; }
 	.mobile-nav svg { width: 17px; height: 17px; }
 	.mobile-nav button.is-active { color: #047857; }
 	.mobile-nav button.scan-tab { width: 46px; height: 46px; align-self: flex-start; margin-top: -12px; border: 4px solid var(--canvas); border-radius: 50%; background: #078b59; color: white; box-shadow: 0 5px 12px rgba(4,120,87,.2); }

@@ -91,9 +91,48 @@ function errorState(title, message, retryAction = "") {
 	return `<div class="error-state" role="alert">
 		<div class="empty-state-icon is-error">${icon("triangle-alert", 22)}</div>
 		<h3>${esc(title)}</h3>
-		<p>${esc(message)}</p>
+		<p>${esc(formatUserFacingError(message))}</p>
 		${retryAction ? `<div class="empty-state-actions">${button("Thử lại", retryAction, "secondary", "refresh-cw")}</div>` : ""}
 	</div>`;
+}
+
+const USER_FACING_ERROR_MAP = Object.freeze({
+	RECOMMENDATIONS_NOT_CONFIGURED: "Chức năng gợi ý món ăn hiện chưa sẵn sàng trên hệ thống. Vui lòng thử lại sau.",
+	RECOMMENDATIONS_UNAVAILABLE: "Chưa thể tải gợi ý món ăn lúc này. Vui lòng thử lại sau.",
+	PROVIDER_UNAVAILABLE: "Nguồn địa điểm trực tiếp tạm thời gián đoạn. Bạn có thể tìm trực tiếp trên Google Maps.",
+	DISH_RECIPE_NOT_FOUND: "Không tìm thấy công thức nấu cho món ăn này.",
+	INVALID_RECOMMENDATION_REQUEST: "Thông tin lọc chưa hợp lệ. Vui lòng kiểm tra lại và thử lại.",
+	ALLERGY_EXCLUDED: "Món này không phù hợp với danh sách dị ứng bạn đã khai báo."
+});
+
+const TECHNICAL_LABEL_MAP = Object.freeze({
+	COMPLETE: "Đủ dữ liệu",
+	PARTIAL: "Thiếu một phần dữ liệu",
+	ESTIMATED: "Ước tính tham khảo",
+	VERIFIED: "Đã xác minh",
+	UNKNOWN: "Chưa có dữ liệu",
+	UNAVAILABLE: "Chưa hỗ trợ vùng giá này",
+	ELIGIBLE: "Phù hợp",
+	MISSING: "Chưa có dữ liệu",
+	PURCHASE_MASS_ESTIMATE: "Ước tính theo khối lượng mua",
+	EDIBLE_MASS_REFERENCE: "Tham chiếu phần ăn được",
+	COUNT_ESTIMATE: "Ước tính theo đơn vị",
+	NAME_MATCH: "Khớp tên quán",
+	FAMILY_MATCH: "Cùng dòng món ăn",
+	CATEGORY_MATCH: "Cùng danh mục quán"
+});
+
+function formatUserFacingError(raw) {
+	const msg = String(raw || "").trim();
+	if (!msg) return "Đã có lỗi xảy ra. Vui lòng thử lại sau.";
+	if (USER_FACING_ERROR_MAP[msg]) return USER_FACING_ERROR_MAP[msg];
+	if (/^[A-Z0-9_]{4,}$/.test(msg)) return "Không thể tải dữ liệu lúc này. Vui lòng thử lại sau.";
+	return msg;
+}
+
+function formatTechnicalLabel(code, fallback = "") {
+	const key = String(code || "").trim().toUpperCase();
+	return TECHNICAL_LABEL_MAP[key] || fallback || key || "Chưa có dữ liệu";
 }
 
 function showToast(message, kind = "success") {

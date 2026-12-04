@@ -69,10 +69,11 @@ window.FoodAIEatOutPage = (() => {
 function eatOutView() {
     const ic = typeof icon === 'function' ? icon : () => '';
     const selected = typeof state !== 'undefined' ? state.selectedEatOutDish : null;
-    const header = pageHeading('Ăn ngoài', 'Tìm quán phù hợp cho món ăn bạn đã chọn qua Google Maps hoặc khám phá địa điểm gần đây.', button('Chọn món khác', 'recommendations', 'secondary', 'arrow-left'));
+    const backNav = selected?.backTarget || 'recommendations';
+    const header = pageHeading('Ăn ngoài', 'Tìm quán phù hợp cho món ăn bạn đã chọn qua Google Maps hoặc khám phá địa điểm gần đây.', button('Chọn món khác', backNav, 'secondary', 'arrow-left'));
 
     if (!selected || !selected.dishName) {
-        return `<div class="rec-page">${header}<section class="surface surface-pad card-enter">${emptyState('utensils', 'Bạn chưa chọn món ăn ngoài', 'Hãy chọn một món từ Gợi ý bữa ăn rồi bấm “Ăn ngoài” để tìm quán phù hợp.', button('Khám phá món ăn', 'recommendations', 'primary', 'sparkles'))}</section></div>`;
+        return `<div class="rec-page">${header}<section class="surface surface-pad card-enter">${emptyState('utensils', 'Bạn chưa chọn món ăn ngoài', 'Hãy chọn một món từ Gợi ý bữa ăn hoặc Khám phá để tìm quán phù hợp.', button('Khám phá món ăn', backNav, 'primary', 'sparkles'))}</section></div>`;
     }
 
     const parsed = typeof splitDishNameAndMeta === 'function'

@@ -88,8 +88,11 @@ function cookHomeDishEatOutHtml(dish, region) {
 }
 
 function formatCookCostBlock(costObj, fmtInt) {
-	if (!costObj || costObj.status === 'UNKNOWN' || costObj.lower == null) {
-		return { text: 'Chưa có dữ liệu', badge: 'UNKNOWN' };
+	if (!costObj || costObj.status === 'UNKNOWN' || costObj.status === 'UNAVAILABLE' || costObj.lower == null) {
+		return {
+			text: 'Chưa có dữ liệu',
+			badge: costObj?.status === 'UNAVAILABLE' ? 'Chưa hỗ trợ vùng giá' : 'Chưa có dữ liệu'
+		};
 	}
 	const upper = costObj.upper != null && costObj.upper !== costObj.lower
 		? ` – ${fmtInt(costObj.upper)}`
@@ -102,18 +105,19 @@ function formatCookCostBlock(costObj, fmtInt) {
 
 function cookHomeView() {
 	const single = typeof state !== 'undefined' ? state.selectedCookDish : null;
+	const backNav = single?.backTarget || 'recommendations';
 	if (!single) {
 		const header = pageHeading(
 			'Nấu tại nhà',
 			'Xem công thức, điều chỉnh số người ăn, nguyên liệu có sẵn và chi phí ước tính theo món đã chọn.',
-			button('Chọn món từ Gợi ý', 'recommendations', 'secondary', 'arrow-left')
+			button('Chọn món từ Gợi ý', backNav, 'secondary', 'arrow-left')
 		);
 		const body = typeof emptyState === 'function'
 			? emptyState(
 				'chef-hat',
 				'Chưa chọn món để nấu',
 				'Hãy chọn một món trong Gợi ý bữa ăn và bấm “Nấu tại nhà” để xem định lượng nguyên liệu, chi phí tiêu thụ và chi phí mua sắm.',
-				button('Xem gợi ý bữa ăn', 'recommendations', 'primary', 'sparkles')
+				button('Xem gợi ý bữa ăn', backNav, 'primary', 'sparkles')
 			)
 			: '<p class="metric-note">Hãy chọn một món từ Gợi ý bữa ăn để bắt đầu.</p>';
 		return `<div class="rec-page">${header}<section class="surface surface-pad card-enter">${body}</section></div>`;
@@ -125,9 +129,9 @@ function cookHomeView() {
 		? splitDishNameAndMeta(rawTitle)
 		: { displayName: rawTitle, searchName: rawTitle, metaTags: [] };
 	const header = pageHeading(
-		parsed.displayName,
-		'Hướng dẫn nấu tại nhà, nguyên liệu cần mua và các bước thực hiện.',
-		button('Quay lại Gợi ý', 'recommendations', 'secondary', 'arrow-left')
+		'Nấu tại nhà',
+		'Hướng dẫn chế biến, nguyên liệu cần chuẩn bị và chi phí ước tính.',
+		button('Quay lại', backNav, 'secondary', 'arrow-left')
 	);
 	if (single.loading) {
 		return `<div class="rec-page">${header}<section class="surface surface-pad">${typeof skeletonCard === 'function' ? skeletonCard(4) : '<p>Đang tải công thức và đối chiếu nguyên liệu...</p>'}</section></div>`;
@@ -169,52 +173,24 @@ function cookHomeView() {
 	const activeKeys = new Set(ingredients.map(resolveCookIngredientKey));
 	const checkedCount = [...checkedSet].filter(k => activeKeys.has(k)).length;
 
+	const hasRealPhoto = Boolean(imgUrl && imgUrl !== 'images/food-placeholder.svg');
 	return `<div class="rec-page">${header}
 		<article class="cook-recipe-shell card-enter">
-			<section class="surface cook-recipe-hero">
-				<div class="cook-recipe-photo">
+			<section class="surface cook-recipe-hero ${hasRealPhoto ? '' : 'cook-recipe-hero--compact'}">
+				${hasRealPhoto ? `<div class="cook-recipe-photo">
 					<img src="${esc(imgUrl)}" alt="${esc(parsed.displayName)}" loading="lazy" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='images/food-placeholder.svg';}">
-				</div>
+				</div>` : ''}
 				<div class="cook-recipe-summary">
 					<span class="eyebrow">${ic('chef-hat', 13)} CÔNG THỨC GIA ĐÌNH</span>
 					<h2>${esc(parsed.displayName)}</h2>
-					<div class="cook-meta-grid">
-						<div class="cook-meta-pill"><span>Khẩu phần</span><strong>${esc(d.servings || peopleVal)} người</strong></div>
-						<div class="cook-meta-pill"><span>Thời gian</span><strong>${totalMin ? `${esc(totalMin)} phút` : 'Chưa ghi thời gian'}</strong></div>
-						<div class="cook-meta-pill" data-cook-cost="consumption"><span>Chi phí tiêu thụ (${esc(consumptionCost.badge)})</span><strong>${esc(consumptionCost.text)}</strong></div>
-						<div class="cook-meta-pill" data-cook-cost="purchase"><span>Chi phí mua thực tế (${esc(purchaseCost.badge)})</span><strong>${esc(purchaseCost.text)}</strong></div>
+					<div class="cook-summary-strip">
+						<span>${ic('users', 14)} <strong>${esc(d.servings || peopleVal)}</strong> người</span>
+						<span>${ic('clock', 14)} <strong>${totalMin ? `${esc(totalMin)} phút` : 'Chưa ghi thời gian'}</strong></span>
+						<span data-cook-cost="consumption">${ic('wallet', 14)} Tiêu thụ: <strong>${esc(consumptionCost.text)}</strong>${consumptionCost.badge && consumptionCost.badge !== consumptionCost.text ? ` (${esc(consumptionCost.badge)})` : ''}</span>
+						<span data-cook-cost="purchase">${ic('shopping-bag', 14)} Mua sắm: <strong>${esc(purchaseCost.text)}</strong></span>
 					</div>
 					<p class="cook-nutr-line">${ic('activity', 14)} <span>${esc(nutLine)}</span></p>
 				</div>
-			</section>
-
-			<section class="surface surface-pad" id="cook-single-controls" aria-label="Điều chỉnh khẩu phần và nguyên liệu sẵn có">
-				<div class="section-title">
-					<h2>${ic('sliders-horizontal', 16)} Điều chỉnh khẩu phần &amp; nguyên liệu có sẵn</h2>
-				</div>
-				<div class="rec-form-grid" style="margin-top:10px">
-					<div class="field">
-						<label for="cook-people-input">Số người ăn (1–20)</label>
-						<input id="cook-people-input" name="people" type="number" min="1" max="20" step="1" data-cook-people value="${esc(peopleVal)}">
-					</div>
-				</div>
-				${ingredients.length ? `<fieldset style="margin-top:10px"><legend>Nguyên liệu có sẵn tại nhà (trừ vào lượng cần mua)</legend>
-					<div class="rec-form-grid" style="margin-top:8px">
-						${ingredients.map((i) => {
-							const ingKey = resolveCookIngredientKey(i);
-							const ingName = typeof cleanIngredientNameVi === 'function' ? cleanIngredientNameVi(i.nameVi) : i.nameVi;
-							const curQty = pantryMap[ingKey]?.quantity ?? '';
-							return `<div class="field">
-								<label for="cook-pantry-${esc(ingKey)}">${esc(ingName)} (${esc(i.unit)})</label>
-								<input id="cook-pantry-${esc(ingKey)}" type="number" min="0" max="100000" step="0.01" data-cook-pantry-key="${esc(ingKey)}" data-cook-pantry-unit="${esc(i.unit)}" value="${esc(curQty)}" placeholder="0">
-							</div>`;
-						}).join('')}
-					</div>
-				</fieldset>` : ''}
-				<div class="hero-actions" style="margin-top:12px">
-					<button type="button" class="primary-button" data-action="cook-single-recalc" ${single.recalculating ? 'disabled' : ''}>${single.recalculating ? 'Đang tính lại…' : 'Tính lại công thức &amp; chi phí'}</button>
-				</div>
-				${single.recalcError ? `<p role="alert" class="cook-recalc-error" style="margin-top:8px">${esc(single.recalcError)}</p>` : ''}
 			</section>
 
 			<div class="cook-recipe-columns">
@@ -234,12 +210,16 @@ function cookHomeView() {
 							const qtyLine = showSeparateBuy
 								? `Cần dùng: ${reqQty} ${i.unit} · Cần mua: ${buyQty} ${i.unit}`
 								: `Định lượng: ${reqQty} ${i.unit}`;
+							const ingCostObj = i.estimatedCostVnd || i.consumptionCost || i.purchaseCost;
+							const ingCostLine = ingCostObj?.lower != null
+								? ` · Giá tham khảo: ${fmtInt(ingCostObj.lower)}${ingCostObj.upper != null && ingCostObj.upper !== ingCostObj.lower ? `–${fmtInt(ingCostObj.upper)}` : ''} đ`
+								: '';
 							return `<li>
 							<label class="cook-check-row" for="cook-ing-${idx}">
 								<input id="cook-ing-${idx}" type="checkbox" data-cook-check-item="${esc(itemKey)}" ${isChecked ? 'checked' : ''}>
 								<span class="cook-check-body">
 									<strong>${esc(ingName)}</strong>
-									<small>${esc(qtyLine)}</small>
+									<small>${esc(qtyLine + ingCostLine)}</small>
 								</span>
 							</label>
 						</li>`;
@@ -265,6 +245,38 @@ function cookHomeView() {
 					</ol>
 				</section>
 			</div>
+
+			<details class="surface surface-pad cook-pantry-expander" id="cook-single-controls" aria-label="Điều chỉnh khẩu phần và nguyên liệu sẵn có">
+				<summary class="cook-pantry-summary">
+					<span>${ic('sliders-horizontal', 15)} Điều chỉnh số người ăn &amp; nguyên liệu có sẵn tại nhà</span>
+					<span class="metric-note">Mặc định: ${esc(peopleVal)} người</span>
+				</summary>
+				<div class="cook-pantry-body">
+					<div class="rec-form-grid" style="margin-top:10px">
+						<div class="field">
+							<label for="cook-people-input">Số người ăn (1–20)</label>
+							<input id="cook-people-input" name="people" type="number" min="1" max="20" step="1" data-cook-people value="${esc(peopleVal)}">
+						</div>
+					</div>
+					${ingredients.length ? `<fieldset style="margin-top:10px"><legend>Nguyên liệu có sẵn tại nhà (trừ vào lượng cần mua)</legend>
+						<div class="rec-form-grid" style="margin-top:8px">
+							${ingredients.map((i) => {
+								const ingKey = resolveCookIngredientKey(i);
+								const ingName = typeof cleanIngredientNameVi === 'function' ? cleanIngredientNameVi(i.nameVi) : i.nameVi;
+								const curQty = pantryMap[ingKey]?.quantity ?? '';
+								return `<div class="field">
+									<label for="cook-pantry-${esc(ingKey)}">${esc(ingName)} (${esc(i.unit)})</label>
+									<input id="cook-pantry-${esc(ingKey)}" type="number" min="0" max="100000" step="0.01" data-cook-pantry-key="${esc(ingKey)}" data-cook-pantry-unit="${esc(i.unit)}" value="${esc(curQty)}" placeholder="0">
+								</div>`;
+							}).join('')}
+						</div>
+					</fieldset>` : ''}
+					<div class="hero-actions" style="margin-top:12px">
+						<button type="button" class="primary-button" data-action="cook-single-recalc" ${single.recalculating ? 'disabled' : ''}>${single.recalculating ? 'Đang tính lại…' : 'Tính lại công thức &amp; chi phí'}</button>
+					</div>
+					${single.recalcError ? `<p role="alert" class="cook-recalc-error" style="margin-top:8px">${esc(single.recalcError)}</p>` : ''}
+				</div>
+			</details>
 
 			${sourceMeta.length ? `<section class="surface surface-pad cook-source-panel">
 				<h3>${ic('info', 15)} Nguồn công thức &amp; trạng thái xác minh</h3>

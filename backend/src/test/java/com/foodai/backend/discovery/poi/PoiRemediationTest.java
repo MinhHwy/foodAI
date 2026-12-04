@@ -67,11 +67,11 @@ class PoiRemediationTest {
         var mapping=controller.getClass().getDeclaredMethod("mapToCanonicalPoi",PoiSearchService.ScoredPoi.class);
         mapping.setAccessible(true);
         OverturePoi poi=validPoi("a");
-        var result=(DiscoveryContract.CanonicalPoi)mapping.invoke(controller,new PoiSearchService.ScoredPoi(poi,0,null));
+        var result=(DiscoveryContract.CanonicalPoi)mapping.invoke(controller,new PoiSearchService.ScoredPoi(poi,0,null,null,null));
         assertEquals(2,result.sourceAttribution().sources().size());
         assertEquals("123",result.sourceAttribution().sources().get(0).recordId());
         poi.setSourceAttribution("[{\"dataset\":\"meta\",\"license\":\"CDLA-Permissive-2.0\"}]");
-        var error=assertThrows(java.lang.reflect.InvocationTargetException.class,()->mapping.invoke(controller,new PoiSearchService.ScoredPoi(poi,0,null)));
+        var error=assertThrows(java.lang.reflect.InvocationTargetException.class,()->mapping.invoke(controller,new PoiSearchService.ScoredPoi(poi,0,null,null,null)));
         assertInstanceOf(IllegalStateException.class,error.getCause());
     }
 
@@ -128,7 +128,7 @@ class PoiRemediationTest {
         Path input=file("raw.json","["+row("a","cafe")+"]");
         var scope=pinFixture(input,conflicts());
         var repo=mock(OverturePoiRepository.class); var assessments=mock(PoiAssessmentRepository.class);
-        var ingest=new OverturePoiIngestService(repo,assessments,new PoiAssessmentService(),new PoiNormalizer(),mapper);
+        var ingest=new OverturePoiIngestService(repo,assessments,new PoiAssessmentService(),new PoiNormalizer(),mapper,mock(PoiSearchService.class));
         assertThrows(IOException.class,()->ingest.ingest(input));
         assertThrows(IOException.class,()->ingest.ingest(file("different.json","["+row("b","cafe")+"]"),scope));
         verifyNoInteractions(repo,assessments);
@@ -142,7 +142,7 @@ class PoiRemediationTest {
         var data=new PoiConflictData(Set.of(),Set.of(),Set.of("a"),Set.of(),FIXTURE_HASHES);
         var scope=pinFixture(input,data);
         var repo=mock(OverturePoiRepository.class); var assessments=mock(PoiAssessmentRepository.class);
-        var ingest=new OverturePoiIngestService(repo,assessments,new PoiAssessmentService(),new PoiNormalizer(),mapper);
+        var ingest=new OverturePoiIngestService(repo,assessments,new PoiAssessmentService(),new PoiNormalizer(),mapper,mock(PoiSearchService.class));
         OverturePoi foreign=validPoi("a"); foreign.setProviderId("other-provider");
         when(repo.findByOvertureId("a")).thenReturn(Optional.of(foreign));
         assertThrows(IllegalStateException.class,()->ingest.ingest(input,scope));
@@ -155,7 +155,7 @@ class PoiRemediationTest {
         var scope=pinFixture(input,new PoiConflictData(Set.of(),Set.of(),Set.of("a"),Set.of(),FIXTURE_HASHES));
         var repo=mock(OverturePoiRepository.class); var assessments=mock(PoiAssessmentRepository.class);
         OverturePoi existing=validPoi("a"); when(repo.findByOvertureId("a")).thenReturn(Optional.of(existing));
-        var ingest=new OverturePoiIngestService(repo,assessments,new PoiAssessmentService(),new PoiNormalizer(),mapper);
+        var ingest=new OverturePoiIngestService(repo,assessments,new PoiAssessmentService(),new PoiNormalizer(),mapper,mock(PoiSearchService.class));
         var report=ingest.ingest(input,scope);
         assertEquals(1,report.removed()); assertEquals(1,report.held());
         verify(repo).findByOvertureId("a"); verify(repo).delete(existing); verifyNoMoreInteractions(repo);
@@ -173,7 +173,7 @@ class PoiRemediationTest {
         when(repo.findByOvertureId("a")).thenReturn(Optional.empty(),Optional.of(existing));
         when(repo.save(any())).thenAnswer(inv->{OverturePoi p=inv.getArgument(0);p.setId(1L);return p;});
         when(assessments.findByPoiId(1L)).thenReturn(Optional.empty(),Optional.of(new PoiAssessment()));
-        var ingest=new OverturePoiIngestService(repo,assessments,new PoiAssessmentService(),new PoiNormalizer(),mapper);
+        var ingest=new OverturePoiIngestService(repo,assessments,new PoiAssessmentService(),new PoiNormalizer(),mapper,mock(PoiSearchService.class));
         assertEquals(1,ingest.ingest(input,scope).inserted());
         assertEquals(1,ingest.ingest(input,scope).updated());
         verify(repo,never()).delete(any());

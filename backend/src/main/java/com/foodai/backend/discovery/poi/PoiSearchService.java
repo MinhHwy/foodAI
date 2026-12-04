@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.Base64;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Set;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;
@@ -26,11 +27,21 @@ public class PoiSearchService {
 
     private final OverturePoiRepository poiRepository;
     private final PoiNormalizer normalizer;
+    private final DishSearchNormalizer dishNormalizer;
 
+    private volatile String cachedSnapshotHash;
+    private volatile long cachedPoiCount = -1;
 
-    public PoiSearchService(OverturePoiRepository poiRepository, PoiNormalizer normalizer) {
+    public PoiSearchService(OverturePoiRepository poiRepository, PoiNormalizer normalizer,
+            DishSearchNormalizer dishNormalizer) {
         this.poiRepository = poiRepository;
         this.normalizer = normalizer;
+        this.dishNormalizer = dishNormalizer;
+    }
+
+    public void invalidateSnapshotCache() {
+        this.cachedSnapshotHash = null;
+        this.cachedPoiCount = -1;
     }
 
     public record SearchResult(
@@ -44,7 +55,9 @@ public class PoiSearchService {
     public record ScoredPoi(
             OverturePoi poi,
             int textRelevance,
-            Double distanceMeters) {}
+            Double distanceMeters,
+            String matchType,
+            String matchDisclaimer) {}
 
     public SearchResult search(
             String query,
@@ -55,16 +68,28 @@ public class PoiSearchService {
             String cursor,
             int limit) {
 
-        return search(query, category, null, lat, lon, radiusMeters, consent, cursor, limit);
+        return search(query, category, null, null, lat, lon, radiusMeters, consent, cursor, limit);
     }
 
     public SearchResult search(String query, OverturePoi.CanonicalCategory category, String area,
             Double lat, Double lon, int radiusMeters, boolean consent, String cursor, int limit) {
+        return search(query, category, area, null, lat, lon, radiusMeters, consent, cursor, limit);
+    }
+
+    public SearchResult search(String query, OverturePoi.CanonicalCategory category, String area,
+            String dishQuery,
+            Double lat, Double lon, int radiusMeters, boolean consent, String cursor, int limit) {
         int effectiveLimit = Math.min(Math.max(limit, 1), MAX_LIMIT);
         String foldedQuery = query != null && !query.isBlank() ? normalizer.foldVietnamese(query) : null;
         String foldedArea = area != null && !area.isBlank() ? normalizer.foldVietnamese(area) : null;
+
+        DishSearchNormalizer.DishSearchResult dishMeta = null;
+        if (dishQuery != null && !dishQuery.isBlank()) {
+            dishMeta = dishNormalizer.normalize(dishQuery);
+        }
+
         String snapshotHash = fingerprint(java.util.Arrays.asList(computeSnapshotHash(), foldedQuery, category,
-                foldedArea, consent, lat, lon, radiusMeters));
+                foldedArea, dishQuery, consent, lat, lon, radiusMeters));
 
         if (cursor != null && !cursor.isBlank()) {
             DecodedCursor dc = decodeCursor(cursor);
@@ -74,14 +99,31 @@ public class PoiSearchService {
         }
 
         boolean hasGeo = consent && lat != null && lon != null;
-        List<OverturePoi> candidates;
+        OverturePoi.CanonicalCategory effectiveCategory = category;
 
+        if (effectiveCategory == null && dishMeta != null && !dishMeta.poiCategories().isEmpty()) {
+            if (dishMeta.poiCategories().size() == 1) {
+                effectiveCategory = dishMeta.poiCategories().iterator().next();
+            }
+        }
+
+        List<OverturePoi> candidates;
         if (hasGeo) {
             BigDecimal[] bbox = computeBoundingBox(lat, lon, radiusMeters);
             candidates = poiRepository.findAssessedInBoundingBox(
-                    category, bbox[0], bbox[1], bbox[2], bbox[3]);
+                    effectiveCategory, bbox[0], bbox[1], bbox[2], bbox[3]);
+            if (dishMeta != null && effectiveCategory != null && dishMeta.poiCategories().size() > 1) {
+                Set<OverturePoi.CanonicalCategory> extra = dishMeta.poiCategories();
+                for (OverturePoi.CanonicalCategory cat : extra) {
+                    if (cat != effectiveCategory) {
+                        candidates = new ArrayList<>(candidates);
+                        candidates.addAll(poiRepository.findAssessedInBoundingBox(cat, bbox[0], bbox[1], bbox[2], bbox[3]));
+                        break;
+                    }
+                }
+            }
         } else {
-            candidates = poiRepository.findAssessedByCategory(category);
+            candidates = poiRepository.findAssessedByCategory(effectiveCategory);
         }
 
         List<ScoredPoi> scored = new ArrayList<>();
@@ -89,8 +131,28 @@ public class PoiSearchService {
             if (foldedArea != null && !normalizer.foldVietnamese(
                     (poi.getAreaLabel() == null ? "" : poi.getAreaLabel()) + " "
                     + (poi.getAddress() == null ? "" : poi.getAddress())).contains(foldedArea)) continue;
-            int textRelevance = computeTextRelevance(poi.getNameFolded(), foldedQuery);
-            if (foldedQuery != null && textRelevance < 0) continue;
+
+            String matchType = null;
+            String matchDisclaimer = null;
+            int textRelevance;
+
+            if (dishMeta != null) {
+                int tier = computeDishRelevance(poi, dishMeta, foldedQuery);
+                if (tier < 0) continue;
+                textRelevance = tier;
+                if (tier <= 2) {
+                    matchType = "NAME_MATCH";
+                } else if (tier <= 4) {
+                    matchType = "FAMILY_MATCH";
+                    matchDisclaimer = "Quán có thể phục vụ món tương tự, chưa xác minh thực đơn cụ thể.";
+                } else {
+                    matchType = "CATEGORY_MATCH";
+                    matchDisclaimer = "Quán thuộc danh mục phù hợp, chưa xác minh có bán món này.";
+                }
+            } else {
+                textRelevance = computeTextRelevance(poi.getNameFolded(), foldedQuery);
+                if (foldedQuery != null && textRelevance < 0) continue;
+            }
 
             Double distance = null;
             if (hasGeo) {
@@ -99,7 +161,7 @@ public class PoiSearchService {
                 if (distance > radiusMeters) continue;
             }
 
-            scored.add(new ScoredPoi(poi, textRelevance, distance));
+            scored.add(new ScoredPoi(poi, textRelevance, distance, matchType, matchDisclaimer));
         }
 
         scored.sort(poiComparator());
@@ -124,6 +186,32 @@ public class PoiSearchService {
 
         return new SearchResult(page, nextCursor, totalApprox, hasMore,
                 SNAPSHOT_VERSION, snapshotHash);
+    }
+
+    private int computeDishRelevance(OverturePoi poi, DishSearchNormalizer.DishSearchResult dishMeta,
+            String foldedQuery) {
+        String nameFolded = poi.getNameFolded();
+        if (nameFolded == null) nameFolded = "";
+
+        if (foldedQuery != null) {
+            int direct = computeTextRelevance(nameFolded, foldedQuery);
+            if (direct >= 0) return direct;
+        }
+
+        String dishFolded = normalizer.foldVietnamese(dishMeta.queryDish());
+        int dishDirect = computeTextRelevance(nameFolded, dishFolded);
+        if (dishDirect >= 0) return dishDirect;
+
+        for (String token : dishMeta.familyTokens()) {
+            String foldedToken = normalizer.foldVietnamese(token);
+            if (nameFolded.contains(foldedToken)) return 3;
+        }
+
+        if (poi.getCanonicalCategory() != null && dishMeta.poiCategories().contains(poi.getCanonicalCategory())) {
+            return 5;
+        }
+
+        return -1;
     }
 
     int computeTextRelevance(String nameFolded, String foldedQuery) {
@@ -185,6 +273,9 @@ public class PoiSearchService {
     }
 
     String computeSnapshotHash() {
+        String cached = this.cachedSnapshotHash;
+        if (cached != null) return cached;
+
         if (poiRepository.countByProviderId("overture-dn") == 0) throw PoiPlacesException.unavailable();
         List<OverturePoi> published = new ArrayList<>(poiRepository.findAssessedByCategory(null));
         published.sort(Comparator.comparingLong(OverturePoi::getId));
@@ -197,7 +288,10 @@ public class PoiSearchService {
                     p.getLatitude(), p.getLongitude(), p.getSourceConfidence(), p.getSourceAttribution(),
                     p.getPhone(), p.getOperationalStatus(), p.getMenuEvidence(), p.getUpdatedAt()));
         }
-        return fingerprint(fields);
+        String hash = fingerprint(fields);
+        this.cachedSnapshotHash = hash;
+        this.cachedPoiCount = published.size();
+        return hash;
     }
 
     private static String fingerprint(List<?> fields) {
@@ -243,7 +337,7 @@ public class PoiSearchService {
                     Long.parseLong(parts[3]),
                     parts[4]
             );
-            if (decoded.textRelevance < 0 || decoded.textRelevance > 2 || decoded.lastId <= 0
+            if (decoded.textRelevance < 0 || decoded.textRelevance > 5 || decoded.lastId <= 0
                     || (decoded.distance != null && (!Double.isFinite(decoded.distance) || decoded.distance < 0))
                     || (decoded.confidence != null && (decoded.confidence.signum() < 0
                         || decoded.confidence.compareTo(BigDecimal.ONE) > 0))

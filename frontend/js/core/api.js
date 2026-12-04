@@ -162,6 +162,8 @@ const profileApi = {
 async function updateProfileContext(path, options) {
 	const me = await apiFetch(path, options);
 	if (typeof invalidateDashboardContext === 'function') invalidateDashboardContext();
+	if (typeof invalidateNextMealRecommendations === 'function') invalidateNextMealRecommendations();
+	if (typeof window !== 'undefined' && window.FoodAIDiscoveryPage?.invalidate) window.FoodAIDiscoveryPage.invalidate();
 	return me;
 }
 
@@ -196,6 +198,7 @@ const discoveryApi = {
 	places: (params = {}, options = {}) => {
 		const qs = new URLSearchParams();
 		if (params.q) qs.set("q", String(params.q).trim());
+		if (params.dishQuery) qs.set("dishQuery", String(params.dishQuery).trim());
 		if (params.category && params.category !== "ALL") qs.set("category", params.category);
 		if (params.area) qs.set("area", String(params.area).trim());
 		if (params.consent === true && Number.isFinite(params.lat) && Number.isFinite(params.lon)) {

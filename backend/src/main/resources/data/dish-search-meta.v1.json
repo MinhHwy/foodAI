@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    { "name": "Phở bò", "queryDish": "Phở bò", "matchType": "exact", "cuisineCategory": "NOODLE_SOUP" },
+    { "name": "Phở gà", "queryDish": "Phở gà", "matchType": "exact", "cuisineCategory": "NOODLE_SOUP" },
+    { "name": "Bún bò", "queryDish": "Bún bò", "matchType": "exact", "cuisineCategory": "NOODLE_SOUP" },
+    { "name": "Bún chả", "queryDish": "Bún chả", "matchType": "exact", "cuisineCategory": "NOODLE_SOUP" },
+    { "name": "Mì Quảng", "queryDish": "Mì Quảng", "matchType": "exact", "cuisineCategory": "NOODLE_SOUP" },
+    { "name": "Bánh mì", "queryDish": "Bánh mì", "matchType": "exact", "cuisineCategory": "BANH_STREET_FOOD" },
+    { "name": "Bánh xèo", "queryDish": "Bánh xèo", "matchType": "exact", "cuisineCategory": "BANH_STREET_FOOD" },
+    { "name": "Bánh cuốn", "queryDish": "Bánh cuốn", "matchType": "exact", "cuisineCategory": "BANH_STREET_FOOD" },
+    { "name": "Bánh bao", "queryDish": "Bánh bao", "matchType": "exact", "cuisineCategory": "BANH_STREET_FOOD" },
+    { "name": "Bánh căn", "queryDish": "Bánh căn", "matchType": "exact", "cuisineCategory": "BANH_STREET_FOOD" },
+    { "name": "Bánh khọt", "queryDish": "Bánh khọt", "matchType": "exact", "cuisineCategory": "BANH_STREET_FOOD" },
+    { "name": "Gỏi cuốn", "queryDish": "Gỏi cuốn", "matchType": "exact", "cuisineCategory": "BANH_STREET_FOOD" },
+    { "name": "Nem nướng", "queryDish": "Nem nướng", "matchType": "exact", "cuisineCategory": "BANH_STREET_FOOD" },
+    { "name": "Cơm tấm", "queryDish": "Cơm tấm", "matchType": "exact", "cuisineCategory": "RICE_DISH" },
+    { "name": "Cơm gà", "queryDish": "Cơm gà", "matchType": "exact", "cuisineCategory": "RICE_DISH" },
+    { "name": "Xôi mặn", "queryDish": "Xôi mặn", "matchType": "exact", "cuisineCategory": "RICE_DISH" },
+    { "name": "Cháo lòng", "queryDish": "Cháo lòng", "matchType": "exact", "cuisineCategory": "NOODLE_SOUP" },
+    { "name": "Cá chiên", "queryDish": "Cá chiên", "matchType": "exact", "cuisineCategory": "GRILLED_MEAT" },
+    { "name": "Gà nướng", "queryDish": "Gà nướng", "matchType": "exact", "cuisineCategory": "GRILLED_MEAT" },
+    { "name": "Gà rán", "queryDish": "Gà rán", "matchType": "exact", "cuisineCategory": "GRILLED_MEAT" },
+    { "name": "Thịt kho trứng", "queryDish": "Thịt kho trứng", "matchType": "exact", "cuisineCategory": "BRAISED_DISH" },
+    { "name": "Canh rau dền nấu tôm", "queryDish": "cơm gia đình", "matchType": "similar", "cuisineCategory": "HOME_COOKED_SOUP" },
+    { "name": "Cơm sáng trứng cút xào rau củ", "queryDish": "cơm bình dân", "matchType": "similar", "cuisineCategory": "RICE_DISH" },
+    { "name": "Ba chỉ kho dứa", "queryDish": "cơm niêu", "matchType": "similar", "cuisineCategory": "BRAISED_DISH" }
+  ]
+}

@@ -22,18 +22,21 @@ public class OverturePoiIngestService {
     private final PoiAssessmentService assessmentService;
     private final PoiNormalizer normalizer;
     private final ObjectMapper objectMapper;
+    private final PoiSearchService poiSearchService;
 
     public OverturePoiIngestService(
             OverturePoiRepository poiRepository,
             PoiAssessmentRepository assessmentRepository,
             PoiAssessmentService assessmentService,
             PoiNormalizer normalizer,
-            ObjectMapper objectMapper) {
+            ObjectMapper objectMapper,
+            PoiSearchService poiSearchService) {
         this.poiRepository = poiRepository;
         this.assessmentRepository = assessmentRepository;
         this.assessmentService = assessmentService;
         this.normalizer = normalizer;
         this.objectMapper = objectMapper;
+        this.poiSearchService = poiSearchService;
     }
 
     public record IngestReport(
@@ -166,6 +169,20 @@ public class OverturePoiIngestService {
         logger.info("Ingest complete: total={}, inserted={}, updated={}, removed={}, assessed={}, " +
                 "sourceBacked={}, rejected={}, held={}",
                 total, inserted, updated, removed, assessed, sourceBacked, rejected, held);
+
+        if (org.springframework.transaction.support.TransactionSynchronizationManager.isSynchronizationActive()) {
+            org.springframework.transaction.support.TransactionSynchronizationManager
+                    .registerSynchronization(new org.springframework.transaction.support.TransactionSynchronization() {
+                @Override
+                public void afterCommit() {
+                    poiSearchService.invalidateSnapshotCache();
+                    logger.info("POI snapshot cache invalidated after ingest commit");
+                }
+            });
+        } else {
+            poiSearchService.invalidateSnapshotCache();
+            logger.info("POI snapshot cache invalidated (no active transaction synchronization)");
+        }
 
         return new IngestReport(total, inserted, updated, removed, assessed, sourceBacked, rejected, held);
     }
