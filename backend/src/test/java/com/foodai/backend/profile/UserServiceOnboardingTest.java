@@ -137,19 +137,46 @@ class UserServiceOnboardingTest {
 	}
 
 	@Test
-	void minorCanSetMaintainGoal() {
+	void minorCannotSetMaintainGoal() {
 		profile.setAgeYears(15);
 		profile.setAgeGroup(UserProfile.AgeGroup.TEEN);
 		profile.setHeightCm(new BigDecimal("160"));
 		profile.setCurrentWeightKg(new BigDecimal("52"));
+		var req = new GoalsUpdateRequest(UserGoal.GoalType.MAINTAIN, null);
+		BadRequestException ex = assertThrows(BadRequestException.class, () -> service.putGoals(1L, req));
+		assertTrue(ex.getMessage().contains("độ tuổi") || ex.getMessage().contains("Mifflin-St Jeor"));
+		verify(goalRepo, never()).save(any());
+	}
+
+	@Test
+	void unspecifiedAgeCannotSetGainGoal() {
+		profile.setAgeYears(null);
+		profile.setAgeGroup(UserProfile.AgeGroup.UNSPECIFIED);
+		profile.setBiologicalSex(UserProfile.BiologicalSex.MALE);
+		profile.setHeightCm(new BigDecimal("168"));
+		profile.setCurrentWeightKg(new BigDecimal("60"));
+		var req = new GoalsUpdateRequest(UserGoal.GoalType.GAIN, new BigDecimal("65"));
+		BadRequestException ex = assertThrows(BadRequestException.class, () -> service.putGoals(1L, req));
+		assertTrue(ex.getMessage().contains("độ tuổi") || ex.getMessage().contains("Mifflin-St Jeor"));
+		verify(goalRepo, never()).save(any());
+	}
+
+	@Test
+	void adultWithoutActivitySetsActivityAssumed() {
+		profile.setAgeYears(28);
+		profile.setAgeGroup(UserProfile.AgeGroup.ADULT);
+		profile.setBiologicalSex(UserProfile.BiologicalSex.MALE);
+		profile.setHeightCm(new BigDecimal("172"));
+		profile.setCurrentWeightKg(new BigDecimal("68"));
+		profile.setActivityLevel(null);
 		when(goalRepo.save(any())).thenAnswer(inv -> {
 			UserGoal saved = inv.getArgument(0);
 			when(goalRepo.findFirstByUser_IdAndEffectiveToIsNullOrderByEffectiveFromDesc(any()))
 					.thenReturn(Optional.of(saved));
 			return saved;
 		});
-		var req = new GoalsUpdateRequest(UserGoal.GoalType.MAINTAIN, null);
-		MeResponse res = service.putGoals(1L, req);
+		MeResponse res = service.putGoals(1L, new GoalsUpdateRequest(UserGoal.GoalType.MAINTAIN, null));
+		assertTrue(res.activityAssumed());
 		assertEquals("MAINTAIN", res.goals().goalType());
 	}
 }

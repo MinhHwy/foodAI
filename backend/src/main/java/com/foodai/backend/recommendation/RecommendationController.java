@@ -27,7 +27,7 @@ public class RecommendationController {
         if(user==null || user.userId()==null) throw new Failure(401,"UNAUTHORIZED");
         var service=services.getIfAvailable();
         if(service==null) throw new Failure(503,"RECOMMENDATIONS_NOT_CONFIGURED");
-        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(service.recommend(request));
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(service.recommend(request, user.userId()));
     }
     private RecommendationService service(CurrentUser user){
         if(user==null||user.userId()==null)throw new Failure(401,"UNAUTHORIZED");
