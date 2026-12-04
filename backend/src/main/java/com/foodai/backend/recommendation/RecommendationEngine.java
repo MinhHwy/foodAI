@@ -18,8 +18,8 @@ public final class RecommendationEngine {
         if (priceAge==null || priceAge.isZero() || priceAge.isNegative()) throw new IllegalArgumentException("Invalid price policy");
         this.clock=clock; this.priceAge=priceAge; this.validator=validator;
     }
-    private record Evaluated(Dish dish, boolean completeCost, BigDecimal cost, int knownNutrition, String identity, RecommendationPricing.CostRange pricing) {}
-    private record State(List<Integer> indices, Set<String> identities, BigDecimal cost, boolean completeCost, int nutrition, RecommendationPricing.CostRange pricing) {}
+    private record Evaluated(Dish dish, boolean completeCost, BigDecimal cost, int knownNutrition, String identity, RecommendationPricing.CostRange pricing, double nutritionQuality) {}
+    private record State(List<Integer> indices, Set<String> identities, BigDecimal cost, boolean completeCost, int nutrition, RecommendationPricing.CostRange pricing, double nutritionQuality) {}
 
     public Instant evaluationTime() { return clock.instant(); }
     public Response recommend(Request request,Catalog catalog) { return recommend(request,catalog,evaluationTime()); }
@@ -65,11 +65,13 @@ public final class RecommendationEngine {
                         complete?subtotal.divide(BigDecimal.valueOf(request.people()),2,RoundingMode.HALF_UP):null,
                         subtotal==null?null:subtotal.divide(BigDecimal.valueOf(request.people()),2,RoundingMode.HALF_UP),missingCost));
                 var dishPrice=aware?RecommendationPricing.sum(ingredients.stream().map(i->i.pricing().cost()).toList(),request.people()):null;
-                var dish=new Dish(candidate.id(),recipe.key(),recipe.foodId(),recipe.title(),BigDecimal.valueOf(request.people()),
-                        List.copyOf(ingredients),recipe.steps(),recipe.provenance(),new RecipeCalculator.Result(Collections.unmodifiableMap(metrics),calculated.basis(),true),dishPrice);
                 int known=(int)metrics.entrySet().stream().filter(e->!e.getKey().equals("costVnd") && e.getValue().status()==RecipeCalculator.Coverage.COMPLETE).count();
                 String identity=recipe.foodId()!=null ? "food:"+recipe.foodId() : "recipe:"+recipe.key();
-                recipes.add(new Evaluated(dish,aware?dishPrice.status().equals("COMPLETE"):complete,subtotal==null?BigDecimal.ZERO:subtotal,known,identity,dishPrice));
+                double nutritionQuality = computeNutritionQuality(metrics);
+                var dish=new Dish(candidate.id(),recipe.key(),recipe.foodId(),recipe.title(),BigDecimal.valueOf(request.people()),
+                        List.copyOf(ingredients),recipe.steps(),recipe.provenance(),new RecipeCalculator.Result(Collections.unmodifiableMap(metrics),calculated.basis(),true),dishPrice,
+                        generateDishMatchReasons(metrics,aware?dishPrice:null,request.budgetVnd()));
+                recipes.add(new Evaluated(dish,aware?dishPrice.status().equals("COMPLETE"):complete,subtotal==null?BigDecimal.ZERO:subtotal,known,identity,dishPrice,nutritionQuality));
             } catch (IllegalArgumentException | NullPointerException invalid) {
                 // Invalid/unlicensed recipe is excluded; never manufacture missing data.
             }
@@ -79,10 +81,11 @@ public final class RecommendationEngine {
         if (recipes.stream().map(Evaluated::identity).distinct().count()<slots)
             return empty("INSUFFICIENT_DISTINCT_RECIPES",request,recipes.size(),0,truncated,now);
         Comparator<State> ranking=Comparator.<State,Integer>comparing(s->aware?(RecommendationPricing.assess(s.pricing(),request.budgetVnd()).status().equals("WITHIN_REFERENCE_BUDGET")?0:s.completeCost()?1:2):(s.completeCost()?0:1))
+                .thenComparing(Comparator.comparingDouble(State::nutritionQuality).reversed())
                 .thenComparing(Comparator.comparingInt(State::nutrition).reversed())
                 .thenComparing(Comparator.comparing(State::cost).reversed())
                 .thenComparing(state->state.indices().toString());
-        List<State> beam=List.of(new State(List.of(),Set.of(),BigDecimal.ZERO,true,0,aware?RecommendationPricing.sum(List.of(),request.people()):null)); int expansions=0;
+        List<State> beam=List.of(new State(List.of(),Set.of(),BigDecimal.ZERO,true,0,aware?RecommendationPricing.sum(List.of(),request.people()):null,0.0)); int expansions=0;
         boolean missingPrices=recipes.stream().anyMatch(r->!r.completeCost());
         for (int depth=0;depth<slots;depth++) {
             var expanded=BoundedMenuSearch.expand(beam,recipes.size(),EXPANSION_LIMIT-expansions,
@@ -97,7 +100,7 @@ public final class RecommendationEngine {
                     if ((aware?(priceSum.knownLower()==null?BigDecimal.ZERO:priceSum.knownLower()):sum).compareTo(request.budgetVnd())>0) return null;
                     List<Integer> indices=new ArrayList<>(state.indices());indices.add(i);
                     Set<String> identities=new HashSet<>(state.identities());identities.add(recipe.identity());
-                    return new State(List.copyOf(indices),Set.copyOf(identities),sum,state.completeCost()&&recipe.completeCost(),state.nutrition()+recipe.knownNutrition(),priceSum);
+                    return new State(List.copyOf(indices),Set.copyOf(identities),sum,state.completeCost()&&recipe.completeCost(),state.nutrition()+recipe.knownNutrition(),priceSum,state.nutritionQuality()+recipe.nutritionQuality());
                 });
             expansions+=expanded.attempts();truncated|=expanded.exhausted();
             List<State> next=new ArrayList<>(expanded.states());
@@ -122,10 +125,11 @@ public final class RecommendationEngine {
         String dataStatus=totals.values().stream().allMatch(t->t.status().equals("COMPLETE"))?"COMPLETE":totals.values().stream().anyMatch(t->t.knownSubtotal()!=null)?"PARTIAL":"UNKNOWN";
         var summary=aware?RecommendationPricing.summary(meals,request.people(),request.budgetVnd(),now):null;
         boolean within=aware?summary.budgetAssessment().status().equals("WITHIN_REFERENCE_BUDGET"):choice.completeCost();
+        List<String> menuReasons = generateMenuMatchReasons(dishes, totals, within, request.budgetVnd());
         return new Response(within?"RECOMMENDED":"UNVERIFIED_COST",within?"WITHIN_ESTIMATED_BUDGET":"UNVERIFIED_COST",dataStatus,
                 request.budgetVnd(),request.people(),request.mealCount(),request.region(),List.copyOf(meals),totals,true,
                 aware?summary.menuCost().basis().name():"INGREDIENT_USE_ESTIMATE_NOT_STORE_CHECKOUT",aware?"REC04_BEAM_V1":"REC01_BEAM_V1",recipes.size(),expansions,truncated,
-                notices(request,truncated),aware?"REC04_V1":null,summary);
+                notices(request,truncated),aware?"REC04_V1":null,summary,menuReasons);
     }
     private static Map<String,Total> totals(List<Dish> dishes,int people) {
         Map<String,Total> result=new LinkedHashMap<>();
@@ -157,5 +161,59 @@ public final class RecommendationEngine {
         return new Response(status,"NOT_ASSESSED","UNKNOWN",request.budgetVnd(),request.people(),request.mealCount(),request.region(),List.of(),Map.of(),true,
                 request.pricingMode()!=PricingMode.LEGACY_SCALAR?"UNKNOWN":"INGREDIENT_USE_ESTIMATE_NOT_STORE_CHECKOUT","REC01_BEAM_V1",count,expanded,truncated,notices(request,truncated),
                 request.pricingMode()!=PricingMode.LEGACY_SCALAR?"REC04_V1":null,request.pricingMode()!=PricingMode.LEGACY_SCALAR?RecommendationPricing.summary(List.of(),request.people(),request.budgetVnd(),now):null);
+    }
+    private static double computeNutritionQuality(Map<String,RecipeCalculator.Metric> metrics) {
+        double quality = 0;
+        for (String key : List.of("kcal","proteinG","carbsG","fatG")) {
+            var metric = metrics.get(key);
+            if (metric != null && metric.status() == RecipeCalculator.Coverage.COMPLETE && metric.perServing() != null) {
+                quality += 1.0;
+                if ("proteinG".equals(key) && metric.perServing().doubleValue() >= 15) quality += 0.5;
+            }
+        }
+        return quality;
+    }
+    private static List<String> generateDishMatchReasons(Map<String,RecipeCalculator.Metric> metrics,
+            RecommendationPricing.CostRange pricing, BigDecimal budgetVnd) {
+        List<String> reasons = new ArrayList<>();
+        var kcalMetric = metrics.get("kcal");
+        if (kcalMetric != null && kcalMetric.status() == RecipeCalculator.Coverage.COMPLETE && kcalMetric.perServing() != null) {
+            reasons.add(String.format("~%s kcal/phần", kcalMetric.perServing().setScale(0,RoundingMode.HALF_UP)));
+        }
+        var protMetric = metrics.get("proteinG");
+        if (protMetric != null && protMetric.status() == RecipeCalculator.Coverage.COMPLETE && protMetric.perServing() != null
+                && protMetric.perServing().doubleValue() >= 15) {
+            reasons.add("Giàu đạm");
+        }
+        int completeNutrition = 0;
+        for (String key : List.of("kcal","proteinG","carbsG","fatG")) {
+            var m = metrics.get(key);
+            if (m != null && m.status() == RecipeCalculator.Coverage.COMPLETE) completeNutrition++;
+        }
+        if (completeNutrition == 4) reasons.add("Đầy đủ dữ liệu dinh dưỡng");
+        if (pricing != null && budgetVnd != null && pricing.status().equals("COMPLETE")
+                && pricing.knownUpper() != null && pricing.knownUpper().compareTo(budgetVnd) <= 0) {
+            reasons.add("Trong ngân sách");
+        }
+        return reasons.isEmpty() ? null : List.copyOf(reasons);
+    }
+    private static List<String> generateMenuMatchReasons(List<Dish> dishes, Map<String,Total> totals,
+            boolean withinBudget, BigDecimal budgetVnd) {
+        List<String> reasons = new ArrayList<>();
+        if (withinBudget) reasons.add("Thực đơn trong ngân sách " + budgetVnd.setScale(0,RoundingMode.HALF_UP) + " VND");
+        var kcalTotal = totals.get("kcal");
+        if (kcalTotal != null && "COMPLETE".equals(kcalTotal.status()) && kcalTotal.total() != null) {
+            reasons.add("Tổng ~" + kcalTotal.total().setScale(0,RoundingMode.HALF_UP) + " kcal");
+        }
+        long nutritionComplete = dishes.stream().filter(d -> {
+            var m = d.estimates().metrics();
+            return m.containsKey("proteinG") && m.get("proteinG").status() == RecipeCalculator.Coverage.COMPLETE;
+        }).count();
+        if (nutritionComplete == dishes.size() && !dishes.isEmpty()) {
+            reasons.add("Tất cả " + dishes.size() + " món đủ dữ liệu dinh dưỡng");
+        } else if (nutritionComplete > 0) {
+            reasons.add(nutritionComplete + "/" + dishes.size() + " món đủ dữ liệu dinh dưỡng");
+        }
+        return reasons.isEmpty() ? null : List.copyOf(reasons);
     }
 }
