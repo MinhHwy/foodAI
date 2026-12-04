@@ -12,7 +12,7 @@ import com.foodai.backend.datafoundation.DataModel.EatOutPriceRange;
 /** Local dish estimates only. No provider calls, restaurant pricing or inferred missing prices. */
 public final class EatOutPriceCatalog {
     public static final String RESOURCE = "/data/eat-out-prices.v1.json";
-    public static final String SHA256 = "6ea818e45625871c63e12f35b5cb17251a0eb80da2aabae869b5b2f4a9eca167";
+    public static final String SHA256 = "722e4d2fdfe56f3c24e0335d036610d430cae53e2adb4a4c91fee925d31625d8";
     public static final String REGION = "DN_PILOT";
     public static final String SOURCE = "ESTIMATED_DISH_CATALOG";
     public enum ServingUnit { BOWL, SANDWICH, PORTION, PIECE }

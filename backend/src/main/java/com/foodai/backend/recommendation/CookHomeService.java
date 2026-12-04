@@ -219,7 +219,7 @@ public class CookHomeService {
                 new BigDecimal("1000000"), request.effectivePeople(), 1, 1, catalogRegion,
                 BigDecimal.ZERO, "CONSUMPTION", request.effectiveAllowUnverifiedCost(),
                 Set.of(), Set.of(), Set.of(), List.of(), null);
-        var snapshot = catalog.load(dummyReq, now);
+        var snapshot = catalog.loadDish(dummyReq, now, request.foodId(), request.recipeId());
 
         Candidate match = snapshot.recipes().candidates().stream()
                 .filter(Candidate::published)

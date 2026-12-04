@@ -352,7 +352,7 @@ function recommendationAllergyLabel(status) {
 }
 function recommendationDishCosts(d) {
  const money = v => esc((Math.round(v / 1000) * 1000).toLocaleString('vi-VN'));
- const range = v => v && Number.isFinite(v.lower) && Number.isFinite(v.upper) && v.lower >= 0 && v.upper >= v.lower && !['UNKNOWN','PARTIAL'].includes(v.status) ? `${money(v.lower)} – ${money(v.upper)} đ` : 'Chưa có giá tham khảo';
+ const range = v => v && Number.isFinite(v.lower) && Number.isFinite(v.upper) && v.lower >= 0 && v.upper >= v.lower && v.status !== 'UNKNOWN' ? `${money(v.lower)} – ${money(v.upper)} đ${v.status === 'PARTIAL' ? ' (ước tính)' : ''}` : 'Chưa có giá tham khảo';
  const price = d.estimatedEatOutPriceVnd;
  const eatOutKnown = price && price.currency === 'VND' && Number.isFinite(price.min) && Number.isFinite(price.max) && price.min > 0 && price.max >= price.min;
  return `<div class="rec-dish-costs">

@@ -1,0 +1,38 @@
+{
+  "results": [
+    {
+      "foodId": 32,
+      "cardText": "Cơm gà\nKhám phá · chưa đủ dữ liệu\n\nChưa có dữ liệu năng lượng\n\nNấu ăn:\n15.000 – 26.000 đ\n\nChưa trừ nguyên liệu có sẵn tại nhà.\n\nĂn ngoài:\n20.000 – 65.000 đ\n\nGiá thực tế tại quán có thể thay đổi.\nVì sao được đề xuất\nGợi ý cho bữa tối (chưa đủ dữ liệu dinh dưỡng)\nTận dụng 3 nguyên liệu sẵn có\nTrong ngân sách dự kiến\nKhám phá công thức; chưa đủ căn cứ xác nhận dinh dưỡng.\n\nChưa đủ thông tin dị ứng; không thể xác nhận món phù hợp với dị ứng của bạn.\n\nNấu tại nhà\nTìm quán ăn",
+      "ingredientCount": 7,
+      "stepCount": 3,
+      "shopping": {
+        "totalItemsToBuy": 7,
+        "estimatedTotalCostVnd": {
+          "lower": 136500,
+          "upper": 238500,
+          "status": "COMPLETE"
+        },
+        "missingPriceCount": 0
+      },
+      "eatOutView": "discovery"
+    },
+    {
+      "foodId": 33,
+      "cardText": "Cơm tấm sườn\nKhám phá · chưa đủ dữ liệu\n\nChưa có dữ liệu năng lượng\n\nNấu ăn:\n22.000 – 36.000 đ\n\nChưa trừ nguyên liệu có sẵn tại nhà.\n\nĂn ngoài:\n30.000 – 60.000 đ\n\nGiá thực tế tại quán có thể thay đổi.\nVì sao được đề xuất\nGợi ý cho bữa tối (chưa đủ dữ liệu dinh dưỡng)\nTận dụng 3 nguyên liệu sẵn có\nTrong ngân sách dự kiến\nKhám phá công thức; chưa đủ căn cứ xác nhận dinh dưỡng.\n\nChưa đủ thông tin dị ứng; không thể xác nhận món phù hợp với dị ứng của bạn.\n\nNấu tại nhà\nTìm quán ăn",
+      "ingredientCount": 7,
+      "stepCount": 3,
+      "shopping": {
+        "totalItemsToBuy": 7,
+        "estimatedTotalCostVnd": {
+          "lower": 181000,
+          "upper": 311500,
+          "status": "COMPLETE"
+        },
+        "missingPriceCount": 0
+      },
+      "eatOutView": "discovery"
+    }
+  ],
+  "partialHtml": "<div class=\"rec-dish-costs\">\n <div><p><strong>Nấu ăn:</strong><span>Chưa có giá tham khảo</span></p><small>Chưa trừ nguyên liệu có sẵn tại nhà.</small></div>\n <div><p><strong>Ăn ngoài:</strong><span>Chưa có giá tham khảo</span></p><small>Giá thực tế tại quán có thể thay đổi.</small></div>\n </div>",
+  "pageErrors": []
+}

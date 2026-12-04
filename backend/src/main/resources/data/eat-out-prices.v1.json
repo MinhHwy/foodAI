@@ -3,7 +3,7 @@
   "region": "DN_PILOT",
   "source": "ESTIMATED_DISH_CATALOG",
   "verificationStatus": "ESTIMATED",
-  "updatedAt": "2026-12-04T00:00:00Z",
+  "updatedAt": "2026-12-04T20:53:21Z",
   "validUntil": "2026-12-31T16:59:59Z",
   "limitations": "Dish-level ESTIMATED references for the stated unit/portion, never verified market prices or restaurant quotes. Portion size is not standardized. Excludes delivery, drinks, extras; tax inclusivity may be unspecified by sources. Source dates may predate retrieval. No claim that every portion forms a complete meal. Missing dishes remain UNKNOWN.",
   "entries": [
@@ -198,40 +198,135 @@
       "retrievedOn": "2026-12-04",
       "region": "DN_PILOT",
       "validUntil": "2026-12-31T16:59:59Z"
-    }
-  ],
-  "unpricedDishes": [
+    },
     {
       "dishKey": "banh_khot",
-      "reason": "UNKNOWN: no sufficiently clear dish identity, serving basis and local reference range established in this targeted review."
+      "nameVi": "Bánh khọt",
+      "min": 25000,
+      "max": 50000,
+      "currency": "VND",
+      "source": "ESTIMATED_DISH_CATALOG",
+      "verificationStatus": "ESTIMATED",
+      "servings": 1,
+      "servingUnit": "PORTION",
+      "estimationBasis": "AI-assisted estimate for one ordinary portion of bánh khọt (small rice-flour pancakes with shrimp) at Da Nang street vendors; 25,000-50,000 VND. Dish/menu context only at sourceUrl, accessed 2026-12-05. Price range is an Owner-authorized AI-assisted estimate, not a price observed or verified at that URL; retained unchanged from the task draft.",
+      "sourceUrl": "https://vietnam.travel/things-to-do/10-delicious-vietnamese-rolls/",
+      "retrievedOn": "2026-12-05",
+      "region": "DN_PILOT",
+      "validUntil": "2026-12-31T16:59:59Z"
     },
     {
       "dishKey": "bun_cha",
-      "reason": "UNKNOWN: no sufficiently clear dish identity, serving basis and local reference range established in this targeted review."
+      "nameVi": "Bún chả",
+      "min": 35000,
+      "max": 60000,
+      "currency": "VND",
+      "source": "ESTIMATED_DISH_CATALOG",
+      "verificationStatus": "ESTIMATED",
+      "servings": 1,
+      "servingUnit": "PORTION",
+      "estimationBasis": "AI-assisted estimate for one ordinary bún chả portion (grilled pork with rice noodles and dipping broth) at Da Nang eateries; 35,000-60,000 VND. Dish/menu context only at sourceUrl, accessed 2026-12-05. Price range is an Owner-authorized AI-assisted estimate, not a price observed or verified at that URL; retained unchanged from the task draft.",
+      "sourceUrl": "https://www.madamelan.com.vn/en/news/experience-vietnamese-cuisine-at-madame-lan-restaurant-da-nang.html",
+      "retrievedOn": "2026-12-05",
+      "region": "DN_PILOT",
+      "validUntil": "2026-12-31T16:59:59Z"
     },
     {
       "dishKey": "ca_chien",
-      "reason": "UNKNOWN: no sufficiently clear dish identity, serving basis and local reference range established in this targeted review."
+      "nameVi": "Cá chiên",
+      "min": 30000,
+      "max": 55000,
+      "currency": "VND",
+      "source": "ESTIMATED_DISH_CATALOG",
+      "verificationStatus": "ESTIMATED",
+      "servings": 1,
+      "servingUnit": "PORTION",
+      "estimationBasis": "AI-assisted estimate for one ordinary fried-fish rice portion at Da Nang com binh dan eateries; 30,000-55,000 VND. General Da Nang restaurant-menu context only at sourceUrl, accessed 2026-12-05. Price range is an Owner-authorized AI-assisted estimate, not a price observed or verified at that URL; retained unchanged from the task draft.",
+      "sourceUrl": "https://www.madamelan.com.vn/en/news/experience-vietnamese-cuisine-at-madame-lan-restaurant-da-nang.html",
+      "retrievedOn": "2026-12-05",
+      "region": "DN_PILOT",
+      "validUntil": "2026-12-31T16:59:59Z"
     },
     {
       "dishKey": "ga_nuong",
-      "reason": "UNKNOWN: no sufficiently clear dish identity, serving basis and local reference range established in this targeted review."
+      "nameVi": "Gà nướng",
+      "min": 45000,
+      "max": 85000,
+      "currency": "VND",
+      "source": "ESTIMATED_DISH_CATALOG",
+      "verificationStatus": "ESTIMATED",
+      "servings": 1,
+      "servingUnit": "PORTION",
+      "estimationBasis": "AI-assisted estimate for one individual grilled-chicken portion at Da Nang street restaurants; 45,000-85,000 VND. Excludes whole chicken orders. Dish/menu context only at sourceUrl, accessed 2026-12-05. Price range is an Owner-authorized AI-assisted estimate, not a price observed or verified at that URL; retained unchanged from the task draft.",
+      "sourceUrl": "https://www.madamelan.com.vn/en/news/experience-vietnamese-cuisine-at-madame-lan-restaurant-da-nang.html",
+      "retrievedOn": "2026-12-05",
+      "region": "DN_PILOT",
+      "validUntil": "2026-12-31T16:59:59Z"
     },
     {
       "dishKey": "ga_ran",
-      "reason": "UNKNOWN: no sufficiently clear dish identity, serving basis and local reference range established in this targeted review."
+      "nameVi": "Gà rán",
+      "min": 35000,
+      "max": 70000,
+      "currency": "VND",
+      "source": "ESTIMATED_DISH_CATALOG",
+      "verificationStatus": "ESTIMATED",
+      "servings": 1,
+      "servingUnit": "PORTION",
+      "estimationBasis": "AI-assisted estimate for one individual fried-chicken portion at Da Nang; 35,000-70,000 VND. Excludes bucket/combo meals. Dish/menu context only at sourceUrl, accessed 2026-12-05. Price range is an Owner-authorized AI-assisted estimate, not a price observed or verified at that URL; retained unchanged from the task draft.",
+      "sourceUrl": "https://kfcvietnam.com.vn/menu/detail",
+      "retrievedOn": "2026-12-05",
+      "region": "DN_PILOT",
+      "validUntil": "2026-12-31T16:59:59Z"
     },
     {
       "dishKey": "goi_cuon",
-      "reason": "UNKNOWN: no sufficiently clear dish identity, serving basis and local reference range established in this targeted review."
+      "nameVi": "Gỏi cuốn",
+      "min": 25000,
+      "max": 50000,
+      "currency": "VND",
+      "source": "ESTIMATED_DISH_CATALOG",
+      "verificationStatus": "ESTIMATED",
+      "servings": 1,
+      "servingUnit": "PORTION",
+      "estimationBasis": "AI-assisted estimate for one ordinary fresh spring-roll portion (4-6 rolls) at Da Nang eateries; 25,000-50,000 VND. Dish/menu context only at sourceUrl, accessed 2026-12-05. Price range is an Owner-authorized AI-assisted estimate, not a price observed or verified at that URL; retained unchanged from the task draft.",
+      "sourceUrl": "https://vietnam.travel/things-to-do/10-delicious-vietnamese-rolls/",
+      "retrievedOn": "2026-12-05",
+      "region": "DN_PILOT",
+      "validUntil": "2026-12-31T16:59:59Z"
     },
     {
       "dishKey": "nem_nuong",
-      "reason": "UNKNOWN: no sufficiently clear dish identity, serving basis and local reference range established in this targeted review."
+      "nameVi": "Nem nướng",
+      "min": 30000,
+      "max": 55000,
+      "currency": "VND",
+      "source": "ESTIMATED_DISH_CATALOG",
+      "verificationStatus": "ESTIMATED",
+      "servings": 1,
+      "servingUnit": "PORTION",
+      "estimationBasis": "AI-assisted estimate for one ordinary grilled-pork-sausage portion with rice paper and vegetables at Da Nang; 30,000-55,000 VND. Dish/menu context only at sourceUrl, accessed 2026-12-05. Price range is an Owner-authorized AI-assisted estimate, not a price observed or verified at that URL; retained unchanged from the task draft.",
+      "sourceUrl": "https://vietnamtourism.gov.vn/en/post/18886",
+      "retrievedOn": "2026-12-05",
+      "region": "DN_PILOT",
+      "validUntil": "2026-12-31T16:59:59Z"
     },
     {
       "dishKey": "thit_kho_trung",
-      "reason": "UNKNOWN: no sufficiently clear dish identity, serving basis and local reference range established in this targeted review."
+      "nameVi": "Thịt kho trứng",
+      "min": 30000,
+      "max": 55000,
+      "currency": "VND",
+      "source": "ESTIMATED_DISH_CATALOG",
+      "verificationStatus": "ESTIMATED",
+      "servings": 1,
+      "servingUnit": "PORTION",
+      "estimationBasis": "AI-assisted estimate for one ordinary caramelized-pork-and-egg rice portion at Da Nang com binh dan eateries; 30,000-55,000 VND. Dish/menu context only at sourceUrl, accessed 2026-12-05. Price range is an Owner-authorized AI-assisted estimate, not a price observed or verified at that URL; retained unchanged from the task draft.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Caramelized_pork_and_eggs",
+      "retrievedOn": "2026-12-05",
+      "region": "DN_PILOT",
+      "validUntil": "2026-12-31T16:59:59Z"
     }
-  ]
+  ],
+  "unpricedDishes": []
 }

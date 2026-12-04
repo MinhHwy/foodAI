@@ -28,8 +28,10 @@ import java.time.LocalTime;
 import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
@@ -193,12 +195,21 @@ public class NextMealRecommendationService {
         // Load today's diary food IDs for diversity penalty
         Set<Long> todayFoodIds = loadTodayFoodIds(userId, now.toLocalDate());
 
+        Map<Long, String> foodNameById = new HashMap<>();
+        if (foodRepo != null) {
+            for (Food f : foodRepo.findAll()) {
+                if (f.getId() != null && f.getNameVi() != null) foodNameById.put(f.getId(), f.getNameVi());
+            }
+        }
+
         List<NextMealContract.Dish> scored = new ArrayList<>();
         List<NextMealContract.Dish> discovery = new ArrayList<>();
+        Set<Long> cookHomeFoodIds = new HashSet<>();
         for (var candidate : snapshot.candidates()) {
             if (!candidate.published()) continue;
             var recipe = candidate.recipe();
             if (recipe.foodId() != null && excludedFoods.contains(recipe.foodId())) continue;
+            if (recipe.foodId() != null) cookHomeFoodIds.add(recipe.foodId());
             if (recipe.ingredients().stream().anyMatch(l -> excludedIngs.contains(l.ingredientKey()))) continue;
 
             // Structured allergy check (hard exclude)
@@ -275,6 +286,10 @@ public class NextMealRecommendationService {
             if (eatOutCatalog != null) {
                 String lookupKey = recipe.key() != null ? recipe.key() : recipe.title();
                 var eatOutQuote = eatOutCatalog.find(lookupKey, EatOutPriceCatalog.REGION, clock.instant());
+                if (eatOutQuote.isEmpty() && recipe.foodId() != null) {
+                    String foodName = foodNameById.get(recipe.foodId());
+                    if (foodName != null) eatOutQuote = eatOutCatalog.find(foodName, EatOutPriceCatalog.REGION, clock.instant());
+                }
                 if (eatOutQuote.isPresent()) {
                     var q = eatOutQuote.get();
                     eatOutPrice = new NextMealContract.EatOutPriceRange(
@@ -335,7 +350,8 @@ public class NextMealRecommendationService {
         List<NextMealContract.Dish> eatOutScored = new ArrayList<>(loadEatOutCandidates(
                 eatOutCatalog, req, effectiveRegion, excludedFoods, userHasAllergies, isVegetarian,
                 allergyStatus, mealType, targetMealKcal, remainingMacros, todayFoodIds,
-                profileConfigured, isMinor, ageUnspecified, isAdultWithGoal, userPrefs, discovery));
+                profileConfigured, isMinor, ageUnspecified, isAdultWithGoal, userPrefs, discovery,
+                cookHomeFoodIds));
         Comparator<NextMealContract.Dish> eatOutOrder = Comparator
                 .<NextMealContract.Dish>comparingInt(row -> {
                     if (row.eatOutBudgetAssessment() == null) return 3;
@@ -720,7 +736,8 @@ public class NextMealRecommendationService {
             boolean ageUnspecified,
             boolean isAdultWithGoal,
             List<UserDietaryPreference> userPrefs,
-            List<NextMealContract.Dish> discovery) {
+            List<NextMealContract.Dish> discovery,
+            Set<Long> cookHomeFoodIds) {
         if (foodRepo == null || eatOutCatalog == null || userHasAllergies || isVegetarian) {
             return new ArrayList<>();
         }
@@ -731,6 +748,7 @@ public class NextMealRecommendationService {
         for (Food f : foodRepo.findAll()) {
             if (f.getCatalogStatus() != Food.CatalogStatus.PUBLISHED || f.getId() == null) continue;
             if (excludedFoods.contains(f.getId())) continue;
+            if (cookHomeFoodIds.contains(f.getId())) continue;
             var quoteOpt = eatOutCatalog.find(f.getNameVi(), lookupRegion, clock.instant());
             if (quoteOpt.isEmpty()) continue;
 

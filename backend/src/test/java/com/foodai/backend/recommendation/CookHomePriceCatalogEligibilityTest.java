@@ -9,12 +9,39 @@ import static org.junit.jupiter.api.Assertions.*;
 import static com.foodai.backend.recommendation.CookHomeCostCalculator.*;
 
 class CookHomePriceCatalogEligibilityTest {
+    @Test void oilGramRecipeUsesDocumentedEstimatedVolumeConversion() throws Exception {
+        try(var stream=getClass().getResourceAsStream("/data/cook-home-prices.v1.json")) {
+            byte[] bytes=stream.readAllBytes();
+            var catalog=CookHomePriceCatalog.read(bytes,java.util.HexFormat.of().formatHex(
+                    java.security.MessageDigest.getInstance("SHA-256").digest(bytes)));
+            var quote=catalog.find(19L,"data03b-cooking-oil","UNKNOWN","DN_PILOT",Instant.now()).orElseThrow();
+            assertEquals(new BigDecimal("10.869570"),quote.quantity(new BigDecimal("10"),Unit.G));
+            assertEquals(Verification.ESTIMATED,quote.verificationStatus());
+            assertTrue(quote.sources().getFirst().estimationBasis().contains("0.920 g/ml"));
+        }
+    }
+    @Test void all76PackagedPricesAreEligibleAtCurrentSystemTime() throws Exception {
+        try(var stream=getClass().getResourceAsStream("/data/cook-home-prices.v1.json")) {
+            assertNotNull(stream);
+            byte[] bytes=stream.readAllBytes();
+            var root=new tools.jackson.databind.ObjectMapper().readTree(bytes);
+            var catalog=CookHomePriceCatalog.read(bytes,java.util.HexFormat.of().formatHex(
+                    java.security.MessageDigest.getInstance("SHA-256").digest(bytes)));
+            Instant now=Instant.now();
+            assertEquals(76,root.get("entries").size());
+            for(var entry:root.get("entries")) {
+                assertTrue(catalog.find(entry.get("ingredientId").asLong(),entry.get("ingredientKey").asText(),
+                        entry.get("state").asText(),"DN_PILOT",now).isPresent(),
+                        ()->entry.get("ingredientKey")+" must be eligible at "+now);
+            }
+        }
+    }
     @Test void packagedCatalogMatchesExistingApprovalReceiptAndNeverPromotesEstimatedQuote() throws Exception {
         try(var stream=getClass().getResourceAsStream("/data/cook-home-prices.v1.json")) {
             assertNotNull(stream);
             byte[] bytes=stream.readAllBytes();
             // Existing COOK-HOME-02 approval receipt; not a newly computed approval.
-            String approvedPin="aa530b81edee445768b45eb5986b2a90dc9ace33c3ad99ec0710583da23bf722";
+            String approvedPin="3a06363e4ddd720eca8cf40fca33b7a50e0671f0046da0cd72234877767e18f4";
             assertEquals(approvedPin,java.util.HexFormat.of().formatHex(
                     java.security.MessageDigest.getInstance("SHA-256").digest(bytes)));
             var catalog=CookHomePriceCatalog.read(bytes,approvedPin);

@@ -1,0 +1,4 @@
+counts	(SELECT COUNT(*) FROM ingredients WHERE ingredient_key LIKE 'yolo-%')	(SELECT COUNT(*) FROM recipes WHERE recipe_key LIKE 'yolo-%-v1')	(SELECT COUNT(*) FROM recipe_ingredients ri JOIN recipes r ON r.id=ri.recipe_id WHERE r.recipe_key LIKE 'yolo-%-v1')	(SELECT COUNT(*) FROM recipe_steps rs JOIN recipes r ON r.id=rs.recipe_id WHERE r.recipe_key LIKE 'yolo-%-v1')
+counts	26	20	128	60
+counts	(SELECT COUNT(*) FROM ingredients WHERE ingredient_key LIKE 'yolo-%')	(SELECT COUNT(*) FROM recipes WHERE recipe_key LIKE 'yolo-%-v1')	(SELECT COUNT(*) FROM recipe_ingredients ri JOIN recipes r ON r.id=ri.recipe_id WHERE r.recipe_key LIKE 'yolo-%-v1')	(SELECT COUNT(*) FROM recipe_steps rs JOIN recipes r ON r.id=rs.recipe_id WHERE r.recipe_key LIKE 'yolo-%-v1')
+counts	0	0	0	0

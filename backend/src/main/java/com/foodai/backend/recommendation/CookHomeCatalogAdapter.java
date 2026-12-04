@@ -14,6 +14,12 @@ public class CookHomeCatalogAdapter {
     public Snapshot load(CookHomeContract.Request request,Instant now){
         Catalog recipes=request.recalculation()?catalog.loadSelectedRecipes(request.region(),now,
                 request.selection().stream().flatMap(s->s.recipeIds().stream()).toList()):catalog.load(request.region(),PricingMode.LEGACY_SCALAR,now);
+        return enrich(recipes,request);
+    }
+    public Snapshot loadDish(CookHomeContract.Request request,Instant now,Long foodId,Long recipeId){
+        return enrich(catalog.loadDish(request.region(),now,foodId,recipeId),request);
+    }
+    private Snapshot enrich(Catalog recipes,CookHomeContract.Request request){
         Set<String> keys=new LinkedHashSet<>();recipes.candidates().forEach(c->keys.addAll(c.ingredients().keySet()));
         if(keys.size()>3000)throw new IllegalStateException("Catalog identity limit");
         var args=new ArrayList<Object>(keys);request.pantry().forEach(p->args.add(p.ingredientId()));

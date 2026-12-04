@@ -1,0 +1,2566 @@
+[
+  {
+    "foodId": 22,
+    "http": 200,
+    "response": {
+      "handoffVersion": "COOK_HOME_DISH_V1",
+      "foodId": 22,
+      "recipeId": 54,
+      "nameVi": "Bánh bao nhân thịt",
+      "servings": 1,
+      "nutritionPerServing": {
+        "caloriesKcal": 766.2,
+        "proteinG": 28.6,
+        "carbsG": 120.2,
+        "fatG": 17.4
+      },
+      "ingredients": [
+        {
+          "ingredientKey": "yolo-wheat-flour",
+          "nameVi": "Bột mì",
+          "requiredQuantity": 150,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 150,
+          "estimatedCostVnd": {
+            "lower": 2700,
+            "upper": 5250,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-ground-pork",
+          "nameVi": "Thịt heo xay",
+          "requiredQuantity": 75,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 75,
+          "estimatedCostVnd": {
+            "lower": 8250,
+            "upper": 13125,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-wood-ear",
+          "nameVi": "Nấm mèo (mộc nhĩ)",
+          "requiredQuantity": 10,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 10,
+          "estimatedCostVnd": {
+            "lower": 1200,
+            "upper": 2200,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "data03b-bulk-shallot",
+          "nameVi": "hành tím — Shallots, raw",
+          "requiredQuantity": 15,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 15,
+          "estimatedCostVnd": {
+            "lower": 600,
+            "upper": 1200,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "data03-water",
+          "nameVi": "Nước",
+          "requiredQuantity": 50,
+          "unit": "ml",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 50,
+          "estimatedCostVnd": {
+            "lower": 0,
+            "upper": 250,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "data03b-sugar",
+          "nameVi": "Đường trắng",
+          "requiredQuantity": 2.5,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 2.5,
+          "estimatedCostVnd": {
+            "lower": 55,
+            "upper": 90,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "nameVi": "Muối ăn",
+          "requiredQuantity": 1.5,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 1.5,
+          "estimatedCostVnd": {
+            "lower": 12,
+            "upper": 30,
+            "status": "COMPLETE"
+          }
+        }
+      ],
+      "shoppingSummary": {
+        "totalItemsToBuy": 7,
+        "estimatedTotalCostVnd": {
+          "lower": 12817,
+          "upper": 22145,
+          "status": "COMPLETE"
+        },
+        "missingPriceCount": 0
+      },
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Trộn bột mì với nước ấm và đường, nhào kỹ đến khi bột mịn rồi ủ 30 phút cho nở."
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Xào thịt heo xay với mộc nhĩ thái nhỏ và hành tím băm, nêm gia vị vừa ăn để nguội."
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Chia bột thành viên, bọc nhân thịt rồi hấp cách thủy 15–20 phút cho bánh chín phồng."
+        }
+      ],
+      "notices": [
+        "Giá nguyên liệu là ước tính tham khảo, không phải báo giá cửa hàng."
+      ]
+    }
+  },
+  {
+    "foodId": 23,
+    "http": 200,
+    "response": {
+      "handoffVersion": "COOK_HOME_DISH_V1",
+      "foodId": 23,
+      "recipeId": 55,
+      "nameVi": "Bánh căn",
+      "servings": 1,
+      "nutritionPerServing": {
+        "caloriesKcal": null,
+        "proteinG": null,
+        "carbsG": null,
+        "fatG": null
+      },
+      "ingredients": [
+        {
+          "ingredientKey": "yolo-rice-flour",
+          "nameVi": "Bột gạo",
+          "requiredQuantity": 100,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 100,
+          "estimatedCostVnd": {
+            "lower": 2500,
+            "upper": 4800,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-egg",
+          "nameVi": "Trứng gà",
+          "requiredQuantity": 50,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 50,
+          "estimatedCostVnd": {
+            "lower": 1750,
+            "upper": 3250,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "data03b-scallion",
+          "nameVi": "Hành lá",
+          "requiredQuantity": 10,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 10,
+          "estimatedCostVnd": {
+            "lower": 300,
+            "upper": 650,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "data03b-bulk-shrimp",
+          "nameVi": "tôm — Crustaceans, shrimp, raw",
+          "requiredQuantity": 50,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 50,
+          "estimatedCostVnd": {
+            "lower": 8000,
+            "upper": 13500,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-fish-sauce",
+          "nameVi": "Nước mắm",
+          "requiredQuantity": 7.5,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 7.5,
+          "estimatedCostVnd": {
+            "lower": 300,
+            "upper": 563,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "data03b-cooking-oil",
+          "nameVi": "Dầu ăn thực vật",
+          "requiredQuantity": 5.43,
+          "unit": "ml",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 5.43,
+          "estimatedCostVnd": {
+            "lower": 207,
+            "upper": 337,
+            "status": "COMPLETE"
+          }
+        }
+      ],
+      "shoppingSummary": {
+        "totalItemsToBuy": 6,
+        "estimatedTotalCostVnd": {
+          "lower": 13056,
+          "upper": 23100,
+          "status": "COMPLETE"
+        },
+        "missingPriceCount": 0
+      },
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Pha bột gạo với nước và chút muối thành hỗn hợp lỏng mịn, để nghỉ 15 phút."
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Đun nóng khuôn bánh căn, phết dầu, đổ bột vào khuôn, đặt tôm và trứng lên trên."
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Đậy nắp nướng 3–4 phút cho bánh giòn vàng, dùng nóng với nước mắm pha."
+        }
+      ],
+      "notices": [
+        "Giá nguyên liệu là ước tính tham khảo, không phải báo giá cửa hàng."
+      ]
+    }
+  },
+  {
+    "foodId": 24,
+    "http": 200,
+    "response": {
+      "handoffVersion": "COOK_HOME_DISH_V1",
+      "foodId": 24,
+      "recipeId": 56,
+      "nameVi": "Bánh cuốn nhân thịt",
+      "servings": 1,
+      "nutritionPerServing": {
+        "caloriesKcal": null,
+        "proteinG": null,
+        "carbsG": null,
+        "fatG": null
+      },
+      "ingredients": [
+        {
+          "ingredientKey": "yolo-rice-flour",
+          "nameVi": "Bột gạo",
+          "requiredQuantity": 100,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 100,
+          "estimatedCostVnd": {
+            "lower": 2500,
+            "upper": 4800,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-tapioca-starch",
+          "nameVi": "Bột năng",
+          "requiredQuantity": 15,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 15,
+          "estimatedCostVnd": {
+            "lower": 330,
+            "upper": 630,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-ground-pork",
+          "nameVi": "Thịt heo xay",
+          "requiredQuantity": 75,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 75,
+          "estimatedCostVnd": {
+            "lower": 8250,
+            "upper": 13125,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-wood-ear",
+          "nameVi": "Nấm mèo (mộc nhĩ)",
+          "requiredQuantity": 10,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 10,
+          "estimatedCostVnd": {
+            "lower": 1200,
+            "upper": 2200,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "data03b-bulk-shallot",
+          "nameVi": "hành tím — Shallots, raw",
+          "requiredQuantity": 15,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 15,
+          "estimatedCostVnd": {
+            "lower": 600,
+            "upper": 1200,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-fish-sauce",
+          "nameVi": "Nước mắm",
+          "requiredQuantity": 7.5,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 7.5,
+          "estimatedCostVnd": {
+            "lower": 300,
+            "upper": 563,
+            "status": "COMPLETE"
+          }
+        }
+      ],
+      "shoppingSummary": {
+        "totalItemsToBuy": 6,
+        "estimatedTotalCostVnd": {
+          "lower": 13180,
+          "upper": 22518,
+          "status": "COMPLETE"
+        },
+        "missingPriceCount": 0
+      },
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Pha bột gạo và bột năng với nước thành hỗn hợp lỏng, lọc mịn."
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Xào thịt heo xay với mộc nhĩ thái nhỏ và hành tím, nêm vừa ăn."
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Tráng bột mỏng trên vải căng nồi hấp, cho nhân rồi cuộn lại, dùng kèm nước mắm."
+        }
+      ],
+      "notices": [
+        "Giá nguyên liệu là ước tính tham khảo, không phải báo giá cửa hàng."
+      ]
+    }
+  },
+  {
+    "foodId": 25,
+    "http": 200,
+    "response": {
+      "handoffVersion": "COOK_HOME_DISH_V1",
+      "foodId": 25,
+      "recipeId": 57,
+      "nameVi": "Bánh khọt",
+      "servings": 1,
+      "nutritionPerServing": {
+        "caloriesKcal": 553.8,
+        "proteinG": 16.2,
+        "carbsG": 94.2,
+        "fatG": 11.7
+      },
+      "ingredients": [
+        {
+          "ingredientKey": "yolo-rice-flour",
+          "nameVi": "Bột gạo",
+          "requiredQuantity": 100,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 100,
+          "estimatedCostVnd": {
+            "lower": 2500,
+            "upper": 4800,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-tapioca-starch",
+          "nameVi": "Bột năng",
+          "requiredQuantity": 15,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 15,
+          "estimatedCostVnd": {
+            "lower": 330,
+            "upper": 630,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "data03b-bulk-shrimp",
+          "nameVi": "tôm — Crustaceans, shrimp, raw",
+          "requiredQuantity": 50,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 50,
+          "estimatedCostVnd": {
+            "lower": 8000,
+            "upper": 13500,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "data03b-scallion",
+          "nameVi": "Hành lá",
+          "requiredQuantity": 10,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 10,
+          "estimatedCostVnd": {
+            "lower": 300,
+            "upper": 650,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "data03-water",
+          "nameVi": "Nước",
+          "requiredQuantity": 75,
+          "unit": "ml",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 75,
+          "estimatedCostVnd": {
+            "lower": 0,
+            "upper": 375,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "data03b-cooking-oil",
+          "nameVi": "Dầu ăn thực vật",
+          "requiredQuantity": 10.87,
+          "unit": "ml",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 10.87,
+          "estimatedCostVnd": {
+            "lower": 413,
+            "upper": 674,
+            "status": "COMPLETE"
+          }
+        }
+      ],
+      "shoppingSummary": {
+        "totalItemsToBuy": 6,
+        "estimatedTotalCostVnd": {
+          "lower": 11543,
+          "upper": 20629,
+          "status": "COMPLETE"
+        },
+        "missingPriceCount": 0
+      },
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Pha bột gạo, bột năng và nước thành hỗn hợp lỏng, thêm chút muối và hành lá."
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Đun nóng khuôn bánh khọt, phết dầu, đổ bột và đặt tôm lên mỗi khuôn."
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Chiên 3–4 phút cho bánh giòn vàng, dùng nóng cuốn rau sống chấm nước mắm."
+        }
+      ],
+      "notices": [
+        "Giá nguyên liệu là ước tính tham khảo, không phải báo giá cửa hàng."
+      ]
+    }
+  },
+  {
+    "foodId": 26,
+    "http": 200,
+    "response": {
+      "handoffVersion": "COOK_HOME_DISH_V1",
+      "foodId": 26,
+      "recipeId": 58,
+      "nameVi": "Bánh mì thịt",
+      "servings": 1,
+      "nutritionPerServing": {
+        "caloriesKcal": null,
+        "proteinG": null,
+        "carbsG": null,
+        "fatG": null
+      },
+      "ingredients": [
+        {
+          "ingredientKey": "yolo-wheat-flour",
+          "nameVi": "Bột mì",
+          "requiredQuantity": 100,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 100,
+          "estimatedCostVnd": {
+            "lower": 1800,
+            "upper": 3500,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-ground-pork",
+          "nameVi": "Thịt heo xay",
+          "requiredQuantity": 75,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 75,
+          "estimatedCostVnd": {
+            "lower": 8250,
+            "upper": 13125,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "data03b-cucumber",
+          "nameVi": "Dưa chuột",
+          "requiredQuantity": 25,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 25,
+          "estimatedCostVnd": {
+            "lower": 400,
+            "upper": 850,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-lettuce",
+          "nameVi": "Rau xà lách",
+          "requiredQuantity": 15,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 15,
+          "estimatedCostVnd": {
+            "lower": 300,
+            "upper": 630,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-fish-sauce",
+          "nameVi": "Nước mắm",
+          "requiredQuantity": 5,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 5,
+          "estimatedCostVnd": {
+            "lower": 200,
+            "upper": 375,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "data03b-bulk-red-pepper",
+          "nameVi": "ớt chuông đỏ — Peppers, sweet, red, raw",
+          "requiredQuantity": 2.5,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 2.5,
+          "estimatedCostVnd": {
+            "lower": 105,
+            "upper": 213,
+            "status": "COMPLETE"
+          }
+        }
+      ],
+      "shoppingSummary": {
+        "totalItemsToBuy": 6,
+        "estimatedTotalCostVnd": {
+          "lower": 11055,
+          "upper": 18693,
+          "status": "COMPLETE"
+        },
+        "missingPriceCount": 0
+      },
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Nướng ổ bánh mì cho nóng giòn, bổ dọc nhưng không tách rời."
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Xào thịt heo xay với tỏi và nước mắm cho thấm vị."
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Nhồi thịt, dưa chuột thái lát và rau xà lách vào bánh, thêm ớt tùy thích."
+        }
+      ],
+      "notices": [
+        "Giá nguyên liệu là ước tính tham khảo, không phải báo giá cửa hàng."
+      ]
+    }
+  },
+  {
+    "foodId": 27,
+    "http": 200,
+    "response": {
+      "handoffVersion": "COOK_HOME_DISH_V1",
+      "foodId": 27,
+      "recipeId": 59,
+      "nameVi": "Bánh xèo",
+      "servings": 1,
+      "nutritionPerServing": {
+        "caloriesKcal": 827.7,
+        "proteinG": 22.6,
+        "carbsG": 85.5,
+        "fatG": 43.5
+      },
+      "ingredients": [
+        {
+          "ingredientKey": "yolo-rice-flour",
+          "nameVi": "Bột gạo",
+          "requiredQuantity": 100,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 100,
+          "estimatedCostVnd": {
+            "lower": 2500,
+            "upper": 4800,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-turmeric",
+          "nameVi": "Nghệ",
+          "requiredQuantity": 2.5,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 2.5,
+          "estimatedCostVnd": {
+            "lower": 100,
+            "upper": 188,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "data03b-bulk-shrimp",
+          "nameVi": "tôm — Crustaceans, shrimp, raw",
+          "requiredQuantity": 50,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 50,
+          "estimatedCostVnd": {
+            "lower": 8000,
+            "upper": 13500,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "data03b-bulk-pork-belly",
+          "nameVi": "ba chỉ heo — Pork, fresh, belly, raw",
+          "requiredQuantity": 50,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 50,
+          "estimatedCostVnd": {
+            "lower": 6250,
+            "upper": 9500,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-bean-sprouts",
+          "nameVi": "Giá đỗ",
+          "requiredQuantity": 50,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 50,
+          "estimatedCostVnd": {
+            "lower": 600,
+            "upper": 1250,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "data03b-scallion",
+          "nameVi": "Hành lá",
+          "requiredQuantity": 10,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 10,
+          "estimatedCostVnd": {
+            "lower": 300,
+            "upper": 650,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "data03b-cooking-oil",
+          "nameVi": "Dầu ăn thực vật",
+          "requiredQuantity": 16.3,
+          "unit": "ml",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 16.3,
+          "estimatedCostVnd": {
+            "lower": 620,
+            "upper": 1011,
+            "status": "COMPLETE"
+          }
+        }
+      ],
+      "shoppingSummary": {
+        "totalItemsToBuy": 7,
+        "estimatedTotalCostVnd": {
+          "lower": 18369,
+          "upper": 30899,
+          "status": "COMPLETE"
+        },
+        "missingPriceCount": 0
+      },
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Pha bột gạo với nước, nghệ bột và chút muối thành hỗn hợp lỏng vàng."
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Cho dầu vào chảo nóng, đổ bột tráng mỏng, xếp tôm, thịt ba chỉ và giá đỗ lên nửa bánh."
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Chiên đến khi bánh giòn vàng, gập đôi, dùng nóng cuốn rau sống chấm nước mắm."
+        }
+      ],
+      "notices": [
+        "Giá nguyên liệu là ước tính tham khảo, không phải báo giá cửa hàng."
+      ]
+    }
+  },
+  {
+    "foodId": 28,
+    "http": 200,
+    "response": {
+      "handoffVersion": "COOK_HOME_DISH_V1",
+      "foodId": 28,
+      "recipeId": 60,
+      "nameVi": "Bún bò Huế",
+      "servings": 1,
+      "nutritionPerServing": {
+        "caloriesKcal": null,
+        "proteinG": null,
+        "carbsG": null,
+        "fatG": null
+      },
+      "ingredients": [
+        {
+          "ingredientKey": "yolo-rice-vermicelli",
+          "nameVi": "Bún tươi",
+          "requiredQuantity": 200,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 200,
+          "estimatedCostVnd": {
+            "lower": 3000,
+            "upper": 6000,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-beef",
+          "nameVi": "Thịt bò",
+          "requiredQuantity": 100,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 100,
+          "estimatedCostVnd": {
+            "lower": 25000,
+            "upper": 40000,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-soup-bones",
+          "nameVi": "Xương hầm",
+          "requiredQuantity": 150,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 150,
+          "estimatedCostVnd": {
+            "lower": 7500,
+            "upper": 14250,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-lemongrass",
+          "nameVi": "Sả",
+          "requiredQuantity": 15,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 15,
+          "estimatedCostVnd": {
+            "lower": 225,
+            "upper": 480,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-star-anise",
+          "nameVi": "Hoa hồi",
+          "requiredQuantity": 1.5,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 1.5,
+          "estimatedCostVnd": {
+            "lower": 300,
+            "upper": 570,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-bean-sprouts",
+          "nameVi": "Giá đỗ",
+          "requiredQuantity": 50,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 50,
+          "estimatedCostVnd": {
+            "lower": 600,
+            "upper": 1250,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-thai-basil",
+          "nameVi": "Rau húng quế",
+          "requiredQuantity": 5,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 5,
+          "estimatedCostVnd": {
+            "lower": 175,
+            "upper": 350,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-fish-sauce",
+          "nameVi": "Nước mắm",
+          "requiredQuantity": 7.5,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 7.5,
+          "estimatedCostVnd": {
+            "lower": 300,
+            "upper": 563,
+            "status": "COMPLETE"
+          }
+        }
+      ],
+      "shoppingSummary": {
+        "totalItemsToBuy": 8,
+        "estimatedTotalCostVnd": {
+          "lower": 37100,
+          "upper": 63463,
+          "status": "COMPLETE"
+        },
+        "missingPriceCount": 0
+      },
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Hầm xương với nước, sả đập dập và hoa hồi trên lửa nhỏ 2–3 giờ, hớt bọt."
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Thái thịt bò mỏng, trụng qua nước dùng sôi cho vừa chín tái."
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Cho bún vào tô, xếp thịt bò lên, chan nước dùng nóng, thêm giá đỗ và rau thơm."
+        }
+      ],
+      "notices": [
+        "Giá nguyên liệu là ước tính tham khảo, không phải báo giá cửa hàng."
+      ]
+    }
+  },
+  {
+    "foodId": 29,
+    "http": 200,
+    "response": {
+      "handoffVersion": "COOK_HOME_DISH_V1",
+      "foodId": 29,
+      "recipeId": 61,
+      "nameVi": "Bún chả",
+      "servings": 1,
+      "nutritionPerServing": {
+        "caloriesKcal": null,
+        "proteinG": null,
+        "carbsG": null,
+        "fatG": null
+      },
+      "ingredients": [
+        {
+          "ingredientKey": "yolo-rice-vermicelli",
+          "nameVi": "Bún tươi",
+          "requiredQuantity": 200,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 200,
+          "estimatedCostVnd": {
+            "lower": 3000,
+            "upper": 6000,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-ground-pork",
+          "nameVi": "Thịt heo xay",
+          "requiredQuantity": 75,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 75,
+          "estimatedCostVnd": {
+            "lower": 8250,
+            "upper": 13125,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "data03b-bulk-pork-belly",
+          "nameVi": "ba chỉ heo — Pork, fresh, belly, raw",
+          "requiredQuantity": 50,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 50,
+          "estimatedCostVnd": {
+            "lower": 6250,
+            "upper": 9500,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-lettuce",
+          "nameVi": "Rau xà lách",
+          "requiredQuantity": 15,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 15,
+          "estimatedCostVnd": {
+            "lower": 300,
+            "upper": 630,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-thai-basil",
+          "nameVi": "Rau húng quế",
+          "requiredQuantity": 5,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 5,
+          "estimatedCostVnd": {
+            "lower": 175,
+            "upper": 350,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-fish-sauce",
+          "nameVi": "Nước mắm",
+          "requiredQuantity": 10,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 10,
+          "estimatedCostVnd": {
+            "lower": 400,
+            "upper": 750,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "data03b-sugar",
+          "nameVi": "Đường trắng",
+          "requiredQuantity": 5,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 5,
+          "estimatedCostVnd": {
+            "lower": 110,
+            "upper": 180,
+            "status": "COMPLETE"
+          }
+        }
+      ],
+      "shoppingSummary": {
+        "totalItemsToBuy": 7,
+        "estimatedTotalCostVnd": {
+          "lower": 18485,
+          "upper": 30535,
+          "status": "COMPLETE"
+        },
+        "missingPriceCount": 0
+      },
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Nặn thịt heo xay thành viên nhỏ; thái thịt ba chỉ lát mỏng, ướp nước mắm và đường."
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Nướng chả viên và thịt ba chỉ trên than hoa hoặc lò nướng đến khi vàng thơm."
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Pha nước chấm mắm chua ngọt, thả chả vào, dùng kèm bún, rau sống và rau thơm."
+        }
+      ],
+      "notices": [
+        "Giá nguyên liệu là ước tính tham khảo, không phải báo giá cửa hàng."
+      ]
+    }
+  },
+  {
+    "foodId": 30,
+    "http": 200,
+    "response": {
+      "handoffVersion": "COOK_HOME_DISH_V1",
+      "foodId": 30,
+      "recipeId": 62,
+      "nameVi": "Cá chiên",
+      "servings": 1,
+      "nutritionPerServing": {
+        "caloriesKcal": null,
+        "proteinG": null,
+        "carbsG": null,
+        "fatG": null
+      },
+      "ingredients": [
+        {
+          "ingredientKey": "data03b-bulk-tilapia",
+          "nameVi": "Cá rô phi — Fish, tilapia, raw",
+          "requiredQuantity": 200,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 200,
+          "estimatedCostVnd": {
+            "lower": 11000,
+            "upper": 19000,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-wheat-flour",
+          "nameVi": "Bột mì",
+          "requiredQuantity": 15,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 15,
+          "estimatedCostVnd": {
+            "lower": 270,
+            "upper": 525,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "data03b-cooking-oil",
+          "nameVi": "Dầu ăn thực vật",
+          "requiredQuantity": 16.3,
+          "unit": "ml",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 16.3,
+          "estimatedCostVnd": {
+            "lower": 620,
+            "upper": 1011,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-fish-sauce",
+          "nameVi": "Nước mắm",
+          "requiredQuantity": 5,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 5,
+          "estimatedCostVnd": {
+            "lower": 200,
+            "upper": 375,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "data03b-bulk-garlic",
+          "nameVi": "tỏi — Garlic, raw",
+          "requiredQuantity": 2.5,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 2.5,
+          "estimatedCostVnd": {
+            "lower": 113,
+            "upper": 225,
+            "status": "COMPLETE"
+          }
+        }
+      ],
+      "shoppingSummary": {
+        "totalItemsToBuy": 5,
+        "estimatedTotalCostVnd": {
+          "lower": 12202,
+          "upper": 21136,
+          "status": "COMPLETE"
+        },
+        "missingPriceCount": 0
+      },
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Làm sạch cá, khứa nhẹ hai bên thân, ướp nước mắm và tỏi băm 10 phút."
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Lăn cá qua bột mì mỏng, phủi bớt bột thừa."
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Chiên cá trong dầu nóng vừa lửa đến khi hai mặt vàng giòn, vớt ra để ráo dầu."
+        }
+      ],
+      "notices": [
+        "Giá nguyên liệu là ước tính tham khảo, không phải báo giá cửa hàng."
+      ]
+    }
+  },
+  {
+    "foodId": 31,
+    "http": 200,
+    "response": {
+      "handoffVersion": "COOK_HOME_DISH_V1",
+      "foodId": 31,
+      "recipeId": 63,
+      "nameVi": "Cháo lòng",
+      "servings": 1,
+      "nutritionPerServing": {
+        "caloriesKcal": null,
+        "proteinG": null,
+        "carbsG": null,
+        "fatG": null
+      },
+      "ingredients": [
+        {
+          "ingredientKey": "data03b-bulk-white-rice",
+          "nameVi": "Gạo trắng — Rice, white, long grain, unenriched, raw",
+          "requiredQuantity": 75,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 75,
+          "estimatedCostVnd": {
+            "lower": 1650,
+            "upper": 2850,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-pork-offal",
+          "nameVi": "Lòng heo",
+          "requiredQuantity": 100,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 100,
+          "estimatedCostVnd": {
+            "lower": 8000,
+            "upper": 15000,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "data03b-bulk-ginger",
+          "nameVi": "gừng — Ginger root, raw",
+          "requiredQuantity": 5,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 5,
+          "estimatedCostVnd": {
+            "lower": 175,
+            "upper": 350,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "data03b-scallion",
+          "nameVi": "Hành lá",
+          "requiredQuantity": 7.5,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 7.5,
+          "estimatedCostVnd": {
+            "lower": 225,
+            "upper": 488,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-fish-sauce",
+          "nameVi": "Nước mắm",
+          "requiredQuantity": 5,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 5,
+          "estimatedCostVnd": {
+            "lower": 200,
+            "upper": 375,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "data03-water",
+          "nameVi": "Nước",
+          "requiredQuantity": 400,
+          "unit": "ml",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 400,
+          "estimatedCostVnd": {
+            "lower": 0,
+            "upper": 2000,
+            "status": "COMPLETE"
+          }
+        }
+      ],
+      "shoppingSummary": {
+        "totalItemsToBuy": 6,
+        "estimatedTotalCostVnd": {
+          "lower": 10250,
+          "upper": 21063,
+          "status": "COMPLETE"
+        },
+        "missingPriceCount": 0
+      },
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Sơ chế lòng heo sạch với muối và gừng, luộc chín rồi thái miếng vừa ăn."
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Nấu gạo với nước trên lửa nhỏ đến khi nhừ thành cháo."
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Cho lòng heo vào cháo, nêm nước mắm vừa ăn, rắc hành lá và tiêu trước khi dùng."
+        }
+      ],
+      "notices": [
+        "Giá nguyên liệu là ước tính tham khảo, không phải báo giá cửa hàng."
+      ]
+    }
+  },
+  {
+    "foodId": 32,
+    "http": 200,
+    "response": {
+      "handoffVersion": "COOK_HOME_DISH_V1",
+      "foodId": 32,
+      "recipeId": 64,
+      "nameVi": "Cơm gà",
+      "servings": 1,
+      "nutritionPerServing": {
+        "caloriesKcal": null,
+        "proteinG": null,
+        "carbsG": null,
+        "fatG": null
+      },
+      "ingredients": [
+        {
+          "ingredientKey": "data03b-bulk-white-rice",
+          "nameVi": "Gạo trắng — Rice, white, long grain, unenriched, raw",
+          "requiredQuantity": 150,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 150,
+          "estimatedCostVnd": {
+            "lower": 3300,
+            "upper": 5700,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-chicken-thigh",
+          "nameVi": "Đùi gà",
+          "requiredQuantity": 150,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 150,
+          "estimatedCostVnd": {
+            "lower": 11250,
+            "upper": 18750,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "data03b-bulk-ginger",
+          "nameVi": "gừng — Ginger root, raw",
+          "requiredQuantity": 5,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 5,
+          "estimatedCostVnd": {
+            "lower": 175,
+            "upper": 350,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "data03b-scallion",
+          "nameVi": "Hành lá",
+          "requiredQuantity": 7.5,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 7.5,
+          "estimatedCostVnd": {
+            "lower": 225,
+            "upper": 488,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "data03b-bulk-garlic",
+          "nameVi": "tỏi — Garlic, raw",
+          "requiredQuantity": 2.5,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 2.5,
+          "estimatedCostVnd": {
+            "lower": 113,
+            "upper": 225,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-fish-sauce",
+          "nameVi": "Nước mắm",
+          "requiredQuantity": 5,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 5,
+          "estimatedCostVnd": {
+            "lower": 200,
+            "upper": 375,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "data03b-cooking-oil",
+          "nameVi": "Dầu ăn thực vật",
+          "requiredQuantity": 5.43,
+          "unit": "ml",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 5.43,
+          "estimatedCostVnd": {
+            "lower": 207,
+            "upper": 337,
+            "status": "COMPLETE"
+          }
+        }
+      ],
+      "shoppingSummary": {
+        "totalItemsToBuy": 7,
+        "estimatedTotalCostVnd": {
+          "lower": 15469,
+          "upper": 26225,
+          "status": "COMPLETE"
+        },
+        "missingPriceCount": 0
+      },
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Luộc đùi gà với gừng thái lát cho chín mềm, vớt ra để nguội rồi chặt miếng."
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Nấu cơm bằng nước luộc gà, thêm tỏi phi và chút dầu ăn cho thơm."
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Xếp cơm ra đĩa, bày gà lên trên, rưới nước mắm gừng và rắc hành lá."
+        }
+      ],
+      "notices": [
+        "Giá nguyên liệu là ước tính tham khảo, không phải báo giá cửa hàng."
+      ]
+    }
+  },
+  {
+    "foodId": 33,
+    "http": 200,
+    "response": {
+      "handoffVersion": "COOK_HOME_DISH_V1",
+      "foodId": 33,
+      "recipeId": 65,
+      "nameVi": "Cơm tấm sườn",
+      "servings": 1,
+      "nutritionPerServing": {
+        "caloriesKcal": null,
+        "proteinG": null,
+        "carbsG": null,
+        "fatG": null
+      },
+      "ingredients": [
+        {
+          "ingredientKey": "yolo-broken-rice",
+          "nameVi": "Gạo tấm",
+          "requiredQuantity": 150,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 150,
+          "estimatedCostVnd": {
+            "lower": 3000,
+            "upper": 5700,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-pork-ribs",
+          "nameVi": "Sườn heo",
+          "requiredQuantity": 125,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 125,
+          "estimatedCostVnd": {
+            "lower": 16250,
+            "upper": 25000,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-egg",
+          "nameVi": "Trứng gà",
+          "requiredQuantity": 50,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 50,
+          "estimatedCostVnd": {
+            "lower": 1750,
+            "upper": 3250,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-fish-sauce",
+          "nameVi": "Nước mắm",
+          "requiredQuantity": 7.5,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 7.5,
+          "estimatedCostVnd": {
+            "lower": 300,
+            "upper": 563,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "data03b-bulk-garlic",
+          "nameVi": "tỏi — Garlic, raw",
+          "requiredQuantity": 2.5,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 2.5,
+          "estimatedCostVnd": {
+            "lower": 113,
+            "upper": 225,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "data03b-cooking-oil",
+          "nameVi": "Dầu ăn thực vật",
+          "requiredQuantity": 5.43,
+          "unit": "ml",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 5.43,
+          "estimatedCostVnd": {
+            "lower": 207,
+            "upper": 337,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "data03b-cucumber",
+          "nameVi": "Dưa chuột",
+          "requiredQuantity": 25,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 25,
+          "estimatedCostVnd": {
+            "lower": 400,
+            "upper": 850,
+            "status": "COMPLETE"
+          }
+        }
+      ],
+      "shoppingSummary": {
+        "totalItemsToBuy": 7,
+        "estimatedTotalCostVnd": {
+          "lower": 22019,
+          "upper": 35925,
+          "status": "COMPLETE"
+        },
+        "missingPriceCount": 0
+      },
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Ướp sườn heo với tỏi băm và nước mắm 30 phút, nướng hoặc chiên vàng hai mặt."
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Nấu gạo tấm bằng nồi cơm điện, chiên trứng ốp la."
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Xếp cơm, sườn và trứng ra đĩa, thêm dưa chuột thái lát, dùng kèm nước mắm pha."
+        }
+      ],
+      "notices": [
+        "Giá nguyên liệu là ước tính tham khảo, không phải báo giá cửa hàng."
+      ]
+    }
+  },
+  {
+    "foodId": 34,
+    "http": 200,
+    "response": {
+      "handoffVersion": "COOK_HOME_DISH_V1",
+      "foodId": 34,
+      "recipeId": 66,
+      "nameVi": "Gà nướng",
+      "servings": 1,
+      "nutritionPerServing": {
+        "caloriesKcal": null,
+        "proteinG": null,
+        "carbsG": null,
+        "fatG": null
+      },
+      "ingredients": [
+        {
+          "ingredientKey": "yolo-chicken-thigh",
+          "nameVi": "Đùi gà",
+          "requiredQuantity": 250,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 250,
+          "estimatedCostVnd": {
+            "lower": 18750,
+            "upper": 31250,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-lemongrass",
+          "nameVi": "Sả",
+          "requiredQuantity": 10,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 10,
+          "estimatedCostVnd": {
+            "lower": 150,
+            "upper": 320,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "data03b-bulk-garlic",
+          "nameVi": "tỏi — Garlic, raw",
+          "requiredQuantity": 5,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 5,
+          "estimatedCostVnd": {
+            "lower": 225,
+            "upper": 450,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-fish-sauce",
+          "nameVi": "Nước mắm",
+          "requiredQuantity": 7.5,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 7.5,
+          "estimatedCostVnd": {
+            "lower": 300,
+            "upper": 563,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "data03b-sugar",
+          "nameVi": "Đường trắng",
+          "requiredQuantity": 5,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 5,
+          "estimatedCostVnd": {
+            "lower": 110,
+            "upper": 180,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "data03b-cooking-oil",
+          "nameVi": "Dầu ăn thực vật",
+          "requiredQuantity": 5.43,
+          "unit": "ml",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 5.43,
+          "estimatedCostVnd": {
+            "lower": 207,
+            "upper": 337,
+            "status": "COMPLETE"
+          }
+        }
+      ],
+      "shoppingSummary": {
+        "totalItemsToBuy": 6,
+        "estimatedTotalCostVnd": {
+          "lower": 19741,
+          "upper": 33100,
+          "status": "COMPLETE"
+        },
+        "missingPriceCount": 0
+      },
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Ướp đùi gà với sả băm, tỏi, nước mắm và đường trong 1 giờ cho thấm."
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Nướng gà trên than hoa hoặc lò nướng 200°C khoảng 25–30 phút, trở đều."
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Phết thêm nước ướp trong 5 phút cuối cho gà bóng mặt, chặt miếng và dùng nóng."
+        }
+      ],
+      "notices": [
+        "Giá nguyên liệu là ước tính tham khảo, không phải báo giá cửa hàng."
+      ]
+    }
+  },
+  {
+    "foodId": 35,
+    "http": 200,
+    "response": {
+      "handoffVersion": "COOK_HOME_DISH_V1",
+      "foodId": 35,
+      "recipeId": 67,
+      "nameVi": "Gà rán",
+      "servings": 1,
+      "nutritionPerServing": {
+        "caloriesKcal": 1105.5,
+        "proteinG": 51.7,
+        "carbsG": 39.0,
+        "fatG": 81.8
+      },
+      "ingredients": [
+        {
+          "ingredientKey": "yolo-chicken-thigh",
+          "nameVi": "Đùi gà",
+          "requiredQuantity": 250,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 250,
+          "estimatedCostVnd": {
+            "lower": 18750,
+            "upper": 31250,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-wheat-flour",
+          "nameVi": "Bột mì",
+          "requiredQuantity": 50,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 50,
+          "estimatedCostVnd": {
+            "lower": 900,
+            "upper": 1750,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-egg",
+          "nameVi": "Trứng gà",
+          "requiredQuantity": 25,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 25,
+          "estimatedCostVnd": {
+            "lower": 875,
+            "upper": 1625,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "data03b-cooking-oil",
+          "nameVi": "Dầu ăn thực vật",
+          "requiredQuantity": 54.35,
+          "unit": "ml",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 54.35,
+          "estimatedCostVnd": {
+            "lower": 2065,
+            "upper": 3370,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "nameVi": "Muối ăn",
+          "requiredQuantity": 2.5,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 2.5,
+          "estimatedCostVnd": {
+            "lower": 20,
+            "upper": 50,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "data03b-bulk-garlic",
+          "nameVi": "tỏi — Garlic, raw",
+          "requiredQuantity": 2.5,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 2.5,
+          "estimatedCostVnd": {
+            "lower": 113,
+            "upper": 225,
+            "status": "COMPLETE"
+          }
+        }
+      ],
+      "shoppingSummary": {
+        "totalItemsToBuy": 6,
+        "estimatedTotalCostVnd": {
+          "lower": 22722,
+          "upper": 38270,
+          "status": "COMPLETE"
+        },
+        "missingPriceCount": 0
+      },
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Ướp đùi gà với tỏi băm và muối 30 phút, đánh tan trứng ra bát riêng."
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Nhúng gà qua trứng rồi lăn đều bột mì, để 5 phút cho bột bám chắc."
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Chiên ngập dầu nóng 170°C khoảng 12–15 phút đến khi vàng giòn, vớt ra để ráo."
+        }
+      ],
+      "notices": [
+        "Giá nguyên liệu là ước tính tham khảo, không phải báo giá cửa hàng."
+      ]
+    }
+  },
+  {
+    "foodId": 36,
+    "http": 200,
+    "response": {
+      "handoffVersion": "COOK_HOME_DISH_V1",
+      "foodId": 36,
+      "recipeId": 68,
+      "nameVi": "Gỏi cuốn",
+      "servings": 1,
+      "nutritionPerServing": {
+        "caloriesKcal": null,
+        "proteinG": null,
+        "carbsG": null,
+        "fatG": null
+      },
+      "ingredients": [
+        {
+          "ingredientKey": "yolo-rice-paper",
+          "nameVi": "Bánh tráng",
+          "requiredQuantity": 30,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 30,
+          "estimatedCostVnd": {
+            "lower": 1350,
+            "upper": 2400,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-rice-vermicelli",
+          "nameVi": "Bún tươi",
+          "requiredQuantity": 75,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 75,
+          "estimatedCostVnd": {
+            "lower": 1125,
+            "upper": 2250,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "data03b-bulk-shrimp",
+          "nameVi": "tôm — Crustaceans, shrimp, raw",
+          "requiredQuantity": 50,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 50,
+          "estimatedCostVnd": {
+            "lower": 8000,
+            "upper": 13500,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-lettuce",
+          "nameVi": "Rau xà lách",
+          "requiredQuantity": 25,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 25,
+          "estimatedCostVnd": {
+            "lower": 500,
+            "upper": 1050,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-thai-basil",
+          "nameVi": "Rau húng quế",
+          "requiredQuantity": 5,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 5,
+          "estimatedCostVnd": {
+            "lower": 175,
+            "upper": 350,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-fish-sauce",
+          "nameVi": "Nước mắm",
+          "requiredQuantity": 7.5,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 7.5,
+          "estimatedCostVnd": {
+            "lower": 300,
+            "upper": 563,
+            "status": "COMPLETE"
+          }
+        }
+      ],
+      "shoppingSummary": {
+        "totalItemsToBuy": 6,
+        "estimatedTotalCostVnd": {
+          "lower": 11450,
+          "upper": 20113,
+          "status": "COMPLETE"
+        },
+        "missingPriceCount": 0
+      },
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Luộc tôm chín hồng, bóc vỏ, bổ đôi; trụng bún qua nước sôi rồi để ráo."
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Nhúng bánh tráng qua nước ấm cho mềm, trải ra mặt phẳng."
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Xếp rau xà lách, bún, tôm và rau thơm lên bánh tráng, cuốn chặt tay, dùng kèm nước mắm."
+        }
+      ],
+      "notices": [
+        "Giá nguyên liệu là ước tính tham khảo, không phải báo giá cửa hàng."
+      ]
+    }
+  },
+  {
+    "foodId": 37,
+    "http": 200,
+    "response": {
+      "handoffVersion": "COOK_HOME_DISH_V1",
+      "foodId": 37,
+      "recipeId": 69,
+      "nameVi": "Mì Quảng",
+      "servings": 1,
+      "nutritionPerServing": {
+        "caloriesKcal": null,
+        "proteinG": null,
+        "carbsG": null,
+        "fatG": null
+      },
+      "ingredients": [
+        {
+          "ingredientKey": "yolo-mi-quang-noodles",
+          "nameVi": "Mì Quảng (sợi mì)",
+          "requiredQuantity": 200,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 200,
+          "estimatedCostVnd": {
+            "lower": 3600,
+            "upper": 7000,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "data03b-bulk-shrimp",
+          "nameVi": "tôm — Crustaceans, shrimp, raw",
+          "requiredQuantity": 50,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 50,
+          "estimatedCostVnd": {
+            "lower": 8000,
+            "upper": 13500,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-ground-pork",
+          "nameVi": "Thịt heo xay",
+          "requiredQuantity": 75,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 75,
+          "estimatedCostVnd": {
+            "lower": 8250,
+            "upper": 13125,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-turmeric",
+          "nameVi": "Nghệ",
+          "requiredQuantity": 2.5,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 2.5,
+          "estimatedCostVnd": {
+            "lower": 100,
+            "upper": 188,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-peanuts",
+          "nameVi": "Đậu phộng",
+          "requiredQuantity": 10,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 10,
+          "estimatedCostVnd": {
+            "lower": 500,
+            "upper": 900,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-thai-basil",
+          "nameVi": "Rau húng quế",
+          "requiredQuantity": 5,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 5,
+          "estimatedCostVnd": {
+            "lower": 175,
+            "upper": 350,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-fish-sauce",
+          "nameVi": "Nước mắm",
+          "requiredQuantity": 7.5,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 7.5,
+          "estimatedCostVnd": {
+            "lower": 300,
+            "upper": 563,
+            "status": "COMPLETE"
+          }
+        }
+      ],
+      "shoppingSummary": {
+        "totalItemsToBuy": 7,
+        "estimatedTotalCostVnd": {
+          "lower": 20925,
+          "upper": 35625,
+          "status": "COMPLETE"
+        },
+        "missingPriceCount": 0
+      },
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Phi nghệ với dầu, xào thịt heo xay và tôm cho săn, đổ nước vào nấu sôi thành nước dùng."
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Trụng mì Quảng qua nước sôi cho mềm, xếp vào tô."
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Chan nước dùng xâm xấp, thêm rau thơm và đậu phộng rang, dùng nóng."
+        }
+      ],
+      "notices": [
+        "Giá nguyên liệu là ước tính tham khảo, không phải báo giá cửa hàng."
+      ]
+    }
+  },
+  {
+    "foodId": 38,
+    "http": 200,
+    "response": {
+      "handoffVersion": "COOK_HOME_DISH_V1",
+      "foodId": 38,
+      "recipeId": 70,
+      "nameVi": "Nem nướng",
+      "servings": 1,
+      "nutritionPerServing": {
+        "caloriesKcal": null,
+        "proteinG": null,
+        "carbsG": null,
+        "fatG": null
+      },
+      "ingredients": [
+        {
+          "ingredientKey": "yolo-ground-pork",
+          "nameVi": "Thịt heo xay",
+          "requiredQuantity": 150,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 150,
+          "estimatedCostVnd": {
+            "lower": 16500,
+            "upper": 26250,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "data03b-bulk-garlic",
+          "nameVi": "tỏi — Garlic, raw",
+          "requiredQuantity": 5,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 5,
+          "estimatedCostVnd": {
+            "lower": 225,
+            "upper": 450,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "data03b-sugar",
+          "nameVi": "Đường trắng",
+          "requiredQuantity": 5,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 5,
+          "estimatedCostVnd": {
+            "lower": 110,
+            "upper": 180,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-fish-sauce",
+          "nameVi": "Nước mắm",
+          "requiredQuantity": 7.5,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 7.5,
+          "estimatedCostVnd": {
+            "lower": 300,
+            "upper": 563,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-rice-paper",
+          "nameVi": "Bánh tráng",
+          "requiredQuantity": 20,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 20,
+          "estimatedCostVnd": {
+            "lower": 900,
+            "upper": 1600,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-lettuce",
+          "nameVi": "Rau xà lách",
+          "requiredQuantity": 15,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 15,
+          "estimatedCostVnd": {
+            "lower": 300,
+            "upper": 630,
+            "status": "COMPLETE"
+          }
+        }
+      ],
+      "shoppingSummary": {
+        "totalItemsToBuy": 6,
+        "estimatedTotalCostVnd": {
+          "lower": 18335,
+          "upper": 29673,
+          "status": "COMPLETE"
+        },
+        "missingPriceCount": 0
+      },
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Trộn thịt heo xay với tỏi băm, đường và nước mắm, nhồi kỹ cho dẻo dính."
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Nặn thịt thành viên dài quấn quanh xiên, nướng trên than hoặc lò đến khi vàng thơm."
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Cuốn nem nướng với bánh tráng, rau xà lách và rau thơm, chấm nước mắm chua ngọt."
+        }
+      ],
+      "notices": [
+        "Giá nguyên liệu là ước tính tham khảo, không phải báo giá cửa hàng."
+      ]
+    }
+  },
+  {
+    "foodId": 39,
+    "http": 200,
+    "response": {
+      "handoffVersion": "COOK_HOME_DISH_V1",
+      "foodId": 39,
+      "recipeId": 71,
+      "nameVi": "Phở bò",
+      "servings": 1,
+      "nutritionPerServing": {
+        "caloriesKcal": null,
+        "proteinG": null,
+        "carbsG": null,
+        "fatG": null
+      },
+      "ingredients": [
+        {
+          "ingredientKey": "yolo-pho-noodles",
+          "nameVi": "Phở tươi",
+          "requiredQuantity": 200,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 200,
+          "estimatedCostVnd": {
+            "lower": 3600,
+            "upper": 7000,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-beef",
+          "nameVi": "Thịt bò",
+          "requiredQuantity": 100,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 100,
+          "estimatedCostVnd": {
+            "lower": 25000,
+            "upper": 40000,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-soup-bones",
+          "nameVi": "Xương hầm",
+          "requiredQuantity": 150,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 150,
+          "estimatedCostVnd": {
+            "lower": 7500,
+            "upper": 14250,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-star-anise",
+          "nameVi": "Hoa hồi",
+          "requiredQuantity": 1.5,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 1.5,
+          "estimatedCostVnd": {
+            "lower": 300,
+            "upper": 570,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "data03b-bulk-ginger",
+          "nameVi": "gừng — Ginger root, raw",
+          "requiredQuantity": 7.5,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 7.5,
+          "estimatedCostVnd": {
+            "lower": 263,
+            "upper": 525,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-bean-sprouts",
+          "nameVi": "Giá đỗ",
+          "requiredQuantity": 50,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 50,
+          "estimatedCostVnd": {
+            "lower": 600,
+            "upper": 1250,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-thai-basil",
+          "nameVi": "Rau húng quế",
+          "requiredQuantity": 5,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 5,
+          "estimatedCostVnd": {
+            "lower": 175,
+            "upper": 350,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-fish-sauce",
+          "nameVi": "Nước mắm",
+          "requiredQuantity": 7.5,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 7.5,
+          "estimatedCostVnd": {
+            "lower": 300,
+            "upper": 563,
+            "status": "COMPLETE"
+          }
+        }
+      ],
+      "shoppingSummary": {
+        "totalItemsToBuy": 8,
+        "estimatedTotalCostVnd": {
+          "lower": 37737,
+          "upper": 64508,
+          "status": "COMPLETE"
+        },
+        "missingPriceCount": 0
+      },
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Hầm xương bò với gừng nướng và hoa hồi trên lửa nhỏ 3–4 giờ, hớt bọt thường xuyên."
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Trụng phở tươi qua nước sôi cho mềm, xếp vào tô, thái thịt bò mỏng xếp lên trên."
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Chan nước dùng sôi vào tô, thêm giá đỗ, rau thơm và nước mắm tùy khẩu vị."
+        }
+      ],
+      "notices": [
+        "Giá nguyên liệu là ước tính tham khảo, không phải báo giá cửa hàng."
+      ]
+    }
+  },
+  {
+    "foodId": 40,
+    "http": 200,
+    "response": {
+      "handoffVersion": "COOK_HOME_DISH_V1",
+      "foodId": 40,
+      "recipeId": 72,
+      "nameVi": "Thịt kho trứng",
+      "servings": 1,
+      "nutritionPerServing": {
+        "caloriesKcal": null,
+        "proteinG": null,
+        "carbsG": null,
+        "fatG": null
+      },
+      "ingredients": [
+        {
+          "ingredientKey": "data03b-bulk-pork-belly",
+          "nameVi": "ba chỉ heo — Pork, fresh, belly, raw",
+          "requiredQuantity": 150,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 150,
+          "estimatedCostVnd": {
+            "lower": 18750,
+            "upper": 28500,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-egg",
+          "nameVi": "Trứng gà",
+          "requiredQuantity": 100,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 100,
+          "estimatedCostVnd": {
+            "lower": 3500,
+            "upper": 6500,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-fish-sauce",
+          "nameVi": "Nước mắm",
+          "requiredQuantity": 10,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 10,
+          "estimatedCostVnd": {
+            "lower": 400,
+            "upper": 750,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "data03b-sugar",
+          "nameVi": "Đường trắng",
+          "requiredQuantity": 7.5,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 7.5,
+          "estimatedCostVnd": {
+            "lower": 165,
+            "upper": 270,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "data03-water",
+          "nameVi": "Nước",
+          "requiredQuantity": 50,
+          "unit": "ml",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 50,
+          "estimatedCostVnd": {
+            "lower": 0,
+            "upper": 250,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "data03b-bulk-garlic",
+          "nameVi": "tỏi — Garlic, raw",
+          "requiredQuantity": 2.5,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 2.5,
+          "estimatedCostVnd": {
+            "lower": 113,
+            "upper": 225,
+            "status": "COMPLETE"
+          }
+        }
+      ],
+      "shoppingSummary": {
+        "totalItemsToBuy": 6,
+        "estimatedTotalCostVnd": {
+          "lower": 22927,
+          "upper": 36495,
+          "status": "COMPLETE"
+        },
+        "missingPriceCount": 0
+      },
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Thái thịt ba chỉ miếng vuông vừa ăn; luộc trứng chín, bóc vỏ."
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Rim đường thành nước màu, cho thịt vào đảo đều rồi thêm nước mắm, nước và tỏi."
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Cho trứng vào kho cùng thịt trên lửa nhỏ 30–40 phút đến khi thịt mềm thấm vị."
+        }
+      ],
+      "notices": [
+        "Giá nguyên liệu là ước tính tham khảo, không phải báo giá cửa hàng."
+      ]
+    }
+  },
+  {
+    "foodId": 41,
+    "http": 200,
+    "response": {
+      "handoffVersion": "COOK_HOME_DISH_V1",
+      "foodId": 41,
+      "recipeId": 73,
+      "nameVi": "Xôi mặn",
+      "servings": 1,
+      "nutritionPerServing": {
+        "caloriesKcal": 993.5,
+        "proteinG": 26.0,
+        "carbsG": 169.4,
+        "fatG": 21.1
+      },
+      "ingredients": [
+        {
+          "ingredientKey": "yolo-glutinous-rice",
+          "nameVi": "Gạo nếp",
+          "requiredQuantity": 200,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 200,
+          "estimatedCostVnd": {
+            "lower": 5600,
+            "upper": 10000,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "yolo-chinese-sausage",
+          "nameVi": "Lạp xưởng",
+          "requiredQuantity": 50,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 50,
+          "estimatedCostVnd": {
+            "lower": 9000,
+            "upper": 16000,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "data03b-bulk-shallot",
+          "nameVi": "hành tím — Shallots, raw",
+          "requiredQuantity": 15,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 15,
+          "estimatedCostVnd": {
+            "lower": 600,
+            "upper": 1200,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "data03b-cooking-oil",
+          "nameVi": "Dầu ăn thực vật",
+          "requiredQuantity": 5.43,
+          "unit": "ml",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 5.43,
+          "estimatedCostVnd": {
+            "lower": 207,
+            "upper": 337,
+            "status": "COMPLETE"
+          }
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "nameVi": "Muối ăn",
+          "requiredQuantity": 1.5,
+          "unit": "g",
+          "inPantryQuantity": 0,
+          "toBuyQuantity": 1.5,
+          "estimatedCostVnd": {
+            "lower": 12,
+            "upper": 30,
+            "status": "COMPLETE"
+          }
+        }
+      ],
+      "shoppingSummary": {
+        "totalItemsToBuy": 5,
+        "estimatedTotalCostVnd": {
+          "lower": 15418,
+          "upper": 27567,
+          "status": "COMPLETE"
+        },
+        "missingPriceCount": 0
+      },
+      "steps": [
+        {
+          "stepNumber": 1,
+          "instruction": "Vo gạo nếp sạch, ngâm nước 4 giờ rồi vớt ra để ráo."
+        },
+        {
+          "stepNumber": 2,
+          "instruction": "Hấp gạo nếp cách thủy 25–30 phút cho chín dẻo, giữa chừng rưới chút nước muối."
+        },
+        {
+          "stepNumber": 3,
+          "instruction": "Chiên lạp xưởng thái lát và hành tím phi giòn, trộn lên xôi nóng và dùng ngay."
+        }
+      ],
+      "notices": [
+        "Giá nguyên liệu là ước tính tham khảo, không phải báo giá cửa hàng."
+      ]
+    }
+  }
+]

@@ -35,7 +35,7 @@ class CookHomeSingleDishTest {
 
         var adapter = mock(CookHomeCatalogAdapter.class);
         var identity = new CookHomeCatalogAdapter.Identity(42L, "qa-rice", "RAW");
-        when(adapter.load(any(), any())).thenReturn(new CookHomeCatalogAdapter.Snapshot(
+        when(adapter.loadDish(any(), any(), any(), any())).thenReturn(new CookHomeCatalogAdapter.Snapshot(
                 new Catalog(List.of(candidate), false), Map.of("qa-rice", identity), Map.of(42L, identity)));
 
         var src = new CookHomePriceCatalog.Source("ESTIMATION", "QA", null, null, "QA_ONLY", false, null, NOW);
@@ -63,7 +63,7 @@ class CookHomeSingleDishTest {
     @Test
     void throws404WhenRecipeNotFound() {
         var adapter = mock(CookHomeCatalogAdapter.class);
-        when(adapter.load(any(), any())).thenReturn(new CookHomeCatalogAdapter.Snapshot(
+        when(adapter.loadDish(any(), any(), any(), any())).thenReturn(new CookHomeCatalogAdapter.Snapshot(
                 new Catalog(List.of(), false), Map.of(), Map.of()));
         var service = new CookHomeService(adapter, new CookHomePriceCatalog("QA", List.of()), Clock.fixed(NOW, ZoneOffset.UTC));
 
@@ -84,7 +84,7 @@ class CookHomeSingleDishTest {
 
         var adapter = mock(CookHomeCatalogAdapter.class);
         var identity = new CookHomeCatalogAdapter.Identity(43L, "qa-shrimp", "RAW");
-        when(adapter.load(any(), any())).thenReturn(new CookHomeCatalogAdapter.Snapshot(
+        when(adapter.loadDish(any(), any(), any(), any())).thenReturn(new CookHomeCatalogAdapter.Snapshot(
                 new Catalog(List.of(candidate), false), Map.of("qa-shrimp", identity), Map.of(43L, identity)));
 
         var user = new User();
@@ -119,7 +119,7 @@ class CookHomeSingleDishTest {
         var idWater = new CookHomeCatalogAdapter.Identity(8L, "data03-water", "RAW");
         var idNon = new CookHomeCatalogAdapter.Identity(99L, "qa-nonstaple", "RAW");
         var adapter = mock(CookHomeCatalogAdapter.class);
-        when(adapter.load(any(), any())).thenReturn(new CookHomeCatalogAdapter.Snapshot(
+        when(adapter.loadDish(any(), any(), any(), any())).thenReturn(new CookHomeCatalogAdapter.Snapshot(
                 new Catalog(List.of(candOk, candMissing), false),
                 Map.of("data03-water", idWater, "qa-nonstaple", idNon),
                 Map.of(8L, idWater, 99L, idNon)));

@@ -26,14 +26,24 @@ test('FE-CARD-PRICE AC1 AC2 AC4 shows serving costs, rounds VND and preserves pu
  }
 });
 
-test('FE-CARD-PRICE AC3 rejects missing partial invalid prices without purchase fallback',()=>{
+test('FE-CARD-PRICE AC3 rejects missing invalid prices without purchase fallback, PARTIAL shows estimate label',()=>{
  const c=context();
- for(const cost of [null,{}, {lower:1,upper:2,status:'UNKNOWN'},{lower:1,upper:2,status:'PARTIAL'},{lower:-1,upper:2},{lower:2,upper:1},{lower:NaN,upper:2},{lower:1,upper:Infinity},{lower:'1000',upper:2000}]){
+ for(const cost of [null,{}, {lower:1,upper:2,status:'UNKNOWN'},{lower:-1,upper:2},{lower:2,upper:1},{lower:NaN,upper:2},{lower:1,upper:Infinity},{lower:'1000',upper:2000}]){
   c.dish={costData:{consumption:cost,purchase:{lower:9000,upper:10000}},estimatedCookCostVnd:{lower:2000,upper:3000},estimatedEatOutPriceVnd:{min:20000,max:30000,currency:'VND'}};
   const html=run(c,'recommendationDishCosts(dish)');
   assert.equal((html.match(/Chưa có giá tham khảo/g)||[]).length,1);
   assert.match(html,/20\.000 – 30\.000 đ/);assert.doesNotMatch(html,/9\.000|10\.000|2\.000 – 3\.000/);
  }
+ // PARTIAL now shows price with "(ước tính)" label instead of "Chưa có giá tham khảo"
+ c.dish={costData:{consumption:{lower:15000,upper:25000,status:'PARTIAL'},purchase:{lower:9000,upper:10000}},estimatedEatOutPriceVnd:{min:20000,max:30000,currency:'VND'}};
+ const partialHtml=run(c,'recommendationDishCosts(dish)');
+ assert.match(partialHtml,/15\.000 – 25\.000 đ \(ước tính\)/);
+ assert.doesNotMatch(partialHtml,/Chưa có giá tham khảo.*Nấu ăn/);
+ // COMPLETE shows price without "(ước tính)"
+ c.dish={costData:{consumption:{lower:15000,upper:25000,status:'COMPLETE'}},estimatedEatOutPriceVnd:{min:20000,max:30000,currency:'VND'}};
+ const completeHtml=run(c,'recommendationDishCosts(dish)');
+ assert.match(completeHtml,/15\.000 – 25\.000 đ/);
+ assert.doesNotMatch(completeHtml,/ước tính/);
  for(const price of [null,{}, {min:1,max:2,currency:'USD'},{min:0,max:2,currency:'VND'},{min:-1,max:2,currency:'VND'},{min:2,max:1,currency:'VND'},{min:NaN,max:2,currency:'VND'},{min:1,max:Infinity,currency:'VND'}]){
   c.dish={estimatedCookCostVnd:{lower:0,upper:0},estimatedEatOutPriceVnd:price};
   const html=run(c,'recommendationDishCosts(dish)');
