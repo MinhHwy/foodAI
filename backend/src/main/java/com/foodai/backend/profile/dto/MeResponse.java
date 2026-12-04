@@ -16,7 +16,20 @@ import com.foodai.backend.entity.UserSettings;
  * Response of GET /api/v1/me and of every profile mutation. Sensitive fields
  * (password hash, token version, security internals) are intentionally absent.
  */
-public record MeResponse(UserDto user, ProfileDto profile, SettingsDto settings, GoalDto goals) {
+public record MeResponse(UserDto user, ProfileDto profile, SettingsDto settings, GoalDto goals, boolean activityAssumed) {
+
+    public MeResponse(UserDto user, ProfileDto profile, SettingsDto settings, GoalDto goals) {
+        this(user, profile, settings, goals, profile != null && profile.ageYears() != null
+                && profile.ageYears() >= 18 && "ADULT".equals(profile.ageGroup()) && profile.activityLevel() == null);
+    }
+
+    public MeResponse {
+        if (profile == null || profile.ageYears() == null || profile.ageYears() < 18
+                || !"ADULT".equals(profile.ageGroup())) {
+            goals = null;
+            activityAssumed = false;
+        }
+    }
 
 	public record KeyLabelDto(String key, String label) {}
 

@@ -5,7 +5,7 @@ import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.util.List;
 
-/** Contract DTOs for POST /api/v1/recommendations/next-meal (02-contract.md §3.1). */
+/** Contract DTOs for POST /api/v1/recommendations/next-meal (02-contract.md Â§3.1). */
 public final class NextMealContract {
     private NextMealContract() {}
 
@@ -47,6 +47,7 @@ public final class NextMealContract {
 
     public record MacroSummary(BigDecimal protein, BigDecimal carbs, BigDecimal fat) {}
 
+    /** diaryCompleteness: COMPLETE, PARTIAL, UNKNOWN or EMPTY; null for legacy callers. */
     public record Context(
             boolean profileConfigured,
             boolean goalConfigured,
@@ -54,8 +55,18 @@ public final class NextMealContract {
             BigDecimal consumedTodayCaloriesKcal,
             BigDecimal remainingCaloriesKcal,
             BigDecimal targetMealCaloriesKcal,
-            MacroSummary remainingMacrosG
-    ) {}
+            MacroSummary remainingMacrosG,
+            @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL) String diaryCompleteness) {
+        public Context(boolean profileConfigured,
+            boolean goalConfigured,
+            BigDecimal targetDailyCaloriesKcal,
+            BigDecimal consumedTodayCaloriesKcal,
+            BigDecimal remainingCaloriesKcal,
+            BigDecimal targetMealCaloriesKcal,
+            MacroSummary remainingMacrosG) {
+            this(profileConfigured,goalConfigured,targetDailyCaloriesKcal,consumedTodayCaloriesKcal,remainingCaloriesKcal,targetMealCaloriesKcal,remainingMacrosG,null);
+        }
+    }
 
     public record NutritionPerServing(
             BigDecimal caloriesKcal,
@@ -86,8 +97,29 @@ public final class NextMealContract {
             @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL) DataAlgorithmMetadata.CostData costData,
             @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL) DataAlgorithmAssessment.BudgetAssessment budgetAssessment,
             @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL) DataAlgorithmMetadata.Eligibility eligibility,
-            @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL) Double rankingScore
-    ) {
+            @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL) Double rankingScore,
+            @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL) DataAlgorithmAssessment.BudgetAssessment eatOutBudgetAssessment) {
+        public Dish(Long foodId,
+            Long recipeId,
+            String nameVi,
+            String imageId,
+            String nutritionStatus,
+            NutritionPerServing nutritionPerServing,
+            Double balanceScore,
+            List<String> matchReasons,
+            boolean cookHomeAvailable,
+            boolean eatOutAvailable,
+            CookCostRange estimatedCookCostVnd,
+            EatOutPriceRange estimatedEatOutPriceVnd,
+            String allergyCheckStatus,
+            DataAlgorithmMetadata.NutritionData nutritionData,
+            DataAlgorithmMetadata.CostData costData,
+            DataAlgorithmAssessment.BudgetAssessment budgetAssessment,
+            DataAlgorithmMetadata.Eligibility eligibility,
+            Double rankingScore) {
+            this(foodId,recipeId,nameVi,imageId,nutritionStatus,nutritionPerServing,balanceScore,matchReasons,cookHomeAvailable,eatOutAvailable,estimatedCookCostVnd,estimatedEatOutPriceVnd,allergyCheckStatus,nutritionData,costData,budgetAssessment,eligibility,rankingScore,null);
+        }
+
         public Dish(Long foodId,Long recipeId,String nameVi,String imageId,String nutritionStatus,NutritionPerServing nutritionPerServing,
                     double balanceScore,List<String> matchReasons,boolean cookHomeAvailable,boolean eatOutAvailable,
                     CookCostRange estimatedCookCostVnd,EatOutPriceRange estimatedEatOutPriceVnd,String allergyCheckStatus) {
@@ -120,8 +152,23 @@ public final class NextMealContract {
             List<Dish> dishes,
             List<String> notices,
             String allergySafetyNotice,
-            @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL) List<Dish> discoveryDishes
-    ) {
+            @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL) List<Dish> discoveryDishes,
+            @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL) String effectiveRegion,
+            @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL) String regionNotice,
+            @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL) String catalogExpiryNotice,
+            @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL) Boolean activityAssumed,
+            @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL) List<String> assumedDefaults) {
+        public Response(String recommendationVersion,
+            MealType mealType,
+            String status,
+            Context context,
+            List<Dish> dishes,
+            List<String> notices,
+            String allergySafetyNotice,
+            List<Dish> discoveryDishes) {
+            this(recommendationVersion,mealType,status,context,dishes,notices,allergySafetyNotice,discoveryDishes,null,null,null,null,null);
+        }
+
         public Response(String recommendationVersion,MealType mealType,String status,Context context,List<Dish>dishes,List<String>notices,String allergySafetyNotice) {
             this(recommendationVersion,mealType,status,context,dishes,notices,allergySafetyNotice,null);
         }

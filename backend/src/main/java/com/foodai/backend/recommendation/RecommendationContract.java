@@ -61,7 +61,12 @@ public final class RecommendationContract {
     public record IngredientData(Ingredient ingredient, Nutrition nutrition, Price price, RecommendationPricing.Quote quote) {
         public IngredientData(Ingredient i,Nutrition n,Price p) { this(i,n,p,null); }
     }
-    public record Candidate(long id, boolean published, Recipe recipe, Map<String,IngredientData> ingredients) {
+    public record Candidate(long id, boolean published, Recipe recipe, Map<String,IngredientData> ingredients,
+            @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL) String imageUrl) {
+        public Candidate(long id, boolean published, Recipe recipe, Map<String,IngredientData> ingredients) {
+            this(id,published,recipe,ingredients,null);
+        }
+
         public Candidate { ingredients=Map.copyOf(ingredients); }
     }
     public record Catalog(List<Candidate> candidates, boolean truncated) { public Catalog { candidates=List.copyOf(candidates); } }
@@ -72,7 +77,14 @@ public final class RecommendationContract {
     }
     public record Dish(long recipeId,String recipeKey,Long foodId,String title,BigDecimal servings,
                        List<IngredientAmount> ingredients,List<String> steps,Provenance recipeSource,
-                       RecipeCalculator.Result estimates,@JsonInclude(JsonInclude.Include.NON_NULL) RecommendationPricing.CostRange pricing) {
+                       RecipeCalculator.Result estimates,@JsonInclude(JsonInclude.Include.NON_NULL) RecommendationPricing.CostRange pricing,
+            @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL) List<String> matchReasons) {
+        public Dish(long recipeId,String recipeKey,Long foodId,String title,BigDecimal servings,
+                       List<IngredientAmount> ingredients,List<String> steps,Provenance recipeSource,
+                       RecipeCalculator.Result estimates,RecommendationPricing.CostRange pricing) {
+            this(recipeId,recipeKey,foodId,title,servings,ingredients,steps,recipeSource,estimates,pricing,null);
+        }
+
         public Dish(long id,String key,Long food,String title,BigDecimal servings,List<IngredientAmount> ingredients,List<String> steps,Provenance source,RecipeCalculator.Result estimates) { this(id,key,food,title,servings,ingredients,steps,source,estimates,null); }
     }
     public record Meal(int mealNumber,List<Dish> dishes,@JsonInclude(JsonInclude.Include.NON_NULL) RecommendationPricing.CostRange pricing) {
@@ -86,7 +98,17 @@ public final class RecommendationContract {
                            boolean referenceOnly,String costBasis,String algorithmVersion,int evaluatedRecipes,
                            int searchExpansions,boolean searchTruncated,List<String> notices,
                            @JsonInclude(JsonInclude.Include.NON_NULL) String pricingVersion,
-                           @JsonInclude(JsonInclude.Include.NON_NULL) RecommendationPricing.Summary pricing) {
+                           @JsonInclude(JsonInclude.Include.NON_NULL) RecommendationPricing.Summary pricing,
+            @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL) List<String> matchReasons) {
+        public Response(String status,String budgetStatus,String dataStatus,BigDecimal budgetVnd,
+                           int people,int mealCount,String region,List<Meal> meals,Map<String,Total> estimates,
+                           boolean referenceOnly,String costBasis,String algorithmVersion,int evaluatedRecipes,
+                           int searchExpansions,boolean searchTruncated,List<String> notices,
+                           String pricingVersion,
+                           RecommendationPricing.Summary pricing) {
+            this(status,budgetStatus,dataStatus,budgetVnd,people,mealCount,region,meals,estimates,referenceOnly,costBasis,algorithmVersion,evaluatedRecipes,searchExpansions,searchTruncated,notices,pricingVersion,pricing,null);
+        }
+
         public Response(String status,String budgetStatus,String dataStatus,BigDecimal budget,int people,int mealCount,String region,List<Meal> meals,Map<String,Total> estimates,boolean referenceOnly,String costBasis,String algorithm,int evaluated,int expansions,boolean truncated,List<String> notices) {
             this(status,budgetStatus,dataStatus,budget,people,mealCount,region,meals,estimates,referenceOnly,costBasis,algorithm,evaluated,expansions,truncated,notices,null,null);
         }
