@@ -245,3 +245,54 @@
 @media (prefers-reduced-motion: reduce) {
 	.gacha-reel-track, .gacha-result-card { animation: none !important; transition: opacity 160ms ease !important; }
 }
+/* CORE-REC-01: styles confined to recommendation results. */
+.rec-core-recommendations .rec-dish-costs {
+ display: grid;
+ gap: 10px;
+ margin: 12px 0;
+}
+.rec-core-recommendations .rec-dish-costs > div {
+ padding: 10px;
+ border: 1px solid var(--border, #e2e8e5);
+ border-radius: 12px;
+ background: var(--surface, #fff);
+}
+.rec-core-recommendations .rec-dish-costs p {
+ margin: 6px 0;
+ font-size: .875rem;
+ overflow-wrap: anywhere;
+}
+.rec-core-recommendations .rec-allergy-note {
+ border-inline-start: 3px solid #b78327;
+ padding-inline-start: 10px;
+}
+.rec-core-recommendations .rec-match-reasons,
+.rec-results .rec-match-reasons {
+ margin: 12px 0;
+ font-size: .9rem;
+ overflow-wrap: anywhere;
+}
+.rec-core-recommendations .rec-match-reasons ul,
+.rec-results .rec-match-reasons ul {
+ margin: 6px 0;
+ padding-inline-start: 20px;
+}
+.rec-core-recommendations .dish-card-actions {
+ flex-wrap: wrap;
+}
+.rec-core-recommendations .next-meal-grid {
+ grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+}
+@media (max-width: 600px) {
+ .rec-core-recommendations .next-meal-toolbar,
+ .rec-core-recommendations .nm-compact-header {
+  flex-wrap: wrap;
+ }
+ .rec-core-recommendations .next-meal-toolbar .field {
+  min-width: 0;
+  width: 100%;
+ }
+ .rec-core-recommendations .dish-card-actions > button {
+  flex: 1 1 140px;
+ }
+}
