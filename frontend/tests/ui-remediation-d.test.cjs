@@ -117,3 +117,150 @@ test('P8 BUG-D-01: FoodAIDiscovery.searchPlaces forwards dishQuery for dish sear
 	assert.equal(calls[1].q, 'Phở');
 	assert.equal(calls[1].dishQuery, '');
 });
+
+function discoveryHarness(response = { places: [], pagination: {} }) {
+    const calls = [];
+    const ctx = {
+        window: {
+            FoodAIDiscovery: {
+                searchPlaces: async params => { calls.push(params); return response; },
+                buildGoogleMapsPlaceSearchUrl: () => 'https://www.google.com/maps?q=test'
+            }
+        },
+        state: { view: 'discovery' }, render() {}, getToken: () => null,
+        discoveryApi: { feed: async () => ({ items: [] }) },
+        esc: value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'),
+        emptyState: (icon, title, message, action) => title + message + action
+    };
+    vm.createContext(ctx);
+    vm.runInContext(fs.readFileSync(path.join(FE_ROOT, 'js/pages/discovery.js'), 'utf8'), ctx);
+    return { page: ctx.window.FoodAIDiscoveryPage, calls };
+}
+
+for (const backTarget of ['next-meal', 'gacha', 'discovery']) {
+    test('BUG-E-03: rendered handoff input survives actual filter submit: ' + backTarget, async () => {
+        const { page, calls } = discoveryHarness();
+        const source = fs.readFileSync(path.join(FE_ROOT, 'js/events.js'), 'utf8');
+        const start = source.indexOf("    if(action==='discovery-places-search'||action==='discovery-places-retry'){");
+        const end = source.indexOf("    if(action==='discovery-places-more'){", start);
+        assert.ok(start >= 0 && end > start);
+        page.setPlaceFilters({ q: 'Quán cũ' });
+        page.findPlacesForDish('cơm gia đình', { dishName: 'Cải mèo luộc', backTarget });
+        await new Promise(resolve => setImmediate(resolve));
+        for (const filters of [{ 'discovery-place-category': 'RESTAURANT' },
+            { 'discovery-place-area': 'Hải Châu' }, { 'discovery-place-radius': '5000' }]) {
+            const html = page.renderView();
+            const values = {};
+            for (const id of ['discovery-place-q', 'discovery-place-area']) {
+                const input = html.match(new RegExp('id="' + id + '"[^>]*value="([^"]*)"'));
+                assert.ok(input, id + ' must be rendered');
+                values[id] = input[1];
+            }
+            for (const id of ['discovery-place-category', 'discovery-place-radius']) {
+                const select = html.match(new RegExp('<select id="' + id + '"[^>]*>([\\s\\S]*?)</select>'));
+                assert.ok(select, id + ' must be rendered');
+                values[id] = select[1].match(/<option value="([^"]*)" selected/)[1];
+            }
+            Object.assign(values, filters);
+            vm.runInNewContext('(function () {' + source.slice(start, end) + '})()', {
+                action: 'discovery-places-search',
+                document: { getElementById: id => ({ value: values[id] }) },
+                window: { FoodAIDiscoveryPage: page }
+            });
+            await new Promise(resolve => setImmediate(resolve));
+            assert.equal(calls.at(-1).dishQuery, 'cơm gia đình');
+            assert.equal(calls.at(-1).q, '');
+            assert.equal(calls.at(-1).category, values['discovery-place-category']);
+            assert.equal(calls.at(-1).area, values['discovery-place-area']);
+            assert.equal(calls.at(-1).radiusMeters, Number(values['discovery-place-radius']));
+            assert.match(page.renderView(), /discovery-dish-context-banner/);
+            assert.match(page.renderView(), /Cải mèo luộc/);
+            assert.ok(page.renderView().includes('https://www.google.com/maps'));
+        }
+    });
+    test('OBS-D-02: blank q preserves dish handoff while changing filters: ' + backTarget, async () => {
+        const { page, calls } = discoveryHarness();
+        page.findPlacesForDish('Phở bò', { dishName: 'Phở bò', backTarget, effectiveRegion: 'Đà Nẵng' });
+        await page.loadPlaces();
+        for (const filters of [{ category: 'RESTAURANT' }, { radiusMeters: 5000 }, { area: 'Hải Châu' }]) {
+            page.setPlaceFilters({ q: '', ...filters }, true);
+            await page.loadPlaces();
+            assert.equal(calls.at(-1).dishQuery, 'Phở bò');
+            assert.equal(calls.at(-1).q, '');
+            for (const [key, value] of Object.entries(filters)) assert.equal(calls.at(-1)[key], value);
+            assert.match(page.renderView(), /discovery-dish-context-banner/);
+        }
+    });
+}
+
+test('R5: new restaurant query and explicit clear remove dish query and banner', async () => {
+    const { page, calls } = discoveryHarness();
+    page.findPlacesForDish('Bún bò');
+    page.setDishFilters({ q: 'Bún bò' });
+    page.setPlaceFilters({ q: '  Quán An  ' }, true);
+    await page.loadPlaces();
+    assert.equal(calls.at(-1).dishQuery, '');
+    assert.equal(calls.at(-1).q, 'Quán An');
+    assert.doesNotMatch(page.renderView(), /discovery-dish-context-banner/);
+    page.setTab('dishes');
+    assert.match(page.renderView(), /id="discovery-dish-q"[^>]*value=""/);
+    page.findPlacesForDish('Bún bò');
+    page.setDishFilters({ q: 'Bún bò' });
+    page.clearDishContext();
+    await page.loadPlaces();
+    assert.equal(calls.at(-1).dishQuery, '');
+    assert.equal(calls.at(-1).q, '');
+    assert.doesNotMatch(page.renderView(), /discovery-dish-context-banner/);
+    page.setTab('dishes');
+    assert.match(page.renderView(), /id="discovery-dish-q"[^>]*value=""/);
+});
+
+test('R6: decoded hostile names are escaped; category disclaimer, attribution and Maps survive', async () => {
+    const { page } = discoveryHarness({
+        places: [{ id: 1, name: '&lt;img src=x onerror=alert(1)&gt;',
+            canonicalCategory: 'RESTAURANT', matchType: 'CATEGORY_MATCH',
+            matchDisclaimer: 'Chưa xác minh thực đơn', googleMapsUrl: 'https://www.google.com/maps?q=test',
+            sourceAttribution: { sources: [{ sourceName: 'OpenStreetMap', license: 'ODbL' }] } }], pagination: {},
+        attribution: { text: 'Overture Maps Foundation', release: 'test' }
+    });
+    await page.loadPlaces();
+    const html = page.renderView();
+    assert.ok(html.includes('&lt;img src=x onerror=alert(1)&gt;'));
+    assert.doesNotMatch(html, /<img src=x/);
+    assert.match(html, /Chưa xác minh thực đơn/);
+    assert.match(html, /<details class="discovery-attribution-details"/);
+    assert.ok(html.includes('https://www.google.com/maps'));
+});
+
+test('R6: zero result outside coverage retains honest empty state and Maps handoff', async () => {
+    const { page, calls } = discoveryHarness();
+    page.setPlaceFilters({ q: '', area: 'Hà Nội' }, true);
+    await page.loadPlaces();
+    const html = page.renderView();
+    assert.equal(calls.at(-1).area, 'Hà Nội');
+    assert.match(html, /Không tìm thấy địa điểm phù hợp/);
+    assert.match(html, /Đà Nẵng/);
+    assert.ok(html.includes('https://www.google.com/maps'));
+});
+
+test('OBS-D-02: search and retry event actions submit empty q with changed filters', () => {
+    const source = fs.readFileSync(path.join(FE_ROOT, 'js/events.js'), 'utf8');
+    const start = source.indexOf("    if(action==='discovery-places-search'||action==='discovery-places-retry'){");
+    const end = source.indexOf("    if(action==='discovery-places-more'){", start);
+    assert.ok(start >= 0 && end > start);
+    for (const action of ['discovery-places-search', 'discovery-places-retry']) {
+        const calls = [];
+        const values = { 'discovery-place-q': '', 'discovery-place-category': 'RESTAURANT',
+            'discovery-place-radius': '5000', 'discovery-place-area': 'Hải Châu' };
+        const context = {
+            action, document: { getElementById: id => ({ value: values[id] }) },
+            window: { FoodAIDiscoveryPage: { setPlaceFilters: (...args) => calls.push(args) } }
+        };
+        vm.runInNewContext('(function () {' + source.slice(start, end) + '})()', context);
+        assert.equal(calls.length, 1);
+        assert.deepEqual(JSON.parse(JSON.stringify(calls[0])), [
+            { q: '', category: 'RESTAURANT', radiusMeters: 5000, area: 'Hải Châu' }, true
+        ]);
+    }
+});

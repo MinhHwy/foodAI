@@ -24,6 +24,78 @@ import org.springframework.web.method.support.ModelAndViewContainer;
 import tools.jackson.databind.ObjectMapper;
 
 class DiscoveryPlacesConsistencyTest {
+    private static java.nio.file.Path repositoryRoot() {
+        var root = java.nio.file.Path.of("").toAbsolutePath();
+        while (root != null && !java.nio.file.Files.isDirectory(root.resolve("Database"))) root = root.getParent();
+        org.junit.jupiter.api.Assertions.assertNotNull(root, "Run from the repository or backend directory");
+        return root;
+    }
+
+    private static List<String> sqlNames(java.nio.file.Path path, String expression) throws Exception {
+        var matcher = java.util.regex.Pattern.compile(expression).matcher(java.nio.file.Files.readString(path));
+        var names = new java.util.ArrayList<String>();
+        while (matcher.find()) names.add(matcher.group(1));
+        return names;
+    }
+
+    @Test void sourceCatalogCoverageAndSchemaV2AreConsistentAcrossBackendAndFrontend() throws Exception {
+        var root = repositoryRoot();
+        var recipes = sqlNames(root.resolve("Database/migrations/drafts/20261201_final_polish_03_recipes_editorial_forward.sql"),
+                "UPDATE recipes SET title = '([^']+)'");
+        var foods = sqlNames(root.resolve("Database/data/product-readiness-01/foods-vietnamese-catalog.sql"),
+                "UPDATE foods SET name_vi = '([^']+)'");
+        // These are source-verifiable counts, not an assertion that the live database has only 50 dishes.
+        // The claimed 21st food needs an existing catalog snapshot, not an optional QA fixture.
+        org.junit.jupiter.api.Assertions.assertEquals(30, recipes.size());
+        org.junit.jupiter.api.Assertions.assertEquals(20, foods.size());
+        var normalizer = new com.foodai.backend.discovery.poi.PoiNormalizer();
+        var catalogNames = new java.util.LinkedHashSet<String>();
+        java.util.stream.Stream.concat(recipes.stream(), foods.stream())
+                .map(normalizer::foldVietnamese).forEach(catalogNames::add);
+        var backend = java.nio.file.Files.readAllBytes(root.resolve("backend/src/main/resources/data/dish-search-meta.v1.json"));
+        org.junit.jupiter.api.Assertions.assertArrayEquals(backend,
+                java.nio.file.Files.readAllBytes(root.resolve("frontend/data/dish-search-meta.v1.json")));
+        var metadata = new ObjectMapper().readTree(new String(backend, java.nio.charset.StandardCharsets.UTF_8));
+        org.junit.jupiter.api.Assertions.assertEquals(2, metadata.path("schemaVersion").asInt());
+        var categories = java.util.Set.of("NOODLE_SOUP", "RICE_DISH", "BANH_STREET_FOOD",
+                "BRAISED_DISH", "GRILLED_MEAT", "HOME_COOKED_SOUP");
+        var names = new java.util.HashSet<String>();
+        var dishNormalizer = new com.foodai.backend.discovery.poi.DishSearchNormalizer(normalizer);
+        for (var entry : metadata.path("entries")) {
+            var name = entry.path("name").asText();
+            org.junit.jupiter.api.Assertions.assertFalse(name.isBlank());
+            org.junit.jupiter.api.Assertions.assertTrue(names.add(normalizer.foldVietnamese(name)), "Duplicate: " + name);
+            org.junit.jupiter.api.Assertions.assertTrue(categories.contains(entry.path("cuisineCategory").asText()), name);
+            org.junit.jupiter.api.Assertions.assertTrue(java.util.Set.of("exact", "similar").contains(entry.path("matchType").asText()), name);
+            org.junit.jupiter.api.Assertions.assertFalse(entry.path("queryDish").asText().isBlank(), name);
+            for (var field : List.of("aliases", "familyTokens")) {
+                org.junit.jupiter.api.Assertions.assertTrue(entry.path(field).isArray(), name + ": " + field);
+                for (var token : entry.path(field)) org.junit.jupiter.api.Assertions.assertFalse(token.asText().isBlank(), name);
+            }
+            var normalized = dishNormalizer.normalize(name);
+            org.junit.jupiter.api.Assertions.assertNotNull(normalized, name);
+            org.junit.jupiter.api.Assertions.assertEquals(entry.path("queryDish").asText(), normalized.queryDish(), name);
+            org.junit.jupiter.api.Assertions.assertEquals(entry.path("cuisineCategory").asText(), normalized.cuisineCategory(), name);
+            org.junit.jupiter.api.Assertions.assertEquals(name, normalized.dishName());
+            org.junit.jupiter.api.Assertions.assertEquals(entry.path("matchType").asText(), normalized.matchType(), name);
+            org.junit.jupiter.api.Assertions.assertFalse(normalized.poiCategories().isEmpty(), name);
+            if (entry.path("matchType").asText().equals("similar")
+                    || java.util.Set.of("BRAISED_DISH", "HOME_COOKED_SOUP").contains(normalized.cuisineCategory())) {
+                org.junit.jupiter.api.Assertions.assertFalse(normalized.familyTokens().isEmpty(), name);
+                org.junit.jupiter.api.Assertions.assertFalse(normalized.familyTokens().stream()
+                        .anyMatch(t -> java.util.Set.of("cơm", "com", "canh", "thịt", "thit").contains(t)), name);
+            }
+        }
+        org.junit.jupiter.api.Assertions.assertEquals(50, catalogNames.size());
+        org.junit.jupiter.api.Assertions.assertEquals(51, names.size());
+        var legacy = new java.util.HashSet<>(names);
+        legacy.removeAll(catalogNames);
+        org.junit.jupiter.api.Assertions.assertEquals(java.util.Set.of(normalizer.foldVietnamese("Phở gà")), legacy);
+        var missing = new java.util.LinkedHashSet<>(catalogNames);
+        missing.removeAll(names);
+        org.junit.jupiter.api.Assertions.assertTrue(missing.isEmpty(), "Unmapped source catalog names: " + missing);
+    }
+
     private PoiSearchService search;
     private MockMvc mvc;
 

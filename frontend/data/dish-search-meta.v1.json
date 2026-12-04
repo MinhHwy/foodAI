@@ -1,29 +1,727 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "entries": [
-    { "name": "Phở bò", "queryDish": "Phở bò", "matchType": "exact", "cuisineCategory": "NOODLE_SOUP" },
-    { "name": "Phở gà", "queryDish": "Phở gà", "matchType": "exact", "cuisineCategory": "NOODLE_SOUP" },
-    { "name": "Bún bò", "queryDish": "Bún bò", "matchType": "exact", "cuisineCategory": "NOODLE_SOUP" },
-    { "name": "Bún chả", "queryDish": "Bún chả", "matchType": "exact", "cuisineCategory": "NOODLE_SOUP" },
-    { "name": "Mì Quảng", "queryDish": "Mì Quảng", "matchType": "exact", "cuisineCategory": "NOODLE_SOUP" },
-    { "name": "Bánh mì", "queryDish": "Bánh mì", "matchType": "exact", "cuisineCategory": "BANH_STREET_FOOD" },
-    { "name": "Bánh xèo", "queryDish": "Bánh xèo", "matchType": "exact", "cuisineCategory": "BANH_STREET_FOOD" },
-    { "name": "Bánh cuốn", "queryDish": "Bánh cuốn", "matchType": "exact", "cuisineCategory": "BANH_STREET_FOOD" },
-    { "name": "Bánh bao", "queryDish": "Bánh bao", "matchType": "exact", "cuisineCategory": "BANH_STREET_FOOD" },
-    { "name": "Bánh căn", "queryDish": "Bánh căn", "matchType": "exact", "cuisineCategory": "BANH_STREET_FOOD" },
-    { "name": "Bánh khọt", "queryDish": "Bánh khọt", "matchType": "exact", "cuisineCategory": "BANH_STREET_FOOD" },
-    { "name": "Gỏi cuốn", "queryDish": "Gỏi cuốn", "matchType": "exact", "cuisineCategory": "BANH_STREET_FOOD" },
-    { "name": "Nem nướng", "queryDish": "Nem nướng", "matchType": "exact", "cuisineCategory": "BANH_STREET_FOOD" },
-    { "name": "Cơm tấm", "queryDish": "Cơm tấm", "matchType": "exact", "cuisineCategory": "RICE_DISH" },
-    { "name": "Cơm gà", "queryDish": "Cơm gà", "matchType": "exact", "cuisineCategory": "RICE_DISH" },
-    { "name": "Xôi mặn", "queryDish": "Xôi mặn", "matchType": "exact", "cuisineCategory": "RICE_DISH" },
-    { "name": "Cháo lòng", "queryDish": "Cháo lòng", "matchType": "exact", "cuisineCategory": "NOODLE_SOUP" },
-    { "name": "Cá chiên", "queryDish": "Cá chiên", "matchType": "exact", "cuisineCategory": "GRILLED_MEAT" },
-    { "name": "Gà nướng", "queryDish": "Gà nướng", "matchType": "exact", "cuisineCategory": "GRILLED_MEAT" },
-    { "name": "Gà rán", "queryDish": "Gà rán", "matchType": "exact", "cuisineCategory": "GRILLED_MEAT" },
-    { "name": "Thịt kho trứng", "queryDish": "Thịt kho trứng", "matchType": "exact", "cuisineCategory": "BRAISED_DISH" },
-    { "name": "Canh rau dền nấu tôm", "queryDish": "cơm gia đình", "matchType": "similar", "cuisineCategory": "HOME_COOKED_SOUP" },
-    { "name": "Cơm sáng trứng cút xào rau củ", "queryDish": "cơm bình dân", "matchType": "similar", "cuisineCategory": "RICE_DISH" },
-    { "name": "Ba chỉ kho dứa", "queryDish": "cơm niêu", "matchType": "similar", "cuisineCategory": "BRAISED_DISH" }
+    {
+      "name": "Phở bò",
+      "queryDish": "Phở bò",
+      "matchType": "exact",
+      "cuisineCategory": "NOODLE_SOUP",
+      "aliases": [
+        "pho bo"
+      ],
+      "familyTokens": [
+        "phở",
+        "pho"
+      ]
+    },
+    {
+      "name": "Phở gà",
+      "queryDish": "Phở gà",
+      "matchType": "exact",
+      "cuisineCategory": "NOODLE_SOUP",
+      "aliases": [
+        "pho ga"
+      ],
+      "familyTokens": [
+        "phở",
+        "pho"
+      ]
+    },
+    {
+      "name": "Bún bò",
+      "queryDish": "Bún bò",
+      "matchType": "exact",
+      "cuisineCategory": "NOODLE_SOUP",
+      "aliases": [
+        "bun bo"
+      ],
+      "familyTokens": [
+        "bún",
+        "bun"
+      ]
+    },
+    {
+      "name": "Bún chả",
+      "queryDish": "Bún chả",
+      "matchType": "exact",
+      "cuisineCategory": "NOODLE_SOUP",
+      "aliases": [
+        "bun cha"
+      ],
+      "familyTokens": [
+        "bún",
+        "bun"
+      ]
+    },
+    {
+      "name": "Mì Quảng",
+      "queryDish": "Mì Quảng",
+      "matchType": "exact",
+      "cuisineCategory": "NOODLE_SOUP",
+      "aliases": [
+        "mi quang"
+      ],
+      "familyTokens": [
+        "mì",
+        "mi"
+      ]
+    },
+    {
+      "name": "Bánh mì",
+      "queryDish": "Bánh mì",
+      "matchType": "exact",
+      "cuisineCategory": "BANH_STREET_FOOD",
+      "aliases": [
+        "banh mi"
+      ],
+      "familyTokens": [
+        "bánh",
+        "banh"
+      ]
+    },
+    {
+      "name": "Bánh xèo",
+      "queryDish": "Bánh xèo",
+      "matchType": "exact",
+      "cuisineCategory": "BANH_STREET_FOOD",
+      "aliases": [
+        "banh xeo"
+      ],
+      "familyTokens": [
+        "bánh",
+        "banh"
+      ]
+    },
+    {
+      "name": "Bánh cuốn",
+      "queryDish": "Bánh cuốn",
+      "matchType": "exact",
+      "cuisineCategory": "BANH_STREET_FOOD",
+      "aliases": [
+        "banh cuon"
+      ],
+      "familyTokens": [
+        "bánh",
+        "banh"
+      ]
+    },
+    {
+      "name": "Bánh bao",
+      "queryDish": "Bánh bao",
+      "matchType": "exact",
+      "cuisineCategory": "BANH_STREET_FOOD",
+      "aliases": [
+        "banh bao"
+      ],
+      "familyTokens": [
+        "bánh",
+        "banh"
+      ]
+    },
+    {
+      "name": "Bánh căn",
+      "queryDish": "Bánh căn",
+      "matchType": "exact",
+      "cuisineCategory": "BANH_STREET_FOOD",
+      "aliases": [
+        "banh can"
+      ],
+      "familyTokens": [
+        "bánh",
+        "banh"
+      ]
+    },
+    {
+      "name": "Bánh khọt",
+      "queryDish": "Bánh khọt",
+      "matchType": "exact",
+      "cuisineCategory": "BANH_STREET_FOOD",
+      "aliases": [
+        "banh khot"
+      ],
+      "familyTokens": [
+        "bánh",
+        "banh"
+      ]
+    },
+    {
+      "name": "Gỏi cuốn",
+      "queryDish": "Gỏi cuốn",
+      "matchType": "exact",
+      "cuisineCategory": "BANH_STREET_FOOD",
+      "aliases": [
+        "goi cuon"
+      ],
+      "familyTokens": [
+        "gỏi",
+        "goi"
+      ]
+    },
+    {
+      "name": "Nem nướng",
+      "queryDish": "Nem nướng",
+      "matchType": "exact",
+      "cuisineCategory": "BANH_STREET_FOOD",
+      "aliases": [
+        "nem nuong"
+      ],
+      "familyTokens": []
+    },
+    {
+      "name": "Cơm tấm",
+      "queryDish": "Cơm tấm",
+      "matchType": "exact",
+      "cuisineCategory": "RICE_DISH",
+      "aliases": [
+        "com tam"
+      ],
+      "familyTokens": [
+        "cơm",
+        "com"
+      ]
+    },
+    {
+      "name": "Cơm gà",
+      "queryDish": "Cơm gà",
+      "matchType": "exact",
+      "cuisineCategory": "RICE_DISH",
+      "aliases": [
+        "com ga"
+      ],
+      "familyTokens": [
+        "cơm",
+        "com"
+      ]
+    },
+    {
+      "name": "Xôi mặn",
+      "queryDish": "Xôi mặn",
+      "matchType": "exact",
+      "cuisineCategory": "RICE_DISH",
+      "aliases": [
+        "xoi man"
+      ],
+      "familyTokens": [
+        "xôi",
+        "xoi"
+      ]
+    },
+    {
+      "name": "Cháo lòng",
+      "queryDish": "Cháo lòng",
+      "matchType": "exact",
+      "cuisineCategory": "NOODLE_SOUP",
+      "aliases": [
+        "chao long"
+      ],
+      "familyTokens": [
+        "cháo",
+        "chao"
+      ]
+    },
+    {
+      "name": "Cá chiên",
+      "queryDish": "Cá chiên",
+      "matchType": "exact",
+      "cuisineCategory": "GRILLED_MEAT",
+      "aliases": [
+        "ca chien"
+      ],
+      "familyTokens": []
+    },
+    {
+      "name": "Gà nướng",
+      "queryDish": "Gà nướng",
+      "matchType": "exact",
+      "cuisineCategory": "GRILLED_MEAT",
+      "aliases": [
+        "ga nuong"
+      ],
+      "familyTokens": []
+    },
+    {
+      "name": "Gà rán",
+      "queryDish": "Gà rán",
+      "matchType": "exact",
+      "cuisineCategory": "GRILLED_MEAT",
+      "aliases": [
+        "ga ran"
+      ],
+      "familyTokens": []
+    },
+    {
+      "name": "Thịt kho trứng",
+      "queryDish": "Thịt kho trứng",
+      "matchType": "exact",
+      "cuisineCategory": "BRAISED_DISH",
+      "aliases": [
+        "thit kho trung"
+      ],
+      "familyTokens": [
+        "thịt kho",
+        "thit kho",
+        "cơm nhà",
+        "com nha",
+        "cơm phần",
+        "com phan"
+      ]
+    },
+    {
+      "name": "Canh rau dền nấu tôm",
+      "queryDish": "cơm gia đình",
+      "matchType": "similar",
+      "cuisineCategory": "HOME_COOKED_SOUP",
+      "aliases": [
+        "canh rau den nau tom"
+      ],
+      "familyTokens": [
+        "cơm gia đình",
+        "com gia dinh",
+        "cơm nhà",
+        "com nha",
+        "cơm phần",
+        "com phan"
+      ]
+    },
+    {
+      "name": "Cơm sáng trứng cút xào rau củ",
+      "queryDish": "cơm bình dân",
+      "matchType": "similar",
+      "cuisineCategory": "RICE_DISH",
+      "aliases": [
+        "com sang trung cut xao rau cu"
+      ],
+      "familyTokens": [
+        "cơm bình dân",
+        "com binh dan",
+        "cơm phần",
+        "com phan"
+      ]
+    },
+    {
+      "name": "Ba chỉ kho dứa",
+      "queryDish": "cơm niêu",
+      "matchType": "similar",
+      "cuisineCategory": "BRAISED_DISH",
+      "aliases": [
+        "ba chi kho dua"
+      ],
+      "familyTokens": [
+        "ba chỉ kho",
+        "ba chi kho",
+        "thịt kho",
+        "thit kho",
+        "cơm niêu",
+        "com nieu"
+      ]
+    },
+    {
+      "name": "Canh cà chua đậu phụ",
+      "queryDish": "Canh cà chua đậu phụ",
+      "aliases": [
+        "canh ca chua dau phu"
+      ],
+      "matchType": "exact",
+      "cuisineCategory": "HOME_COOKED_SOUP",
+      "familyTokens": [
+        "canh nhà",
+        "canh nha",
+        "cơm nhà",
+        "com nha",
+        "cơm phần",
+        "com phan"
+      ]
+    },
+    {
+      "name": "Thăn heo rim gừng",
+      "queryDish": "Thăn heo rim gừng",
+      "aliases": [
+        "than heo rim gung"
+      ],
+      "matchType": "exact",
+      "cuisineCategory": "BRAISED_DISH",
+      "familyTokens": [
+        "heo rim",
+        "heo rim gừng",
+        "heo rim gung",
+        "cơm nhà",
+        "com nha"
+      ]
+    },
+    {
+      "name": "Cá chép om cà chua",
+      "queryDish": "Cá chép om cà chua",
+      "aliases": [
+        "ca chep om ca chua"
+      ],
+      "matchType": "exact",
+      "cuisineCategory": "BRAISED_DISH",
+      "familyTokens": [
+        "cá chép om",
+        "ca chep om",
+        "cơm nhà",
+        "com nha"
+      ]
+    },
+    {
+      "name": "Canh cải bẹ xanh nấu thịt",
+      "queryDish": "Canh cải bẹ xanh nấu thịt",
+      "aliases": [
+        "canh cai be xanh nau thit"
+      ],
+      "matchType": "exact",
+      "cuisineCategory": "HOME_COOKED_SOUP",
+      "familyTokens": [
+        "canh nhà",
+        "canh nha",
+        "cơm nhà",
+        "com nha",
+        "cơm phần",
+        "com phan"
+      ]
+    },
+    {
+      "name": "Canh bắp cải cà rốt nấm bào ngư",
+      "queryDish": "Canh bắp cải cà rốt nấm bào ngư",
+      "aliases": [
+        "canh bap cai ca rot nam bao ngu"
+      ],
+      "matchType": "exact",
+      "cuisineCategory": "HOME_COOKED_SOUP",
+      "familyTokens": [
+        "canh nhà",
+        "canh nha",
+        "cơm nhà",
+        "com nha",
+        "cơm phần",
+        "com phan"
+      ]
+    },
+    {
+      "name": "Canh su su nấm mỡ",
+      "queryDish": "Canh su su nấm mỡ",
+      "aliases": [
+        "canh su su nam mo"
+      ],
+      "matchType": "exact",
+      "cuisineCategory": "HOME_COOKED_SOUP",
+      "familyTokens": [
+        "canh nhà",
+        "canh nha",
+        "cơm nhà",
+        "com nha",
+        "cơm phần",
+        "com phan"
+      ]
+    },
+    {
+      "name": "Canh đậu xanh khoai môn",
+      "queryDish": "Canh đậu xanh khoai môn",
+      "aliases": [
+        "canh dau xanh khoai mon"
+      ],
+      "matchType": "exact",
+      "cuisineCategory": "HOME_COOKED_SOUP",
+      "familyTokens": [
+        "canh nhà",
+        "canh nha",
+        "cơm nhà",
+        "com nha",
+        "cơm phần",
+        "com phan"
+      ]
+    },
+    {
+      "name": "Cháo gà gạo tẻ",
+      "queryDish": "Cháo gà gạo tẻ",
+      "aliases": [
+        "chao ga gao te"
+      ],
+      "matchType": "exact",
+      "cuisineCategory": "NOODLE_SOUP",
+      "familyTokens": [
+        "cháo",
+        "chao"
+      ]
+    },
+    {
+      "name": "Cháo thịt bằm ngô",
+      "queryDish": "Cháo thịt bằm ngô",
+      "aliases": [
+        "chao thit bam ngo"
+      ],
+      "matchType": "exact",
+      "cuisineCategory": "NOODLE_SOUP",
+      "familyTokens": [
+        "cháo",
+        "chao"
+      ]
+    },
+    {
+      "name": "Cháo đậu đỏ azuki",
+      "queryDish": "Cháo đậu đỏ azuki",
+      "aliases": [
+        "chao dau do azuki"
+      ],
+      "matchType": "exact",
+      "cuisineCategory": "NOODLE_SOUP",
+      "familyTokens": [
+        "cháo",
+        "chao"
+      ]
+    },
+    {
+      "name": "Cháo đậu xanh rau bina",
+      "queryDish": "Cháo đậu xanh rau bina",
+      "aliases": [
+        "chao dau xanh rau bina"
+      ],
+      "matchType": "exact",
+      "cuisineCategory": "NOODLE_SOUP",
+      "familyTokens": [
+        "cháo",
+        "chao"
+      ]
+    },
+    {
+      "name": "Cải mèo luộc",
+      "queryDish": "cơm gia đình",
+      "aliases": [],
+      "matchType": "similar",
+      "cuisineCategory": "RICE_DISH",
+      "familyTokens": [
+        "cơm gia đình",
+        "com gia dinh",
+        "cơm nhà",
+        "com nha",
+        "cơm phần",
+        "com phan"
+      ]
+    },
+    {
+      "name": "Dưa chuột trộn chua ngọt",
+      "queryDish": "cơm gia đình",
+      "aliases": [],
+      "matchType": "similar",
+      "cuisineCategory": "RICE_DISH",
+      "familyTokens": [
+        "cơm gia đình",
+        "com gia dinh",
+        "cơm nhà",
+        "com nha",
+        "cơm phần",
+        "com phan"
+      ]
+    },
+    {
+      "name": "Bí đỏ hấp",
+      "queryDish": "cơm gia đình",
+      "aliases": [],
+      "matchType": "similar",
+      "cuisineCategory": "RICE_DISH",
+      "familyTokens": [
+        "cơm gia đình",
+        "com gia dinh",
+        "cơm nhà",
+        "com nha",
+        "cơm phần",
+        "com phan"
+      ]
+    },
+    {
+      "name": "Cà rốt xào nấm mỡ",
+      "queryDish": "cơm gia đình",
+      "aliases": [],
+      "matchType": "similar",
+      "cuisineCategory": "RICE_DISH",
+      "familyTokens": [
+        "cơm gia đình",
+        "com gia dinh",
+        "cơm nhà",
+        "com nha",
+        "cơm phần",
+        "com phan"
+      ]
+    },
+    {
+      "name": "Vai heo nạc xào hành tây",
+      "queryDish": "cơm gia đình",
+      "aliases": [],
+      "matchType": "similar",
+      "cuisineCategory": "RICE_DISH",
+      "familyTokens": [
+        "cơm gia đình",
+        "com gia dinh",
+        "cơm nhà",
+        "com nha",
+        "cơm phần",
+        "com phan"
+      ]
+    },
+    {
+      "name": "Ức gà xào nấm hương và ớt chuông",
+      "queryDish": "cơm gia đình",
+      "aliases": [],
+      "matchType": "similar",
+      "cuisineCategory": "RICE_DISH",
+      "familyTokens": [
+        "cơm gia đình",
+        "com gia dinh",
+        "cơm nhà",
+        "com nha",
+        "cơm phần",
+        "com phan"
+      ]
+    },
+    {
+      "name": "Cá rô phi hấp gừng",
+      "queryDish": "cơm gia đình",
+      "aliases": [],
+      "matchType": "similar",
+      "cuisineCategory": "RICE_DISH",
+      "familyTokens": [
+        "cơm gia đình",
+        "com gia dinh",
+        "cơm nhà",
+        "com nha",
+        "cơm phần",
+        "com phan"
+      ]
+    },
+    {
+      "name": "Tôm xào đậu Hà Lan",
+      "queryDish": "cơm gia đình",
+      "aliases": [],
+      "matchType": "similar",
+      "cuisineCategory": "RICE_DISH",
+      "familyTokens": [
+        "cơm gia đình",
+        "com gia dinh",
+        "cơm nhà",
+        "com nha",
+        "cơm phần",
+        "com phan"
+      ]
+    },
+    {
+      "name": "Mực xào cần tây",
+      "queryDish": "cơm gia đình",
+      "aliases": [],
+      "matchType": "similar",
+      "cuisineCategory": "RICE_DISH",
+      "familyTokens": [
+        "cơm gia đình",
+        "com gia dinh",
+        "cơm nhà",
+        "com nha",
+        "cơm phần",
+        "com phan"
+      ]
+    },
+    {
+      "name": "Đậu phụ sốt cà tím cà chua",
+      "queryDish": "cơm gia đình",
+      "aliases": [],
+      "matchType": "similar",
+      "cuisineCategory": "RICE_DISH",
+      "familyTokens": [
+        "cơm gia đình",
+        "com gia dinh",
+        "cơm nhà",
+        "com nha",
+        "cơm phần",
+        "com phan"
+      ]
+    },
+    {
+      "name": "Trứng cút chiên cà chua",
+      "queryDish": "cơm gia đình",
+      "aliases": [],
+      "matchType": "similar",
+      "cuisineCategory": "RICE_DISH",
+      "familyTokens": [
+        "cơm gia đình",
+        "com gia dinh",
+        "cơm nhà",
+        "com nha",
+        "cơm phần",
+        "com phan"
+      ]
+    },
+    {
+      "name": "Cải bắp xào tỏi",
+      "queryDish": "cơm gia đình",
+      "aliases": [],
+      "matchType": "similar",
+      "cuisineCategory": "RICE_DISH",
+      "familyTokens": [
+        "cơm gia đình",
+        "com gia dinh",
+        "cơm nhà",
+        "com nha",
+        "cơm phần",
+        "com phan"
+      ]
+    },
+    {
+      "name": "Đậu cô ve xào cà rốt",
+      "queryDish": "cơm gia đình",
+      "aliases": [],
+      "matchType": "similar",
+      "cuisineCategory": "RICE_DISH",
+      "familyTokens": [
+        "cơm gia đình",
+        "com gia dinh",
+        "cơm nhà",
+        "com nha",
+        "cơm phần",
+        "com phan"
+      ]
+    },
+    {
+      "name": "Súp lơ xanh trắng hấp",
+      "queryDish": "cơm gia đình",
+      "aliases": [],
+      "matchType": "similar",
+      "cuisineCategory": "RICE_DISH",
+      "familyTokens": [
+        "cơm gia đình",
+        "com gia dinh",
+        "cơm nhà",
+        "com nha",
+        "cơm phần",
+        "com phan"
+      ]
+    },
+    {
+      "name": "Rau lang luộc",
+      "queryDish": "cơm gia đình",
+      "aliases": [],
+      "matchType": "similar",
+      "cuisineCategory": "RICE_DISH",
+      "familyTokens": [
+        "cơm gia đình",
+        "com gia dinh",
+        "cơm nhà",
+        "com nha",
+        "cơm phần",
+        "com phan"
+      ]
+    },
+    {
+      "name": "Đậu bắp hấp gừng",
+      "queryDish": "cơm gia đình",
+      "aliases": [],
+      "matchType": "similar",
+      "cuisineCategory": "RICE_DISH",
+      "familyTokens": [
+        "cơm gia đình",
+        "com gia dinh",
+        "cơm nhà",
+        "com nha",
+        "cơm phần",
+        "com phan"
+      ]
+    }
   ]
 }

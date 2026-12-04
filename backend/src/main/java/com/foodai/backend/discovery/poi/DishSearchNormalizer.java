@@ -11,10 +11,13 @@ import tools.jackson.databind.ObjectMapper;
 public class DishSearchNormalizer {
 
     public record DishSearchResult(
+            String dishName,
             String queryDish,
+            String matchType,
             String cuisineCategory,
             List<String> familyTokens,
-            Set<OverturePoi.CanonicalCategory> poiCategories) {}
+            Set<OverturePoi.CanonicalCategory> poiCategories,
+            List<String> aliases) {}
 
     private static final Map<String, Set<OverturePoi.CanonicalCategory>> CUISINE_TO_POI = Map.of(
             "NOODLE_SOUP", Set.of(OverturePoi.CanonicalCategory.NOODLE_SHOP, OverturePoi.CanonicalCategory.RESTAURANT),
@@ -39,7 +42,10 @@ public class DishSearchNormalizer {
     private final List<Entry> entries = new ArrayList<>();
     private final PoiNormalizer normalizer;
 
-    private record Entry(String name, String nameFolded, String queryDish, String cuisineCategory) {}
+    private record Entry(String name, String nameFolded, String queryDish,
+                         List<String> aliases, List<String> aliasesFolded,
+                         String matchType, String cuisineCategory,
+                         List<String> familyTokens) {}
 
     public DishSearchNormalizer(PoiNormalizer normalizer) {
         this.normalizer = normalizer;
@@ -55,7 +61,30 @@ public class DishSearchNormalizer {
                 String name = item.path("name").asText("");
                 String queryDish = item.path("queryDish").asText(name);
                 String cuisine = item.path("cuisineCategory").asText("");
-                entries.add(new Entry(name, normalizer.foldVietnamese(name), queryDish, cuisine));
+                String matchType = item.path("matchType").asText("exact");
+
+                List<String> aliases = new ArrayList<>();
+                List<String> aliasesFolded = new ArrayList<>();
+                if (item.path("aliases").isArray()) {
+                    for (JsonNode a : item.get("aliases")) {
+                        String alias = a.asText("");
+                        if (!alias.isEmpty()) {
+                            aliases.add(alias);
+                            aliasesFolded.add(normalizer.foldVietnamese(alias));
+                        }
+                    }
+                }
+
+                List<String> entryFamilyTokens = new ArrayList<>();
+                if (item.path("familyTokens").isArray()) {
+                    for (JsonNode t : item.get("familyTokens")) {
+                        String token = t.asText("");
+                        if (!token.isEmpty()) entryFamilyTokens.add(token);
+                    }
+                }
+
+                entries.add(new Entry(name, normalizer.foldVietnamese(name), queryDish,
+                        aliases, aliasesFolded, matchType, cuisine, entryFamilyTokens));
             }
         } catch (Exception ignored) {}
     }
@@ -72,6 +101,17 @@ public class DishSearchNormalizer {
             }
         }
         if (bestMatch == null) {
+            outer:
+            for (Entry e : entries) {
+                for (String af : e.aliasesFolded) {
+                    if (af.equals(folded)) {
+                        bestMatch = e;
+                        break outer;
+                    }
+                }
+            }
+        }
+        if (bestMatch == null) {
             for (Entry e : entries) {
                 if (folded.contains(e.nameFolded) || e.nameFolded.contains(folded)) {
                     bestMatch = e;
@@ -82,11 +122,25 @@ public class DishSearchNormalizer {
 
         String cuisineCategory = bestMatch != null ? bestMatch.cuisineCategory : guessCuisineFromTokens(folded);
         String queryDish = bestMatch != null ? bestMatch.queryDish : dishQuery;
-        List<String> familyTokens = extractFamilyTokens(dishQuery);
+        String dishName = bestMatch != null ? bestMatch.name : dishQuery;
+        String matchType = bestMatch != null ? bestMatch.matchType : "exact";
+
+        List<String> familyTokens;
+        if (bestMatch != null && !bestMatch.familyTokens.isEmpty()) {
+            familyTokens = bestMatch.familyTokens;
+        } else {
+            familyTokens = extractFamilyTokens(queryDish);
+            if (familyTokens.isEmpty()) {
+                familyTokens = extractFamilyTokens(dishQuery);
+            }
+        }
+
+        List<String> aliases = bestMatch != null ? bestMatch.aliases : List.of();
+
         Set<OverturePoi.CanonicalCategory> poiCategories = CUISINE_TO_POI.getOrDefault(
                 cuisineCategory, Set.of(OverturePoi.CanonicalCategory.RESTAURANT));
 
-        return new DishSearchResult(queryDish, cuisineCategory, familyTokens, poiCategories);
+        return new DishSearchResult(dishName, queryDish, matchType, cuisineCategory, familyTokens, poiCategories, aliases);
     }
 
     private List<String> extractFamilyTokens(String dishQuery) {

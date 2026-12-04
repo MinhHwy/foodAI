@@ -12,6 +12,109 @@ import org.junit.jupiter.api.Test;
 
 class PoiSearchServiceTest {
 
+    // Candidate retrieval is Track A's boundary. These fixtures test service semantics,
+    // independently of repository method names; SQL filtering needs Track C integration tests.
+    private void candidates(List<OverturePoi> rows) {
+        poiRepository = mock(OverturePoiRepository.class, invocation -> {
+            if (invocation.getMethod().getName().startsWith("findAssessed")
+                    && List.class.isAssignableFrom(invocation.getMethod().getReturnType())) return rows;
+            if (invocation.getMethod().getName().equals("countByProviderId")) return (long) rows.size();
+            return RETURNS_DEFAULTS.answer(invocation);
+        });
+        searchService = new PoiSearchService(poiRepository, normalizer, dishNormalizer);
+    }
+
+    private OverturePoi named(long id, String name, String confidence) {
+        return poi(id, name, normalizer.foldVietnamese(name), new BigDecimal("16.05"),
+                new BigDecimal("108.20"), new BigDecimal(confidence));
+    }
+
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.CsvSource({
+            "Phở bò,Phở bò,NAME_MATCH", "pho bo,Phở bò,NAME_MATCH",
+            "Bánh cuốn,banh cuon,NAME_MATCH", "Cháo đậu đỏ azuki,chao dau do azuki,NAME_MATCH",
+            "Phở bò,Phở gà,FAMILY_MATCH", "Phở bò,Quán phở gà,FAMILY_MATCH",
+            "Phở bò,Photography Cafe,CATEGORY_MATCH", "Bún bò,Bungalow,CATEGORY_MATCH",
+            "Cơm tấm,Computer Cafe,CATEGORY_MATCH", "Phở bò,Quán ăn An,CATEGORY_MATCH"
+    })
+    void semanticCasebook(String dish, String placeName, String expectedType) {
+        candidates(List.of(named(1, placeName, "0.9")));
+        var result = searchService.search(null, null, null, dish, null, null, 2000, false, null, 20);
+        assertEquals(1, result.places().size());
+        var match = result.places().getFirst();
+        assertEquals(expectedType, match.matchType());
+        if (expectedType.equals("NAME_MATCH")) assertTrue(match.textRelevance() <= 2);
+        if (expectedType.equals("FAMILY_MATCH")) assertTrue(match.textRelevance() >= 3 && match.textRelevance() <= 4);
+        if (expectedType.equals("CATEGORY_MATCH")) {
+            assertEquals(5, match.textRelevance());
+            assertNotNull(match.matchDisclaimer());
+            assertFalse(match.matchDisclaimer().isBlank());
+        }
+    }
+
+    @Test void dishSearchDoesNotInventResultsForAnUnrelatedCategory() {
+        var unrelated = named(1, "Siêu thị An", "0.9");
+        unrelated.setCanonicalCategory(OverturePoi.CanonicalCategory.GROCERY_MARKET);
+        candidates(List.of(unrelated));
+        var result = searchService.search(null, null, null, "Phở bò", null, null, 2000, false, null, 20);
+        assertTrue(result.places().isEmpty());
+        assertFalse(result.hasMore());
+        assertNull(result.nextCursor());
+    }
+
+    @Test void everyMetadataAliasHasTheSameCanonicalQueryAndCategory() throws Exception {
+        try (var stream = getClass().getResourceAsStream("/data/dish-search-meta.v1.json")) {
+            assertNotNull(stream);
+            var root = new tools.jackson.databind.ObjectMapper().readTree(
+                    new String(stream.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8));
+            int aliasesChecked = 0;
+            for (var entry : root.path("entries")) {
+                var expected = dishNormalizer.normalize(entry.path("name").asText());
+                for (var alias : entry.path("aliases")) {
+                    var actual = dishNormalizer.normalize(alias.asText());
+                    assertEquals(expected.queryDish(), actual.queryDish(), alias.asText());
+                    assertEquals(expected.cuisineCategory(), actual.cuisineCategory(), alias.asText());
+                    aliasesChecked++;
+                }
+            }
+            assertTrue(aliasesChecked > 0, "Casebook must exercise sourced aliases");
+        }
+    }
+
+    @Test void dishRankingIsStableAcrossCandidateOrderAndEveryCursorPage() {
+        var rows = List.of(named(5, "Quán ăn", "0.99"), named(4, "Phở gà", "0.99"),
+                named(3, "Phở bò", "0.80"), named(2, "Phở bò", "0.95"), named(1, "Phở bò", "0.95"));
+        candidates(rows);
+        var whole = searchService.search(null, null, null, "Phở bò", null, null, 2000, false, null, 20);
+        var expected = List.of(1L, 2L, 3L, 4L, 5L);
+        assertEquals(expected, whole.places().stream().map(p -> p.poi().getId()).toList());
+        var reversed = new java.util.ArrayList<>(rows);
+        java.util.Collections.reverse(reversed);
+        candidates(reversed);
+        var walked = new java.util.ArrayList<Long>();
+        String cursor = null;
+        int pages = 0;
+        do {
+            assertTrue(++pages <= rows.size(), "Cursor must terminate");
+            var page = searchService.search(null, null, null, "Phở bò", null, null, 2000, false, cursor, 2);
+            walked.addAll(page.places().stream().map(p -> p.poi().getId()).toList());
+            assertEquals(5, page.totalApprox());
+            assertEquals(page.hasMore(), page.nextCursor() != null);
+            cursor = page.nextCursor();
+        } while (cursor != null);
+        assertEquals(expected, walked);
+        assertEquals(walked.size(), new java.util.HashSet<>(walked).size());
+    }
+
+    @Test void distancePrecedesConfidenceWithinTheSameDishTier() {
+        var near = named(2, "Phở bò", "0.5");
+        var far = named(1, "Phở bò", "0.99");
+        far.setLatitude(new BigDecimal("16.06"));
+        candidates(List.of(far, near));
+        var result = searchService.search(null, null, null, "Phở bò", 16.05, 108.20, 5000, true, null, 20);
+        assertEquals(List.of(2L, 1L), result.places().stream().map(p -> p.poi().getId()).toList());
+    }
+
     private OverturePoiRepository poiRepository;
     private PoiNormalizer normalizer;
     private DishSearchNormalizer dishNormalizer;
@@ -46,6 +149,7 @@ class PoiSearchServiceTest {
                 new BigDecimal("16.05"), new BigDecimal("108.20"), new BigDecimal("0.9"));
 
         when(poiRepository.findAssessedByCategory(any())).thenReturn(List.of(phoBO, miPho));
+        when(poiRepository.findAssessedByNameFolded(isNull(), eq("pho"))).thenReturn(List.of(phoBO, miPho));
         when(poiRepository.countAssessed(any())).thenReturn(2L);
         when(poiRepository.countByProviderId("overture-dn")).thenReturn(2L);
 
@@ -255,6 +359,7 @@ class PoiSearchServiceTest {
                 new BigDecimal("16.05"), new BigDecimal("108.20"), new BigDecimal("0.9")));
         when(poiRepository.countByProviderId("overture-dn")).thenReturn(43L);
         when(poiRepository.findAssessedByCategory(any())).thenReturn(rows);
+        when(poiRepository.findAssessedByNameFolded(isNull(), eq("cafe"))).thenReturn(rows);
         List<Long> ids = new java.util.ArrayList<>();
         String cursor = null;
         do {
@@ -264,5 +369,92 @@ class PoiSearchServiceTest {
             cursor = page.nextCursor();
         } while (cursor != null);
         assertEquals(java.util.stream.LongStream.rangeClosed(1, 43).boxed().toList(), ids);
+    }
+
+    @Test void dishOnlySearchRetrievesCrossCategoryNameAndFamilyMatches() {
+        var exact = named(1, "Phở bò An", "0.9");
+        var family = named(2, "Phở gà An", "0.8");
+        exact.setCanonicalCategory(OverturePoi.CanonicalCategory.CAFE);
+        family.setCanonicalCategory(OverturePoi.CanonicalCategory.CAFE);
+        when(poiRepository.countByProviderId("overture-dn")).thenReturn(2L);
+        when(poiRepository.findAssessedByCategory(any())).thenReturn(List.of(exact, family));
+        when(poiRepository.findAssessedByCategories(any())).thenReturn(List.of());
+        when(poiRepository.findAssessedByNameFolded(isNull(), eq("pho bo"))).thenReturn(List.of(exact));
+        when(poiRepository.findAssessedByNameFolded(isNull(), eq("pho"))).thenReturn(List.of(exact, family));
+        var result = searchService.search(null, null, null, "Phở bò", null, null, 2000, false, null, 20);
+        assertEquals(List.of(1L, 2L), result.places().stream().map(p -> p.poi().getId()).toList());
+        assertEquals(List.of("NAME_MATCH", "FAMILY_MATCH"),
+                result.places().stream().map(PoiSearchService.ScoredPoi::matchType).toList());
+        verify(poiRepository).findAssessedByNameFolded(isNull(), eq("pho"));
+    }
+
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.CsvSource({
+            "Thịt kho trứng,Thịt kho An", "Thịt kho trứng,Cơm phần An",
+            "Canh cà chua đậu phụ,Cơm nhà An", "Thăn heo rim gừng,Heo rim An",
+            "Cá chép om cà chua,Cá chép om An", "Cải mèo luộc,Cơm phần An"})
+    void enrichedFamilyPhrasesKeepHonestFamilyTier(String dish, String name) {
+        candidates(List.of(named(1, name, "0.9")));
+        var result = searchService.search(null, null, null, dish, null, null, 2000, false, null, 20);
+        assertEquals(1, result.places().size());
+        assertEquals("FAMILY_MATCH", result.places().getFirst().matchType());
+        assertEquals(3, result.places().getFirst().textRelevance());
+        assertNotNull(result.places().getFirst().matchDisclaimer());
+    }
+
+    @Test void explicitCategoryPreventsUnrestrictedDishNameUnion() {
+        var cafe = named(1, "Phở bò An", "0.9");
+        cafe.setCanonicalCategory(OverturePoi.CanonicalCategory.CAFE);
+        when(poiRepository.countByProviderId("overture-dn")).thenReturn(1L);
+        when(poiRepository.findAssessedByCategory(any())).thenReturn(List.of(cafe));
+        when(poiRepository.findAssessedByCategories(java.util.Set.of(OverturePoi.CanonicalCategory.CAFE)))
+                .thenReturn(List.of(cafe));
+        var result = searchService.search(null, OverturePoi.CanonicalCategory.CAFE, null,
+                "Phở bò", null, null, 2000, false, null, 20);
+        assertEquals(List.of(1L), result.places().stream().map(p -> p.poi().getId()).toList());
+        verify(poiRepository, never()).findAssessedByNameFolded(any(), any());
+    }
+
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.CsvSource({
+            "Cải mèo luộc,Cơm gia đình", "Ba chỉ kho dứa,Cơm niêu",
+            "Canh rau dền nấu tôm,Cơm gia đình"})
+    void similarRepresentativeQueryIsFamilyNotOriginalDishName(String dish, String place) {
+        candidates(List.of(named(1, place, "0.9")));
+        var result = searchService.search(null, null, null, dish, null, null, 2000, false, null, 20);
+        assertEquals(1, result.places().size());
+        assertEquals("FAMILY_MATCH", result.places().getFirst().matchType());
+        assertEquals(3, result.places().getFirst().textRelevance());
+        assertNotNull(result.places().getFirst().matchDisclaimer());
+    }
+
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.ValueSource(strings = {"Thịt kho trứng", "Canh cà chua đậu phụ", "Cải mèo luộc"})
+    void homeDishesExcludeUnrelatedRestaurantsAndKeepEmptySemantics(String dish) {
+        var steak = named(1, "Prime Steakhouse", "0.99");
+        steak.setRawCategories("[\"steakhouse\",\"restaurant\"]");
+        var sushi = named(2, "Sushi", "0.99");
+        sushi.setRawCategories("[\"japanese_restaurant\",\"sushi_restaurant\"]");
+        candidates(List.of(steak, sushi, named(3, "Generic Restaurant", "0.99")));
+        var result = searchService.search(null, null, null, dish, null, null, 2000, false, null, 20);
+        assertTrue(result.places().isEmpty());
+        assertEquals(0, result.totalApprox());
+        assertFalse(result.hasMore());
+        assertNull(result.nextCursor());
+    }
+
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.ValueSource(strings = {"Thịt kho trứng", "Canh cà chua đậu phụ"})
+    void vietnameseCuisineIsIndirectEvidenceWithDisclaimer(String dish) {
+        var vietnamese = named(1, "An", "0.8");
+        vietnamese.setRawCategories("[\"vietnamese_restaurant\"]");
+        candidates(List.of(vietnamese));
+        var result = searchService.search(null, null, null, dish, null, null, 2000, false, null, 20);
+        assertEquals(1, result.places().size());
+        var match = result.places().getFirst();
+        assertEquals("FAMILY_MATCH", match.matchType());
+        assertEquals(4, match.textRelevance());
+        assertTrue(match.matchDisclaimer().contains("chưa xác minh"));
+        assertEquals(OverturePoi.MenuEvidence.NONE, match.poi().getMenuEvidence());
     }
 }

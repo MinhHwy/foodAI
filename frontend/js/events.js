@@ -381,8 +381,9 @@ app.addEventListener("click", async (event) => {
         return;
     }
     if(action==='discovery-places-search'||action==='discovery-places-retry'){
+        const placeQuery = (document.getElementById('discovery-place-q')?.value ?? '').trim();
         window.FoodAIDiscoveryPage?.setPlaceFilters({
-            q: document.getElementById('discovery-place-q')?.value ?? '',
+            q: placeQuery,
             category: document.getElementById('discovery-place-category')?.value ?? 'ALL',
             radiusMeters: Number(document.getElementById('discovery-place-radius')?.value || 2000),
             area: document.getElementById('discovery-place-area')?.value ?? ''

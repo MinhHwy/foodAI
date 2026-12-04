@@ -225,8 +225,11 @@ window.FoodAIDiscoveryPage = (() => {
 
     function setPlaceFilters(next = {}, triggerLoad = false) {
         if (typeof next.q === 'string') {
-            pageState.placeQuery = next.q;
-            if (triggerLoad) pageState.selectedDishContext = null;
+            pageState.placeQuery = next.q.trim();
+            if (triggerLoad && pageState.placeQuery) {
+                pageState.selectedDishContext = null;
+                pageState.dishQuery = '';
+            }
         }
         if (typeof next.category === 'string') pageState.placeCategory = next.category;
         if (Number.isFinite(next.radiusMeters)) pageState.placeRadiusMeters = next.radiusMeters;
@@ -245,7 +248,7 @@ window.FoodAIDiscoveryPage = (() => {
     function findPlacesForDish(queryDish, context = {}) {
         const q = String(queryDish || context.dishName || '').trim();
         pageState.tab = 'places';
-        pageState.placeQuery = q;
+        pageState.placeQuery = '';
         pageState.selectedDishContext = q ? {
             foodId: context.foodId || null,
             dishName: context.dishName || q,
@@ -629,6 +632,7 @@ window.FoodAIDiscoveryPage = (() => {
         invalidate,
         clearDishContext: () => {
             pageState.selectedDishContext = null;
+            pageState.dishQuery = '';
             pageState.placeQuery = '';
             void loadPlaces();
             if (typeof render === 'function') render();

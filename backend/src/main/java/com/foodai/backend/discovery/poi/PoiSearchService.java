@@ -8,7 +8,10 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Base64;
 import java.util.Comparator;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 
 import org.springframework.stereotype.Service;
@@ -24,6 +27,15 @@ public class PoiSearchService {
 
     private static final double EARTH_RADIUS_METERS = 6_371_000.0;
     private static final int MAX_LIMIT = 20;
+
+    private static final Map<String, List<String>> CUISINE_RAW_KEYWORDS = Map.of(
+            "NOODLE_SOUP", List.of("noodle"),
+            "RICE_DISH", List.of("rice"),
+            "BANH_STREET_FOOD", List.of("street_food", "bakery"),
+            "GRILLED_MEAT", List.of("barbecue", "grill"),
+            "BRAISED_DISH", List.of("vietnamese"),
+            "HOME_COOKED_SOUP", List.of("vietnamese")
+    );
 
     private final OverturePoiRepository poiRepository;
     private final PoiNormalizer normalizer;
@@ -99,32 +111,9 @@ public class PoiSearchService {
         }
 
         boolean hasGeo = consent && lat != null && lon != null;
-        OverturePoi.CanonicalCategory effectiveCategory = category;
 
-        if (effectiveCategory == null && dishMeta != null && !dishMeta.poiCategories().isEmpty()) {
-            if (dishMeta.poiCategories().size() == 1) {
-                effectiveCategory = dishMeta.poiCategories().iterator().next();
-            }
-        }
-
-        List<OverturePoi> candidates;
-        if (hasGeo) {
-            BigDecimal[] bbox = computeBoundingBox(lat, lon, radiusMeters);
-            candidates = poiRepository.findAssessedInBoundingBox(
-                    effectiveCategory, bbox[0], bbox[1], bbox[2], bbox[3]);
-            if (dishMeta != null && effectiveCategory != null && dishMeta.poiCategories().size() > 1) {
-                Set<OverturePoi.CanonicalCategory> extra = dishMeta.poiCategories();
-                for (OverturePoi.CanonicalCategory cat : extra) {
-                    if (cat != effectiveCategory) {
-                        candidates = new ArrayList<>(candidates);
-                        candidates.addAll(poiRepository.findAssessedInBoundingBox(cat, bbox[0], bbox[1], bbox[2], bbox[3]));
-                        break;
-                    }
-                }
-            }
-        } else {
-            candidates = poiRepository.findAssessedByCategory(effectiveCategory);
-        }
+        List<OverturePoi> candidates = loadCandidates(
+                dishMeta, category, foldedQuery, hasGeo, lat, lon, radiusMeters);
 
         List<ScoredPoi> scored = new ArrayList<>();
         for (OverturePoi poi : candidates) {
@@ -142,6 +131,10 @@ public class PoiSearchService {
                 textRelevance = tier;
                 if (tier <= 2) {
                     matchType = "NAME_MATCH";
+                    if ("similar".equals(dishMeta.matchType())) {
+                        matchDisclaimer = "Kết quả dựa trên món tương tự ("
+                                + dishMeta.queryDish() + "), chưa xác minh thực đơn cụ thể.";
+                    }
                 } else if (tier <= 4) {
                     matchType = "FAMILY_MATCH";
                     matchDisclaimer = "Quán có thể phục vụ món tương tự, chưa xác minh thực đơn cụ thể.";
@@ -188,6 +181,91 @@ public class PoiSearchService {
                 SNAPSHOT_VERSION, snapshotHash);
     }
 
+    private List<OverturePoi> loadCandidates(
+            DishSearchNormalizer.DishSearchResult dishMeta,
+            OverturePoi.CanonicalCategory category,
+            String foldedQuery,
+            boolean hasGeo, Double lat, Double lon, int radiusMeters) {
+
+        if (dishMeta != null) {
+            Set<OverturePoi.CanonicalCategory> queryCategories = category != null
+                    ? Set.of(category) : dishMeta.poiCategories();
+
+            List<OverturePoi> candidates;
+            if (hasGeo) {
+                BigDecimal[] bbox = computeBoundingBox(lat, lon, radiusMeters);
+                candidates = new ArrayList<>(poiRepository.findAssessedByCategoriesInBoundingBox(
+                        queryCategories, bbox[0], bbox[1], bbox[2], bbox[3]));
+                if (foldedQuery != null) {
+                    candidates = mergeUnique(candidates,
+                            poiRepository.findAssessedByNameFoldedInBoundingBox(
+                                    category, foldedQuery, bbox[0], bbox[1], bbox[2], bbox[3]));
+                }
+                if (category == null) {
+                    for (String term : buildDishNameSearchTerms(dishMeta)) {
+                        candidates = mergeUnique(candidates,
+                                poiRepository.findAssessedByNameFoldedInBoundingBox(
+                                        null, term, bbox[0], bbox[1], bbox[2], bbox[3]));
+                    }
+                }
+            } else {
+                candidates = new ArrayList<>(poiRepository.findAssessedByCategories(queryCategories));
+                if (foldedQuery != null) {
+                    candidates = mergeUnique(candidates,
+                            poiRepository.findAssessedByNameFolded(category, foldedQuery));
+                }
+                if (category == null) {
+                    for (String term : buildDishNameSearchTerms(dishMeta)) {
+                        candidates = mergeUnique(candidates,
+                                poiRepository.findAssessedByNameFolded(null, term));
+                    }
+                }
+            }
+            return candidates;
+        }
+
+        if (foldedQuery != null) {
+            if (hasGeo) {
+                BigDecimal[] bbox = computeBoundingBox(lat, lon, radiusMeters);
+                return poiRepository.findAssessedByNameFoldedInBoundingBox(
+                        category, foldedQuery, bbox[0], bbox[1], bbox[2], bbox[3]);
+            }
+            return poiRepository.findAssessedByNameFolded(category, foldedQuery);
+        }
+
+        if (hasGeo) {
+            BigDecimal[] bbox = computeBoundingBox(lat, lon, radiusMeters);
+            return poiRepository.findAssessedInBoundingBox(
+                    category, bbox[0], bbox[1], bbox[2], bbox[3]);
+        }
+
+        // No text filter, no geo, optional category only.
+        // When category is null this loads all assessed POIs (full scan).
+        return poiRepository.findAssessedByCategory(category);
+    }
+
+    private List<String> buildDishNameSearchTerms(DishSearchNormalizer.DishSearchResult dishMeta) {
+        List<String> terms = new ArrayList<>();
+        String queryFolded = normalizer.foldVietnamese(dishMeta.queryDish());
+        if (queryFolded.length() >= 3) terms.add(queryFolded);
+
+        String nameFolded = normalizer.foldVietnamese(dishMeta.dishName());
+        if (!nameFolded.equals(queryFolded) && nameFolded.length() >= 3 && !terms.contains(nameFolded)) {
+            terms.add(nameFolded);
+        }
+
+        for (String alias : dishMeta.aliases()) {
+            String af = normalizer.foldVietnamese(alias);
+            if (af.length() >= 3 && !terms.contains(af)) terms.add(af);
+        }
+
+        for (String token : dishMeta.familyTokens()) {
+            String tf = normalizer.foldVietnamese(token);
+            if (tf.length() >= 3 && !terms.contains(tf)) terms.add(tf);
+        }
+        return terms;
+    }
+
     private int computeDishRelevance(OverturePoi poi, DishSearchNormalizer.DishSearchResult dishMeta,
             String foldedQuery) {
         String nameFolded = poi.getNameFolded();
@@ -198,20 +276,88 @@ public class PoiSearchService {
             if (direct >= 0) return direct;
         }
 
-        String dishFolded = normalizer.foldVietnamese(dishMeta.queryDish());
-        int dishDirect = computeTextRelevance(nameFolded, dishFolded);
-        if (dishDirect >= 0) return dishDirect;
+        boolean isSimilar = "similar".equals(dishMeta.matchType());
+
+        String dishNameFolded = normalizer.foldVietnamese(dishMeta.dishName());
+        int dishNameDirect = computePhraseRelevance(nameFolded, dishNameFolded);
+        if (dishNameDirect >= 0) return dishNameDirect;
+
+        String queryDishFolded = normalizer.foldVietnamese(dishMeta.queryDish());
+        if (!queryDishFolded.equals(dishNameFolded)) {
+            int qDirect = computePhraseRelevance(nameFolded, queryDishFolded);
+            if (qDirect >= 0) {
+                return isSimilar ? 3 : qDirect;
+            }
+        }
+
+        for (String alias : dishMeta.aliases()) {
+            String aliasFolded = normalizer.foldVietnamese(alias);
+            int aliasDirect = computePhraseRelevance(nameFolded, aliasFolded);
+            if (aliasDirect >= 0) return aliasDirect;
+        }
 
         for (String token : dishMeta.familyTokens()) {
             String foldedToken = normalizer.foldVietnamese(token);
-            if (nameFolded.contains(foldedToken)) return 3;
+            if (matchesTokenBoundary(nameFolded, foldedToken)) return 3;
+        }
+
+        String rawCategories = poi.getRawCategories();
+        if (rawCategories != null && matchesCuisineKeywords(rawCategories, dishMeta.cuisineCategory())) {
+            return 4;
         }
 
         if (poi.getCanonicalCategory() != null && dishMeta.poiCategories().contains(poi.getCanonicalCategory())) {
+            String cuisine = dishMeta.cuisineCategory();
+            if ("BRAISED_DISH".equals(cuisine) || "HOME_COOKED_SOUP".equals(cuisine) || isSimilar) {
+                return -1;
+            }
             return 5;
         }
 
         return -1;
+    }
+
+    static boolean matchesTokenBoundary(String text, String token) {
+        if (token.isEmpty()) return false;
+        int idx = 0;
+        while ((idx = text.indexOf(token, idx)) >= 0) {
+            boolean startOk = idx == 0 || text.charAt(idx - 1) == ' ';
+            int end = idx + token.length();
+            boolean endOk = end == text.length() || text.charAt(end) == ' ';
+            if (startOk && endOk) return true;
+            idx++;
+        }
+        return false;
+    }
+
+    private static boolean matchesCuisineKeywords(String rawCategories, String cuisineCategory) {
+        List<String> keywords = CUISINE_RAW_KEYWORDS.getOrDefault(cuisineCategory, List.of());
+        if (keywords.isEmpty()) return false;
+        String lower = rawCategories.toLowerCase(Locale.ROOT);
+        for (String kw : keywords) {
+            if (lower.contains(kw)) return true;
+        }
+        return false;
+    }
+
+    int computePhraseRelevance(String nameFolded, String phrase) {
+        if (phrase == null || phrase.isEmpty()) return 0;
+        if (nameFolded == null) return -1;
+        if (nameFolded.equals(phrase)) return 0;
+        if (nameFolded.startsWith(phrase)
+                && (nameFolded.length() == phrase.length() || nameFolded.charAt(phrase.length()) == ' ')) return 1;
+        if (matchesTokenBoundary(nameFolded, phrase)) return 2;
+        return -1;
+    }
+
+    private static List<OverturePoi> mergeUnique(List<OverturePoi> primary, List<OverturePoi> secondary) {
+        Set<Long> seen = new HashSet<>(primary.size());
+        for (OverturePoi p : primary) seen.add(p.getId());
+        List<OverturePoi> merged = new ArrayList<>(primary);
+        for (OverturePoi p : secondary) {
+            if (seen.add(p.getId())) merged.add(p);
+        }
+        return merged;
     }
 
     int computeTextRelevance(String nameFolded, String foldedQuery) {
