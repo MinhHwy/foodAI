@@ -351,13 +351,13 @@ function recommendationAllergyLabel(status) {
  return ({CLEAR_STRUCTURED:'Đã đối chiếu dữ liệu dị ứng có cấu trúc; vẫn cần kiểm tra nguyên liệu và nguy cơ lẫn dị nguyên khi chế biến.', UNKNOWN_ALLERGEN_DATA:'Chưa đủ thông tin dị ứng; không thể xác nhận món phù hợp với dị ứng của bạn.', UNDECLARED:'Chưa khai báo thông tin dị ứng.'})[status] || 'Chưa xác minh thông tin dị ứng.';
 }
 function recommendationDishCosts(d) {
- const money = v => esc(v.toLocaleString('vi-VN'));
- const range = v => v && typeof v.lower === 'number' && typeof v.upper === 'number' && v.lower >= 0 && v.upper >= v.lower && !['UNKNOWN','PARTIAL'].includes(v.status) ? `${money(v.lower)} – ${money(v.upper)} đ` : 'Chưa có giá tham khảo';
+ const money = v => esc((Math.round(v / 1000) * 1000).toLocaleString('vi-VN'));
+ const range = v => v && Number.isFinite(v.lower) && Number.isFinite(v.upper) && v.lower >= 0 && v.upper >= v.lower && !['UNKNOWN','PARTIAL'].includes(v.status) ? `${money(v.lower)} – ${money(v.upper)} đ` : 'Chưa có giá tham khảo';
  const price = d.estimatedEatOutPriceVnd;
- const eatOutKnown = price && price.currency === 'VND' && typeof price.min === 'number' && typeof price.max === 'number' && price.min > 0 && price.max >= price.min;
+ const eatOutKnown = price && price.currency === 'VND' && Number.isFinite(price.min) && Number.isFinite(price.max) && price.min > 0 && price.max >= price.min;
  return `<div class="rec-dish-costs">
- <div><strong>Tự nấu · nguyên liệu${d.costData?.people ? ` · ${esc(d.costData.people)} người` : ''}</strong><p>Lượng dùng (consumption): ${range(d.costData ? d.costData.consumption : d.estimatedCookCostVnd)}</p><p>Cần mua (purchase): ${range(d.costData?.purchase)}</p><p>${esc(recommendationBudgetLabel(d.budgetAssessment?.status))}</p></div>
- <div><strong>Ăn ngoài · mỗi suất/phần</strong><p>${eatOutKnown ? `${money(price.min)} – ${money(price.max)} đ · Giá tham khảo ước tính` : 'Chưa có giá ăn ngoài tham khảo'}</p><p>${esc(recommendationBudgetLabel(eatOutKnown ? d.eatOutBudgetAssessment?.status : 'UNKNOWN'))}</p><small>Giá thực tế tại quán có thể thay đổi.</small></div>
+ <div><p><strong>Nấu ăn:</strong><span>${range(d.costData ? d.costData.consumption : d.estimatedCookCostVnd)}</span></p><small>Chưa trừ nguyên liệu có sẵn tại nhà.</small></div>
+ <div><p><strong>Ăn ngoài:</strong><span>${eatOutKnown ? `${money(price.min)} – ${money(price.max)} đ` : 'Chưa có giá tham khảo'}</span></p><small>Giá thực tế tại quán có thể thay đổi.</small></div>
  </div>`;
 }
 
