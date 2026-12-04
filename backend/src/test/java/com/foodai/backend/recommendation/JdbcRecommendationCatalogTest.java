@@ -14,6 +14,27 @@ import com.foodai.backend.datafoundation.DataModel.Provenance;
 
 /** SELECT result doubles only; no database, provider or process-wide timezone mutation. */
 class JdbcRecommendationCatalogTest {
+    @Test void catalogGrowthKeepsAuthoredAndYoloRecipesAccessible() {
+        for(int size:List.of(50,75,125)) {
+            var f=new Fixture("UTC");f.headerCount=size;
+            var result=new JdbcRecommendationCatalog(f).load("QA");
+            assertEquals(size,result.candidates().size());
+            assertEquals(size,result.candidates().getLast().id());
+            assertFalse(result.truncated());
+            assertTrue(result.candidates().subList(0,30).stream().allMatch(c->c.id()<=30));
+            assertEquals(20,result.candidates().stream().filter(c->c.id()>30&&c.id()<=50).count());
+        }
+    }
+    @Test void directDishLookupBindsBothIdentitiesAndKeepsPublicationChecks() {
+        var f=new Fixture("UTC");f.header.put("id",999L);f.header.put("food_id",32L);
+        var result=new JdbcRecommendationCatalog(f).loadDish("QA",LEGACY,32L,999L);
+        assertEquals(999L,result.candidates().getFirst().id());
+        String selector=f.sql.stream().filter(s->s.startsWith("SELECT r.id FROM recipes")).findFirst().orElseThrow();
+        assertTrue(selector.contains("r.id=? AND r.food_id=?"));
+        assertTrue(selector.contains("r.status='PUBLISHED' AND r.permission_verified=1"));
+        assertTrue(selector.contains("f.catalog_status='PUBLISHED'"));
+        assertTrue(f.parameters.contains(List.of(999L,32L)));
+    }
     @Test void adminPendingOrUnpromotedPricesAreExcludedBeforeNewestQuoteSelection(){
         var f=new Fixture("UTC");f.adminMetadataCount=1;f.load();
         String sql=f.sql.stream().filter(s->s.contains("FROM recipe_ingredients ri")).findFirst().orElseThrow();
@@ -201,6 +222,7 @@ class JdbcRecommendationCatalogTest {
         final List<String> reads=new ArrayList<>();
         boolean failDefaultNutritionRead,failDefaultIngredientRead;
         int metadataCount=0;
+        int headerCount=1;
         int adminMetadataCount=0;
         int chainMetadataCount=0;
         final List<String> sql=new ArrayList<>();
@@ -266,7 +288,16 @@ class JdbcRecommendationCatalogTest {
             this.sql.add(sql);
             parameters.add(Arrays.asList(args));
             try {
-                if(sql.contains("FROM recipes r"))return List.of(mapper.mapRow(row(header),0));
+                if(sql.contains("FROM recipes r")){
+                    var results=new ArrayList<T>();
+                    int count=sql.contains("LIMIT 31")?Math.min(headerCount,31):headerCount;
+                    for(int i=0;i<count;i++){
+                        var values=new HashMap<>(header);
+                        if(headerCount>1){values.put("id",(long)i+1);values.put("recipe_key","qa-recipe-"+i);}
+                        results.add(mapper.mapRow(row(values),i));
+                    }
+                    return results;
+                }
                 if(sql.contains("FROM recipe_ingredients ri"))return List.of(mapper.mapRow(row(line),0));
                 if(sql.contains("FROM recipe_steps"))return List.of(mapper.mapRow(row(Map.of("1","QA synthetic cooking step")),0));
                 throw new AssertionError("Unexpected query in bounded catalog fixture");

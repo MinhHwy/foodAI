@@ -11,7 +11,7 @@ import static com.foodai.backend.recommendation.RecommendationContract.*;
 import com.foodai.backend.datafoundation.ChainPriceCatalog;
 import com.foodai.backend.datafoundation.PriceBatchImporter;
 
-/** Snapshot read, bounded candidates/lines/steps. Does not publish, import or call external APIs. */
+/** Snapshot read with bounded lines/steps per recipe. Search budgets belong to consumers. */
 public class JdbcRecommendationCatalog implements RecommendationCatalog {
     private final JdbcTemplate jdbc;
     public JdbcRecommendationCatalog(JdbcTemplate jdbc) { this.jdbc=jdbc; }
@@ -112,6 +112,19 @@ public class JdbcRecommendationCatalog implements RecommendationCatalog {
                 || new HashSet<>(recipeIds).size()!=recipeIds.size())throw new IllegalArgumentException("Invalid selected recipes");
         return loadSelected(region,PricingMode.LEGACY_SCALAR,now,null,null,null,List.copyOf(recipeIds));
     }
+    @Override @Transactional(readOnly=true,isolation=org.springframework.transaction.annotation.Isolation.REPEATABLE_READ)
+    public Catalog loadDish(String region,Instant now,Long foodId,Long recipeId) {
+        if((foodId==null && recipeId==null) || foodId!=null && foodId<=0 || recipeId!=null && recipeId<=0)
+            throw new IllegalArgumentException("Invalid dish identity");
+        // Select a single published identity before hydrating ingredients; never scan a search shortlist.
+        var args=new ArrayList<Object>();
+        String predicate="";
+        if(recipeId!=null){predicate+=" AND r.id=?";args.add(recipeId);}
+        if(foodId!=null){predicate+=" AND r.food_id=?";args.add(foodId);}
+        List<Long> ids=jdbc.query("SELECT r.id FROM recipes r LEFT JOIN foods f ON f.id=r.food_id WHERE r.status='PUBLISHED' AND r.permission_verified=1"+
+                " AND (r.food_id IS NULL OR f.catalog_status='PUBLISHED')"+predicate+" ORDER BY r.id LIMIT 1",(row,n)->row.getLong("id"),args.toArray());
+        return ids.isEmpty()?new Catalog(List.of(),false):loadSelectedRecipes(region,now,ids);
+    }
     private Catalog loadSelected(String region,PricingMode mode,Instant now,ChainPriceCatalog.Registry registry,String chainId,String selectedChannel,List<Long> recipeIds){
         final int[] chainColumns={0};
         final boolean[] adminMetadata={false};
@@ -160,10 +173,10 @@ public class JdbcRecommendationCatalog implements RecommendationCatalog {
         String restriction=recipeIds.isEmpty()?"":" AND r.id IN ("+String.join(",",Collections.nCopies(recipeIds.size(),"?"))+")";
         List<Header> headers=jdbc.query("SELECT r.id,r.recipe_key,r.food_id,r.title,r.yield_servings,f.image_url,"+projection("r")+
                 " FROM recipes r LEFT JOIN foods f ON f.id=r.food_id WHERE r.status='PUBLISHED' AND r.permission_verified=1"+
-                " AND (r.food_id IS NULL OR f.catalog_status='PUBLISHED')"+restriction+" ORDER BY r.id LIMIT 31",(row,n)->
+                " AND (r.food_id IS NULL OR f.catalog_status='PUBLISHED')"+restriction+" ORDER BY r.id",(row,n)->
                 new Header(row.getLong("id"),row.getString("recipe_key"),row.getObject("food_id",Long.class),row.getString("title"),row.getBigDecimal("yield_servings"),source(row,"r"),row.getString("image_url")),recipeIds.toArray());
         List<Candidate> result=new ArrayList<>();
-        for (Header header:headers.stream().limit(RecommendationEngine.CANDIDATE_LIMIT).toList()) {
+        for (Header header:headers) {
             try {
                 var parameters=new ArrayList<Object>();parameters.add(region);
                 if(metadata){parameters.add(java.time.LocalDateTime.ofInstant(now,java.time.ZoneOffset.UTC));parameters.add(java.time.LocalDateTime.ofInstant(now.minus(java.time.Duration.ofDays(7)),java.time.ZoneOffset.UTC));parameters.add(java.time.LocalDateTime.ofInstant(now,java.time.ZoneOffset.UTC));}
@@ -215,6 +228,6 @@ public class JdbcRecommendationCatalog implements RecommendationCatalog {
                 recipe.validate(); result.add(new Candidate(header.id(),true,recipe,ingredients,header.imageUrl()));
             } catch(IllegalArgumentException invalid) { /* Invalid catalog records never become mock recipes. */ }
         }
-        return new Catalog(result,headers.size()>RecommendationEngine.CANDIDATE_LIMIT);
+        return new Catalog(result,false);
     }
 }

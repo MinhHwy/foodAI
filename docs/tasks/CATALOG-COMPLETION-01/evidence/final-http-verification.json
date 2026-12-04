@@ -1,0 +1,14 @@
+{
+  "yoloFoods": 20,
+  "cookHomeHTTP200": 20,
+  "completeCosts": 20,
+  "independentDecimalCostChecks": 20,
+  "eatOutCatalogPriceMatches": 20,
+  "dedupAllResponses": true,
+  "partialResponsesWithNullTotals": 0,
+  "missingFoodFailSafe": {
+    "success": false,
+    "code": "DISH_RECIPE_NOT_FOUND",
+    "message": "DISH_RECIPE_NOT_FOUND"
+  }
+}

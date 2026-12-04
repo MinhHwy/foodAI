@@ -258,9 +258,19 @@
  background: var(--surface, #fff);
 }
 .rec-core-recommendations .rec-dish-costs p {
- margin: 6px 0;
+ display: grid;
+ grid-template-columns: auto minmax(0, 1fr);
+ gap: 8px;
+ margin: 0 0 4px;
  font-size: .875rem;
  overflow-wrap: anywhere;
+}
+.rec-core-recommendations .rec-dish-costs p > span { text-align: right; }
+.rec-core-recommendations .rec-dish-costs small {
+ display: block;
+ color: var(--muted, #647068);
+ font-size: .75rem;
+ line-height: 1.5;
 }
 .rec-core-recommendations .rec-allergy-note {
  border-inline-start: 3px solid #b78327;

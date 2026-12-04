@@ -1,0 +1,154 @@
+{
+  "project": "FoodAI",
+  "functions": [
+    {
+      "code": "CATCOMP",
+      "name": "Hoàn thiện catalog YOLO",
+      "sheet": "Catalog completion",
+      "description": "Targeted live acceptance sau remediation",
+      "created_by": "Codex",
+      "created_date": "2026-12-05",
+      "reviewed_by": "",
+      "reviewed_date": "",
+      "priority": "High",
+      "remarks": "Live acceptance PASS; Excel generation unavailable because openpyxl is missing.",
+      "cases": [
+        {
+          "id": "TC-CATCOMP-01",
+          "description": "Xác minh staging identity và dữ liệu migration",
+          "precondition": "Gate Test hợp lệ; Backend guarded localhost:8080, foodai_staging đúng identity; frontend localhost:5500; QA-owned account.",
+          "steps": [
+            "Dùng QA session gọi API hoặc mở Recommendation với region DN_PILOT.",
+            "Xác minh staging identity và dữ liệu migration. Đối chiếu kết quả và evidence final-staging-preflight.log."
+          ],
+          "data": "Food IDs 22–41; Cơm gà 32/recipe 64; Cơm tấm 33/recipe 65; people=1; limit=12.",
+          "expected": "Xác minh staging identity và dữ liệu migration theo AC và giới hạn an toàn đã duyệt.",
+          "actual": "Identity đúng; 26 ingredients, 26 nutrition refs, 20 recipes, 128 lines, 60 steps; audit log fingerprint đã đổi sau hoạt động QA, 28 bảng khác khớp.",
+          "status": "Pass",
+          "comments": "AC6 · manual/automated targeted · evidence/final-staging-preflight.log",
+          "evidence": "evidence/final-staging-preflight.log"
+        },
+        {
+          "id": "TC-CATCOMP-02",
+          "description": "Thử forward và rollback trong transaction",
+          "precondition": "Gate Test hợp lệ; Backend guarded localhost:8080, foodai_staging đúng identity; frontend localhost:5500; QA-owned account.",
+          "steps": [
+            "Dùng QA session gọi API hoặc mở Recommendation với region DN_PILOT.",
+            "Thử forward và rollback trong transaction. Đối chiếu kết quả và evidence test-migration-dry-run.log."
+          ],
+          "data": "Food IDs 22–41; Cơm gà 32/recipe 64; Cơm tấm 33/recipe 65; people=1; limit=12.",
+          "expected": "Thử forward và rollback trong transaction theo AC và giới hạn an toàn đã duyệt.",
+          "actual": "Tái sử dụng evidence hợp lệ theo Owner: forward/rollback đạt, không chạy lại migration.",
+          "status": "Pass",
+          "comments": "AC6 · manual/automated targeted · evidence/test-migration-dry-run.log",
+          "evidence": "evidence/test-migration-dry-run.log"
+        },
+        {
+          "id": "TC-CATCOMP-03",
+          "description": "Bảo toàn authored recipes và dữ liệu người dùng",
+          "precondition": "Gate Test hợp lệ; Backend guarded localhost:8080, foodai_staging đúng identity; frontend localhost:5500; QA-owned account.",
+          "steps": [
+            "Dùng QA session gọi API hoặc mở Recommendation với region DN_PILOT.",
+            "Bảo toàn authored recipes và dữ liệu người dùng. Đối chiếu kết quả và evidence test-user-data-fingerprints.json."
+          ],
+          "data": "Food IDs 22–41; Cơm gà 32/recipe 64; Cơm tấm 33/recipe 65; people=1; limit=12.",
+          "expected": "Bảo toàn authored recipes và dữ liệu người dùng theo AC và giới hạn an toàn đã duyệt.",
+          "actual": "Tái sử dụng preservation tại thời điểm migration; 30 authored vẫn có, 28/29 bảng ngoài catalog giữ fingerprint; audit log khác baseline, không tuyên bố toàn bộ bảng còn giống.",
+          "status": "Pass",
+          "comments": "AC1 · manual/automated targeted · evidence/test-user-data-fingerprints.json",
+          "evidence": "evidence/test-user-data-fingerprints.json"
+        },
+        {
+          "id": "TC-CATCOMP-04",
+          "description": "Xác minh 76 giá Cook Home và 20 Eat Out",
+          "precondition": "Gate Test hợp lệ; Backend guarded localhost:8080, foodai_staging đúng identity; frontend localhost:5500; QA-owned account.",
+          "steps": [
+            "Dùng QA session gọi API hoặc mở Recommendation với region DN_PILOT.",
+            "Xác minh 76 giá Cook Home và 20 Eat Out. Đối chiếu kết quả và evidence implement-eatout-final.log."
+          ],
+          "data": "Food IDs 22–41; Cơm gà 32/recipe 64; Cơm tấm 33/recipe 65; people=1; limit=12.",
+          "expected": "Xác minh 76 giá Cook Home và 20 Eat Out theo AC và giới hạn an toàn đã duyệt.",
+          "actual": "Tái sử dụng baseline đã duyệt 75/75 tests; startup mới và 20/20 HTTP giá COMPLETE xác nhận runtime sau restart.",
+          "status": "Pass",
+          "comments": "AC3 AC5 AC6 · manual/automated targeted · evidence/implement-eatout-final.log",
+          "evidence": "evidence/implement-eatout-final.log"
+        },
+        {
+          "id": "TC-CATCOMP-05",
+          "description": "Mở Cơm gà và Cơm tấm với giá và công thức",
+          "precondition": "Gate Test hợp lệ; Backend guarded localhost:8080, foodai_staging đúng identity; frontend localhost:5500; QA-owned account.",
+          "steps": [
+            "Dùng QA session gọi API hoặc mở Recommendation với region DN_PILOT.",
+            "Mở Cơm gà và Cơm tấm với giá và công thức. Đối chiếu kết quả và evidence final-ui-results.json."
+          ],
+          "data": "Food IDs 22–41; Cơm gà 32/recipe 64; Cơm tấm 33/recipe 65; people=1; limit=12.",
+          "expected": "Mở Cơm gà và Cơm tấm với giá và công thức theo AC và giới hạn an toàn đã duyệt.",
+          "actual": "Hai card có hai giá; Cook Home mở đủ 7 nguyên liệu, 3 steps, Eat Out handoff thành công.",
+          "status": "Pass",
+          "comments": "AC1 AC2 · manual/automated targeted · evidence/final-ui-results.json",
+          "evidence": "evidence/final-ui-results.json"
+        },
+        {
+          "id": "TC-CATCOMP-06",
+          "description": "Đối chiếu 20 Eat Out prices và chi phí nấu",
+          "precondition": "Gate Test hợp lệ; Backend guarded localhost:8080, foodai_staging đúng identity; frontend localhost:5500; QA-owned account.",
+          "steps": [
+            "Dùng QA session gọi API hoặc mở Recommendation với region DN_PILOT.",
+            "Đối chiếu 20 Eat Out prices và chi phí nấu. Đối chiếu kết quả và evidence final-http-verification.json."
+          ],
+          "data": "Food IDs 22–41; Cơm gà 32/recipe 64; Cơm tấm 33/recipe 65; people=1; limit=12.",
+          "expected": "Đối chiếu 20 Eat Out prices và chi phí nấu theo AC và giới hạn an toàn đã duyệt.",
+          "actual": "20/20 giá Eat Out khớp catalog; 20/20 chi phí nấu khớp tính Decimal độc lập.",
+          "status": "Pass",
+          "comments": "AC3 · manual/automated targeted · evidence/final-http-verification.json",
+          "evidence": "evidence/final-http-verification.json"
+        },
+        {
+          "id": "TC-CATCOMP-07",
+          "description": "Giữ PARTIAL subtotal khỏi tổng đầy đủ",
+          "precondition": "Gate Test hợp lệ; Backend guarded localhost:8080, foodai_staging đúng identity; frontend localhost:5500; QA-owned account.",
+          "steps": [
+            "Dùng QA session gọi API hoặc mở Recommendation với region DN_PILOT.",
+            "Giữ PARTIAL subtotal khỏi tổng đầy đủ. Đối chiếu kết quả và evidence final-ui-results.json."
+          ],
+          "data": "Food IDs 22–41; Cơm gà 32/recipe 64; Cơm tấm 33/recipe 65; people=1; limit=12.",
+          "expected": "Giữ PARTIAL subtotal khỏi tổng đầy đủ theo AC và giới hạn an toàn đã duyệt.",
+          "actual": "Fixture PARTIAL null totals/knownSubtotal chạy renderer trong browser: không hiển thị subtotal như tổng. Fallback chưa có giá khi không có estimate tổng; ghi backlog UX.",
+          "status": "Pass",
+          "comments": "AC4 · manual/automated targeted · evidence/final-ui-results.json",
+          "evidence": "evidence/final-ui-results.json"
+        },
+        {
+          "id": "TC-CATCOMP-08",
+          "description": "Từ chối food không có recipe",
+          "precondition": "Gate Test hợp lệ; Backend guarded localhost:8080, foodai_staging đúng identity; frontend localhost:5500; QA-owned account.",
+          "steps": [
+            "Dùng QA session gọi API hoặc mở Recommendation với region DN_PILOT.",
+            "Từ chối food không có recipe. Đối chiếu kết quả và evidence final-http-verification.json."
+          ],
+          "data": "Food IDs 22–41; Cơm gà 32/recipe 64; Cơm tấm 33/recipe 65; people=1; limit=12.",
+          "expected": "Từ chối food không có recipe theo AC và giới hạn an toàn đã duyệt.",
+          "actual": "Food ID không tồn tại trả 404 DISH_RECIPE_NOT_FOUND; không fabricate recipe.",
+          "status": "Pass",
+          "comments": "AC7-fail · manual/automated targeted · evidence/final-http-verification.json",
+          "evidence": "evidence/final-http-verification.json"
+        },
+        {
+          "id": "TC-CATCOMP-09",
+          "description": "Giữ một card với hai path và không trùng món",
+          "precondition": "Gate Test hợp lệ; Backend guarded localhost:8080, foodai_staging đúng identity; frontend localhost:5500; QA-owned account.",
+          "steps": [
+            "Dùng QA session gọi API hoặc mở Recommendation với region DN_PILOT.",
+            "Giữ một card với hai path và không trùng món. Đối chiếu kết quả và evidence final-http-verification.json."
+          ],
+          "data": "Food IDs 22–41; Cơm gà 32/recipe 64; Cơm tấm 33/recipe 65; people=1; limit=12.",
+          "expected": "Giữ một card với hai path và không trùng món theo AC và giới hạn an toàn đã duyệt.",
+          "actual": "Hai live Recommendation requests phủ 20 YOLO, không trùng food ID; UI hai món ưu tiên giữ hai hành động.",
+          "status": "Pass",
+          "comments": "AC1 AC2 · manual/automated targeted · evidence/final-http-verification.json",
+          "evidence": "evidence/final-http-verification.json"
+        }
+      ]
+    }
+  ]
+}

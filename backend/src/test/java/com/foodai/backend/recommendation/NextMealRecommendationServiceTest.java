@@ -254,7 +254,7 @@ class NextMealRecommendationServiceTest {
     void minorOptInWithEatOutLeavesBalanceScoreNullWithoutNpe() {
         var catalog = mock(RecommendationCatalog.class);
         when(catalog.load(any(), any(), any())).thenReturn(new Catalog(
-                List.of(dishWithAllergen(1L, 10L, "Cơm gà", "260", List.of("NONE"), AllergenStatus.VERIFIED_TAGGED)), false));
+                List.of(dishWithAllergen(1L, 39L, "Phở bò", "260", List.of("NONE"), AllergenStatus.VERIFIED_TAGGED)), false));
 
         var profile = new UserProfile();
         profile.setAgeYears(15);
@@ -288,14 +288,18 @@ class NextMealRecommendationServiceTest {
         when(foodRepo.findAll()).thenReturn(List.of(food));
 
         var service = new NextMealRecommendationService(catalog, profiles, goals, diaryMeals, diaryItems,
-                allergies, prefs, null, foodRepo, Clock.fixed(Instant.parse("2026-12-04T12:00:00Z"), ZoneOffset.UTC), null);
+                allergies, prefs, null, foodRepo, Clock.fixed(Instant.parse("2026-12-05T12:00:00Z"), ZoneOffset.UTC), null);
         var req = new NextMealContract.Request(NextMealContract.MealType.LUNCH, null, 1, null, "DN_PILOT",
                 List.of(), List.of(), List.of(), 6, "DATA_ALGORITHM_V1", null, false);
         var res = service.recommend(6L, req);
 
-        assertEquals(2, res.dishes().size());
+        assertEquals(1, res.dishes().size()); // Same canonical food keeps both paths on one card.
         assertTrue(res.dishes().stream().allMatch(d -> d.balanceScore() == null));
-        assertTrue(res.dishes().stream().anyMatch(d -> !d.cookHomeAvailable() && d.eatOutAvailable() && "Phở bò".equals(d.nameVi())));
+        var dish=res.dishes().getFirst();
+        assertTrue(dish.cookHomeAvailable());
+        assertTrue(dish.eatOutAvailable());
+        assertEquals(39L,dish.foodId());
+        assertNotNull(dish.estimatedEatOutPriceVnd());
         assertNull(res.context().targetDailyCaloriesKcal());
         assertNull(res.context().targetMealCaloriesKcal());
     }

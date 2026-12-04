@@ -9,6 +9,62 @@ function context(post = async () => ({status:'NO_ELIGIBLE_RECIPES',meals:[]})) {
 const run = (c,s)=>vm.runInContext(s,c);
 const valid = {budgetVnd:'100000',people:'2',mealCount:'1',dishesPerMeal:'1'};
 const rec04Fixtures = JSON.parse(fs.readFileSync('tests/fixtures/rec04-pricing.json','utf8'));
+
+test('FE-CARD-PRICE AC1 AC2 AC4 shows serving costs, rounds VND and preserves purchase data',()=>{
+ const c=context();c.dish={costData:{people:1,consumption:{lower:24499,upper:35500},purchase:{lower:987654,upper:999999}},estimatedEatOutPriceVnd:{min:44500,max:65499,currency:'VND'},budgetAssessment:{status:'OVER_BUDGET'}};
+ const before=JSON.stringify(c.dish), html=run(c,'recommendationDishCosts(dish)');
+ assert.match(html,/<strong>Nấu ăn:<\/strong><span>24\.000 – 36\.000 đ/);
+ assert.match(html,/<strong>Ăn ngoài:<\/strong><span>45\.000 – 65\.000 đ/);
+ assert.match(html,/<small>Chưa trừ nguyên liệu có sẵn tại nhà\.<\/small>/);
+ assert.match(html,/<small>Giá thực tế tại quán có thể thay đổi\.<\/small>/);
+ assert.doesNotMatch(html,/consumption|purchase|Tự nấu|người|ngân sách|987|999/);
+ assert.equal(JSON.stringify(c.dish),before);
+ for(const value of [24499,24500,24501,0]){
+  c.dish={estimatedCookCostVnd:{lower:value,upper:value}};
+  const rounded=(Math.round(value/1000)*1000).toLocaleString('vi-VN');
+  assert.ok(run(c,'recommendationDishCosts(dish)').includes(`${rounded} – ${rounded} đ`));
+ }
+});
+
+test('FE-CARD-PRICE AC3 rejects missing invalid prices without purchase fallback, PARTIAL shows estimate label',()=>{
+ const c=context();
+ for(const cost of [null,{}, {lower:1,upper:2,status:'UNKNOWN'},{lower:-1,upper:2},{lower:2,upper:1},{lower:NaN,upper:2},{lower:1,upper:Infinity},{lower:'1000',upper:2000}]){
+  c.dish={costData:{consumption:cost,purchase:{lower:9000,upper:10000}},estimatedCookCostVnd:{lower:2000,upper:3000},estimatedEatOutPriceVnd:{min:20000,max:30000,currency:'VND'}};
+  const html=run(c,'recommendationDishCosts(dish)');
+  assert.equal((html.match(/Chưa có giá tham khảo/g)||[]).length,1);
+  assert.match(html,/20\.000 – 30\.000 đ/);assert.doesNotMatch(html,/9\.000|10\.000|2\.000 – 3\.000/);
+ }
+ // PARTIAL now shows price with "(ước tính)" label instead of "Chưa có giá tham khảo"
+ c.dish={costData:{consumption:{lower:15000,upper:25000,status:'PARTIAL'},purchase:{lower:9000,upper:10000}},estimatedEatOutPriceVnd:{min:20000,max:30000,currency:'VND'}};
+ const partialHtml=run(c,'recommendationDishCosts(dish)');
+ assert.match(partialHtml,/15\.000 – 25\.000 đ \(ước tính\)/);
+ assert.doesNotMatch(partialHtml,/Chưa có giá tham khảo.*Nấu ăn/);
+ // COMPLETE shows price without "(ước tính)"
+ c.dish={costData:{consumption:{lower:15000,upper:25000,status:'COMPLETE'}},estimatedEatOutPriceVnd:{min:20000,max:30000,currency:'VND'}};
+ const completeHtml=run(c,'recommendationDishCosts(dish)');
+ assert.match(completeHtml,/15\.000 – 25\.000 đ/);
+ assert.doesNotMatch(completeHtml,/ước tính/);
+ for(const price of [null,{}, {min:1,max:2,currency:'USD'},{min:0,max:2,currency:'VND'},{min:-1,max:2,currency:'VND'},{min:2,max:1,currency:'VND'},{min:NaN,max:2,currency:'VND'},{min:1,max:Infinity,currency:'VND'}]){
+  c.dish={estimatedCookCostVnd:{lower:0,upper:0},estimatedEatOutPriceVnd:price};
+  const html=run(c,'recommendationDishCosts(dish)');
+  assert.equal((html.match(/Chưa có giá tham khảo/g)||[]).length,1);assert.match(html,/0 – 0 đ/);
+ }
+ assert.equal((run(c,'recommendationDishCosts({})').match(/Chưa có giá tham khảo/g)||[]).length,2);
+});
+
+test('FE-CARD-PRICE AC6 main and discovery cards keep nutrition reasons allergy and handoff attributes',()=>{
+ const c=context();c.dish={nameVi:'Món thử',foodId:22,recipeId:33,cookHomeAvailable:true,eatOutAvailable:true,nutritionPerServing:{caloriesKcal:321,proteinG:11,carbsG:45,fatG:9},matchReasons:['Lý do thử'],allergyCheckStatus:'UNKNOWN_ALLERGEN_DATA'};
+ for(const discovery of [false,true]){
+  const html=run(c,`renderNextMealDishCard(dish,${discovery})`);
+  assert.match(html,/321 kcal/);assert.match(html,/Lý do thử/);assert.match(html,/Chưa đủ thông tin dị ứng/);
+  assert.match(html,/data-action="handoff-cook-home" data-food-id="22" data-recipe-id="33"/);
+  assert.match(html,/data-action="handoff-eat-out" data-food-id="22"/);
+  assert.match(html,/>Nấu tại nhà<\/button>/);assert.match(html,/>Tìm quán ăn<\/button>/);
+ }
+ c.dish.cookHomeAvailable=false;c.dish.eatOutAvailable=false;
+ const html=run(c,'renderNextMealDishCard(dish)');
+ assert.doesNotMatch(html,/data-action="handoff-cook-home"/);assert.match(html,/disabled data-action="handoff-eat-out"/);
+});
 test('REC04 range response and scoped estimates remain distinct from scalar completeness',()=>{
  const c=context();c.result=rec04Fixtures.uncertain;
  assert.equal(run(c,'validRecommendationResponse(result)'),true);
