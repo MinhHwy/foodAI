@@ -7,12 +7,26 @@
     let chatOpen = false;
     let sending = false;
 
+    function isLoggedIn() {
+        try { return !!localStorage.getItem("foodai-token"); } catch (e) { return false; }
+    }
+
     function init() {
         const toggle = document.createElement("button");
         toggle.className = "chatbox-toggle";
         toggle.setAttribute("aria-label", "Mở trợ lý FoodAI");
         toggle.innerHTML = '<img src="images/chat-icon.png" alt="FoodAI Chat">';
+        toggle.style.display = isLoggedIn() ? "" : "none";
         document.body.appendChild(toggle);
+
+        window.addEventListener("storage", () => {
+            toggle.style.display = isLoggedIn() ? "" : "none";
+            if (!isLoggedIn()) { chatOpen = false; container.classList.remove("open"); }
+        });
+        const tokenCheck = setInterval(() => {
+            toggle.style.display = isLoggedIn() ? "" : "none";
+            if (!isLoggedIn() && chatOpen) { chatOpen = false; container.classList.remove("open"); }
+        }, 2000);
 
         const container = document.createElement("div");
         container.className = "chatbox-container";
@@ -58,6 +72,67 @@
                 sendMessage(inputEl, messagesEl, sendBtn);
             }
         });
+
+        makeDraggable(toggle, toggle);
+        makeDraggable(container, container.querySelector(".chatbox-header"));
+    }
+
+    function makeDraggable(el, handle) {
+        let dragging = false, startX, startY, origX, origY, moved;
+
+        function onStart(e) {
+            const ev = e.touches ? e.touches[0] : e;
+            dragging = true;
+            moved = false;
+            startX = ev.clientX;
+            startY = ev.clientY;
+            const rect = el.getBoundingClientRect();
+            origX = rect.left;
+            origY = rect.top;
+            el.style.transition = "none";
+            e.preventDefault();
+        }
+
+        function onMove(e) {
+            if (!dragging) return;
+            const ev = e.touches ? e.touches[0] : e;
+            const dx = ev.clientX - startX;
+            const dy = ev.clientY - startY;
+            if (Math.abs(dx) > 3 || Math.abs(dy) > 3) moved = true;
+            if (!moved) return;
+            let newX = origX + dx;
+            let newY = origY + dy;
+            newX = Math.max(0, Math.min(window.innerWidth - el.offsetWidth, newX));
+            newY = Math.max(0, Math.min(window.innerHeight - el.offsetHeight, newY));
+            el.style.position = "fixed";
+            el.style.left = newX + "px";
+            el.style.top = newY + "px";
+            el.style.right = "auto";
+            el.style.bottom = "auto";
+        }
+
+        function onEnd() {
+            dragging = false;
+            el.style.transition = "";
+            if (moved) {
+                handle._dragMoved = true;
+                setTimeout(() => { handle._dragMoved = false; }, 0);
+            }
+        }
+
+        handle.addEventListener("mousedown", onStart);
+        document.addEventListener("mousemove", onMove);
+        document.addEventListener("mouseup", onEnd);
+        handle.addEventListener("touchstart", onStart, { passive: false });
+        document.addEventListener("touchmove", onMove, { passive: false });
+        document.addEventListener("touchend", onEnd);
+
+        if (handle === el) {
+            const origClick = el.onclick;
+            el.addEventListener("click", (e) => {
+                if (handle._dragMoved) { e.stopImmediatePropagation(); e.preventDefault(); }
+            }, true);
+        }
     }
 
     function sendMessage(inputEl, messagesEl, sendBtn) {

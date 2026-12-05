@@ -54,6 +54,11 @@
     align-items: center;
     gap: 10px;
     flex-shrink: 0;
+    cursor: grab;
+    user-select: none;
+}
+.chatbox-header:active {
+    cursor: grabbing;
 }
 .chatbox-header img {
     width: 36px;
@@ -215,17 +220,17 @@
     .chatbox-container {
         width: calc(100vw - 16px);
         right: 8px;
-        bottom: 80px;
-        max-height: 70vh;
+        bottom: 140px;
+        max-height: 60vh;
     }
     .chatbox-toggle {
-        bottom: 16px;
+        bottom: 72px;
         right: 16px;
-        width: 56px;
-        height: 56px;
+        width: 50px;
+        height: 50px;
     }
     .chatbox-toggle img {
-        width: 46px;
-        height: 46px;
+        width: 42px;
+        height: 42px;
     }
 }
