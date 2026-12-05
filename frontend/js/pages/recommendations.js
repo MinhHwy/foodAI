@@ -380,7 +380,10 @@ function renderNextMealDishCard(d, isDiscovery = false) {
      n.fatG != null ? `Béo ${fmtInt(n.fatG)}g` : null
     ].filter(Boolean).join(' · ')
   : 'Chưa có dữ liệu dinh dưỡng';
- const photo = typeof d.imageId === 'string' && /^(?:https?:\/\/|\/?images\/)/i.test(d.imageId) ? d.imageId : 'images/food-placeholder.svg';
+ const apiPhoto = typeof d.imageId === 'string' && /^(?:https?:\/\/|\/?images\/)/i.test(d.imageId) ? d.imageId : null;
+ const photo = typeof foodImageSrc === 'function'
+  ? foodImageSrc({ ...d, ...(apiPhoto ? { imageUrl: apiPhoto } : {}) })
+  : (apiPhoto || 'images/food-placeholder.svg');
  return `<article class="dish-card card-enter">
   <div class="bento-dish-photo">
    <img class="${photo === 'images/food-placeholder.svg' ? 'is-placeholder' : ''}" src="${esc(photo)}" alt="${esc(parsed.displayName)}" loading="lazy" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.classList.add('is-placeholder');this.src='images/food-placeholder.svg';}">

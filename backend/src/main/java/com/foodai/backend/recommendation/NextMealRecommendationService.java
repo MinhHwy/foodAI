@@ -310,6 +310,7 @@ public class NextMealRecommendationService {
                     ? userPrefs.stream().filter(p -> !java.util.Set.of("high_protein", "low_carb").contains(p.getPreferenceKey())).toList()
                     : userPrefs;
             score += applyPreferenceBoost(recipe, nutritionPerServing, safePrefs, budget, reasons);
+            score += mealContextBoost(recipe.title(), recipe.key(), mealType, reasons);
 
             var cookCost = estimatedCostLower == null ? null
                     : new NextMealContract.CookCostRange(estimatedCostLower, estimatedCostLower, "COMPLETE");
@@ -522,10 +523,10 @@ public class NextMealRecommendationService {
                     .divide(targetMealKcal, 4, RoundingMode.HALF_UP).doubleValue();
             double calScore = Math.max(0.0, 25.0 * (1.0 - Math.min(1.0, diffRatio)));
             score += calScore;
-            reasons.add(String.format("Phù hợp %s (~%s kcal)", mealLabel(mealType), nutrition.caloriesKcal().setScale(0, RoundingMode.HALF_UP)));
-        } else {
-            reasons.add(String.format("Gợi ý cho %s (chưa đủ dữ liệu dinh dưỡng)", mealLabel(mealType)));
         }
+        reasons.add(nutrition.caloriesKcal() != null
+                ? String.format("Năng lượng khoảng %s kcal", nutrition.caloriesKcal().setScale(0, RoundingMode.HALF_UP))
+                : "Chưa đủ dữ liệu dinh dưỡng");
 
         // Macro scoring mềm (only for ADULT with valid goal and remaining macros)
         if (isAdultWithGoal && remainingMacros != null
@@ -572,6 +573,26 @@ public class NextMealRecommendationService {
         if (nutrition.fatG().doubleValue() > remaining.fat().doubleValue() * 1.5) overPenalty += 2;
 
         return Math.max(0, MACRO_SCORE_MAX * weightedFit - overPenalty);
+    }
+
+    private double mealContextBoost(String name, String key, NextMealContract.MealType mealType, List<String> reasons) {
+        String raw = name == null || name.isBlank() ? Objects.toString(key, "").replace('_', ' ').replace('-', ' ') : name;
+        String normalized = raw.replaceAll("\\[[^]]*]", " ").toLowerCase(Locale.ROOT).replaceAll("\\s+", " ").trim();
+        // Compare complete words, including keys without Vietnamese accents; unknown dishes remain neutral.
+        String words = " " + java.text.Normalizer.normalize(normalized, java.text.Normalizer.Form.NFD)
+                .replaceAll("\\p{M}+", "").replace('đ', 'd').replaceAll("[^a-z0-9]+", " ").trim() + " ";
+        boolean matches = switch (mealType) {
+            case BREAKFAST -> List.of("pho", "banh mi", "banh bao", "xoi", "chao", "banh cuon").stream()
+                    .anyMatch(term -> words.contains(" " + term + " "));
+            case LUNCH, DINNER -> List.of("kho", "canh", "xao", "banh xeo").stream()
+                    .anyMatch(term -> words.contains(" " + term + " "))
+                    || (words.contains(" com ") && !words.contains(" com ruou "));
+            case SNACK -> List.of("banh khot", "banh can", "an vat", "bua phu").stream()
+                    .anyMatch(term -> words.contains(" " + term + " "));
+        };
+        if (!matches) return 0;
+        reasons.add("Thường dùng cho " + mealLabel(mealType));
+        return 6.0;
     }
 
     private String mealLabel(NextMealContract.MealType type) {
@@ -832,6 +853,7 @@ public class NextMealRecommendationService {
                 }
             }
 
+            score += mealContextBoost(f.getNameVi(), null, mealType, reasons);
             double roundedScore = Math.round(score * 10.0) / 10.0;
             Double balanceScore = (!req.optIn() || nutritionQualified) ? Double.valueOf(roundedScore) : null;
             Double rankingScore = req.optIn() ? Double.valueOf(roundedScore) : null;

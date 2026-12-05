@@ -30,6 +30,103 @@ import java.util.Optional;
 import org.junit.jupiter.api.Test;
 
 class NextMealRecommendationServiceTest {
+    @Test void contextIsBoundedNeutralAndPhraseBased() throws Exception {
+        var method = NextMealRecommendationService.class.getDeclaredMethod("mealContextBoost", String.class, String.class,
+                NextMealContract.MealType.class, List.class);
+        method.setAccessible(true);
+        var service = new NextMealRecommendationService(null, null, null, null, null, Clock.fixed(NOW, ZoneOffset.UTC));
+        Object[][] cases = {
+            {null, null, "BREAKFAST", 0.0}, {"Món lạ", null, "DINNER", 0.0},
+            {"Ba chỉ kho dứa", null, "BREAKFAST", 0.0}, {"Bánh", null, "BREAKFAST", 0.0},
+            {"BÁNH BAO   nhân thịt [chưa thử bếp]", null, "BREAKFAST", 6.0},
+            {"Phở cháo xôi", null, "BREAKFAST", 6.0}, {" ", "banh_bao", "BREAKFAST", 6.0},
+            {"Món lạ", "banh_bao", "BREAKFAST", 0.0}, {"Khoai luộc", null, "LUNCH", 0.0},
+            {"Cơm rượu", null, "DINNER", 0.0}, {"Cơm gà", null, "LUNCH", 6.0},
+            {"Bánh khọt", null, "SNACK", 6.0}, {"Bánh xèo", null, "DINNER", 6.0}
+        };
+        for (Object[] row : cases) {
+            var reasons = new java.util.ArrayList<String>();
+            assertEquals(row[3], method.invoke(service, row[0], row[1], NextMealContract.MealType.valueOf((String)row[2]), reasons), java.util.Arrays.toString(row));
+            assertEquals((double)row[3] == 0 ? 0 : 1, reasons.size());
+        }
+    }
+
+    @Test void missingNutritionDiscoveryRetainsContextWithoutRemovingOtherDishes() {
+        var catalog = mock(RecommendationCatalog.class);
+        when(catalog.load(any(), any(), any())).thenReturn(new Catalog(List.of(
+                dish(1L, null, "Cháo gà", null), dish(2L, null, "Món lạ", null), dish(3L, null, "Ba chỉ kho dứa", null)), false));
+        var service = new NextMealRecommendationService(catalog, null, null, null, null, Clock.fixed(NOW, ZoneOffset.UTC));
+        var response = service.recommend(1L, new NextMealContract.Request(NextMealContract.MealType.BREAKFAST, null, 1,
+                null, "DN_PILOT", List.of(), List.of(), List.of(), 9, "DATA_ALGORITHM_V1", null, true));
+        assertEquals(3, response.discoveryDishes().size());
+        var first = response.discoveryDishes().getFirst();
+        assertEquals("Cháo gà", first.nameVi());
+        assertEquals(6.0, first.rankingScore().doubleValue());
+        assertNull(first.balanceScore());
+        assertNull(first.nutritionPerServing().caloriesKcal());
+        assertTrue(first.matchReasons().contains("Thường dùng cho bữa sáng"));
+        assertTrue(first.matchReasons().contains("Chưa đủ dữ liệu dinh dưỡng"));
+    }
+
+    @Test void eatOutOnlyUsesSameSoftContextAndExclusions() {
+        var catalog = mock(RecommendationCatalog.class);
+        when(catalog.load(any(), any(), any())).thenReturn(new Catalog(List.of(), false));
+        var food = mock(com.foodai.backend.entity.Food.class);
+        when(food.getId()).thenReturn(39L); when(food.getNameVi()).thenReturn("Phở bò");
+        when(food.getCatalogStatus()).thenReturn(com.foodai.backend.entity.Food.CatalogStatus.PUBLISHED);
+        var foods = mock(com.foodai.backend.repository.FoodRepository.class); when(foods.findAll()).thenReturn(List.of(food));
+        var service = new NextMealRecommendationService(catalog,null,null,null,null,null,null,null,foods,
+                Clock.fixed(Instant.parse("2026-12-05T05:00:00Z"),ZoneOffset.UTC),null);
+        var response = service.recommend(1L, new NextMealContract.Request(NextMealContract.MealType.BREAKFAST,null,1,null,"DN_PILOT",
+                List.of(),List.of(),List.of(),9,"DATA_ALGORITHM_V1",null,true));
+        var first = response.dishes().getFirst();
+        assertEquals(39L, first.foodId()); assertNull(first.recipeId());
+        assertTrue(first.matchReasons().contains("Thường dùng cho bữa sáng"));
+        assertNull(first.balanceScore());
+        var excluded = service.recommend(1L, new NextMealContract.Request(NextMealContract.MealType.BREAKFAST,null,1,null,"DN_PILOT",
+                List.of(),List.of(39L),List.of(),9,"DATA_ALGORITHM_V1",null,true));
+        assertTrue(excluded.dishes().isEmpty()); assertTrue(excluded.discoveryDishes().isEmpty());
+    }
+
+    @Test void mealContextRanksBreakfastLunchDinnerWithEquivalentCandidates() {
+        var catalog = mock(RecommendationCatalog.class);
+        when(catalog.load(any(), any(), any())).thenReturn(new Catalog(List.of(
+                dish(1L, null, "Ba chỉ kho dứa", "250"),
+                dish(2L, null, "Bánh bao nhân thịt", "250"),
+                dish(3L, null, "Món chưa phân loại", "250")), false));
+        var service = new NextMealRecommendationService(catalog, null, null, null, null, Clock.fixed(NOW, ZoneOffset.UTC));
+        var results = new java.util.ArrayList<NextMealContract.Response>();
+        for (var meal : List.of(NextMealContract.MealType.BREAKFAST, NextMealContract.MealType.LUNCH, NextMealContract.MealType.DINNER)) {
+            var result = service.recommend(1L, new NextMealContract.Request(meal, null, 1, null, "DN_PILOT", List.of(), List.of(), List.of(), 9));
+            results.add(result);
+            System.out.println("MEAL_CONTEXT_SNAPSHOT " + meal + " " + result.dishes().stream()
+                    .map(d -> d.nameVi() + "=" + d.balanceScore() + ":" + d.matchReasons()).toList());
+        }
+        assertEquals("Bánh bao nhân thịt", results.get(0).dishes().getFirst().nameVi());
+        for (int i = 0; i < results.size(); i++) {
+            var rows = results.get(i).dishes();
+            String preferred = i == 0 ? "Bánh bao nhân thịt" : "Ba chỉ kho dứa";
+            double neutral = rows.stream().filter(d -> d.nameVi().equals("Món chưa phân loại")).findFirst().orElseThrow().balanceScore();
+            assertEquals(neutral + 6, rows.stream().filter(d -> d.nameVi().equals(preferred)).findFirst().orElseThrow().balanceScore());
+            assertEquals(3, rows.size(), "Soft context must not remove candidates");
+        }
+    }
+
+    @Test void reasonsSeparateMealContextFromEnergy() throws Exception {
+        var method = NextMealRecommendationService.class.getDeclaredMethod("scoreCandidate", NextMealContract.MealType.class,
+                BigDecimal.class, NextMealContract.NutritionPerServing.class, NextMealContract.MacroSummary.class,
+                long.class, BigDecimal.class, BigDecimal.class, List.class, boolean.class);
+        method.setAccessible(true);
+        var service = new NextMealRecommendationService(null, null, null, null, null, Clock.fixed(NOW, ZoneOffset.UTC));
+        for (BigDecimal target : new BigDecimal[]{null, new BigDecimal("500")}) {
+            var reasons = new java.util.ArrayList<String>();
+            method.invoke(service, NextMealContract.MealType.BREAKFAST, target,
+                    new NextMealContract.NutritionPerServing(new BigDecimal("713"), null, null, null), null, 0L, null, null, reasons, false);
+            assertTrue(reasons.stream().noneMatch(r -> r.contains("Phù hợp bữa sáng") || r.contains("chưa đủ dữ liệu dinh dưỡng")), reasons.toString());
+            assertTrue(reasons.stream().anyMatch(r -> r.contains("713")), reasons.toString());
+        }
+    }
+
     @Test void missingCookCostKeepsEatOutBudgetPathAndDefaultReferenceRegion() {
         var catalog=mock(RecommendationCatalog.class);
         when(catalog.load(any(),any(),any())).thenReturn(new Catalog(List.of(dish(1L,39L,"Phở bò","250")),false));

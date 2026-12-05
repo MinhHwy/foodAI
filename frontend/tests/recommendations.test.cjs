@@ -8,6 +8,44 @@ function context(post = async () => ({status:'NO_ELIGIBLE_RECIPES',meals:[]})) {
 }
 const run = (c,s)=>vm.runInContext(s,c);
 const valid = {budgetVnd:'100000',people:'2',mealCount:'1',dishesPerMeal:'1'};
+
+function imageContext() {
+ const c=context();
+ for(const file of ['js/shared/media-config.js','js/shared/components.js']) run(c,fs.readFileSync(file,'utf8'));
+ return c;
+}
+test('shared resolver preserves API images keys names identity and one-time error fallback',()=>{
+ const c=imageContext();
+ for(const imageId of ['https://example.invalid/food.jpg','images/existing.jpg','/images/existing.jpg']){
+  c.d={nameVi:'Bánh xèo',imageId,foodId:22,recipeId:999,cookHomeAvailable:true};
+  const html=run(c,'renderNextMealDishCard(d)');
+  assert.ok(html.includes(`src="${imageId}"`));
+  assert.match(html,/data-food-id="22" data-recipe-id="999"/);
+ }
+ for(const d of [{nameVi:'Bánh xèo [chưa thử bếp]',imageId:'opaque-id'}, {nameVi:'Món thử',canonicalKey:'banh_xeo'}, {nameVi:'Món chưa có ảnh đúng xyz'}]){
+  c.d=d;
+  const html=run(c,'renderNextMealDishCard(d)');
+  assert.ok(html.includes(`src="${run(c,'esc(foodImageSrc(d))')}"`));
+ }
+ c.d={nameVi:'Bánh xèo'};
+ const html=run(c,'renderNextMealDishCard(d)');
+ const handler=html.match(/onerror="([^"]+)"/)[1];
+ let writes=0; const classes=new Set();
+ const img={dataset:{},classList:{add(x){classes.add(x);}},set src(v){writes++;assert.equal(v,'images/food-placeholder.svg');}};
+ const onerror=new Function(handler);onerror.call(img);onerror.call(img);
+ assert.equal(writes,1);assert.ok(classes.has('is-placeholder'));
+ c.d={nameVi:'Món chưa có ảnh đúng xyz'};
+ assert.match(run(c,'renderNextMealDishCard(d)'),/class="is-placeholder"/);
+});
+for(const name of ['Bánh bao nhân thịt','Ba chỉ kho dứa','Bánh xèo']) {
+ for(const discovery of [false,true]) test(`shared images ${name} ${discovery?'Discovery':'Main'}`,()=>{
+  const c=imageContext();c.d={nameVi:name,foodId:null,recipeId:999,imageId:null};
+  const expected=run(c,'foodImageSrc(d)');assert.notEqual(expected,'images/food-placeholder.svg');
+  const html=run(c,`renderNextMealDishCard(d,${discovery})`);
+  assert.ok(html.includes(`src="${run(c,'esc(foodImageSrc(d))')}"`));
+  assert.doesNotMatch(html,/class="is-placeholder"/);
+ });
+}
 test('regression Discovery reuses main grid and missing images use a contained placeholder',()=>{
  const c=context();
  run(c,"nextMealState.result={dishes:[],discoveryDishes:[{foodId:32,recipeId:64,nameVi:'Cơm gà',cookHomeAvailable:true}],notices:[]}");
