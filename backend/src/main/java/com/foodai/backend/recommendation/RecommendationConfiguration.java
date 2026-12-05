@@ -26,6 +26,15 @@ public class RecommendationConfiguration {
         return new RecommendationService(catalog,engine,validator,enabled,new ChainPricingService(catalog,registry,Clock.systemUTC(),chainEnabled),allergies,preferences,profiles);
     }
 
+    @Bean GeminiContextValidator geminiContextValidator(
+            @org.springframework.beans.factory.annotation.Value("${gemini.api-key:}") String apiKey,
+            @org.springframework.beans.factory.annotation.Value("${gemini.model:gemini-3.5-flash-lite}") String model,
+            @org.springframework.beans.factory.annotation.Value("${gemini.timeout-ms:3000}") int timeoutMs,
+            @org.springframework.beans.factory.annotation.Value("${gemini.cache-ttl-minutes:60}") long cacheTtlMinutes,
+            @org.springframework.beans.factory.annotation.Value("${gemini.max-candidates:8}") int maxCandidates) {
+        return new GeminiContextValidator(apiKey, model, timeoutMs, cacheTtlMinutes, maxCandidates);
+    }
+
     @Bean NextMealRecommendationService nextMealRecommendationService(
             RecommendationCatalog catalog,
             com.foodai.backend.repository.UserProfileRepository profiles,
@@ -36,7 +45,8 @@ public class RecommendationConfiguration {
             com.foodai.backend.repository.UserDietaryPreferenceRepository preferences,
             com.foodai.backend.repository.UserSettingsRepository settingsRepo,
             com.foodai.backend.repository.FoodRepository foodRepo,
-            DataAlgorithmPriceSource priceSource) {
-        return new NextMealRecommendationService(catalog, profiles, goals, diaryMeals, diaryItems, allergies, preferences, settingsRepo, foodRepo, Clock.systemUTC(), priceSource);
+            DataAlgorithmPriceSource priceSource,
+            GeminiContextValidator geminiContextValidator) {
+        return new NextMealRecommendationService(catalog, profiles, goals, diaryMeals, diaryItems, allergies, preferences, settingsRepo, foodRepo, Clock.systemUTC(), priceSource, geminiContextValidator);
     }
 }

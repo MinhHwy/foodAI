@@ -55,6 +55,7 @@ public class NextMealRecommendationService {
     private final FoodRepository foodRepo;
     private final Clock clock;
     private final DataAlgorithmPriceSource priceSource;
+    private final GeminiContextValidator geminiValidator;
 
     public NextMealRecommendationService(
             RecommendationCatalog catalog,
@@ -95,6 +96,13 @@ public class NextMealRecommendationService {
             DiaryMealRepository diaryMeals, DiaryItemRepository diaryItems, UserAllergyRepository allergies,
             UserDietaryPreferenceRepository preferences, UserSettingsRepository settingsRepo, FoodRepository foodRepo,
             Clock clock, DataAlgorithmPriceSource priceSource) {
+        this(catalog, profiles, goals, diaryMeals, diaryItems, allergies, preferences, settingsRepo, foodRepo, clock, priceSource, null);
+    }
+
+    public NextMealRecommendationService(RecommendationCatalog catalog, UserProfileRepository profiles, UserGoalRepository goals,
+            DiaryMealRepository diaryMeals, DiaryItemRepository diaryItems, UserAllergyRepository allergies,
+            UserDietaryPreferenceRepository preferences, UserSettingsRepository settingsRepo, FoodRepository foodRepo,
+            Clock clock, DataAlgorithmPriceSource priceSource, GeminiContextValidator geminiValidator) {
         this.catalog = catalog;
         this.profiles = profiles;
         this.goals = goals;
@@ -106,6 +114,7 @@ public class NextMealRecommendationService {
         this.foodRepo = foodRepo;
         this.clock = clock;
         this.priceSource = priceSource;
+        this.geminiValidator = geminiValidator;
     }
 
     @Transactional(readOnly = true)
@@ -363,6 +372,7 @@ public class NextMealRecommendationService {
                 .thenComparing(NextMealContract.Dish::nameVi)
                 .thenComparing(NextMealContract.Dish::recipeId, Comparator.nullsLast(Comparator.naturalOrder()));
         scored.sort(order);
+        scored = applyGeminiContextGrouping(scored, mealType);
         discovery.sort(order);
 
         List<NextMealContract.Dish> eatOutScored = new ArrayList<>(loadEatOutCandidates(
@@ -384,9 +394,10 @@ public class NextMealRecommendationService {
                 .thenComparing(NextMealContract.Dish::nameVi)
                 .thenComparing(NextMealContract.Dish::foodId, Comparator.nullsLast(Comparator.naturalOrder()));
         eatOutScored.sort(eatOutOrder);
+        List<NextMealContract.Dish> eatOutGrouped = applyGeminiContextGrouping(eatOutScored, mealType);
 
         List<NextMealContract.Dish> cookHomeLimited = scored.stream().limit(req.effectiveLimit()).toList();
-        List<NextMealContract.Dish> eatOutLimited = eatOutScored.stream().limit(req.effectiveLimit()).toList();
+        List<NextMealContract.Dish> eatOutLimited = eatOutGrouped.stream().limit(req.effectiveLimit()).toList();
         List<NextMealContract.Dish> limited = interleaveDishes(cookHomeLimited, eatOutLimited);
         List<String> notices = new ArrayList<>();
         if (req.optIn() && !discovery.isEmpty()) notices.add("Kết quả khám phá chưa được xác nhận đáp ứng ngân sách hoặc dinh dưỡng.");
@@ -573,6 +584,40 @@ public class NextMealRecommendationService {
         if (nutrition.fatG().doubleValue() > remaining.fat().doubleValue() * 1.5) overPenalty += 2;
 
         return Math.max(0, MACRO_SCORE_MAX * weightedFit - overPenalty);
+    }
+
+    private List<NextMealContract.Dish> applyGeminiContextGrouping(List<NextMealContract.Dish> sorted, NextMealContract.MealType mealType) {
+        if (geminiValidator == null || sorted.size() <= 1) return sorted;
+        int topN = Math.min(geminiValidator.maxCandidates(), sorted.size());
+        List<NextMealContract.Dish> topDishes = sorted.subList(0, topN);
+        List<String> names = topDishes.stream().map(NextMealContract.Dish::nameVi).toList();
+        String mealContext = switch (mealType) {
+            case BREAKFAST -> "breakfast (bữa sáng)";
+            case LUNCH -> "lunch (bữa trưa)";
+            case DINNER -> "dinner (bữa tối)";
+            case SNACK -> "snack (bữa phụ)";
+        };
+        List<MealContextResult> results = geminiValidator.validateBatch(names, mealContext);
+
+        List<NextMealContract.Dish> suitable = new ArrayList<>();
+        List<NextMealContract.Dish> unknown = new ArrayList<>();
+        List<NextMealContract.Dish> lessSuitable = new ArrayList<>();
+        for (int i = 0; i < topN; i++) {
+            MealContextResult r = results.get(i);
+            switch (r.classification()) {
+                case SUITABLE -> suitable.add(topDishes.get(i));
+                case LESS_SUITABLE -> lessSuitable.add(topDishes.get(i));
+                default -> unknown.add(topDishes.get(i));
+            }
+        }
+        List<NextMealContract.Dish> regrouped = new ArrayList<>(sorted.size());
+        regrouped.addAll(suitable);
+        regrouped.addAll(unknown);
+        regrouped.addAll(lessSuitable);
+        if (topN < sorted.size()) {
+            regrouped.addAll(sorted.subList(topN, sorted.size()));
+        }
+        return regrouped;
     }
 
     private double mealContextBoost(String name, String key, NextMealContract.MealType mealType, List<String> reasons) {

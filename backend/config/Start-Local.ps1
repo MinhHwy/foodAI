@@ -77,6 +77,7 @@ try {
             $checkArguments = @('--spring.datasource.hikari.read-only=true', '--server.port=0')
         }
         & java -cp $classpath LocalStagingLauncher @checkArguments `
+            '--spring.profiles.active=local' `
             "--spring.datasource.url=$stagingUrl" `
             '--spring.jpa.hibernate.ddl-auto=validate' `
             '--spring.sql.init.mode=never' '--spring.flyway.enabled=false' '--spring.liquibase.enabled=false' `
