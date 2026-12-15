@@ -1,5 +1,5 @@
 {
-  "event": "approve contract",
+  "event": "approve plan",
   "files": {
     ".agents/.gitignore": "sha256:599e8d09a18b6bac",
     ".agents/README.md": "sha256:89741adcd8aa2036",

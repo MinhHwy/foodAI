@@ -3,7 +3,7 @@ from urllib.parse import urlparse
 from io import BytesIO
 
 import httpx
-from PIL import Image
+from PIL import Image, ImageOps
 
 from app.schemas import (
     RecognitionResponse,
@@ -15,7 +15,8 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, UploadFile, File, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.model_loader import load_model
+from app.model_loader import MODEL_PATH, load_model
+from app.demo_v2 import VERSION, load_demo, predict_demo
 from app.predictor import predict_food
 from app.bbox import normalized_bbox
 
@@ -23,13 +24,17 @@ from app.bbox import normalized_bbox
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    app.state.version = os.getenv("FOODAI_MODEL_VERSION", "foodai-yolov8-v1")
+    app.state.demo = load_demo(MODEL_PATH.parent) if app.state.version == VERSION else None
     # Load model khi khởi động API
     app.state.model = load_model()
 
-    yield
-
-    # Giải phóng model khi tắt API
-    app.state.model = None
+    try:
+        yield
+    finally:
+        app.state.model = None
+        app.state.demo = None
+        del app.state.version
 
 
 app = FastAPI(
@@ -135,6 +140,7 @@ async def predict_from_url(
     request: Request
 ):
     try:
+        version = getattr(request.app.state, "version", "foodai-yolov8-v1")
         # Kiểm tra URL ảnh
         parsed_url = urlparse(data.imageUrl)
 
@@ -171,9 +177,14 @@ async def predict_from_url(
 
         if len(image_bytes) > 10 * 1024 * 1024:
             raise HTTPException(
-                status_code=413,
+                status_code=400 if version == VERSION else 413,
                 detail="Image size must not exceed 10 MB"
             )
+
+        if version == VERSION:
+            image = ImageOps.exif_transpose(Image.open(BytesIO(image_bytes))).convert("RGB")
+            return {"modelVersion": version,
+                    "predictions": predict_demo(image, *request.app.state.demo)}
 
         # Đọc kích thước ảnh
         image = Image.open(BytesIO(image_bytes)).convert("RGB")
@@ -202,10 +213,7 @@ async def predict_from_url(
             })
 
         return {
-            "modelVersion": os.getenv(
-                "FOODAI_MODEL_VERSION",
-                "foodai-yolov8-v1"
-            ),
+            "modelVersion": version,
             "predictions": results
         }
 

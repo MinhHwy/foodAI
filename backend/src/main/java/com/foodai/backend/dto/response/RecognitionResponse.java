@@ -19,5 +19,6 @@ public record RecognitionResponse(
             BigDecimal confidenceScore, Long selectedFoodId, String selectedFoodName,
             BigDecimal portionMultiplier, BigDecimal estimatedGrams,
             RecognitionItem.ItemStatus status,
-            com.foodai.backend.entity.Food.NutritionStatus nutritionStatus) {}
+            com.foodai.backend.entity.Food.NutritionStatus nutritionStatus,
+            BigDecimal bboxX, BigDecimal bboxY, BigDecimal bboxWidth, BigDecimal bboxHeight) {}
 }

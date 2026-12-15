@@ -1,6 +1,11 @@
 package com.foodai.backend.service;
 
 import com.foodai.backend.entity.User;
+import com.foodai.backend.entity.RecognitionItem;
+import com.foodai.backend.entity.RecognitionSession;
+import com.foodai.backend.dto.request.ConfirmRecognitionItemRequest;
+import java.math.BigDecimal;
+import java.util.List;
 import com.foodai.backend.exception.FoodApiException;
 import com.foodai.backend.repository.*;
 import com.foodai.backend.auth.CurrentUser;
@@ -13,6 +18,42 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 class OwnershipTest {
+    @Test
+    void reviewKeepsOwnerAndBoxes() {
+        var sessions = mock(RecognitionSessionRepository.class);
+        var items = mock(RecognitionItemRepository.class);
+        var service = new RecognitionService(sessions, items, mock(RecognitionFeedbackRepository.class),
+                mock(FoodRepository.class), new NutritionCalculator());
+        var session = mock(RecognitionSession.class);
+        when(session.getId()).thenReturn(100L);
+        when(session.getStatus()).thenReturn(RecognitionSession.Status.COMPLETED);
+        when(sessions.findByIdAndUserId(100L, 7L)).thenReturn(Optional.of(session));
+        var item = new RecognitionItem();
+        item.setSession(session);
+        item.setItemStatus(RecognitionItem.ItemStatus.PREDICTED);
+        item.setBboxX(new BigDecimal("0.25"));
+        item.setBboxY(new BigDecimal("0.4"));
+        item.setBboxWidth(new BigDecimal("0.3"));
+        item.setBboxHeight(new BigDecimal("0.6"));
+        when(items.findBySessionIdOrderByIdAsc(100L)).thenReturn(List.of(item, new RecognitionItem()));
+        when(items.findLockedById(41L)).thenReturn(Optional.of(item));
+        var owner = new User(7L);
+        var before = service.get(100L, owner).items();
+        assertEquals(item.getBboxX(), before.getFirst().bboxX());
+        assertEquals(item.getBboxY(), before.getFirst().bboxY());
+        assertNull(before.getLast().bboxX());
+        var reject = new ConfirmRecognitionItemRequest(RecognitionItem.ItemStatus.REJECTED, null, null, null, null);
+        assertEquals(HttpStatus.NOT_FOUND, assertThrows(FoodApiException.class,
+                () -> service.confirm(100L, 41L, reject, new User(8L))).getStatus());
+        verify(items, never()).findLockedById(any());
+        var after = service.confirm(100L, 41L, reject, owner).items();
+        assertEquals(item.getBboxWidth(), after.getFirst().bboxWidth());
+        assertEquals(item.getBboxHeight(), after.getFirst().bboxHeight());
+        assertEquals(before.getLast(), after.getLast());
+        assertEquals(HttpStatus.CONFLICT, assertThrows(FoodApiException.class,
+                () -> service.confirm(100L, 41L, reject, owner)).getStatus());
+    }
+
     @Test
     void rejectsAnonymousRequests() {
         CurrentFoodUser resolver = new CurrentFoodUser(mock(UserRepository.class));

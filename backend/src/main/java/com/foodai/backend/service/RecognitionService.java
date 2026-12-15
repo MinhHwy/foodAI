@@ -352,7 +352,8 @@ public class RecognitionService {
                         i.getSelectedFood() == null ? null : i.getSelectedFood().getNameVi(),
                         i.getPortionMultiplier(), i.getEstimatedGrams(), i.getItemStatus(),
                         i.getSelectedFood() != null ? i.getSelectedFood().getNutritionStatus() :
-                            i.getPredictedFood() == null ? null : i.getPredictedFood().getNutritionStatus()))
+                            i.getPredictedFood() == null ? null : i.getPredictedFood().getNutritionStatus(),
+                        i.getBboxX(), i.getBboxY(), i.getBboxWidth(), i.getBboxHeight()))
                 .toList();
         return new RecognitionResponse(session.getId(), session.getStatus(),
                 session.getImageUrl(), session.getModelVersion(), result);

@@ -13,6 +13,7 @@ import java.math.RoundingMode;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.util.List;
+import java.util.Set;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -22,6 +23,12 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Service
 public class RecognitionResultIngestionService {
+    private static final Set<String> DEMO_LABELS = Set.of(
+            "banh_bao", "banh_can", "banh_cuon", "banh_khot", "banh_mi", "banh_xeo",
+            "bun_bo", "bun_cha", "ca_chien", "chao_long", "com_ga", "com_tam",
+            "ga_nuong", "ga_ran", "goi_cuon", "mi_quang", "nem_nuong", "pho_bo",
+            "thit_kho_trung", "xoi_man", "banh_mi_thit", "banh_mi_khong");
+
     public record Prediction(String label, BigDecimal confidence, BigDecimal estimatedGrams,
                              BigDecimal bboxX, BigDecimal bboxY,
                              BigDecimal bboxWidth, BigDecimal bboxHeight) {}
@@ -61,6 +68,11 @@ public class RecognitionResultIngestionService {
                 throw new FoodApiException(HttpStatus.BAD_REQUEST, "Invalid AI prediction.");
             }
             checkBox(p);
+            if ("foodai-yolov8-v2".equals(modelVersion) &&
+                    (p.bboxX() == null || !DEMO_LABELS.contains(p.label()) ||
+                     (p.estimatedGrams() != null && p.estimatedGrams().stripTrailingZeros().scale() > 2))) {
+                throw new FoodApiException(HttpStatus.BAD_REQUEST, "Invalid v2 detection.");
+            }
             Food food = classes.findByModelVersionAndClassLabel(modelVersion, p.label())
                     .map(ModelFoodClass::getFood)
                     .filter(f -> f.getCatalogStatus() == Food.CatalogStatus.PUBLISHED).orElse(null);

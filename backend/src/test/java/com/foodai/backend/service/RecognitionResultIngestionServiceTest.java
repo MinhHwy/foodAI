@@ -20,6 +20,28 @@ import static org.mockito.Mockito.*;
 
 class RecognitionResultIngestionServiceTest {
     @Test
+    void validatesV2Detections() {
+        var sessions = mock(RecognitionSessionRepository.class);
+        var items = mock(RecognitionItemRepository.class);
+        var classes = mock(ModelFoodClassRepository.class);
+        var service = new RecognitionResultIngestionService(sessions, items, classes);
+        when(sessions.findLockedById(9L)).thenAnswer(call -> Optional.of(uploadedSession()));
+        String version = "foodai-yolov8-v2";
+        var half = new BigDecimal("0.5");
+        for (String label : List.of("plate", "spoon", "chopstick", "unknown", "banh_mi")) {
+            var v = label.equals("banh_mi") ? null : half;
+            var bad = new RecognitionResultIngestionService.Prediction(label, half, null, v, v, v, v);
+            assertThrows(FoodApiException.class, () -> service.saveAiResults(9L, version, List.of(bad)));
+        }
+        verify(items, never()).save(any());
+        var good = new RecognitionResultIngestionService.Prediction(
+                "banh_mi_thit", half, new BigDecimal("120.50"), half, half, half, half);
+        service.saveAiResults(9L, version, List.of(good, good));
+        verify(items, times(2)).save(any());
+        verify(classes, times(2)).findByModelVersionAndClassLabel(version, "banh_mi_thit");
+    }
+
+    @Test
     void acceptsCoupledSixDecimalRoundingAtImageEdgeAndRejectsOverflow() {
         for (String width : List.of("0.924796", "0.924797")) {
             var sessions = mock(RecognitionSessionRepository.class);

@@ -1,0 +1,105 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import Mock, patch
+
+import numpy as np
+import torch
+from PIL import Image
+
+from app import demo_v2 as demo
+from tools.calibrate import calibrate
+
+
+def rectangle(x, y, w, h):
+    mask = np.zeros((100, 100), dtype=bool)
+    mask[y:y+h, x:x+w] = True
+    return mask
+
+
+class DemoTest(unittest.TestCase):
+    def setUp(self):
+        self.config = dict(version=demo.VERSION, cm=dict(plate=20, chopstick=20, spoon=10),
+                           confidence=.3, iou=.5, spread=.15, breadConfidence=.8,
+                           plateRatio=.8, stickRatio=.1, spoonRatio=.4,
+                           foods={"pho_bo": dict(minArea=20, maxArea=100, gPerCm2=2)})
+        self.plate = rectangle(5, 5, 40, 40)
+        self.food = rectangle(10, 10, 10, 10)
+
+    def predict(self, *objects):
+        boxes = []
+        for label, mask, score in objects:
+            y, x = np.nonzero(mask)
+            boxes.append(SimpleNamespace(cls=np.array(demo.CLASSES.index(label)), conf=np.array(score),
+                         xyxy=np.array([[x.min(), y.min(), x.max()+1, y.max()+1]])))
+        model = Mock()
+        model.predict.return_value = [SimpleNamespace(boxes=boxes,
+            masks=SimpleNamespace(data=torch.tensor(np.array([o[1] for o in objects]))))]
+        return demo.predict_demo(Image.new("RGB", (100, 100)), model, self.config)
+
+    def test_reference_geometry(self):
+        tools = [("plate", self.plate), ("chopstick", rectangle(5, 5, 40, 2)),
+                 ("spoon", rectangle(5, 5, 20, 5))]
+        for tool in tools:
+            self.assertAlmostEqual(demo.pixels_per_cm([tool], self.config), 2)
+        for bad in ([], tools + [("plate", rectangle(5, 5, 60, 60))],
+                    [("plate", rectangle(0, 0, 40, 40))], [("plate", rectangle(5, 5, 40, 20))]):
+            self.assertIsNone(demo.pixels_per_cm(bad, self.config))
+        for factor in (1, 2):
+            mask = self.food.repeat(factor, 0).repeat(factor, 1)
+            self.assertEqual(demo.grams("pho_bo", mask, factor*2, self.config), 50)
+        for scale in (None, 0, float("nan"), 100):
+            self.assertIsNone(demo.grams("pho_bo", self.food, scale, self.config))
+        self.config["foods"]["pho_bo"]["gPerCm2"] = 1e8
+        self.assertIsNone(demo.grams("pho_bo", self.food, 2, self.config))
+
+    def test_food_instances(self):
+        plate = ("plate", self.plate, .95)
+        self.assertEqual(self.predict(plate), [])
+        self.assertEqual(self.predict(), [])
+        food = ("pho_bo", self.food, .9)
+        other = rectangle(50, 50, 20, 20)
+        rows = self.predict(plate, food, ("pho_bo", other, .8))
+        self.assertEqual([row["estimatedGrams"] for row in rows], [50, 200])
+        self.assertIsNone(self.predict(food)[0]["estimatedGrams"])
+        for n in (50, 51):
+            self.assertEqual(len(self.predict(*([food]*n))), 50)
+
+    def test_bread(self):
+        meat = ("banh_mi_thit", self.food, .94)
+        rows = self.predict(meat, ("banh_mi", self.food, .8),
+                            ("banh_mi_khong", rectangle(20, 10, 10, 10), .89))
+        self.assertEqual([r["label"] for r in rows], ["banh_mi_thit", "banh_mi_khong"])
+        self.assertEqual(self.predict(("banh_mi_thit", self.food, .6))[0]["label"], "banh_mi")
+        self.assertEqual(self.predict(meat, ("banh_mi_khong", self.food, .91))[0]["label"], "banh_mi")
+
+    def test_calibration_and_model_checks(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            weights = root / "demo-v2.pt"
+            weights.write_bytes(b"fixture")
+            for name, mask in [("tool", self.plate), ("food", self.food)]:
+                Image.fromarray(mask).save(root / (name + ".png"))
+            samples = [dict(scene=str(i), split="calibration", objects=[
+                dict(label="plate", mask="tool.png"),
+                dict(label="pho_bo", mask="food.png", grams=g)]) for i,g in enumerate([48,50,52])]
+            manifest = dict(settings=self.config, samples=samples)
+            config = calibrate(manifest, root, weights)
+            self.assertEqual(config, calibrate(manifest, root, weights))
+            self.assertEqual(config["foods"]["pho_bo"]["gPerCm2"], 2)
+            samples.append(dict(scene="0", split="test"))
+            with self.assertRaises(ValueError):
+                calibrate(manifest, root, weights)
+            (root / "demo-v2.json").write_text(json.dumps(config))
+            with patch("app.demo_v2.YOLO") as loader:
+                loader.return_value.task = "segment"
+                loader.return_value.names = dict(enumerate(demo.CLASSES))
+                self.assertEqual(demo.load_demo(root)[1], config)
+                loader.return_value.names[0] = "bad"
+                with self.assertRaises(ValueError):
+                    demo.load_demo(root)
+            weights.write_bytes(b"changed")
+            with self.assertRaisesRegex(ValueError, "checksum"):
+                demo.load_demo(root)

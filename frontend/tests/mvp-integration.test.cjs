@@ -11,6 +11,30 @@ function browser() {
   vm.runInContext(fs.readFileSync(path.join(__dirname,'../js',file),'utf8'),c);
  return {c,store,calls,run:s=>vm.runInContext(s,c)};
 }
+test('tray keeps boxes, user quantities and unmapped labels tied to each item',()=>{
+ const {c,run}=browser();
+ Object.assign(c,{esc:s=>String(s).replaceAll('<','&lt;'),icon:()=>'',button:()=>'',
+  summaryText:()=>'',summarizeNutrition:()=>null,pageHeading:()=>''});
+ vm.runInContext(fs.readFileSync(path.join(__dirname,'../js/core/catalog.js'),'utf8'),c);
+ const items=[
+  {id:42,status:'PREDICTED',predictedLabel:'banh_mi_khong',estimatedGrams:null,
+   bboxX:.75,bboxY:.5,bboxWidth:.5,bboxHeight:1},
+  {id:41,status:'PREDICTED',predictedLabel:'<img>',estimatedGrams:70,userGrams:90,
+   bboxX:.25,bboxY:.5,bboxWidth:.5,bboxHeight:1}];
+ c.state.recognitionSession={status:'COMPLETED',imageUrl:'tray.jpg',items};
+ const render=()=>run('recognitionView("recognition-multi")');
+ const html=render();
+ assert.match(html,/left:50%;top:0%;width:50%;height:100%" data-box-item="42"/);
+ assert.match(html,/1\. Bánh mì không/);
+ assert.match(html,/2\. &lt;img>/);
+ assert.match(html,/data-item-grams="41" value="90"/);
+ assert.match(html,/data-item-grams="42" value=""/);
+ assert.match(html,/Chọn “Đổi món”/);
+ items[0].bboxX=null;
+ items[1].bboxWidth=2;
+ assert.doesNotMatch(render(),/data-box-item/);
+ assert.match(render(),/recog-item-42/);
+});
 test('poll completes sequentially and stops at terminal status',async()=>{
  const {c,run}=browser();let calls=0;c.request=async()=>({sessionId:1,status:++calls===3?'COMPLETED':'PROCESSING',items:[]});c.pause=async()=>{};
  assert.equal((await run('waitForRecognition(1,{request,pause})')).status,'COMPLETED');assert.equal(calls,3);

@@ -7,7 +7,15 @@ function recognitionConfidence(item) {
 }
 
 function recognitionTips() {
-	return `<aside class="surface tips-panel"><h2>Ảnh một món ăn</h2><p>Chụp rõ món, đủ sáng và kiểm tra tên món trước khi lưu.</p><p>Model hỗ trợ 20 nhãn. Khối lượng do bạn nhập nếu biết; dinh dưỡng có thể chưa có.</p></aside>`;
+	return `<aside class="surface tips-panel"><h2>Chụp một món hoặc cả mâm</h2><p>Chụp từ trên xuống, đủ sáng và giữ các món tách nhau. Để trọn đĩa, đũa hoặc muỗng mẫu trong ảnh.</p><p>Kiểm tra từng món và số gam trước khi lưu. Bạn có thể nhập khối lượng nếu chưa có ước tính.</p></aside>`;
+}
+
+function recognitionBox(item, index) {
+    const {bboxX: x, bboxY: y, bboxWidth: w, bboxHeight: h} = item;
+    if (![x, y, w, h].every(Number.isFinite) || w <= 0 || h <= 0 ||
+        x < w / 2 || y < h / 2 || x + w / 2 > 1 || y + h / 2 > 1) return "";
+    const style = `left:${(x - w / 2) * 100}%;top:${(y - h / 2) * 100}%;width:${w * 100}%;height:${h * 100}%`;
+    return `<span class="recog-box" style="${style}" data-box-item="${item.id}" aria-hidden="true"><span>${index + 1}</span></span>`;
 }
 
 function recognitionView(view) {
@@ -30,7 +38,7 @@ function recognitionView(view) {
 	const [title, description] = titles[view] || titles["recognition-upload"];
 	let main;
 	if (view === "recognition-upload") {
-		main = `<section class="surface upload-zone" data-dropzone><div><div class="upload-icon">${icon("camera", 24)}</div><h2>Chọn ảnh một món ăn</h2><p>JPEG, PNG, WEBP, dung lượng tối đa 10MB</p><div class="upload-actions">${button("Duyệt ảnh từ máy", "browse", "secondary", "image")}${button("Dùng Camera", "open-camera", "primary", "camera")}</div></div></section>`;
+		main = `<section class="surface upload-zone" data-dropzone><div><div class="upload-icon">${icon("camera", 24)}</div><h2>Chọn ảnh món ăn hoặc mâm cơm</h2><p>JPEG, PNG, WEBP, dung lượng tối đa 10MB</p><div class="upload-actions">${button("Duyệt ảnh từ máy", "browse", "secondary", "image")}${button("Dùng Camera", "open-camera", "primary", "camera")}</div></div></section>`;
 	} else if (view === "recognition-camera") {
 		main = `<div class="modal-overlay webcam-overlay" data-action="webcam-overlay-close"><section class="modal-dialog webcam-dialog" role="dialog" aria-modal="true" aria-labelledby="webcam-title"><div class="dialog-header"><div><h2 id="webcam-title">Chụp ảnh món ăn</h2><p>Căn chỉnh món ăn trong khung hình.</p></div><button type="button" class="icon-button" data-action="webcam-close" aria-label="Đóng">${icon("x", 16)}</button></div><div class="webcam-viewfinder">${state.cameraOn ? `<video id="webcam-video" autoplay playsinline muted></video>` : `<div class="webcam-status">${icon(state.webcamStarting ? "loader-circle" : "camera", 24)}<span>${state.webcamStarting ? "Đang kết nối camera..." : "Camera chưa sẵn sàng."}</span></div>`}</div><div class="webcam-actions"><button type="button" class="secondary-button" data-action="webcam-close">Đóng</button><button type="button" class="primary-button" data-action="webcam-capture" ${state.cameraOn ? "" : "disabled"}>${icon("camera", 15)} Chụp ảnh</button></div></section></div>`;
 	} else if (view === "recognition-processing") {
@@ -58,22 +66,27 @@ function recognitionView(view) {
         const session = state.recognitionSession;
         const items = session?.items || [];
         const statusLabels = { PREDICTED: "AI dự đoán", CONFIRMED: "Đã xác nhận", REPLACED: "Đã đổi món", REJECTED: "Đã bỏ qua" };
-        const rows = items.map(item => {
+        const previewImg = state.selectedImage || session?.imageUrl;
+        const boxes = previewImg ? items.map(recognitionBox).join("") : "";
+        const breads = {banh_mi: "Bánh mì", banh_mi_thit: "Bánh mì thịt", banh_mi_khong: "Bánh mì không"};
+        const rows = items.map((item, index) => {
             const n = item.nutrition;
             const hasNutr = n && n.caloriesKcal != null;
             const macroLine = hasNutr
                 ? `${nutritionText(n.caloriesKcal, " kcal")} · Đạm ${nutritionText(n.proteinG, "g")} · Tinh bột ${nutritionText(n.carbsG, "g")} · Béo ${nutritionText(n.fatG, "g")}`
                 : (item.nutritionError ? esc(item.nutritionError) : "Chưa có dữ liệu dinh dưỡng xác minh cho món này.");
-            const dishName = item.selectedFoodName || item.predictedFoodName || item.predictedLabel;
-            return `<article class="recog-item-card">
+            const label = Object.hasOwn(breads, item.predictedLabel) ? breads[item.predictedLabel] : item.predictedLabel;
+            const dishName = item.selectedFoodName || item.predictedFoodName || label;
+            return `<article class="recog-item-card" id="recog-item-${item.id}">
                 <div class="recog-item-header">
                     <div class="recog-item-title">
-                        <h3>${esc(dishName)}</h3>
+                        <h3>${boxes ? (index + 1) + ". " : ""}${esc(dishName)}</h3>
                         <span class="tag">${esc(statusLabels[item.status] || item.status)}</span>
                     </div>
                     <button type="button" class="secondary-button recog-swap-btn" data-action="edit-recognition-food" data-item-id="${item.id}" ${item.status !== "PREDICTED" ? "disabled" : ""}>${icon("repeat-2", 14)}<span>Đổi món</span></button>
                 </div>
                 ${recognitionConfidence(item)}
+                ${item.status === "PREDICTED" && !item.selectedFoodId && !item.predictedFoodId ? '<p class="notice notice-warn">Chọn “Đổi món” để tìm đúng món trong danh mục trước khi lưu.</p>' : ""}
                 <div class="recog-item-nutr ${hasNutr ? "has-data" : ""}" data-recog-item-nutr="${item.id}">${macroLine}</div>
                 <div class="field recog-grams-field">
                     <label for="recog-grams-${item.id}">Khối lượng ước tính (gram, tùy chọn)</label>
@@ -81,8 +94,7 @@ function recognitionView(view) {
                 </div>
             </article>`;
         }).join("");
-        const previewImg = state.selectedImage || session?.imageUrl;
-        const photoBlock = previewImg ? `<div class="result-photo"><img src="${esc(previewImg)}" alt="Ảnh món ăn đã tải lên"></div>` : "";
+        const photoBlock = previewImg ? `<div class="result-photo"><img src="${esc(previewImg)}" alt="Ảnh món ăn đã tải lên">${boxes}</div>` : "";
         main = `<section class="surface surface-pad card-enter">${session?.isMocked ? '<p class="notice notice-warn" role="alert">Đang hiển thị kết quả mô phỏng</p>' : ""}<div class="${previewImg ? "result-layout" : ""}">${photoBlock}<div class="result-items">${rows || '<p class="metric-note">Chưa có kết quả nhận diện. Hãy tải ảnh để bắt đầu.</p>'}<div class="recog-result-footer"><p class="result-total" data-recog-total>${summaryText(summarizeNutrition(items.filter(i => i.status !== "REJECTED")))}</p>${session?.status === "COMPLETED" && items.length ? `<div class="hero-actions">${button("Xác nhận và lưu vào Nhật ký", "recognition-save", "primary", "check")}</div>` : ""}</div></div></div></section>`;
     }
     const showTips = ["recognition-upload", "recognition-selected", "recognition-camera"].includes(view);
