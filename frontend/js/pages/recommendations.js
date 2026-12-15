@@ -16,6 +16,17 @@ const recommendationNoticeMessages = {
  REGION_REQUIRED_FOR_PRICE: 'Cần mã khu vực phù hợp để đối chiếu dữ liệu giá.',
  BOUNDED_SEARCH_NOT_GLOBAL_OPTIMUM: 'Tìm kiếm có giới hạn; thực đơn này chưa chắc là phương án tốt nhất trong toàn bộ catalog.'
 };
+// Shared mode switch for the recommendation flow. Same markup on every view so only the content below changes.
+const REC_MODES = [
+	{ id: "recommendations", action: "recommendations", icon: "chef-hat", label: "Gợi ý món" },
+	{ id: "cook-home", action: "cook-home", icon: "chef-hat", label: "Nấu tại nhà" },
+	{ id: "eat-out", action: "recommendation-eat-out", icon: "map-pin", label: "Ăn ngoài" }
+];
+function recModeTabs(active) {
+	const current = active === "nearby" ? "eat-out" : active;
+	const chips = REC_MODES.map((m) => `<button type="button" role="tab" aria-selected="${m.id === current}" class="chip${m.id === current ? " is-selected" : ""}" data-action="${m.action}">${typeof icon === "function" ? icon(m.icon, 14) : ""}<span>${m.label}</span></button>`).join("");
+	return `<div class="rec-mode-tabs" role="tablist" aria-label="Chế độ gợi ý"><span class="rec-tabs-thumb" aria-hidden="true"></span>${chips}</div>`;
+}
 function isRecommendationView(view) {
  return view === 'recommendations' || view === 'recommend-detail';
 }
@@ -227,7 +238,7 @@ function openMealFoodStores(revision, index) {
  return true;
 }
 function openRecommendationEatOut() {
- if (!isRecommendationView(state.view)) return false;
+ if (!isRecommendationView(state.view) && state.view !== 'cook-home' && state.view !== 'eat-out') return false;
  const token = getToken();
  if (!state.authenticated || !token || recommendationState.token !== token) {
   resetRecommendations(); window.FoodAILocation?.clear(); return false;
@@ -442,11 +453,6 @@ function nextMealSectionHtml() {
  const presets = [50000, 100000, 200000];
  return `<section class="surface surface-pad card-enter rec-core-recommendations">
   <div class="nm-compact-header">
-   <div class="rec-mode-tabs" role="tablist" aria-label="Chế độ gợi ý">
-    <button type="button" class="chip is-selected" data-action="recommendations">${ic('sparkles', 14)}<span>Gợi ý món</span></button>
-    <button type="button" class="chip" data-action="cook-home">${ic('chef-hat', 14)}<span>Nấu tại nhà</span></button>
-    <button type="button" class="chip" data-action="recommendation-eat-out">${ic('map-pin', 14)}<span>Ăn ngoài</span></button>
-   </div>
    <div class="chip-group nm-budget-chips">
     <span class="metric-note">Đổi ngân sách:</span>
     ${presets.map(p => `<button type="button" class="chip ${Number(nextMealState.maxBudgetVnd) === p ? 'is-selected' : ''}" data-action="nm-budget-preset" data-budget="${p}">≤ ${(p / 1000)}k</button>`).join('')}
@@ -486,6 +492,7 @@ function nextMealSectionHtml() {
 function recommendationsView() {
  if (recommendationState.token !== getToken()) resetRecommendations();
  return `${pageHeading('Gợi ý bữa ăn & Nấu ăn','Cá nhân hóa theo hồ sơ, sở thích, dị ứng và ngân sách của bạn.')}
+ ${recModeTabs('recommendations')}
  ${nextMealSectionHtml()}`;
 }
 function focusRecommendationFeedback() {

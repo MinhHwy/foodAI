@@ -1,20 +1,21 @@
 function discoveryComingSoonHtml() {
 	const header = typeof pageHeading === "function"
-		? pageHeading("Khám phá", "Tính năng khám phá món ăn mới sẽ ra mắt ở đợt DISCOVERY-01.", typeof button === "function" ? button("Về Gợi ý & Nấu ăn", "recommendations", "primary", "sparkles") : "")
+		? pageHeading("Khám phá", "Tính năng khám phá món ăn mới sẽ ra mắt ở đợt DISCOVERY-01.", typeof button === "function" ? button("Về Gợi ý & Nấu ăn", "recommendations", "primary", "chef-hat") : "")
 		: "<h1>Khám phá</h1>";
 	const body = typeof emptyState === "function"
-		? emptyState("compass", "Sắp ra mắt ở DISCOVERY-01", "FoodAI đang hoàn thiện trải nghiệm Khám phá món ăn mới. Không hiển thị dữ liệu quán ăn hay gợi ý giả trong giai đoạn này.", typeof button === "function" ? button("Mở Gợi ý & Nấu ăn", "recommendations", "primary", "sparkles") : "")
+		? emptyState("compass", "Sắp ra mắt ở DISCOVERY-01", "FoodAI đang hoàn thiện trải nghiệm Khám phá món ăn mới. Không hiển thị dữ liệu quán ăn hay gợi ý giả trong giai đoạn này.", typeof button === "function" ? button("Mở Gợi ý & Nấu ăn", "recommendations", "primary", "chef-hat") : "")
 		: "<p>Tính năng Khám phá sẽ ra mắt ở DISCOVERY-01.</p>";
 	return `<div class="rec-page">${header}<section class="surface surface-pad card-enter">${body}</section></div>`;
 }
 
 function mobileNavigation() {
 	return `<nav class="mobile-nav" aria-label="Điều hướng chính">
+		<span class="mobile-nav-indicator" aria-hidden="true"></span>
 		<button type="button" data-action="dashboard" class="${state.view === "dashboard" ? "is-active" : ""}">${icon("house", 18)}<span>Trang chủ</span></button>
 		<button type="button" data-action="diary" class="${state.view === "diary" || state.view === "trends" ? "is-active" : ""}">${icon("notebook-tabs", 18)}<span>Nhật ký</span></button>
 		<button type="button" data-action="open-camera" class="scan-tab" aria-label="Quét món ăn">${icon("camera", 21)}</button>
-		<button type="button" data-action="recommendations" class="${state.view.startsWith("recommend") || state.view === "cook-home" ? "is-active" : ""}">${icon("sparkles", 18)}<span>Gợi ý</span></button>
-		<button type="button" data-action="profile" class="${state.view === "profile" || state.view === "settings" ? "is-active" : ""}">${icon("user-round", 18)}<span>Cá nhân</span></button>
+		<button type="button" data-action="recommendations" class="${state.view.startsWith("recommend") || state.view === "cook-home" ? "is-active" : ""}">${icon("chef-hat", 18)}<span>Gợi ý</span></button>
+		<button type="button" data-action="discovery" class="${state.view === "discovery" ? "is-active" : ""}">${icon("compass", 18)}<span>Khám phá</span></button>
 	</nav>`;
 }
 
@@ -82,7 +83,7 @@ function appShell(content) {
 				<button type="button" class="nav-link ${activeNav === "dashboard" ? "is-active" : ""}" data-action="dashboard">${icon("layout-dashboard")}<span>Trang chủ</span></button>
 				<button type="button" class="nav-link ${activeNav === "recognition-upload" ? "is-active" : ""}" data-action="recognition-upload">${icon("scan-line")}<span>Quét món AI</span></button>
 				<button type="button" class="nav-link ${activeNav === "diary" ? "is-active" : ""}" data-action="diary">${icon("notebook-tabs")}<span>Nhật ký ăn uống</span></button>
-				<button type="button" class="nav-link ${activeNav === "recommendations" ? "is-active" : ""}" data-action="recommendations">${icon("sparkles")}<span>Gợi ý &amp; Nấu ăn</span></button>
+				<button type="button" class="nav-link ${activeNav === "recommendations" ? "is-active" : ""}" data-action="recommendations">${icon("chef-hat")}<span>Gợi ý &amp; Nấu ăn</span></button>
 				<button type="button" class="nav-link ${activeNav === "discovery" ? "is-active" : ""}" data-action="discovery">${icon("compass")}<span>Khám phá</span></button>
 				<button type="button" class="nav-link ${activeNav === "profile" ? "is-active" : ""}" data-action="profile">${icon("user-round")}<span>Hồ sơ cá nhân</span></button>
 				${isAdmin ? `<button type="button" class="nav-link ${activeNav === "admin" ? "is-active" : ""}" data-action="admin">${icon("shield-check")}<span>Quản trị hệ thống</span></button>` : ""}
@@ -94,11 +95,12 @@ function appShell(content) {
 		</aside>
 		<section class="workspace">
 			<header class="topbar">
-				<div class="topbar-title">${titleMap[state.view] || "FoodAI"}</div>
+				<div class="topbar-title"><span>${titleMap[state.view] || "FoodAI"}</span></div>
 				<div class="topbar-actions">
 					${streakBadgeHtml()}
 					<button type="button" class="icon-button" data-action="nearby" aria-label="Địa điểm gần tôi">${icon("map-pin", 17)}</button>
 					<button type="button" class="icon-button" data-action="settings" aria-label="Cài đặt">${icon("settings-2", 17)}</button>
+					<button type="button" class="topbar-profile" data-action="profile" aria-label="Hồ sơ cá nhân"><span class="avatar">${esc(initials(state.user?.fullName))}</span></button>
 					<button type="button" class="primary-button" data-action="recognition-upload">${icon("camera", 15)}<span>Quét món ngay</span></button>
 				</div>
 			</header>

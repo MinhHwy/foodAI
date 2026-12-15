@@ -73,7 +73,7 @@ function eatOutView() {
     const header = pageHeading('Ăn ngoài', 'Tìm quán phù hợp cho món ăn bạn đã chọn qua Google Maps hoặc khám phá địa điểm gần đây.', button('Chọn món khác', backNav, 'secondary', 'arrow-left'));
 
     if (!selected || !selected.dishName) {
-        return `<div class="rec-page">${header}<section class="surface surface-pad card-enter">${emptyState('utensils', 'Bạn chưa chọn món ăn ngoài', 'Hãy chọn một món từ Gợi ý bữa ăn hoặc Khám phá để tìm quán phù hợp.', button('Khám phá món ăn', backNav, 'primary', 'sparkles'))}</section></div>`;
+        return `<div class="rec-page">${header}${typeof recModeTabs === 'function' ? recModeTabs('eat-out') : ''}<section class="surface surface-pad card-enter">${emptyState('utensils', 'Bạn chưa chọn món ăn ngoài', 'Hãy chọn một món từ Gợi ý bữa ăn hoặc Khám phá để tìm quán phù hợp.', button('Khám phá món ăn', backNav, 'primary', 'chef-hat'))}</section></div>`;
     }
 
     const parsed = typeof splitDishNameAndMeta === 'function'
@@ -103,7 +103,7 @@ function eatOutView() {
         ? foodImageSrc({ foodId: selected.foodId, nameVi: parsed.displayName })
         : 'images/food-placeholder.svg';
 
-    return `<div class="rec-page">${header}
+    return `<div class="rec-page">${header}${typeof recModeTabs === 'function' ? recModeTabs('eat-out') : ''}
         <article class="surface eat-out-selected-card cook-recipe-hero card-enter">
             <div class="eat-out-selected-photo cook-recipe-photo">
                 <img src="${esc(imgUrl)}" alt="${esc(parsed.displayName)}" loading="lazy" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='images/food-placeholder.svg';}">

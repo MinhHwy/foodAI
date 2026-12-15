@@ -546,7 +546,7 @@ app.addEventListener("click", async (event) => {
 		return;
 	}
 	if (action === 'recommendation-eat-out') {
-		if (!isRecommendationView(state.view)) return;
+		if (!isRecommendationView(state.view) && state.view !== 'cook-home' && state.view !== 'eat-out') return;
 		if (!openRecommendationEatOut()) showToast('Hãy đăng nhập lại để tìm địa điểm ăn uống.');
 		return;
 	}

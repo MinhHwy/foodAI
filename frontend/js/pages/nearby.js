@@ -106,7 +106,7 @@ function nearbyParts() {
 
 function nearbyView() {
     const p = nearbyParts();
-    return `<div class="nearby-page">${pageHeading('Địa điểm gần tôi', p.local ? 'Tìm siêu thị và cửa hàng thực phẩm trong catalog local Đà Nẵng, rồi mở chỉ đường khi bạn cần.' : 'Tìm nơi ăn uống, xem bản đồ và mở chỉ đường khi bạn cần.')}
+    return `<div class="nearby-page">${pageHeading('Địa điểm gần tôi', p.local ? 'Tìm siêu thị và cửa hàng thực phẩm trong catalog local Đà Nẵng, rồi mở chỉ đường khi bạn cần.' : 'Tìm nơi ăn uống, xem bản đồ và mở chỉ đường khi bạn cần.')}${typeof state !== 'undefined' && state.nearbyMode === 'restaurant' && typeof recModeTabs === 'function' ? recModeTabs('nearby') : ''}
         <section class="surface surface-pad nearby-meal-panel" data-meal-shopping-slot aria-label="Nguyên liệu bữa đã chọn" ${window.FoodAINearby.getSnapshot().mode === 'grocery' ? '' : 'hidden'}>${nearbyMealShoppingPanel()}</section>
         <div data-nearby-slot="eatOutDish">${p.eatOutDish}</div>
         <section class="surface surface-pad nearby-panel" data-nearby-slot="controls">${p.controls}</section>
@@ -193,7 +193,7 @@ function nearbyMealShoppingPanel() {
     if (shopping?.scope === 'all' && shopping.rows.length) return summary;
     if (!snapshot?.meal) {
         const chooseBtn = typeof button === 'function'
-            ? button('Chọn món ăn', 'recommendations', 'primary', 'sparkles')
+            ? button('Chọn món ăn', 'recommendations', 'primary', 'chef-hat')
             : '<button type="button" class="primary-button" data-action="recommendations">Chọn món ăn</button>';
         return `<div class="nearby-empty-grocery">
         <h2>Nguyên liệu cần mua</h2>
