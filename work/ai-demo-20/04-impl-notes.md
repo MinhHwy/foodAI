@@ -13,7 +13,7 @@ started_at: 2026-12-15 19:45
 | Bước | Trạng thái | Kiểm tra | Log |
 |---|---|---|---|
 | P1 | Chờ test | phase11-real-services.cjs thuộc integration-test | — |
-| P2 | Chờ dữ liệu | Giữ nguyên v1. Chưa có ảnh train hoặc mô hình v2 | — |
+| P2 | Đã train thử 3 nhóm, chờ đủ dữ liệu | CPU, 24 epoch, 49 ảnh train và 13 ảnh validation. Không phát hành | evidence/implement-pilot-three.log |
 | P3 | Đã viết công cụ, chờ cân | unittest sửa lỗi kiểu NumPy, chạy lại đạt | evidence/implement-final-ai.log |
 | P4 | Xong phần code | unittest test_demo_v2 đạt | evidence/implement-final-ai.log |
 | P5 | Xong phần code | unittest test_predict_contract đạt | evidence/implement-final-ai.log |
@@ -64,12 +64,20 @@ Theo 01, 02 và 03 đã duyệt, giữ v1 làm mặc định. AC1–3 và AC6 c�
 
 ## 6. Phát sinh
 
-Nhóm chuẩn bị dữ liệu sau. Chưa huấn luyện hoặc nghiệm thu trên ảnh thật. Công cụ cần ít nhất ba lần bày hiệu chỉnh độc lập cho mỗi nhãn muốn ước lượng, tách riêng tập nghiệm thu. Các tỷ lệ hình học chưa đủ loại trừ mọi trường hợp dụng cụ bị che hoặc khác kích thước. V2 dùng 400 cho ảnh quá lớn theo contract, giữ 413 ở v1.
+Đã huấn luyện thử trên ảnh công khai, chưa nghiệm thu trên ảnh thật của nhóm. Công cụ cần ít nhất ba lần bày hiệu chỉnh độc lập cho mỗi nhãn muốn ước lượng, tách riêng tập nghiệm thu. Các tỷ lệ hình học chưa đủ loại trừ mọi trường hợp dụng cụ bị che hoặc khác kích thước. V2 dùng 400 cho ảnh quá lớn theo contract, giữ 413 ở v1.
 
 P1 và phần integration-test của P8, P9 dành cho giai đoạn test theo wf-implement. Không đưa script scratch hoặc bản đối chứng vào commit. Lệnh dọn thư mục đối chứng bị chặn bởi chính sách thực thi, bản sao còn ở scratch/baseline.
+
+## 7. Huấn luyện thử ngày 15/12
+
+- Nguồn [Vietnamese Food Combined 2026](https://huggingface.co/datasets/jeandeanny/vn-food-combined-2026), tác giả jeandeanny, dựa trên VNFood của Lê Anh Duy. Thẻ nguồn ghi CC BY-NC-SA 4.0. Dùng nội bộ cho thử nghiệm, không đưa dữ liệu vào Git. Bộ nguồn chỉ phân loại, đã tự vẽ gần đúng vùng thức ăn trên ảnh thu nhỏ. Giữ mã ảnh và nguồn trong E:/FoodAI-data/pilot-v2. Không xác minh thành phần nhân qua ảnh.
+- Trong scratch/food-pilot, dùng venv AI chạy build.py, train.py cho 2 nhóm, sau đó bread.py và chạy ../train.py trong three cho 3 nhóm. Ultralytics 8.4.239, Torch 2.15.0+cpu, yolov8s-seg.pt từ Ultralytics v8.3.0, ảnh 320, batch 4, freeze 10, AdamW, lr0 0,001, seed 42. Chỉ dùng lớp 0, 10, 20. Xem evidence/implement-pilot-source.log, implement-pilot-train.log, implement-pilot-three.log.
+- Lượt cuối gồm 13 ảnh bánh bao, 16 cơm gà, 17 bánh mì được chọn theo hình nhân và 3 nền trơn. Chọn checkpoint theo 13 ảnh validation (14 đối tượng). Mask mAP50 = 0,978 và mAP50–95 = 0,686 trên tập nhỏ này. Không coi là kết quả AC1–AC6. SHA-256 pilot-only-3-groups.pt là 23c5d98b185998820d36ec436805e466c532c3c01d16202f6f1d9ca7b7926029.
+- evaluate.py (evidence/implement-pilot-check.log và diagnostics.json) kiểm tra 18 ảnh khác theo mã hàng nguồn, 6 mỗi nhóm, conf 0,25. Cả 18 có nhãn dự kiến, 5 có nhiều khung, chưa kiểm IoU hay số lượng đúng trên các ảnh này. Nền xám 480×640 và 640×640 bị gán bánh mì thịt. Đã dùng ba màu nền tương tự khi train, đây chỉ là chẩn đoán.
+- Notebook FoodAI-V2-Colab.ipynb và pilot-data.zip ở cùng thư mục ngoài Git. Kiểm cục bộ phần giải nén và kiểm nhãn bằng verify_notebook.py, thay trình tải tệp và GPU bằng đầu vào local (evidence/implement-pilot-notebook.log). Chưa chạy trên GPU do Chrome chặn tải tệp qua tiện ích. Toàn bộ train thực hiện trên CPU. Mô hình v1, cấu hình và DB không thay đổi.
 
 ## Bước tiếp theo
 
 Đang chờ dữ liệu P2–P3. Tiếp tục implement từ bộ ảnh có nhãn, kích thước dụng cụ và số cân từng phần theo foodai-ai-service/README.md. Chỉ duyệt implement khi có trọng số v2 và bản hiệu chỉnh đã kiểm. Sau đó thực hiện kiểm thử tích hợp và workbook ở test.
 
-Cập nhật 2026-12-15 19:56, Codex.
+Cập nhật 2026-12-15 20:23, Codex.
