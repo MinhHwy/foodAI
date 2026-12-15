@@ -1,5 +1,5 @@
 {
-  "event": "approve requirement",
+  "event": "approve contract",
   "files": {
     ".agents/.gitignore": "sha256:599e8d09a18b6bac",
     ".agents/README.md": "sha256:89741adcd8aa2036",
@@ -71,6 +71,7 @@
     "docs/dossier/C1SE.62_Test_Report_FoodAI_v1.2.docx": "sha256:ef4900af505021df",
     "docs/dossier/C1SE.62_User_Interface_FoodAI_v1.0.docx": "sha256:2b9c5e8b656e14ec",
     "docs/dossier/EdVision_C1SE14_Project_Dossier.docx": "sha256:f48c02cf874306f5",
+    "docs/mvp/AI-CONTRACT.md": "sha256:022dba2377f9d108",
     "frontend/css/pages/auth.css": "sha256:fbb824be7c88df7f",
     "frontend/css/responsive.css": "sha256:c72ea884f8b6c55c",
     "frontend/images/mam/chicken-relief.webp": "sha256:31958a606d144703",
