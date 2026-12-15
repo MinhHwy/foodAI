@@ -1,29 +1,6 @@
 const ENTER_WINDOW_MS = 700;
 const TAB_ORDER = ["dashboard", "diary", "recommendations", "discovery", "profile"];
 let navAt = 0;
-let navSwap = false;
-// Views that share the recommendation mode switch: moving between them only swaps the content below it.
-function inRecFlow(view) {
-	if (view === "recommendations" || view === "cook-home" || view === "eat-out") return true;
-	return view === "nearby" && typeof state !== "undefined" && state.nearbyMode === "restaurant";
-}
-let lastThumbX = null;
-// The tab row is rebuilt on every render, so slide one thumb from where the previous selection sat.
-function syncRecTabsThumb(swapped) {
-	if (typeof app.querySelector !== "function") return;
-	const tabs = app.querySelector(".rec-mode-tabs");
-	const thumb = tabs?.querySelector(".rec-tabs-thumb");
-	const chip = tabs?.querySelector(".chip.is-selected");
-	if (!thumb || !chip || getComputedStyle(thumb).display === "none") { lastThumbX = null; return; }
-	const x = chip.offsetLeft;
-	thumb.style.width = `${chip.offsetWidth}px`;
-	thumb.style.transform = `translateX(${x}px)`;
-	tabs.classList.add("has-thumb");
-	if (swapped && lastThumbX !== null && lastThumbX !== x && typeof thumb.animate === "function") {
-		thumb.animate([{ transform: `translateX(${lastThumbX}px)` }, { transform: `translateX(${x}px)` }], { duration: 320, easing: "cubic-bezier(0.32, 0.72, 0, 1)" });
-	}
-	lastThumbX = x;
-}
 function tabOf(view) {
 	if (TAB_ORDER.includes(view)) return view;
 	if (view === "trends" || view === "diary-empty" || view === "calorie-status") return "diary";
@@ -118,12 +95,8 @@ function render() {
 	// Reuse the same indicator element across re-renders so an in-flight slide is not cut off.
 	const keptBar = typeof app.querySelector === "function" ? app.querySelector(".mobile-nav-indicator") : null;
 	keptBar?.remove();
-	const keptThumb = typeof app.querySelector === "function" ? app.querySelector(".rec-tabs-thumb") : null;
-	keptThumb?.remove();
 	app.innerHTML = standalone ? content : appShell(content);
 	if (keptBar && !standalone) app.querySelector(".mobile-nav-indicator")?.replaceWith(keptBar);
-	// Same idea for the mode-switch thumb: re-renders must not cancel its slide.
-	if (keptThumb && !standalone) app.querySelector(".rec-tabs-thumb")?.replaceWith(keptThumb);
 	if (state.view === "recognition-save") app.insertAdjacentHTML("beforeend", saveDialog());
 	// Mobile topbar already names the page; hide an h1 that repeats it.
 	if (!standalone && typeof app.querySelector === "function") {
@@ -134,10 +107,9 @@ function render() {
 	const sinceNav = Date.now() - navAt;
 	if (!standalone && sinceNav < ENTER_WINDOW_MS && typeof app.querySelector === "function") {
 		const workspace = app.querySelector(".workspace");
-		workspace?.classList.add(navSwap ? "is-swapping" : "is-entering");
+		workspace?.classList.add("is-entering");
 		workspace?.style.setProperty("--enter-elapsed", `${sinceNav}ms`);
 	}
-	if (!standalone) syncRecTabsThumb(navSwap && sinceNav < ENTER_WINDOW_MS);
 	const navChanged = !standalone && syncNavIndicator();
 	if (window.lucide?.createIcons) window.lucide.createIcons();
 	if (navChanged) navBounceAt = Date.now();
@@ -170,8 +142,7 @@ function navigate(view, mobilePreview = state.mobilePreview) {
 		view = "auth-login";
 		mobilePreview = false;
 	}
-	navSwap = inRecFlow(state.view) && inRecFlow(view) && state.view !== view;
-	if (typeof document !== "undefined" && document.documentElement?.dataset) document.documentElement.dataset.navDir = navSwap ? "swap" : navDirection(state.view, view);
+	if (typeof document !== "undefined" && document.documentElement?.dataset) document.documentElement.dataset.navDir = navDirection(state.view, view);
 	navAt = Date.now();
 	state.view = view;
 	if (!["nearby", "discovery"].includes(view)) window.FoodAILocation?.clear();
@@ -195,7 +166,7 @@ function navigate(view, mobilePreview = state.mobilePreview) {
 	if (["recognition-search", "dashboard", "recommendations"].includes(view)) {
 		loadCatalog(view === "recognition-search" ? state.search : "");
 	}
-	if (!navSwap) window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+	window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
 }
 
 if (typeof window !== "undefined" && typeof window.addEventListener === "function" && !window.__foodaiHashBound) {

@@ -120,7 +120,7 @@ function cookHomeView() {
 				button('Xem gợi ý bữa ăn', backNav, 'primary', 'chef-hat')
 			)
 			: '<p class="metric-note">Hãy chọn một món từ Gợi ý bữa ăn để bắt đầu.</p>';
-		return `<div class="rec-page">${header}${typeof recModeTabs === 'function' ? recModeTabs('cook-home') : ''}<section class="surface surface-pad card-enter">${body}</section></div>`;
+		return `<div class="rec-page">${header}<section class="surface surface-pad card-enter">${body}</section></div>`;
 	}
 
 	const d = single.result;
@@ -134,13 +134,13 @@ function cookHomeView() {
 		button('Quay lại', backNav, 'secondary', 'arrow-left')
 	);
 	if (single.loading) {
-		return `<div class="rec-page">${header}${typeof recModeTabs === 'function' ? recModeTabs('cook-home') : ''}<section class="surface surface-pad">${typeof skeletonCard === 'function' ? skeletonCard(4) : '<p>Đang tải công thức và đối chiếu nguyên liệu...</p>'}</section></div>`;
+		return `<div class="rec-page">${header}<section class="surface surface-pad">${typeof skeletonCard === 'function' ? skeletonCard(4) : '<p>Đang tải công thức và đối chiếu nguyên liệu...</p>'}</section></div>`;
 	}
 	if (single.error) {
-		return `<div class="rec-page">${header}${typeof recModeTabs === 'function' ? recModeTabs('cook-home') : ''}<section class="surface surface-pad">${typeof errorState === 'function' ? errorState('Không tải được công thức', single.error, 'recommendations') : `<p role="alert">${esc(single.error)}</p>`}</section></div>`;
+		return `<div class="rec-page">${header}<section class="surface surface-pad">${typeof errorState === 'function' ? errorState('Không tải được công thức', single.error, 'recommendations') : `<p role="alert">${esc(single.error)}</p>`}</section></div>`;
 	}
 	if (!d) {
-		return `<div class="rec-page">${header}${typeof recModeTabs === 'function' ? recModeTabs('cook-home') : ''}<section class="surface surface-pad"><p role="alert">Không có dữ liệu công thức cho món đã chọn.</p></section></div>`;
+		return `<div class="rec-page">${header}<section class="surface surface-pad"><p role="alert">Không có dữ liệu công thức cho món đã chọn.</p></section></div>`;
 	}
 
 	const ic = typeof icon === 'function' ? icon : () => '';
@@ -174,7 +174,7 @@ function cookHomeView() {
 	const checkedCount = [...checkedSet].filter(k => activeKeys.has(k)).length;
 
 	const hasRealPhoto = Boolean(imgUrl && imgUrl !== 'images/food-placeholder.svg');
-	return `<div class="rec-page">${header}${typeof recModeTabs === 'function' ? recModeTabs('cook-home') : ''}
+	return `<div class="rec-page">${header}
 		<article class="cook-recipe-shell card-enter">
 			<section class="surface cook-recipe-hero ${hasRealPhoto ? '' : 'cook-recipe-hero--compact'}">
 				${hasRealPhoto ? `<div class="cook-recipe-photo">

@@ -16,17 +16,6 @@ const recommendationNoticeMessages = {
  REGION_REQUIRED_FOR_PRICE: 'Cần mã khu vực phù hợp để đối chiếu dữ liệu giá.',
  BOUNDED_SEARCH_NOT_GLOBAL_OPTIMUM: 'Tìm kiếm có giới hạn; thực đơn này chưa chắc là phương án tốt nhất trong toàn bộ catalog.'
 };
-// Shared mode switch for the recommendation flow. Same markup on every view so only the content below changes.
-const REC_MODES = [
-	{ id: "recommendations", action: "recommendations", icon: "chef-hat", label: "Gợi ý món" },
-	{ id: "cook-home", action: "cook-home", icon: "chef-hat", label: "Nấu tại nhà" },
-	{ id: "eat-out", action: "recommendation-eat-out", icon: "map-pin", label: "Ăn ngoài" }
-];
-function recModeTabs(active) {
-	const current = active === "nearby" ? "eat-out" : active;
-	const chips = REC_MODES.map((m) => `<button type="button" role="tab" aria-selected="${m.id === current}" class="chip${m.id === current ? " is-selected" : ""}" data-action="${m.action}">${typeof icon === "function" ? icon(m.icon, 14) : ""}<span>${m.label}</span></button>`).join("");
-	return `<div class="rec-mode-tabs" role="tablist" aria-label="Chế độ gợi ý"><span class="rec-tabs-thumb" aria-hidden="true"></span>${chips}</div>`;
-}
 function isRecommendationView(view) {
  return view === 'recommendations' || view === 'recommend-detail';
 }
@@ -353,13 +342,26 @@ async function loadNextMealRecommendations(overrides = {}) {
 
 function recommendationReasons(reasons) {
  const values = Array.isArray(reasons) ? reasons.filter(r => typeof r === 'string' && r.trim()) : [];
- return values.length ? `<div class="rec-match-reasons"><strong>Vì sao được đề xuất</strong><ul>${values.map(r => `<li>${esc(r)}</li>`).join('')}</ul></div>` : '';
+ return values.length ? `<details class="rec-match-reasons"><summary>Vì sao được đề xuất</summary><ul>${values.map(r => `<li>${esc(r)}</li>`).join('')}</ul></details>` : '';
 }
 function recommendationBudgetLabel(status) {
  return ({QUALIFIED:'Đạt ngân sách theo dữ liệu đã xác minh', ESTIMATED_WITHIN_BUDGET:'Dự kiến trong ngân sách', ESTIMATED_MAY_EXCEED:'Có thể vượt ngân sách', OVER_BUDGET:'Vượt ngân sách', UNKNOWN:'Chưa đủ dữ liệu để đánh giá ngân sách', NOT_REQUESTED:'Chưa đặt giới hạn ngân sách'})[status] || 'Chưa có đánh giá ngân sách';
 }
 function recommendationAllergyLabel(status) {
  return ({CLEAR_STRUCTURED:'Đã đối chiếu dữ liệu dị ứng có cấu trúc; vẫn cần kiểm tra nguyên liệu và nguy cơ lẫn dị nguyên khi chế biến.', UNKNOWN_ALLERGEN_DATA:'Chưa đủ thông tin dị ứng; không thể xác nhận món phù hợp với dị ứng của bạn.', UNDECLARED:'Chưa khai báo thông tin dị ứng.'})[status] || 'Chưa xác minh thông tin dị ứng.';
+}
+// One line for the card; the full block (notes, budget status) stays behind a disclosure.
+function recommendationCostSummary(d) {
+ const money = v => (Math.round(v / 1000) * 1000).toLocaleString('vi-VN');
+ const cook = d.costData ? d.costData.consumption : d.estimatedCookCostVnd;
+ const cookKnown = cook && Number.isFinite(cook.lower) && Number.isFinite(cook.upper) && cook.lower >= 0 && cook.upper >= cook.lower && cook.status !== 'UNKNOWN';
+ const out = d.estimatedEatOutPriceVnd;
+ const outKnown = out && out.currency === 'VND' && Number.isFinite(out.min) && Number.isFinite(out.max) && out.min > 0 && out.max >= out.min;
+ const parts = [];
+ if (cookKnown) parts.push(`Nấu ${money(cook.lower)} – ${money(cook.upper)} đ${cook.status === 'PARTIAL' ? ' (ước tính)' : ''}`);
+ if (outKnown) parts.push(`Ăn ngoài ${money(out.min)} – ${money(out.max)} đ`);
+ const line = parts.length ? `<p class="rec-price-line">${parts.map(x => `<span>${esc(x)}</span>`).join('')}</p>` : '<p class="rec-price-line is-unknown">Chưa có giá tham khảo</p>';
+ return { line, known: parts.length > 0 };
 }
 function recommendationDishCosts(d) {
  const money = v => esc((Math.round(v / 1000) * 1000).toLocaleString('vi-VN'));
@@ -395,16 +397,22 @@ function renderNextMealDishCard(d, isDiscovery = false) {
  const photo = typeof foodImageSrc === 'function'
   ? foodImageSrc({ ...d, ...(apiPhoto ? { imageUrl: apiPhoto } : {}) })
   : (apiPhoto || 'images/food-placeholder.svg');
+ const costs = recommendationCostSummary(d);
  return `<article class="dish-card card-enter">
-  <div class="bento-dish-photo">
-   <img class="${photo === 'images/food-placeholder.svg' ? 'is-placeholder' : ''}" src="${esc(photo)}" alt="${esc(parsed.displayName)}" loading="lazy" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.classList.add('is-placeholder');this.src='images/food-placeholder.svg';}">
+  <div class="rec-dish-top">
+   <div class="bento-dish-photo">
+    <img class="${photo === 'images/food-placeholder.svg' ? 'is-placeholder' : ''}" src="${esc(photo)}" alt="${esc(parsed.displayName)}" loading="lazy" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.classList.add('is-placeholder');this.src='images/food-placeholder.svg';}">
+   </div>
+   <div class="rec-dish-summary">
+    <h3>${esc(parsed.displayName)}</h3>
+    ${isDiscovery ? '<span class="tag">Khám phá · chưa đủ dữ liệu</span>' : ''}
+    ${parsed.metaTags.length ? `<div class="dish-meta-tags">${parsed.metaTags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>` : ''}
+    <p class="metric-note">${esc(nutParts)}</p>
+    ${costs.line}
+   </div>
   </div>
   <div class="dish-card-inner">
-   <h3>${esc(parsed.displayName)}</h3>
-   ${isDiscovery ? '<span class="tag">Khám phá · chưa đủ dữ liệu</span>' : ''}
-   ${parsed.metaTags.length ? `<div class="dish-meta-tags">${parsed.metaTags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>` : ''}
-   <p class="metric-note">${esc(nutParts)}</p>
-   ${recommendationDishCosts(d)}
+   ${costs.known ? `<details class="rec-cost-more"><summary>Chi tiết giá</summary>${recommendationDishCosts(d)}</details>` : ''}
    ${recommendationReasons(d.matchReasons)}
    <p class="metric-note rec-allergy-note">${esc(recommendationAllergyLabel(d.allergyCheckStatus))}</p>
    <div class="dish-card-actions">
@@ -439,7 +447,7 @@ function nextMealSectionHtml() {
 
  const dishesHtml = rotated.map(d => renderNextMealDishCard(d, false)).join('');
  const discoveryHtml = discoveryDishes.length
-  ? `<div class="next-meal-discovery" style="margin-top:16px"><h3>Khám phá thêm (chưa đủ dữ liệu để xác nhận ngân sách/dinh dưỡng)</h3><div class="next-meal-grid">${discoveryDishes.slice(0, 6).map(d => renderNextMealDishCard(d, true)).join('')}</div></div>`
+  ? `<div class="next-meal-discovery"><h3>Khám phá thêm</h3><p class="metric-note">Chưa đủ dữ liệu để xác nhận ngân sách và dinh dưỡng.</p><div class="next-meal-grid">${discoveryDishes.slice(0, 6).map(d => renderNextMealDishCard(d, true)).join('')}</div></div>`
   : '';
  const discReasons = new Set(discoveryDishes.flatMap(d => d?.budgetAssessment?.reasonCodes || []));
  const hasEatOutQuote = discoveryDishes.some(d => Number.isFinite(d?.estimatedEatOutPriceVnd?.min));
@@ -452,12 +460,12 @@ function nextMealSectionHtml() {
  const ic = typeof icon === 'function' ? icon : () => '';
  const presets = [50000, 100000, 200000];
  return `<section class="surface surface-pad card-enter rec-core-recommendations">
+  ${contextBanner}
   <div class="nm-compact-header">
    <div class="chip-group nm-budget-chips">
-    <span class="metric-note">Đổi ngân sách:</span>
+    <span class="metric-note">Ngân sách tối đa</span>
     ${presets.map(p => `<button type="button" class="chip ${Number(nextMealState.maxBudgetVnd) === p ? 'is-selected' : ''}" data-action="nm-budget-preset" data-budget="${p}">≤ ${(p / 1000)}k</button>`).join('')}
     <button type="button" class="chip ${!nextMealState.maxBudgetVnd ? 'is-selected' : ''}" data-action="nm-budget-preset" data-budget="">Tất cả</button>
-    ${allDishes.length > 3 ? `<button type="button" class="secondary-button nm-swap-btn" data-action="next-meal-swap">${ic('shuffle', 14)}<span>Đổi món</span></button>` : ''}
    </div>
   </div>
   <details class="nm-advanced-filters">
@@ -469,7 +477,6 @@ function nextMealSectionHtml() {
    </div>
    <p class="metric-note">Lưu ý ăn ngoài: Chưa xác minh thực đơn, giá bán hoặc dinh dưỡng tại quán.${effectiveRegion ? ` Vùng giá ước tính: ${esc(effectiveRegion)}.` : ''}</p>
   </details>
-  ${contextBanner}
   ${[nm?.regionNotice, nm?.catalogExpiryNotice,
    nm?.activityAssumed === true ? 'Mức vận động đang được giả định là ít vận động; kết quả chưa phản ánh mức vận động đã xác minh.' : null,
    ctx?.diaryCompleteness === 'PARTIAL' || ctx?.diaryCompleteness === 'UNKNOWN' ? 'Nhật ký thiếu dữ liệu dinh dưỡng; tổng hôm nay và phần còn lại chưa đầy đủ.' : null,
@@ -479,6 +486,13 @@ function nextMealSectionHtml() {
 
   ${nm?.status === 'PROFILE_INCOMPLETE_FALLBACK' ? `<div class="notice notice-warn nm-compact-notice">${ic('info', 14)}<span>Đang gợi ý thông thường theo ngân sách — hoàn thiện hồ sơ để cá nhân hóa dinh dưỡng &amp; bảo vệ độ tuổi.</span></div>` : ''}
   ${nm?.allergySafetyNotice ? `<div class="notice notice-warn nm-compact-notice">${ic('shield-alert', 14)}<span>${esc(nm.allergySafetyNotice)}</span></div>` : ''}
+  <div class="rec-list-head">
+   <h2>Món cho bạn</h2>
+   <div class="rec-list-actions">
+    ${allDishes.length > 3 ? `<button type="button" class="secondary-button" data-action="next-meal-swap">${ic('shuffle', 14)}<span>Đổi món</span></button>` : ''}
+    <button type="button" class="secondary-button" data-action="recommendation-eat-out">${ic('map-pin', 14)}<span>Ăn ngoài</span></button>
+   </div>
+  </div>
   ${nextMealState.loading
    ? (typeof skeletonCard === 'function' ? `<div class="next-meal-grid">${skeletonCard(3)}${skeletonCard(3)}${skeletonCard(3)}</div>` : '<p>Đang tải...</p>')
    : nextMealState.error
@@ -492,7 +506,6 @@ function nextMealSectionHtml() {
 function recommendationsView() {
  if (recommendationState.token !== getToken()) resetRecommendations();
  return `${pageHeading('Gợi ý bữa ăn & Nấu ăn','Cá nhân hóa theo hồ sơ, sở thích, dị ứng và ngân sách của bạn.')}
- ${recModeTabs('recommendations')}
  ${nextMealSectionHtml()}`;
 }
 function focusRecommendationFeedback() {
