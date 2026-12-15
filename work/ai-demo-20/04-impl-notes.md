@@ -76,8 +76,16 @@ P1 và phần integration-test của P8, P9 dành cho giai đoạn test theo wf-
 - evaluate.py (evidence/implement-pilot-check.log và diagnostics.json) kiểm tra 18 ảnh khác theo mã hàng nguồn, 6 mỗi nhóm, conf 0,25. Cả 18 có nhãn dự kiến, 5 có nhiều khung, chưa kiểm IoU hay số lượng đúng trên các ảnh này. Nền xám 480×640 và 640×640 bị gán bánh mì thịt. Đã dùng ba màu nền tương tự khi train, đây chỉ là chẩn đoán.
 - Notebook FoodAI-V2-Colab.ipynb và pilot-data.zip ở cùng thư mục ngoài Git. Kiểm cục bộ phần giải nén và kiểm nhãn bằng verify_notebook.py, thay trình tải tệp và GPU bằng đầu vào local (evidence/implement-pilot-notebook.log). Chưa chạy trên GPU do Chrome chặn tải tệp qua tiện ích. Toàn bộ train thực hiện trên CPU. Mô hình v1, cấu hình và DB không thay đổi.
 
+### Gói thử nghiệm 7.250 ảnh cho Colab
+
+- Ngoài Git tại `E:/FoodAI-data/` có FoodAI-7250.zip, FoodAI-7250-Colab.ipynb, FoodAI-7250-counts.csv và FoodAI-7250-preview.jpg. SHA256 của ZIP là `25429e6f7ca5efac9a0e5a81cde1858f177ce7884093d00d8a49335806a3472c`. Chỉ thử nghiệm phi thương mại. Xem README.txt và manifest.jsonl trong ZIP để tra nguồn và giấy phép từng ảnh.
+- 6.621 ảnh từ jeandeanny/vn-food-combined-2026, 600 từ Open Images, 29 từ Wikimedia Commons. Lọc trùng SHA256 và pHash, kể cả ảnh lật. Có 5.940 train, 1.310 val theo 25 ID demo20. 6.850 ảnh có nhãn và 400 ảnh nền lọc theo tag. Ảnh món chủ yếu là nhãn máy FoodSeg103 lấy vùng chính, dụng cụ dùng mask Open Images và ellipse cho đĩa. Nhãn chưa duyệt thủ công toàn bộ, có viền thiếu phần bánh hoặc lẫn món bên cạnh.
+- Chưa đạt phân bổ đã đề xuất. Xôi mặn 5 ảnh, bánh mì không 7 (gồm baguette), gà nướng 7, cá chiên 10. Chưa có tập 800 mâm gán đủ từng món, kích thước chuẩn hay khối lượng thực. Val có nhãn máy. Chưa chạy train gói này trên GPU và chưa thay đổi mô hình phục vụ.
+
+- Chạy `python verify.py` bằng venv AI trong scratch/vn-batch. Phần kiểm ZIP và giải nén của notebook, đối chiếu hash, check_det_dataset và verify_image_label đọc đủ 7.250 cặp, 6.940 polygon. Xem evidence/implement-vn-verify.log. Lệnh `python .agents/scripts/scope.py ai-demo-20 --stage implement` đạt, xem evidence/implement-vn-scope.log.
+
 ## Bước tiếp theo
 
 Đang chờ dữ liệu P2–P3. Tiếp tục implement từ bộ ảnh có nhãn, kích thước dụng cụ và số cân từng phần theo foodai-ai-service/README.md. Chỉ duyệt implement khi có trọng số v2 và bản hiệu chỉnh đã kiểm. Sau đó thực hiện kiểm thử tích hợp và workbook ở test.
 
-Cập nhật 2026-12-15 20:23, Codex.
+Cập nhật 2026-12-15 22:52, Codex.
