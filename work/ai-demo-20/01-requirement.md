@@ -3,11 +3,14 @@ task: ai-demo-20
 title: Nhận diện 20 nhóm món và ước lượng gam trên mâm cơm
 type: feature
 stage: requirement
-status: draft
 size: L
 contract_change: yes
 automation_mode: manual
 affected: [foodai-ai-service, backend, Database, frontend, docs]
+status: approved
+approved_by: dyuuanq05
+approved_at: 2026-12-15 19:31 +0700
+content_hash: sha256:83483853da8ad928
 ---
 
 # ai-demo-20 · Nhận diện từng món trong ảnh mâm cơm
