@@ -293,3 +293,11 @@ html[data-nav-dir="back"]::view-transition-new(root) { animation: vt-in-left 320
 .rec-cost-more > summary::-webkit-details-marker, .rec-match-reasons > summary::-webkit-details-marker { display: none; }
 .rec-cost-more > summary::after, .rec-match-reasons > summary::after { content: ""; width: 7px; height: 7px; margin-right: 4px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform 200ms var(--ease-out); }
 .rec-cost-more[open] > summary::after, .rec-match-reasons[open] > summary::after { transform: rotate(-135deg); }
+
+/* MOBILE-10: diary date bar. 44px pill, long dates wrap instead of clipping, hidden input stays inside the pill. */
+@media (max-width: 760px) {
+	.diary-date-control { min-height: 44px; }
+	.diary-date-control > svg { flex: 0 0 15px; }
+	.diary-date-text { overflow: visible; white-space: normal; text-align: center; line-height: 1.25; }
+	#app .diary-date-control input[type="date"] { min-height: 0; height: 100%; max-height: 100%; }
+}
