@@ -114,11 +114,11 @@ test('foodImageSrc resolves only to existing files in frontend/images', () => {
 	}
 });
 
-test('index.html loads admin.js (guarded by ROLE_ADMIN) and includes Be Vietnam Pro font', () => {
+test('index.html loads admin.js (guarded by ROLE_ADMIN) and uses self-hosted Plus Jakarta Sans font', () => {
 	const html = fs.readFileSync(path.join(FE_ROOT, 'index.html'), 'utf8');
 	assert.equal(html.includes('js/pages/admin.js'), true);
 	const fonts = fs.readFileSync(path.join(FE_ROOT, 'css/fonts.css'), 'utf8');
-	assert.ok(fonts.includes('Be Vietnam Pro'));
+	assert.ok(fonts.includes('Plus Jakarta Sans'));
 });
 
 test('AUTH_MEDIA_CONFIG is centralized and exposes required video properties', () => {
