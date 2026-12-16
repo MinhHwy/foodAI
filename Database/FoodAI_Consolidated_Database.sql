@@ -73,6 +73,8 @@ CREATE TABLE user_settings (
     weight_unit ENUM('KG','LB') NOT NULL DEFAULT 'KG',
     daily_reminders_enabled BOOLEAN NOT NULL DEFAULT TRUE,
     dietary_notes VARCHAR(1000) NULL COMMENT 'Free-text preference only; not a verified allergy list',
+    chat_ai_consent TINYINT(1) NOT NULL DEFAULT 0,
+    chat_ai_consent_at DATETIME NULL DEFAULT NULL,
     updated_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
     PRIMARY KEY (user_id),
     CONSTRAINT fk_user_settings_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE

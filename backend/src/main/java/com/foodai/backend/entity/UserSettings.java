@@ -44,6 +44,12 @@ public class UserSettings {
 	@Column(name = "dietary_notes", length = 1000)
 	private String dietaryNotes;
 
+	@Column(name = "chat_ai_consent", nullable = false)
+	private Boolean chatAiConsent = false;
+
+	@Column(name = "chat_ai_consent_at")
+	private LocalDateTime chatAiConsentAt;
+
 	@Column(name = "updated_at", nullable = false, insertable = false, updatable = false)
 	private LocalDateTime updatedAt;
 
@@ -62,5 +68,9 @@ public class UserSettings {
 	public void setDailyRemindersEnabled(Boolean dailyRemindersEnabled) { this.dailyRemindersEnabled = dailyRemindersEnabled; }
 	public String getDietaryNotes() { return dietaryNotes; }
 	public void setDietaryNotes(String dietaryNotes) { this.dietaryNotes = dietaryNotes; }
+	public Boolean getChatAiConsent() { return chatAiConsent; }
+	public void setChatAiConsent(Boolean chatAiConsent) { this.chatAiConsent = chatAiConsent; }
+	public LocalDateTime getChatAiConsentAt() { return chatAiConsentAt; }
+	public void setChatAiConsentAt(LocalDateTime chatAiConsentAt) { this.chatAiConsentAt = chatAiConsentAt; }
 	public LocalDateTime getUpdatedAt() { return updatedAt; }
 }
