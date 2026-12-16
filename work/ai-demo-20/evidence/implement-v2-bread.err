@@ -1,9 +1,0 @@
-Traceback (most recent call last):
-  File "E:\FoodAI_V2\foodAI\work\ai-demo-20\scratch\candidate_bread.py", line 19, in <module>
-    res=predict_demo(im,cached,dict(foods={},confidence=.3,iou=.5,breadConfidence=t))
-  File "E:\FoodAI_V2\foodAI\foodai-ai-service\app\demo_v2.py", line 129, in predict_demo
-    scale = pixels_per_cm(((label, mask) for label, mask, _, _ in objects), config)
-  File "E:\FoodAI_V2\foodAI\foodai-ai-service\app\demo_v2.py", line 79, in pixels_per_cm
-    elif ratio > config["stickRatio" if label == "chopstick" else "spoonRatio"]:
-                 ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-KeyError: 'spoonRatio'
