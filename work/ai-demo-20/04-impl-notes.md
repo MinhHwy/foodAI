@@ -13,22 +13,22 @@ started_at: 2026-12-15 19:45
 | Bước | Trạng thái | Kiểm tra | Log |
 |---|---|---|---|
 | P1 | Chờ test | phase11-real-services.cjs thuộc integration-test | — |
-| P2 | Đã train thử 3 nhóm, chờ đủ dữ liệu | CPU, 24 epoch, 49 ảnh train và 13 ảnh validation. Không phát hành | evidence/implement-pilot-three.log |
+| P2 | Đã tích hợp ứng viên 25 lớp, chờ tập nghiệm thu | Kiểm cục bộ với 1.310 ảnh val và 2 mâm ngoài tập. Chưa bật v2 | evidence/implement-v2-val.log |
 | P3 | Đã viết công cụ, chờ cân | unittest sửa lỗi kiểu NumPy, chạy lại đạt | evidence/implement-final-ai.log |
 | P4 | Xong phần code | unittest test_demo_v2 đạt | evidence/implement-final-ai.log |
 | P5 | Xong phần code | unittest test_predict_contract đạt | evidence/implement-final-ai.log |
 | P6 | Xong phần code | Maven mock 62/62 đạt | evidence/implement-final-backend.log |
 | P7 | Xong phần code | npm ci --ignore-scripts rồi npm test 254/254 | evidence/implement-final-frontend.log |
 | P8 | Đã viết SQL, chưa chạy MySQL | Đối chiếu tĩnh SHA, 20/25 lớp và 22 nhãn Spring/SQL đạt | evidence/implement-P8.log |
-| P9 | Chờ dữ liệu và giai đoạn test | Chưa có trọng số, ảnh và số cân thật | — |
+| P9 | Chờ dữ liệu và giai đoạn test | Thiếu ảnh nghiệm thu, kích thước chuẩn và số cân | — |
 
 ## 2. File đã thay đổi
 
-Nhánh feat/ai-demo-20. Tổng cộng 15 file sản phẩm, tài liệu và test trong phạm vi.
+Nhánh feat/ai-demo-20. Tổng cộng 16 file sản phẩm, tài liệu và test trong phạm vi.
 
 | Thư mục | File |
 |---|---|
-| foodai-ai-service | README.md, app/main.py, app/demo_v2.py, tools/calibrate.py, tests/test_demo_v2.py, tests/test_predict_contract.py |
+| foodai-ai-service | README.md, models/demo-v2.pt, app/main.py, app/demo_v2.py, tools/calibrate.py, tests/test_demo_v2.py, tests/test_predict_contract.py |
 | backend | RecognitionResponse.java, RecognitionResultIngestionService.java, RecognitionService.java, OwnershipTest.java, RecognitionResultIngestionServiceTest.java |
 | frontend | js/pages/recognition.js, css/pages/recognition.css, tests/mvp-integration.test.cjs |
 | Database | catalog/ai-demo-20.sql |
@@ -84,8 +84,16 @@ P1 và phần integration-test của P8, P9 dành cho giai đoạn test theo wf-
 
 - Chạy `python verify.py` bằng venv AI trong scratch/vn-batch. Phần kiểm ZIP và giải nén của notebook, đối chiếu hash, check_det_dataset và verify_image_label đọc đủ 7.250 cặp, 6.940 polygon. Xem evidence/implement-vn-verify.log. Lệnh `python .agents/scripts/scope.py ai-demo-20 --stage implement` đạt, xem evidence/implement-vn-scope.log.
 
+### 2026-12-16 · Ứng viên Colab và thử nghiệm cục bộ
+
+- Gói FoodAI-candidate.zip của nhóm khớp manifest tập 7.250 ảnh. YOLOv8s-seg, 640 px, seed 42, batch 8, chọn epoch 20/28. Lưu nguyên candidate.pt qua LFS thành models/demo-v2.pt, SHA256 da3684f45701f309c4d58ea31da86a539cefc11c383ec9bcd2213561673ace7a. Không bật v2 trong API. Kiểm v1 khớp SHA Git, FastAPI TestClient /health đạt.
+- Chạy candidate_eval.py trong scratch bằng venv AI, Ultralytics 8.4.239 CPU. 1.310 ảnh validation, 0 hỏng, mAP50 khung 76,52%, mask 74,30%, mask mAP50–95 52,84%. Đây là lượt đo lại, khác log Colab. Mask AP50 đĩa 0,88%, đũa 14,85%, muỗng 44,60%. Hai ảnh bánh mì không quá ít để kết luận.
+- Thử 175 ảnh bánh mì với candidate_bread.py, tắt tính tỷ lệ khi so ngưỡng. Ngưỡng 0,50 thay cho 0,80 trong CLI giúp bánh mì thịt từ 5 lên 67/93, nhãn chung giảm từ 68 còn 48/80, bánh mì không 0/2. Tại 0,50 chạy candidate_predict.py với predict_demo thật, đúng duy nhất nhãn kỳ vọng 72/97 ảnh đơn, đúng danh sách 1/10 ảnh ghép. Hai mâm Wikimedia ngoài tập chỉ trả một khung mỗi ảnh. Chưa tính IoU và chưa nghiệm thu qua Spring.
+- Chạy mix_train.py ngoài Git, thêm 120 ảnh ghép từ train và dùng 120 ảnh đơn, so trên 80 ảnh đơn và 24 ảnh ghép từ val. CPU 384 px, seed 42, AdamW 0,00015, freeze 20, batch 4, 3 epoch. Mask mAP50 trên 104 ảnh từ 59,68% lên 61,05%. Chạy candidate_mixed.py trên cùng bộ xem thử cho 69/97 và 1/10, hai mâm trả 0 và 1 khung. Giữ bản Colab. Báo cáo cục bộ ở E:/FoodAI-data/evaluation-v2/report.html.
+- python -m unittest discover -s tests đạt 12/12, python -m app.demo_v2 chạy hai ảnh. Log trong evidence/implement-v2-{unit,health,cli,val,bread2,preview,mix,mixed,comparison,scope,diff}.log. Phạm vi đạt và git diff --check chỉ cảnh báo xuống dòng.
+
 ## Bước tiếp theo
 
-Đang chờ dữ liệu P2–P3. Tiếp tục implement từ bộ ảnh có nhãn, kích thước dụng cụ và số cân từng phần theo foodai-ai-service/README.md. Chỉ duyệt implement khi có trọng số v2 và bản hiệu chỉnh đã kiểm. Sau đó thực hiện kiểm thử tích hợp và workbook ở test.
+P2–P3 cần ảnh thật có nhãn riêng từng phần, ưu tiên mâm, hai loại bánh mì, đĩa và đũa. Thư mục demo20/images rỗng, references.csv và weights.csv chưa có số đo. Chưa tạo demo-v2.json. Cần hiệu chỉnh từ cân mẫu và kiểm tập độc lập trước khi bật v2 theo P9.
 
-Cập nhật 2026-12-15 22:52, Codex.
+Cập nhật 2026-12-16, Codex.

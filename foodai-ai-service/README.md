@@ -40,6 +40,25 @@ Mặc định vẫn chạy `foodai-yolov8-v1`. Chỉ bật v2 sau khi có trọn
 hiệu chỉnh theo dụng cụ thật và ánh xạ catalog. Giữ nguyên `models/best.pt` cho v1
 và đường upload trực tiếp. Các lệnh dưới đây chạy từ foodai-ai-service trong venv.
 
+### Thử ảnh cục bộ trước khi có số cân
+
+Tải `models/demo-v2.pt` qua Git LFS rồi chạy từ thư mục dịch vụ.
+
+```powershell
+python -m app.demo_v2 "D:\anh\mon-don.jpg" "D:\anh\mam.jpg"
+```
+
+Mỗi dòng JSON ứng với một ảnh. Khung dùng tọa độ chuẩn hóa sau khi chỉnh hướng EXIF.
+Chế độ này bỏ dụng cụ khỏi danh sách món và luôn trả `estimatedGrams: null`.
+Khi xem thử, ngưỡng phát hiện là 0,30, IoU là 0,50 và ngưỡng nhận diện
+biến thể bánh mì là 0,50. Chưa nghiệm thu trên bộ dụng cụ của nhóm. API v2 vẫn
+yêu cầu `demo-v2.json` hợp lệ khớp SHA-256 của trọng số. Chạy lệnh trên không đổi
+phiên bản API, không gửi ảnh ra ngoài và không ghi nhật ký ăn uống.
+
+Trọng số thử nghiệm từ FoodAI-7250 dùng cho nghiên cứu phi thương mại.
+Giữ gói dữ liệu gốc kèm README.txt và manifest.jsonl để đối chiếu nguồn và
+giấy phép từng ảnh trước khi chia sẻ. Không dùng ảnh validation để nghiệm thu.
+
 ### Thu dữ liệu
 
 - Đo đường kính ngoài đĩa, chiều dài từng chiếc đũa và muỗng theo cm. Dùng cùng bộ

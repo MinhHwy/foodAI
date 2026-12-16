@@ -39,6 +39,15 @@ class DemoTest(unittest.TestCase):
             masks=SimpleNamespace(data=torch.tensor(np.array([o[1] for o in objects]))))]
         return demo.predict_demo(Image.new("RGB", (100, 100)), model, self.config)
 
+    def test_preview_without_calibration(self):
+        self.config = None
+        rows = self.predict(("plate", self.plate, .95), ("pho_bo", self.food, .9))
+        self.assertEqual([row["label"] for row in rows], ["pho_bo"])
+        self.assertIsNone(rows[0]["estimatedGrams"])
+        with tempfile.TemporaryDirectory() as directory:
+            with self.assertRaises(FileNotFoundError):
+                demo.load_demo(directory)
+
     def test_reference_geometry(self):
         tools = [("plate", self.plate), ("chopstick", rectangle(5, 5, 40, 2)),
                  ("spoon", rectangle(5, 5, 20, 5))]

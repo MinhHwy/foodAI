@@ -50,10 +50,14 @@ def load_demo(directory):
     weights = directory / "demo-v2.pt"
     if hashlib.sha256(weights.read_bytes()).hexdigest() != config["sha256"]:
         raise ValueError("Demo model checksum mismatch")
+    return load_candidate(weights), config
+
+
+def load_candidate(weights):
     model = YOLO(str(weights))
     if model.task != "segment" or tuple(model.names[i] for i in range(len(model.names))) != CLASSES:
         raise ValueError("Expected demo segmentation model with ordered classes")
-    return model, config
+    return model
 
 
 def complete(mask):
@@ -103,6 +107,9 @@ def same_loaf(a, b, threshold):
 
 
 def predict_demo(image, model, config):
+    calibrated = config is not None
+    if not calibrated:
+        config = dict(confidence=.30, iou=.50, breadConfidence=.50, foods={})
     width, height = image.size
     result = model.predict(source=image, conf=config["confidence"], iou=config["iou"],
                            retina_masks=True, verbose=False)[0]
@@ -117,7 +124,9 @@ def predict_demo(image, model, config):
         label = CLASSES[int(box.cls.item())]
         mask = None if masks is None else masks.data[i].cpu().numpy().astype(bool, copy=False)
         objects.append((label, mask, float(box.conf.item()), box.xyxy[0].tolist()))
-    scale = pixels_per_cm(((label, mask) for label, mask, _, _ in objects), config)
+    scale = None
+    if calibrated:
+        scale = pixels_per_cm(((label, mask) for label, mask, _, _ in objects), config)
     predictions = []
     loaves = []
     for label, mask, score, coords in sorted(objects, key=lambda obj: -obj[2]):
@@ -139,3 +148,17 @@ def predict_demo(image, model, config):
             loaves.append((mask, item))
         predictions.append(item)
     return predictions[:50]
+
+
+if __name__ == "__main__":
+    import argparse
+    from PIL import Image, ImageOps
+
+    parser = argparse.ArgumentParser(description="Preview demo-v2 locally without estimating grams")
+    parser.add_argument("images", type=Path, nargs="+")
+    args = parser.parse_args()
+    candidate = load_candidate(Path(__file__).resolve().parents[1] / "models/demo-v2.pt")
+    for path in args.images:
+        with Image.open(path) as source:
+            image = ImageOps.exif_transpose(source).convert("RGB")
+        print(json.dumps({"image": path.name, "predictions": predict_demo(image, candidate, None)}))
