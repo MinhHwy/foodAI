@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "providerId": "mock-danang-v1",
+  "isMock": true,
+  "attributionRequired": true,
+  "disclaimer": "Dữ liệu mẫu phục vụ phát triển & kiểm thử (Mock). Không đại diện cho địa điểm, thực đơn hoặc giờ mở cửa thực tế.",
+  "places": [
+    {
+      "id": "mock:dn:001",
+      "name": "Quán Bún Bò Mẫu (Hải Châu)",
+      "canonicalCategory": "NOODLE_SHOP",
+      "rawCategories": ["catering.restaurant", "noodle_soup", "bún bò", "phở"],
+      "address": "Khu vực Nguyễn Văn Linh, Hải Châu, Đà Nẵng",
+      "areaLabel": "Hải Châu, Đà Nẵng",
+      "latitude": 16.0602,
+      "longitude": 108.2156,
+      "distanceMeters": null,
+      "distanceType": "STRAIGHT_LINE",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=qu%C3%A1n%20b%C3%BAn%20b%C3%B2%20H%E1%BA%A3i%20Ch%C3%A2u%20%C4%90%C3%A0%20N%E1%BA%B5ng",
+      "sourceAttribution": {
+        "sourceName": "FoodAI Mock Fixture v1",
+        "license": "INTERNAL_DEV_ONLY",
+        "checkedAt": "2026-12-03"
+      },
+      "optionalFields": {
+        "rating": null,
+        "reviewCount": null,
+        "priceLevel": null,
+        "openingHours": null,
+        "phone": null,
+        "imageUrl": null,
+        "operationalStatus": "UNKNOWN",
+        "menuEvidence": "NONE"
+      },
+      "isMock": true
+    },
+    {
+      "id": "mock:dn:002",
+      "name": "Quán Cơm Gia Đình Mẫu (Thanh Khê)",
+      "canonicalCategory": "RICE_SHOP",
+      "rawCategories": ["catering.restaurant", "rice_dish", "cơm gà", "cơm tấm", "cơm gia đình"],
+      "address": "Khu vực Điện Biên Phủ, Thanh Khê, Đà Nẵng",
+      "areaLabel": "Thanh Khê, Đà Nẵng",
+      "latitude": 16.0654,
+      "longitude": 108.1923,
+      "distanceMeters": null,
+      "distanceType": "STRAIGHT_LINE",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=qu%C3%A1n%20c%C6%A1m%20Thanh%20Kh%C3%AA%20%C4%90%C3%A0%20N%E1%BA%B5ng",
+      "sourceAttribution": {
+        "sourceName": "FoodAI Mock Fixture v1",
+        "license": "INTERNAL_DEV_ONLY",
+        "checkedAt": "2026-12-03"
+      },
+      "optionalFields": {
+        "rating": null,
+        "reviewCount": null,
+        "priceLevel": null,
+        "openingHours": null,
+        "phone": null,
+        "imageUrl": null,
+        "operationalStatus": "UNKNOWN",
+        "menuEvidence": "NONE"
+      },
+      "isMock": true
+    },
+    {
+      "id": "mock:dn:003",
+      "name": "Tiệm Bánh Mì & Ăn Nhẹ Mẫu (Sơn Trà)",
+      "canonicalCategory": "STREET_FOOD",
+      "rawCategories": ["catering.fast_food", "banh_street_food", "bánh mì", "bánh xèo", "gỏi cuốn"],
+      "address": "Khu vực Võ Văn Kiệt, Sơn Trà, Đà Nẵng",
+      "areaLabel": "Sơn Trà, Đà Nẵng",
+      "latitude": 16.0621,
+      "longitude": 108.2375,
+      "distanceMeters": null,
+      "distanceType": "STRAIGHT_LINE",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=b%C3%A1nh%20m%C3%AC%20S%C6%A1n%20Tr%C3%A0%20%C4%90%C3%A0%20N%E1%BA%B5ng",
+      "sourceAttribution": {
+        "sourceName": "FoodAI Mock Fixture v1",
+        "license": "INTERNAL_DEV_ONLY",
+        "checkedAt": "2026-12-03"
+      },
+      "optionalFields": {
+        "rating": null,
+        "reviewCount": null,
+        "priceLevel": null,
+        "openingHours": null,
+        "phone": null,
+        "imageUrl": null,
+        "operationalStatus": "UNKNOWN",
+        "menuEvidence": "NONE"
+      },
+      "isMock": true
+    },
+    {
+      "id": "mock:dn:004",
+      "name": "Quán Phở & Mì Quảng Mẫu (Cẩm Lệ)",
+      "canonicalCategory": "NOODLE_SHOP",
+      "rawCategories": ["catering.restaurant", "noodle_soup", "phở bò", "mì quảng"],
+      "address": "Khu vực Cách Mạng Tháng 8, Cẩm Lệ, Đà Nẵng",
+      "areaLabel": "Cẩm Lệ, Đà Nẵng",
+      "latitude": 16.0215,
+      "longitude": 108.2089,
+      "distanceMeters": null,
+      "distanceType": "STRAIGHT_LINE",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=m%C3%AC%20qu%E1%BA%A3ng%20C%E1%BA%A9m%20L%E1%BB%87%20%C4%90%C3%A0%20N%E1%BA%B5ng",
+      "sourceAttribution": {
+        "sourceName": "FoodAI Mock Fixture v1",
+        "license": "INTERNAL_DEV_ONLY",
+        "checkedAt": "2026-12-03"
+      },
+      "optionalFields": {
+        "rating": null,
+        "reviewCount": null,
+        "priceLevel": null,
+        "openingHours": null,
+        "phone": null,
+        "imageUrl": null,
+        "operationalStatus": "UNKNOWN",
+        "menuEvidence": "NONE"
+      },
+      "isMock": true
+    }
+  ]
+}

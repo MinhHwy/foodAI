@@ -1,0 +1,161 @@
+.admin-page { display: grid; gap: 14px; }
+.admin-role-strip {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	flex-wrap: wrap;
+	padding: 10px 14px;
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-md);
+	background: linear-gradient(90deg, var(--color-primary-soft), var(--color-surface));
+}
+.admin-role-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 12px;
+	font-weight: 800;
+	letter-spacing: 0.3px;
+	color: var(--color-primary-hover);
+}
+.admin-role-strip small { font-size: 12px; color: var(--color-muted-foreground); }
+.admin-header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.admin-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.admin-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.admin-kpi-card { padding: 14px 16px; display: grid; gap: 4px; }
+.admin-kpi-card span { font-size: 12px; color: var(--color-muted-foreground); font-weight: 600; }
+.admin-kpi-card strong { font-size: 22px; color: var(--color-foreground); font-weight: 800; }
+.admin-kpi-card small { font-size: 12px; color: var(--color-primary-hover); line-height: 1.4; }
+.admin-charts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.admin-svg-chart { width: 100%; height: auto; display: block; margin-top: 8px; }
+.admin-chart-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; font-size: 12px; color: var(--color-muted-foreground); }
+.admin-chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.admin-chart-legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.admin-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.admin-toolbar input[type="search"] { flex: 1 1 220px; min-height: 40px; }
+@media (max-width: 760px) {
+	.admin-toolbar input[type="search"] { flex: 0 0 auto; width: 100%; height: 42px; }
+}
+.admin-toolbar select { min-height: 40px; }
+.admin-table-wrap { overflow-x: auto; }
+.admin-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.admin-table th, .admin-table td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--color-border); vertical-align: middle; }
+.admin-table th { font-size: 12px; color: var(--color-muted-foreground); font-weight: 700; white-space: nowrap; }
+.admin-sub { display: block; font-size: 12px; color: var(--color-muted-foreground); margin-top: 2px; word-break: break-word; }
+.admin-row-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.admin-row-btn { min-height: 34px; padding: 6px 10px; font-size: 12px; }
+.admin-pagination { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; font-size: 12px; color: var(--color-muted-foreground); flex-wrap: wrap; }
+.admin-pagination-btns { display: flex; gap: 8px; }
+
+.admin-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 4px 9px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 700;
+	white-space: nowrap;
+}
+.admin-pill.is-ok { background: #e7f9ef; color: #065f46; border: 1px solid #a7f3d0; }
+.admin-pill.is-warn { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+.admin-pill.is-danger { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+.admin-pill.is-muted { background: var(--color-muted-surface); color: var(--color-muted-foreground); border: 1px solid var(--color-border); }
+
+.admin-health-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.admin-health-card { display: grid; gap: 8px; align-content: start; }
+.admin-health-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.admin-health-head h3 { margin: 0; font-size: 14px; font-weight: 700; }
+.admin-health-metrics {
+	margin: 0;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 6px 12px;
+	padding-top: 8px;
+	border-top: 1px dashed var(--color-border);
+	font-size: 12px;
+}
+.admin-health-metrics dt { color: var(--color-muted-foreground); font-weight: 600; }
+.admin-health-metrics dd { margin: 0; font-weight: 700; color: var(--color-foreground); word-break: break-word; overflow-wrap: anywhere; }
+
+.admin-modal-dialog { width: min(100%, 620px); }
+.admin-detail-grid {
+	margin: 0;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 10px 14px;
+}
+.admin-detail-grid div { padding: 8px 10px; border-radius: var(--radius-sm); background: var(--color-background); border: 1px solid var(--color-border); }
+.admin-detail-grid dt { font-size: 11px; color: var(--color-muted-foreground); font-weight: 700; }
+.admin-detail-grid dd { margin: 3px 0 0; font-size: 13px; color: var(--color-foreground); word-break: break-word; overflow-wrap: anywhere; }
+.admin-detail-section { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--color-border); }
+.admin-detail-section h3 { margin: 0 0 8px; font-size: 14px; }
+.admin-detail-section ul, .admin-detail-section ol { margin: 0; padding-left: 18px; display: grid; gap: 5px; font-size: 13px; }
+.admin-edit-form { display: grid; gap: 12px; }
+.admin-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.admin-sidebar-profile { cursor: default; }
+.admin-side-nav { flex: 1 1 auto; overflow-y: auto; }
+.admin-topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+@media (max-width: 1024px) {
+	.admin-workspace-shell .content { padding-bottom: 28px; }
+}
+
+@media (max-width: 960px) {
+	.admin-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.admin-charts-grid, .admin-health-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+	.admin-workspace-shell .admin-sidebar {
+		display: block;
+		position: relative;
+		inset: auto;
+		width: 100%;
+		max-width: 100%;
+		border-right: 0;
+		border-bottom: 1px solid var(--color-border);
+		background: var(--color-surface);
+	}
+	.admin-workspace-shell .admin-sidebar .brand,
+	.admin-workspace-shell .admin-sidebar-profile {
+		display: none;
+	}
+	.admin-workspace-shell .admin-side-nav {
+		display: flex;
+		flex-direction: row;
+		flex-wrap: nowrap;
+		gap: 6px;
+		padding: 8px 12px;
+		overflow-x: auto;
+		overflow-y: hidden;
+		-webkit-overflow-scrolling: touch;
+	}
+	.admin-workspace-shell .admin-side-nav .nav-link {
+		flex: 0 0 auto;
+		white-space: nowrap;
+		min-height: 38px;
+		padding: 6px 12px;
+		border-radius: 999px;
+	}
+	.admin-workspace-shell .admin-workspace {
+		margin-left: 0;
+		padding-bottom: 28px;
+		min-width: 0;
+	}
+	.admin-workspace-shell .admin-topbar {
+		height: auto;
+		min-height: 54px;
+		padding: 8px 12px;
+		gap: 8px;
+		flex-wrap: wrap;
+	}
+	.admin-workspace-shell .admin-topbar-actions .secondary-button {
+		display: inline-flex;
+		min-height: 36px;
+		padding: 6px 10px;
+		font-size: 12px;
+	}
+}
+@media (max-width: 600px) {
+	.admin-kpi-grid, .admin-detail-grid, .admin-form-grid, .admin-health-metrics { grid-template-columns: 1fr; }
+}

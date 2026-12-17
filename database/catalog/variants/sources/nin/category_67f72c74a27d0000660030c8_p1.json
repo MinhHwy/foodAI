@@ -1,0 +1,1782 @@
+{
+ "data": [
+  {
+   "_id": "6877a6b660d6c84e9bd5cbdd",
+   "code": "6001",
+   "name_vi": "Bơ",
+   "name_en": "Butter, unsalted",
+   "category": "Dầu, mỡ, bơ",
+   "categoryEn": "Oil, fat, butter",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 0.5,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 83.5,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 0.5,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Retinol",
+     "name_en": "Retinol",
+     "value": 600,
+     "unit": "mcg",
+     "key": "retinol"
+    },
+    {
+     "name": "Vit A-RAE",
+     "name_en": "Vit A-RAE",
+     "value": 613.17,
+     "unit": "mcg",
+     "key": "vit-a-rae"
+    },
+    {
+     "name": "ß-carotene",
+     "name_en": "ß-carotene",
+     "value": 158,
+     "unit": "mcg",
+     "key": "carotene"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 12,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.1,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Natri",
+     "name_en": "Na",
+     "value": 11,
+     "unit": "mg",
+     "key": "na"
+    },
+    {
+     "name": "Kali",
+     "name_en": "K",
+     "value": 24,
+     "unit": "mg",
+     "key": "k"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.09,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 15.4,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Axit béo bão hòa tổng số",
+     "name_en": "Fatty acids, total saturated",
+     "value": 51.37,
+     "unit": "g",
+     "key": "fatty-acids-total-saturated"
+    },
+    {
+     "name": "C16:0",
+     "name_en": "C16:0",
+     "value": 21.7,
+     "unit": "g",
+     "key": "c16-0"
+    },
+    {
+     "name": "C17:0",
+     "name_en": "C17:0",
+     "value": 0.56,
+     "unit": "g",
+     "key": "c17-0"
+    },
+    {
+     "name": "C18:0",
+     "name_en": "C18:0",
+     "value": 10,
+     "unit": "g",
+     "key": "c18-0"
+    },
+    {
+     "name": "C20:0",
+     "name_en": "C20:0",
+     "value": 0.14,
+     "unit": "g",
+     "key": "c20-0"
+    },
+    {
+     "name": "Axit béo không bão hòa đơn tổng số",
+     "name_en": "Fatty acids, total monounsaturated",
+     "value": 21.02,
+     "unit": "g",
+     "key": "fatty-acids-total-monounsaturated"
+    },
+    {
+     "name": "C16:1 c",
+     "name_en": "C16:1 c",
+     "value": 0.96,
+     "unit": "g",
+     "key": "c16-1-c"
+    },
+    {
+     "name": "C18:1 c",
+     "name_en": "C18:1 c",
+     "value": 16.98,
+     "unit": "g",
+     "key": "c18-1-c"
+    },
+    {
+     "name": "Axit béo không bão hòa đa tổng số",
+     "name_en": "Fatty acids, total polyunsaturated",
+     "value": 3.04,
+     "unit": "g",
+     "key": "fatty-acids-total-polyunsaturated"
+    },
+    {
+     "name": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "name_en": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "value": 2.17,
+     "unit": "g",
+     "key": "c-18-2-cis-n-6-linoleic-acid"
+    },
+    {
+     "name": "C 18:3, cis, n-3 (Alpha-Linolenic Acid)",
+     "name_en": "C 18:3, cis, n-3 (Alpha-Linolenic Acid)",
+     "value": 0.32,
+     "unit": "g",
+     "key": "c-18-3-cis-n-3-alpha-linolenic-acid"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.1,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Magie",
+     "name_en": "Mg",
+     "value": 2,
+     "unit": "mg",
+     "key": "mg"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 12,
+     "unit": "mg",
+     "key": "p"
+    },
+    {
+     "name": "Đồng",
+     "name_en": "Cu",
+     "value": 0.02,
+     "unit": "mg",
+     "key": "cu"
+    },
+    {
+     "name": "Mangan",
+     "name_en": "Mn",
+     "value": 0,
+     "unit": "mg",
+     "key": "mn"
+    },
+    {
+     "name": "Selen",
+     "name_en": "Se",
+     "value": 1,
+     "unit": "mcg",
+     "key": "se"
+    },
+    {
+     "name": "Vit E",
+     "name_en": "Vit E",
+     "value": 2.32,
+     "unit": "mg",
+     "key": "vit-e"
+    },
+    {
+     "name": "Vitamin B1 (Thiamin)",
+     "name_en": "Thiamin",
+     "value": 0.01,
+     "unit": "mg",
+     "key": "thiamin"
+    },
+    {
+     "name": "Vitamin B2 (Riboflavin)",
+     "name_en": "Riboflavin",
+     "value": 0.04,
+     "unit": "mg",
+     "key": "riboflavin"
+    },
+    {
+     "name": "Vitamin B3 (Niacin)",
+     "name_en": "Niacin",
+     "value": 0.04,
+     "unit": "mg",
+     "key": "niacin"
+    },
+    {
+     "name": "Vitamin B5 (axit pantothenic)",
+     "name_en": "Pantothenic acid",
+     "value": 0.11,
+     "unit": "mg",
+     "key": "pantothenic-acid"
+    },
+    {
+     "name": "Vit B6",
+     "name_en": "Vit B6",
+     "value": 0,
+     "unit": "mg",
+     "key": "vit-b6"
+    },
+    {
+     "name": "Folate tổng số",
+     "name_en": "Folate, total",
+     "value": 3,
+     "unit": "mcg",
+     "key": "folate-total"
+    },
+    {
+     "name": "Folate, food",
+     "name_en": "Folate, food",
+     "value": 3,
+     "unit": "mcg",
+     "key": "folate-food"
+    },
+    {
+     "name": "Vit K (phylloquinone)",
+     "name_en": "Vit K (phylloquinone)",
+     "value": 7,
+     "unit": "mcg",
+     "key": "vit-k-phylloquinone"
+    }
+   ],
+   "energy": 756
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cbde",
+   "code": "6002",
+   "name_vi": "Dầu thảo mộc (Lạc, vừng, cám...)",
+   "name_en": "Vegetable oil, mixed varieties",
+   "category": "Dầu, mỡ, bơ",
+   "categoryEn": "Oil, fat, butter",
+   "nutrition": [
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 99.7,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 0.3,
+     "unit": "g",
+     "key": "water"
+    }
+   ],
+   "energy": 897
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cbdf",
+   "code": "6003",
+   "name_vi": "Mỡ lợn, muối",
+   "name_en": "Lard, salted",
+   "category": "Dầu, mỡ, bơ",
+   "categoryEn": "Oil, fat, butter",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 2,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 91,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 3,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 4,
+     "unit": "g",
+     "key": "ash"
+    }
+   ],
+   "energy": 827
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cbe0",
+   "code": "6004",
+   "name_vi": "Mỡ lợn, nước",
+   "name_en": "Lard, liquid",
+   "category": "Dầu, mỡ, bơ",
+   "categoryEn": "Oil, fat, butter",
+   "nutrition": [
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 99.6,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 0.4,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Axit béo bão hòa tổng số",
+     "name_en": "Fatty acids, total saturated",
+     "value": 39.1,
+     "unit": "g",
+     "key": "fatty-acids-total-saturated"
+    },
+    {
+     "name": "C16:0",
+     "name_en": "C16:0",
+     "value": 23.8,
+     "unit": "g",
+     "key": "c16-0"
+    },
+    {
+     "name": "C18:0",
+     "name_en": "C18:0",
+     "value": 13.5,
+     "unit": "g",
+     "key": "c18-0"
+    },
+    {
+     "name": "Axit béo không bão hòa đơn tổng số",
+     "name_en": "Fatty acids, total monounsaturated",
+     "value": 45.1,
+     "unit": "g",
+     "key": "fatty-acids-total-monounsaturated"
+    },
+    {
+     "name": "C16:1 c",
+     "name_en": "C16:1 c",
+     "value": 2.7,
+     "unit": "g",
+     "key": "c16-1-c"
+    },
+    {
+     "name": "C18:1 c",
+     "name_en": "C18:1 c",
+     "value": 41.2,
+     "unit": "g",
+     "key": "c18-1-c"
+    },
+    {
+     "name": "Axit béo không bão hòa đa tổng số",
+     "name_en": "Fatty acids, total polyunsaturated",
+     "value": 11.2,
+     "unit": "g",
+     "key": "fatty-acids-total-polyunsaturated"
+    },
+    {
+     "name": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "name_en": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "value": 10.2,
+     "unit": "g",
+     "key": "c-18-2-cis-n-6-linoleic-acid"
+    },
+    {
+     "name": "C 18:3, cis, n-3 (Alpha-Linolenic Acid)",
+     "name_en": "C 18:3, cis, n-3 (Alpha-Linolenic Acid)",
+     "value": 1,
+     "unit": "g",
+     "key": "c-18-3-cis-n-3-alpha-linolenic-acid"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 12,
+     "unit": "mg",
+     "key": "p"
+    },
+    {
+     "name": "Vitamin B1 (Thiamin)",
+     "name_en": "Thiamin",
+     "value": 0.02,
+     "unit": "mg",
+     "key": "thiamin"
+    }
+   ],
+   "energy": 896
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cbe1",
+   "code": "6005",
+   "name_vi": "Bơ thực vật",
+   "name_en": "Margarine, unsalted",
+   "category": "Dầu, mỡ, bơ",
+   "categoryEn": "Oil, fat, butter",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 0.5,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 80.7,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 0.1,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Retinol",
+     "name_en": "Retinol",
+     "value": 768,
+     "unit": "mcg",
+     "key": "retinol"
+    },
+    {
+     "name": "Vit A-RAE",
+     "name_en": "Vit A-RAE",
+     "value": 818.83,
+     "unit": "mcg",
+     "key": "vit-a-rae"
+    },
+    {
+     "name": "ß-carotene",
+     "name_en": "ß-carotene",
+     "value": 610,
+     "unit": "mcg",
+     "key": "carotene"
+    },
+    {
+     "name": "Vit C",
+     "name_en": "Vit C",
+     "value": 0.1,
+     "unit": "mg",
+     "key": "vit-c"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 17,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Natri",
+     "name_en": "Na",
+     "value": 2,
+     "unit": "mg",
+     "key": "na"
+    },
+    {
+     "name": "Kali",
+     "name_en": "K",
+     "value": 25,
+     "unit": "mg",
+     "key": "k"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.02,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 18.5,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Tryptophan",
+     "name_en": "Tryptophan",
+     "value": 7,
+     "unit": "mg",
+     "key": "tryptophan"
+    },
+    {
+     "name": "Threonine",
+     "name_en": "Threonine",
+     "value": 22,
+     "unit": "mg",
+     "key": "threonine"
+    },
+    {
+     "name": "Isoleucine",
+     "name_en": "Isoleucine",
+     "value": 30,
+     "unit": "mg",
+     "key": "isoleucine"
+    },
+    {
+     "name": "Leucine",
+     "name_en": "Leucine",
+     "value": 49,
+     "unit": "mg",
+     "key": "leucine"
+    },
+    {
+     "name": "Lysine",
+     "name_en": "Lysine",
+     "value": 39,
+     "unit": "mg",
+     "key": "lysine"
+    },
+    {
+     "name": "Methionine",
+     "name_en": "Methionine",
+     "value": 12,
+     "unit": "mg",
+     "key": "methionine"
+    },
+    {
+     "name": "Cystine",
+     "name_en": "Cystine",
+     "value": 5,
+     "unit": "mg",
+     "key": "cystine"
+    },
+    {
+     "name": "Phenylalanine",
+     "name_en": "Phenylalanine",
+     "value": 24,
+     "unit": "mg",
+     "key": "phenylalanine"
+    },
+    {
+     "name": "Tyrosine",
+     "name_en": "Tyrosine",
+     "value": 24,
+     "unit": "mg",
+     "key": "tyrosine"
+    },
+    {
+     "name": "Valine",
+     "name_en": "Valine",
+     "value": 33,
+     "unit": "mg",
+     "key": "valine"
+    },
+    {
+     "name": "Arginine",
+     "name_en": "Arginine",
+     "value": 18,
+     "unit": "mg",
+     "key": "arginine"
+    },
+    {
+     "name": "Histidine",
+     "name_en": "Histidine",
+     "value": 13,
+     "unit": "mg",
+     "key": "histidine"
+    },
+    {
+     "name": "Alanine",
+     "name_en": "Alanine",
+     "value": 17,
+     "unit": "mg",
+     "key": "alanine"
+    },
+    {
+     "name": "Axit Aspartic",
+     "name_en": "Aspartic acid",
+     "value": 38,
+     "unit": "mg",
+     "key": "aspartic-acid"
+    },
+    {
+     "name": "Axit Glutamic",
+     "name_en": "Glutamic acid",
+     "value": 104,
+     "unit": "mg",
+     "key": "glutamic-acid"
+    },
+    {
+     "name": "Glycine",
+     "name_en": "Glycine",
+     "value": 11,
+     "unit": "mg",
+     "key": "glycine"
+    },
+    {
+     "name": "Proline",
+     "name_en": "Proline",
+     "value": 48,
+     "unit": "mg",
+     "key": "proline"
+    },
+    {
+     "name": "Serine",
+     "name_en": "Serine",
+     "value": 27,
+     "unit": "mg",
+     "key": "serine"
+    },
+    {
+     "name": "Axit béo bão hòa tổng số",
+     "name_en": "Fatty acids, total saturated",
+     "value": 15,
+     "unit": "g",
+     "key": "fatty-acids-total-saturated"
+    },
+    {
+     "name": "C16:0",
+     "name_en": "C16:0",
+     "value": 9.5,
+     "unit": "g",
+     "key": "c16-0"
+    },
+    {
+     "name": "C18:0",
+     "name_en": "C18:0",
+     "value": 5,
+     "unit": "g",
+     "key": "c18-0"
+    },
+    {
+     "name": "Axit béo không bão hòa đơn tổng số",
+     "name_en": "Fatty acids, total monounsaturated",
+     "value": 36.7,
+     "unit": "g",
+     "key": "fatty-acids-total-monounsaturated"
+    },
+    {
+     "name": "C18:1 c",
+     "name_en": "C18:1 c",
+     "value": 36.7,
+     "unit": "g",
+     "key": "c18-1-c"
+    },
+    {
+     "name": "Axit béo không bão hòa đa tổng số",
+     "name_en": "Fatty acids, total polyunsaturated",
+     "value": 25,
+     "unit": "g",
+     "key": "fatty-acids-total-polyunsaturated"
+    },
+    {
+     "name": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "name_en": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "value": 24.7,
+     "unit": "g",
+     "key": "c-18-2-cis-n-6-linoleic-acid"
+    },
+    {
+     "name": "C 18:3, cis, n-3 (Alpha-Linolenic Acid)",
+     "name_en": "C 18:3, cis, n-3 (Alpha-Linolenic Acid)",
+     "value": 0.3,
+     "unit": "g",
+     "key": "c-18-3-cis-n-3-alpha-linolenic-acid"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.2,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Magie",
+     "name_en": "Mg",
+     "value": 2,
+     "unit": "mg",
+     "key": "mg"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 13,
+     "unit": "mg",
+     "key": "p"
+    },
+    {
+     "name": "Vit E",
+     "name_en": "Vit E",
+     "value": 12.8,
+     "unit": "mg",
+     "key": "vit-e"
+    },
+    {
+     "name": "Vitamin B1 (Thiamin)",
+     "name_en": "Thiamin",
+     "value": 0.01,
+     "unit": "mg",
+     "key": "thiamin"
+    },
+    {
+     "name": "Vitamin B2 (Riboflavin)",
+     "name_en": "Riboflavin",
+     "value": 0.02,
+     "unit": "mg",
+     "key": "riboflavin"
+    },
+    {
+     "name": "Vitamin B3 (Niacin)",
+     "name_en": "Niacin",
+     "value": 0.01,
+     "unit": "mg",
+     "key": "niacin"
+    },
+    {
+     "name": "Vitamin B5 (axit pantothenic)",
+     "name_en": "Pantothenic acid",
+     "value": 0.05,
+     "unit": "mg",
+     "key": "pantothenic-acid"
+    },
+    {
+     "name": "Vit B6",
+     "name_en": "Vit B6",
+     "value": 0.01,
+     "unit": "mg",
+     "key": "vit-b6"
+    },
+    {
+     "name": "Folate tổng số",
+     "name_en": "Folate, total",
+     "value": 1,
+     "unit": "mcg",
+     "key": "folate-total"
+    },
+    {
+     "name": "Folate, food",
+     "name_en": "Folate, food",
+     "value": 1,
+     "unit": "mcg",
+     "key": "folate-food"
+    },
+    {
+     "name": "Vit K (phylloquinone)",
+     "name_en": "Vit K (phylloquinone)",
+     "value": 93,
+     "unit": "mcg",
+     "key": "vit-k-phylloquinone"
+    }
+   ],
+   "energy": 729
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cbe2",
+   "code": "6006",
+   "name_vi": "Dầu bông",
+   "name_en": "Oil, cottonseed, salad or cooking",
+   "category": "Dầu, mỡ, bơ",
+   "categoryEn": "Oil, fat, butter",
+   "nutrition": [
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 100,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Axit béo bão hòa tổng số",
+     "name_en": "Fatty acids, total saturated",
+     "value": 25.9,
+     "unit": "g",
+     "key": "fatty-acids-total-saturated"
+    },
+    {
+     "name": "C16:0",
+     "name_en": "C16:0",
+     "value": 22.7,
+     "unit": "g",
+     "key": "c16-0"
+    },
+    {
+     "name": "C18:0",
+     "name_en": "C18:0",
+     "value": 2.3,
+     "unit": "g",
+     "key": "c18-0"
+    },
+    {
+     "name": "Axit béo không bão hòa đơn tổng số",
+     "name_en": "Fatty acids, total monounsaturated",
+     "value": 17.8,
+     "unit": "g",
+     "key": "fatty-acids-total-monounsaturated"
+    },
+    {
+     "name": "C16:1 c",
+     "name_en": "C16:1 c",
+     "value": 0.8,
+     "unit": "g",
+     "key": "c16-1-c"
+    },
+    {
+     "name": "C18:1 c",
+     "name_en": "C18:1 c",
+     "value": 17,
+     "unit": "g",
+     "key": "c18-1-c"
+    },
+    {
+     "name": "Axit béo không bão hòa đa tổng số",
+     "name_en": "Fatty acids, total polyunsaturated",
+     "value": 51.9,
+     "unit": "g",
+     "key": "fatty-acids-total-polyunsaturated"
+    },
+    {
+     "name": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "name_en": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "value": 51.5,
+     "unit": "g",
+     "key": "c-18-2-cis-n-6-linoleic-acid"
+    },
+    {
+     "name": "C 18:3, cis, n-3 (Alpha-Linolenic Acid)",
+     "name_en": "C 18:3, cis, n-3 (Alpha-Linolenic Acid)",
+     "value": 0.2,
+     "unit": "g",
+     "key": "c-18-3-cis-n-3-alpha-linolenic-acid"
+    },
+    {
+     "name": "Vit E",
+     "name_en": "Vit E",
+     "value": 35.3,
+     "unit": "mg",
+     "key": "vit-e"
+    },
+    {
+     "name": "Vit K (phylloquinone)",
+     "name_en": "Vit K (phylloquinone)",
+     "value": 24.7,
+     "unit": "mcg",
+     "key": "vit-k-phylloquinone"
+    }
+   ],
+   "energy": 900
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cbe3",
+   "code": "6007",
+   "name_vi": "Dầu cám gạo",
+   "name_en": "Oil, rice bran",
+   "category": "Dầu, mỡ, bơ",
+   "categoryEn": "Oil, fat, butter",
+   "nutrition": [
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 100,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.07,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Axit béo bão hòa tổng số",
+     "name_en": "Fatty acids, total saturated",
+     "value": 19.7,
+     "unit": "g",
+     "key": "fatty-acids-total-saturated"
+    },
+    {
+     "name": "C16:0",
+     "name_en": "C16:0",
+     "value": 16.9,
+     "unit": "g",
+     "key": "c16-0"
+    },
+    {
+     "name": "C18:0",
+     "name_en": "C18:0",
+     "value": 1.6,
+     "unit": "g",
+     "key": "c18-0"
+    },
+    {
+     "name": "Axit béo không bão hòa đơn tổng số",
+     "name_en": "Fatty acids, total monounsaturated",
+     "value": 39.3,
+     "unit": "g",
+     "key": "fatty-acids-total-monounsaturated"
+    },
+    {
+     "name": "C16:1 c",
+     "name_en": "C16:1 c",
+     "value": 0.2,
+     "unit": "g",
+     "key": "c16-1-c"
+    },
+    {
+     "name": "C18:1 c",
+     "name_en": "C18:1 c",
+     "value": 39.1,
+     "unit": "g",
+     "key": "c18-1-c"
+    },
+    {
+     "name": "Axit béo không bão hòa đa tổng số",
+     "name_en": "Fatty acids, total polyunsaturated",
+     "value": 35,
+     "unit": "g",
+     "key": "fatty-acids-total-polyunsaturated"
+    },
+    {
+     "name": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "name_en": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "value": 33.4,
+     "unit": "g",
+     "key": "c-18-2-cis-n-6-linoleic-acid"
+    },
+    {
+     "name": "C 18:3, cis, n-3 (Alpha-Linolenic Acid)",
+     "name_en": "C 18:3, cis, n-3 (Alpha-Linolenic Acid)",
+     "value": 1.6,
+     "unit": "g",
+     "key": "c-18-3-cis-n-3-alpha-linolenic-acid"
+    },
+    {
+     "name": "Vit E",
+     "name_en": "Vit E",
+     "value": 32.3,
+     "unit": "mg",
+     "key": "vit-e"
+    },
+    {
+     "name": "Vit K (phylloquinone)",
+     "name_en": "Vit K (phylloquinone)",
+     "value": 24.7,
+     "unit": "mcg",
+     "key": "vit-k-phylloquinone"
+    }
+   ],
+   "energy": 900
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cbe4",
+   "code": "6008",
+   "name_vi": "Dầu cọ",
+   "name_en": "Vegetable oil, palm kernel",
+   "category": "Dầu, mỡ, bơ",
+   "categoryEn": "Oil, fat, butter",
+   "nutrition": [
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 100,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Axit béo bão hòa tổng số",
+     "name_en": "Fatty acids, total saturated",
+     "value": 49.3,
+     "unit": "g",
+     "key": "fatty-acids-total-saturated"
+    },
+    {
+     "name": "C16:0",
+     "name_en": "C16:0",
+     "value": 43.5,
+     "unit": "g",
+     "key": "c16-0"
+    },
+    {
+     "name": "C18:0",
+     "name_en": "C18:0",
+     "value": 4.3,
+     "unit": "g",
+     "key": "c18-0"
+    },
+    {
+     "name": "Axit béo không bão hòa đơn tổng số",
+     "name_en": "Fatty acids, total monounsaturated",
+     "value": 37,
+     "unit": "g",
+     "key": "fatty-acids-total-monounsaturated"
+    },
+    {
+     "name": "C16:1 c",
+     "name_en": "C16:1 c",
+     "value": 0.3,
+     "unit": "g",
+     "key": "c16-1-c"
+    },
+    {
+     "name": "C18:1 c",
+     "name_en": "C18:1 c",
+     "value": 36.6,
+     "unit": "g",
+     "key": "c18-1-c"
+    },
+    {
+     "name": "Axit béo không bão hòa đa tổng số",
+     "name_en": "Fatty acids, total polyunsaturated",
+     "value": 9.3,
+     "unit": "g",
+     "key": "fatty-acids-total-polyunsaturated"
+    },
+    {
+     "name": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "name_en": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "value": 9.1,
+     "unit": "g",
+     "key": "c-18-2-cis-n-6-linoleic-acid"
+    },
+    {
+     "name": "C 18:3, cis, n-3 (Alpha-Linolenic Acid)",
+     "name_en": "C 18:3, cis, n-3 (Alpha-Linolenic Acid)",
+     "value": 0.2,
+     "unit": "g",
+     "key": "c-18-3-cis-n-3-alpha-linolenic-acid"
+    },
+    {
+     "name": "Vit E",
+     "name_en": "Vit E",
+     "value": 15.94,
+     "unit": "mg",
+     "key": "vit-e"
+    },
+    {
+     "name": "Vit K (phylloquinone)",
+     "name_en": "Vit K (phylloquinone)",
+     "value": 8,
+     "unit": "mcg",
+     "key": "vit-k-phylloquinone"
+    }
+   ],
+   "energy": 900
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cbe5",
+   "code": "6009",
+   "name_vi": "Dầu dừa",
+   "name_en": "Oil, coconut kernel",
+   "category": "Dầu, mỡ, bơ",
+   "categoryEn": "Oil, fat, butter",
+   "nutrition": [
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 100,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.04,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Axit béo bão hòa tổng số",
+     "name_en": "Fatty acids, total saturated",
+     "value": 86.5,
+     "unit": "g",
+     "key": "fatty-acids-total-saturated"
+    },
+    {
+     "name": "C16:0",
+     "name_en": "C16:0",
+     "value": 8.2,
+     "unit": "g",
+     "key": "c16-0"
+    },
+    {
+     "name": "C18:0",
+     "name_en": "C18:0",
+     "value": 2.8,
+     "unit": "g",
+     "key": "c18-0"
+    },
+    {
+     "name": "Axit béo không bão hòa đơn tổng số",
+     "name_en": "Fatty acids, total monounsaturated",
+     "value": 5.8,
+     "unit": "g",
+     "key": "fatty-acids-total-monounsaturated"
+    },
+    {
+     "name": "C18:1 c",
+     "name_en": "C18:1 c",
+     "value": 5.8,
+     "unit": "g",
+     "key": "c18-1-c"
+    },
+    {
+     "name": "Axit béo không bão hòa đa tổng số",
+     "name_en": "Fatty acids, total polyunsaturated",
+     "value": 1.8,
+     "unit": "g",
+     "key": "fatty-acids-total-polyunsaturated"
+    },
+    {
+     "name": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "name_en": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "value": 1.8,
+     "unit": "g",
+     "key": "c-18-2-cis-n-6-linoleic-acid"
+    },
+    {
+     "name": "Vit E",
+     "name_en": "Vit E",
+     "value": 0.09,
+     "unit": "mg",
+     "key": "vit-e"
+    },
+    {
+     "name": "Vit K (phylloquinone)",
+     "name_en": "Vit K (phylloquinone)",
+     "value": 0.5,
+     "unit": "mcg",
+     "key": "vit-k-phylloquinone"
+    }
+   ],
+   "energy": 900
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cbe6",
+   "code": "6010",
+   "name_vi": "Dầu đậu tương",
+   "name_en": "Oil, soybean, salad or cooking",
+   "category": "Dầu, mỡ, bơ",
+   "categoryEn": "Oil, fat, butter",
+   "nutrition": [
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 100,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.02,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Axit béo bão hòa tổng số",
+     "name_en": "Fatty acids, total saturated",
+     "value": 14.4,
+     "unit": "g",
+     "key": "fatty-acids-total-saturated"
+    },
+    {
+     "name": "C16:0",
+     "name_en": "C16:0",
+     "value": 10.3,
+     "unit": "g",
+     "key": "c16-0"
+    },
+    {
+     "name": "C18:0",
+     "name_en": "C18:0",
+     "value": 3.8,
+     "unit": "g",
+     "key": "c18-0"
+    },
+    {
+     "name": "Axit béo không bão hòa đơn tổng số",
+     "name_en": "Fatty acids, total monounsaturated",
+     "value": 23.3,
+     "unit": "g",
+     "key": "fatty-acids-total-monounsaturated"
+    },
+    {
+     "name": "C16:1 c",
+     "name_en": "C16:1 c",
+     "value": 0.2,
+     "unit": "g",
+     "key": "c16-1-c"
+    },
+    {
+     "name": "C18:1 c",
+     "name_en": "C18:1 c",
+     "value": 22.8,
+     "unit": "g",
+     "key": "c18-1-c"
+    },
+    {
+     "name": "Axit béo không bão hòa đa tổng số",
+     "name_en": "Fatty acids, total polyunsaturated",
+     "value": 57.9,
+     "unit": "g",
+     "key": "fatty-acids-total-polyunsaturated"
+    },
+    {
+     "name": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "name_en": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "value": 51,
+     "unit": "g",
+     "key": "c-18-2-cis-n-6-linoleic-acid"
+    },
+    {
+     "name": "C 18:3, cis, n-3 (Alpha-Linolenic Acid)",
+     "name_en": "C 18:3, cis, n-3 (Alpha-Linolenic Acid)",
+     "value": 6.8,
+     "unit": "g",
+     "key": "c-18-3-cis-n-3-alpha-linolenic-acid"
+    },
+    {
+     "name": "Vit E",
+     "name_en": "Vit E",
+     "value": 9.21,
+     "unit": "mg",
+     "key": "vit-e"
+    },
+    {
+     "name": "Vit K (phylloquinone)",
+     "name_en": "Vit K (phylloquinone)",
+     "value": 197.6,
+     "unit": "mcg",
+     "key": "vit-k-phylloquinone"
+    }
+   ],
+   "energy": 900
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cbe7",
+   "code": "6011",
+   "name_vi": "Dầu lạc",
+   "name_en": "Oil, peanut, salad or cooking",
+   "category": "Dầu, mỡ, bơ",
+   "categoryEn": "Oil, fat, butter",
+   "nutrition": [
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 100,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.03,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Axit béo bão hòa tổng số",
+     "name_en": "Fatty acids, total saturated",
+     "value": 16.9,
+     "unit": "g",
+     "key": "fatty-acids-total-saturated"
+    },
+    {
+     "name": "C16:0",
+     "name_en": "C16:0",
+     "value": 9.5,
+     "unit": "g",
+     "key": "c16-0"
+    },
+    {
+     "name": "C18:0",
+     "name_en": "C18:0",
+     "value": 2.2,
+     "unit": "g",
+     "key": "c18-0"
+    },
+    {
+     "name": "C20:0",
+     "name_en": "C20:0",
+     "value": 1.4,
+     "unit": "g",
+     "key": "c20-0"
+    },
+    {
+     "name": "C22:0",
+     "name_en": "C22:0",
+     "value": 2.8,
+     "unit": "g",
+     "key": "c22-0"
+    },
+    {
+     "name": "C24:0",
+     "name_en": "C24:0",
+     "value": 0.9,
+     "unit": "g",
+     "key": "c24-0"
+    },
+    {
+     "name": "Axit béo không bão hòa đơn tổng số",
+     "name_en": "Fatty acids, total monounsaturated",
+     "value": 46.2,
+     "unit": "g",
+     "key": "fatty-acids-total-monounsaturated"
+    },
+    {
+     "name": "C16:1 c",
+     "name_en": "C16:1 c",
+     "value": 0.1,
+     "unit": "g",
+     "key": "c16-1-c"
+    },
+    {
+     "name": "C18:1 c",
+     "name_en": "C18:1 c",
+     "value": 44.8,
+     "unit": "g",
+     "key": "c18-1-c"
+    },
+    {
+     "name": "Axit béo không bão hòa đa tổng số",
+     "name_en": "Fatty acids, total polyunsaturated",
+     "value": 32,
+     "unit": "g",
+     "key": "fatty-acids-total-polyunsaturated"
+    },
+    {
+     "name": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "name_en": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "value": 32,
+     "unit": "g",
+     "key": "c-18-2-cis-n-6-linoleic-acid"
+    },
+    {
+     "name": "Vit E",
+     "name_en": "Vit E",
+     "value": 15.69,
+     "unit": "mg",
+     "key": "vit-e"
+    },
+    {
+     "name": "Vit K (phylloquinone)",
+     "name_en": "Vit K (phylloquinone)",
+     "value": 0.7,
+     "unit": "mcg",
+     "key": "vit-k-phylloquinone"
+    }
+   ],
+   "energy": 900
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cbe8",
+   "code": "6012",
+   "name_vi": "Dầu mè",
+   "name_en": "Oil, sesame, salad or cooking",
+   "category": "Dầu, mỡ, bơ",
+   "categoryEn": "Oil, fat, butter",
+   "nutrition": [
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 100,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Axit béo bão hòa tổng số",
+     "name_en": "Fatty acids, total saturated",
+     "value": 14.2,
+     "unit": "g",
+     "key": "fatty-acids-total-saturated"
+    },
+    {
+     "name": "C16:0",
+     "name_en": "C16:0",
+     "value": 8.9,
+     "unit": "g",
+     "key": "c16-0"
+    },
+    {
+     "name": "C18:0",
+     "name_en": "C18:0",
+     "value": 4.8,
+     "unit": "g",
+     "key": "c18-0"
+    },
+    {
+     "name": "Axit béo không bão hòa đơn tổng số",
+     "name_en": "Fatty acids, total monounsaturated",
+     "value": 39.7,
+     "unit": "g",
+     "key": "fatty-acids-total-monounsaturated"
+    },
+    {
+     "name": "C16:1 c",
+     "name_en": "C16:1 c",
+     "value": 0.2,
+     "unit": "g",
+     "key": "c16-1-c"
+    },
+    {
+     "name": "C18:1 c",
+     "name_en": "C18:1 c",
+     "value": 39.3,
+     "unit": "g",
+     "key": "c18-1-c"
+    },
+    {
+     "name": "Axit béo không bão hòa đa tổng số",
+     "name_en": "Fatty acids, total polyunsaturated",
+     "value": 41.7,
+     "unit": "g",
+     "key": "fatty-acids-total-polyunsaturated"
+    },
+    {
+     "name": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "name_en": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "value": 41.3,
+     "unit": "g",
+     "key": "c-18-2-cis-n-6-linoleic-acid"
+    },
+    {
+     "name": "C 18:3, cis, n-3 (Alpha-Linolenic Acid)",
+     "name_en": "C 18:3, cis, n-3 (Alpha-Linolenic Acid)",
+     "value": 0.3,
+     "unit": "g",
+     "key": "c-18-3-cis-n-3-alpha-linolenic-acid"
+    },
+    {
+     "name": "Vit E",
+     "name_en": "Vit E",
+     "value": 1.4,
+     "unit": "mg",
+     "key": "vit-e"
+    },
+    {
+     "name": "Vit K (phylloquinone)",
+     "name_en": "Vit K (phylloquinone)",
+     "value": 13.6,
+     "unit": "mcg",
+     "key": "vit-k-phylloquinone"
+    }
+   ],
+   "energy": 900
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cbe9",
+   "code": "6013",
+   "name_vi": "Dầu ngô ",
+   "name_en": "Oil, corn, salad or cooking",
+   "category": "Dầu, mỡ, bơ",
+   "categoryEn": "Oil, fat, butter",
+   "nutrition": [
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 100,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Axit béo bão hòa tổng số",
+     "name_en": "Fatty acids, total saturated",
+     "value": 12.95,
+     "unit": "g",
+     "key": "fatty-acids-total-saturated"
+    },
+    {
+     "name": "C16:0",
+     "name_en": "C16:0",
+     "value": 10.58,
+     "unit": "g",
+     "key": "c16-0"
+    },
+    {
+     "name": "C17:0",
+     "name_en": "C17:0",
+     "value": 0.07,
+     "unit": "g",
+     "key": "c17-0"
+    },
+    {
+     "name": "C18:0",
+     "name_en": "C18:0",
+     "value": 1.85,
+     "unit": "g",
+     "key": "c18-0"
+    },
+    {
+     "name": "C20:0",
+     "name_en": "C20:0",
+     "value": 0.43,
+     "unit": "g",
+     "key": "c20-0"
+    },
+    {
+     "name": "Axit béo không bão hòa đơn tổng số",
+     "name_en": "Fatty acids, total monounsaturated",
+     "value": 27.58,
+     "unit": "g",
+     "key": "fatty-acids-total-monounsaturated"
+    },
+    {
+     "name": "C16:1 c",
+     "name_en": "C16:1 c",
+     "value": 0.11,
+     "unit": "g",
+     "key": "c16-1-c"
+    },
+    {
+     "name": "C18:1 c",
+     "name_en": "C18:1 c",
+     "value": 27.33,
+     "unit": "g",
+     "key": "c18-1-c"
+    },
+    {
+     "name": "Axit béo không bão hòa đa tổng số",
+     "name_en": "Fatty acids, total polyunsaturated",
+     "value": 54.68,
+     "unit": "g",
+     "key": "fatty-acids-total-polyunsaturated"
+    },
+    {
+     "name": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "name_en": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "value": 53.23,
+     "unit": "g",
+     "key": "c-18-2-cis-n-6-linoleic-acid"
+    },
+    {
+     "name": "C 18:3, cis, n-3 (Alpha-Linolenic Acid)",
+     "name_en": "C 18:3, cis, n-3 (Alpha-Linolenic Acid)",
+     "value": 1.16,
+     "unit": "g",
+     "key": "c-18-3-cis-n-3-alpha-linolenic-acid"
+    },
+    {
+     "name": "Vit E",
+     "name_en": "Vit E",
+     "value": 14.3,
+     "unit": "mg",
+     "key": "vit-e"
+    },
+    {
+     "name": "Vit K (phylloquinone)",
+     "name_en": "Vit K (phylloquinone)",
+     "value": 1.9,
+     "unit": "mcg",
+     "key": "vit-k-phylloquinone"
+    }
+   ],
+   "energy": 900
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cbea",
+   "code": "6014",
+   "name_vi": "Dầu oliu",
+   "name_en": "Oil, olive, salad or cooking",
+   "category": "Dầu, mỡ, bơ",
+   "categoryEn": "Oil, fat, butter",
+   "nutrition": [
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 100,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 1,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.56,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Natri",
+     "name_en": "Na",
+     "value": 2,
+     "unit": "mg",
+     "key": "na"
+    },
+    {
+     "name": "Kali",
+     "name_en": "K",
+     "value": 1,
+     "unit": "mg",
+     "key": "k"
+    },
+    {
+     "name": "Axit béo bão hòa tổng số",
+     "name_en": "Fatty acids, total saturated",
+     "value": 13.81,
+     "unit": "g",
+     "key": "fatty-acids-total-saturated"
+    },
+    {
+     "name": "C16:0",
+     "name_en": "C16:0",
+     "value": 11.29,
+     "unit": "g",
+     "key": "c16-0"
+    },
+    {
+     "name": "C17:0",
+     "name_en": "C17:0",
+     "value": 0.02,
+     "unit": "g",
+     "key": "c17-0"
+    },
+    {
+     "name": "C18:0",
+     "name_en": "C18:0",
+     "value": 1.95,
+     "unit": "g",
+     "key": "c18-0"
+    },
+    {
+     "name": "C20:0",
+     "name_en": "C20:0",
+     "value": 0.41,
+     "unit": "g",
+     "key": "c20-0"
+    },
+    {
+     "name": "C22:0",
+     "name_en": "C22:0",
+     "value": 0.13,
+     "unit": "g",
+     "key": "c22-0"
+    },
+    {
+     "name": "Axit béo không bão hòa đơn tổng số",
+     "name_en": "Fatty acids, total monounsaturated",
+     "value": 72.96,
+     "unit": "g",
+     "key": "fatty-acids-total-monounsaturated"
+    },
+    {
+     "name": "C16:1 c",
+     "name_en": "C16:1 c",
+     "value": 1.26,
+     "unit": "g",
+     "key": "c16-1-c"
+    },
+    {
+     "name": "C18:1 c",
+     "name_en": "C18:1 c",
+     "value": 71.27,
+     "unit": "g",
+     "key": "c18-1-c"
+    },
+    {
+     "name": "Axit béo không bão hòa đa tổng số",
+     "name_en": "Fatty acids, total polyunsaturated",
+     "value": 10.52,
+     "unit": "g",
+     "key": "fatty-acids-total-polyunsaturated"
+    },
+    {
+     "name": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "name_en": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "value": 9.76,
+     "unit": "g",
+     "key": "c-18-2-cis-n-6-linoleic-acid"
+    },
+    {
+     "name": "C 18:3, cis, n-3 (Alpha-Linolenic Acid)",
+     "name_en": "C 18:3, cis, n-3 (Alpha-Linolenic Acid)",
+     "value": 0.76,
+     "unit": "g",
+     "key": "c-18-3-cis-n-3-alpha-linolenic-acid"
+    },
+    {
+     "name": "Vit E",
+     "name_en": "Vit E",
+     "value": 14.35,
+     "unit": "mg",
+     "key": "vit-e"
+    },
+    {
+     "name": "Vit K (phylloquinone)",
+     "name_en": "Vit K (phylloquinone)",
+     "value": 60.2,
+     "unit": "mcg",
+     "key": "vit-k-phylloquinone"
+    }
+   ],
+   "energy": 900
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cbeb",
+   "code": "6023",
+   "name_vi": "Dầu hỗn hợp",
+   "name_en": "Vegetable oil, mixed varieties",
+   "category": "Dầu, mỡ, bơ",
+   "categoryEn": "Oil, fat, butter",
+   "nutrition": [
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 99.7,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 0.3,
+     "unit": "g",
+     "key": "water"
+    }
+   ],
+   "energy": 897
+  }
+ ],
+ "current_page": 1,
+ "per_page": 100,
+ "total": 15
+}

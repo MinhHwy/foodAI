@@ -1,0 +1,4096 @@
+{
+ "data": [
+  {
+   "_id": "6877a6b660d6c84e9bd5ccca",
+   "code": "12001",
+   "name_vi": "Bánh bích cốt",
+   "name_en": "Whole wheat rusk",
+   "category": "Đồ ngọt (đường, bánh, mứt, kẹo)",
+   "categoryEn": "Sweets (sugar, cakes, jams, candies)",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 12.3,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 1.3,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 72.1,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.8,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Retinol",
+     "name_en": "Retinol",
+     "value": 86.17,
+     "unit": "mcg",
+     "key": "retinol"
+    },
+    {
+     "name": "Vit A-RAE",
+     "name_en": "Vit A-RAE",
+     "value": 87.25,
+     "unit": "mcg",
+     "key": "vit-a-rae"
+    },
+    {
+     "name": "ß-carotene",
+     "name_en": "ß-carotene",
+     "value": 13,
+     "unit": "mcg",
+     "key": "carotene"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 39,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 2.7,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 12,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 2.3,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 231,
+     "unit": "mg",
+     "key": "p"
+    },
+    {
+     "name": "Vitamin B1 (Thiamin)",
+     "name_en": "Thiamin",
+     "value": 0.36,
+     "unit": "mg",
+     "key": "thiamin"
+    },
+    {
+     "name": "Vitamin B2 (Riboflavin)",
+     "name_en": "Riboflavin",
+     "value": 0.18,
+     "unit": "mg",
+     "key": "riboflavin"
+    },
+    {
+     "name": "Vitamin B3 (Niacin)",
+     "name_en": "Niacin",
+     "value": 0.2,
+     "unit": "mg",
+     "key": "niacin"
+    }
+   ],
+   "energy": 349
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cccb",
+   "code": "12002",
+   "name_vi": "Bánh bích quy",
+   "name_en": "Biscuits, plain",
+   "category": "Đồ ngọt (đường, bánh, mứt, kẹo)",
+   "categoryEn": "Sweets (sugar, cakes, jams, candies)",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 8.8,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 4.5,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 75.6,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.5,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Retinol",
+     "name_en": "Retinol",
+     "value": 19,
+     "unit": "mcg",
+     "key": "retinol"
+    },
+    {
+     "name": "Vit A-RAE",
+     "name_en": "Vit A-RAE",
+     "value": 25.25,
+     "unit": "mcg",
+     "key": "vit-a-rae"
+    },
+    {
+     "name": "ß-carotene",
+     "name_en": "ß-carotene",
+     "value": 75,
+     "unit": "mcg",
+     "key": "carotene"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 75.2,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 3.6,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 10.4,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "C16:0",
+     "name_en": "C16:0",
+     "value": 0.72,
+     "unit": "g",
+     "key": "c16-0"
+    },
+    {
+     "name": "C18:0",
+     "name_en": "C18:0",
+     "value": 0.52,
+     "unit": "g",
+     "key": "c18-0"
+    },
+    {
+     "name": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "name_en": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "value": 1.63,
+     "unit": "g",
+     "key": "c-18-2-cis-n-6-linoleic-acid"
+    },
+    {
+     "name": "C 18:3, cis, n-3 (Alpha-Linolenic Acid)",
+     "name_en": "C 18:3, cis, n-3 (Alpha-Linolenic Acid)",
+     "value": 0.24,
+     "unit": "g",
+     "key": "c-18-3-cis-n-3-alpha-linolenic-acid"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.7,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 78.9,
+     "unit": "mg",
+     "key": "p"
+    },
+    {
+     "name": "Vitamin B1 (Thiamin)",
+     "name_en": "Thiamin",
+     "value": 0.4,
+     "unit": "mg",
+     "key": "thiamin"
+    },
+    {
+     "name": "Vitamin B2 (Riboflavin)",
+     "name_en": "Riboflavin",
+     "value": 0.26,
+     "unit": "mg",
+     "key": "riboflavin"
+    },
+    {
+     "name": "Vitamin B3 (Niacin)",
+     "name_en": "Niacin",
+     "value": 0.7,
+     "unit": "mg",
+     "key": "niacin"
+    }
+   ],
+   "energy": 378
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cccc",
+   "code": "12003",
+   "name_vi": "Bánh chả",
+   "name_en": "Small biscuit, fried",
+   "category": "Đồ ngọt (đường, bánh, mứt, kẹo)",
+   "categoryEn": "Sweets (sugar, cakes, jams, candies)",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 3.4,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 6.6,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 81.5,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 1,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Vit A-RAE",
+     "name_en": "Vit A-RAE",
+     "value": 0.42,
+     "unit": "mcg",
+     "key": "vit-a-rae"
+    },
+    {
+     "name": "ß-carotene",
+     "name_en": "ß-carotene",
+     "value": 5,
+     "unit": "mcg",
+     "key": "carotene"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 41.7,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 1.9,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 8,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.5,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 29.4,
+     "unit": "mg",
+     "key": "p"
+    },
+    {
+     "name": "Vitamin B1 (Thiamin)",
+     "name_en": "Thiamin",
+     "value": 0.04,
+     "unit": "mg",
+     "key": "thiamin"
+    },
+    {
+     "name": "Vitamin B2 (Riboflavin)",
+     "name_en": "Riboflavin",
+     "value": 0.07,
+     "unit": "mg",
+     "key": "riboflavin"
+    },
+    {
+     "name": "Vitamin B3 (Niacin)",
+     "name_en": "Niacin",
+     "value": 0.4,
+     "unit": "mg",
+     "key": "niacin"
+    }
+   ],
+   "energy": 399
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cccd",
+   "code": "12004",
+   "name_vi": "Bánh con cá",
+   "name_en": "Small biscuits, fish figured",
+   "category": "Đồ ngọt (đường, bánh, mứt, kẹo)",
+   "categoryEn": "Sweets (sugar, cakes, jams, candies)",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 7.5,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 2.2,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 79.8,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.2,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Vit A-RAE",
+     "name_en": "Vit A-RAE",
+     "value": 0.42,
+     "unit": "mcg",
+     "key": "vit-a-rae"
+    },
+    {
+     "name": "ß-carotene",
+     "name_en": "ß-carotene",
+     "value": 5,
+     "unit": "mcg",
+     "key": "carotene"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 54,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 2.9,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 10,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.5,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 98.9,
+     "unit": "mg",
+     "key": "p"
+    },
+    {
+     "name": "Vitamin B1 (Thiamin)",
+     "name_en": "Thiamin",
+     "value": 0.13,
+     "unit": "mg",
+     "key": "thiamin"
+    },
+    {
+     "name": "Vitamin B2 (Riboflavin)",
+     "name_en": "Riboflavin",
+     "value": 0.13,
+     "unit": "mg",
+     "key": "riboflavin"
+    },
+    {
+     "name": "Vitamin B3 (Niacin)",
+     "name_en": "Niacin",
+     "value": 0.9,
+     "unit": "mg",
+     "key": "niacin"
+    }
+   ],
+   "energy": 369
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5ccce",
+   "code": "12005",
+   "name_vi": "Bánh đậu xanh",
+   "name_en": "Mungbean cake",
+   "category": "Đồ ngọt (đường, bánh, mứt, kẹo)",
+   "categoryEn": "Sweets (sugar, cakes, jams, candies)",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 15.6,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 11.5,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 63.5,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 1.1,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Vit A-RAE",
+     "name_en": "Vit A-RAE",
+     "value": 8.75,
+     "unit": "mcg",
+     "key": "vit-a-rae"
+    },
+    {
+     "name": "ß-carotene",
+     "name_en": "ß-carotene",
+     "value": 105,
+     "unit": "mcg",
+     "key": "carotene"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 111,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 3.4,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 6.8,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 2.6,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 272.8,
+     "unit": "mg",
+     "key": "p"
+    },
+    {
+     "name": "Vitamin B1 (Thiamin)",
+     "name_en": "Thiamin",
+     "value": 0.2,
+     "unit": "mg",
+     "key": "thiamin"
+    },
+    {
+     "name": "Vitamin B2 (Riboflavin)",
+     "name_en": "Riboflavin",
+     "value": 0.15,
+     "unit": "mg",
+     "key": "riboflavin"
+    },
+    {
+     "name": "Vitamin B3 (Niacin)",
+     "name_en": "Niacin",
+     "value": 6.6,
+     "unit": "mg",
+     "key": "niacin"
+    }
+   ],
+   "energy": 420
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cccf",
+   "code": "12006",
+   "name_vi": "Bánh kem xốp",
+   "name_en": "Wafers filled",
+   "category": "Đồ ngọt (đường, bánh, mứt, kẹo)",
+   "categoryEn": "Sweets (sugar, cakes, jams, candies)",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 8.3,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 24,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 64.2,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 3.5,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Retinol",
+     "name_en": "Retinol",
+     "value": 84,
+     "unit": "mcg",
+     "key": "retinol"
+    },
+    {
+     "name": "Vit A-RAE",
+     "name_en": "Vit A-RAE",
+     "value": 84,
+     "unit": "mcg",
+     "key": "vit-a-rae"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 86,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.8,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 1.9,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "C16:0",
+     "name_en": "C16:0",
+     "value": 0.12,
+     "unit": "g",
+     "key": "c16-0"
+    },
+    {
+     "name": "C18:0",
+     "name_en": "C18:0",
+     "value": 0.05,
+     "unit": "g",
+     "key": "c18-0"
+    },
+    {
+     "name": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "name_en": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "value": 0.01,
+     "unit": "g",
+     "key": "c-18-2-cis-n-6-linoleic-acid"
+    },
+    {
+     "name": "C 18:3, cis, n-3 (Alpha-Linolenic Acid)",
+     "name_en": "C 18:3, cis, n-3 (Alpha-Linolenic Acid)",
+     "value": 0.01,
+     "unit": "g",
+     "key": "c-18-3-cis-n-3-alpha-linolenic-acid"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 1.6,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 125,
+     "unit": "mg",
+     "key": "p"
+    },
+    {
+     "name": "Vitamin B1 (Thiamin)",
+     "name_en": "Thiamin",
+     "value": 0.12,
+     "unit": "mg",
+     "key": "thiamin"
+    },
+    {
+     "name": "Vitamin B2 (Riboflavin)",
+     "name_en": "Riboflavin",
+     "value": 0.31,
+     "unit": "mg",
+     "key": "riboflavin"
+    },
+    {
+     "name": "Vitamin B3 (Niacin)",
+     "name_en": "Niacin",
+     "value": 0.57,
+     "unit": "mg",
+     "key": "niacin"
+    }
+   ],
+   "energy": 506
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5ccd0",
+   "code": "12007",
+   "name_vi": "Bánh khảo chay",
+   "name_en": "Rice cake, plain",
+   "category": "Đồ ngọt (đường, bánh, mứt, kẹo)",
+   "categoryEn": "Sweets (sugar, cakes, jams, candies)",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 3.2,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 0.3,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 90.4,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.2,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 2.1,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.1,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 5.8,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.3,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 0.9,
+     "unit": "mg",
+     "key": "p"
+    },
+    {
+     "name": "Vitamin B1 (Thiamin)",
+     "name_en": "Thiamin",
+     "value": 0.04,
+     "unit": "mg",
+     "key": "thiamin"
+    }
+   ],
+   "energy": 377
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5ccd1",
+   "code": "12008",
+   "name_vi": "Bánh quế",
+   "name_en": "Cinnamon waffle (roll)",
+   "category": "Đồ ngọt (đường, bánh, mứt, kẹo)",
+   "categoryEn": "Sweets (sugar, cakes, jams, candies)",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 8.3,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 10.7,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 76.7,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.3,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Retinol",
+     "name_en": "Retinol",
+     "value": 12,
+     "unit": "mcg",
+     "key": "retinol"
+    },
+    {
+     "name": "Vit A-RAE",
+     "name_en": "Vit A-RAE",
+     "value": 18.25,
+     "unit": "mcg",
+     "key": "vit-a-rae"
+    },
+    {
+     "name": "ß-carotene",
+     "name_en": "ß-carotene",
+     "value": 75,
+     "unit": "mcg",
+     "key": "carotene"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 33.1,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 2,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 3.6,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.7,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 115.2,
+     "unit": "mg",
+     "key": "p"
+    },
+    {
+     "name": "Vitamin B1 (Thiamin)",
+     "name_en": "Thiamin",
+     "value": 0.04,
+     "unit": "mg",
+     "key": "thiamin"
+    },
+    {
+     "name": "Vitamin B2 (Riboflavin)",
+     "name_en": "Riboflavin",
+     "value": 1.9,
+     "unit": "mg",
+     "key": "riboflavin"
+    },
+    {
+     "name": "Vitamin B3 (Niacin)",
+     "name_en": "Niacin",
+     "value": 0.7,
+     "unit": "mg",
+     "key": "niacin"
+    }
+   ],
+   "energy": 436
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5ccd2",
+   "code": "12009",
+   "name_vi": "Bánh sô cô la",
+   "name_en": "Chocolate filled",
+   "category": "Đồ ngọt (đường, bánh, mứt, kẹo)",
+   "categoryEn": "Sweets (sugar, cakes, jams, candies)",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 3.9,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 17.6,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 68.8,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Retinol",
+     "name_en": "Retinol",
+     "value": 13,
+     "unit": "mcg",
+     "key": "retinol"
+    },
+    {
+     "name": "Vit A-RAE",
+     "name_en": "Vit A-RAE",
+     "value": 13.83,
+     "unit": "mcg",
+     "key": "vit-a-rae"
+    },
+    {
+     "name": "ß-carotene",
+     "name_en": "ß-carotene",
+     "value": 10,
+     "unit": "mcg",
+     "key": "carotene"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 58,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 3.7,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 8.5,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 1.2,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 142,
+     "unit": "mg",
+     "key": "p"
+    },
+    {
+     "name": "Vitamin B1 (Thiamin)",
+     "name_en": "Thiamin",
+     "value": 0.04,
+     "unit": "mg",
+     "key": "thiamin"
+    },
+    {
+     "name": "Vitamin B2 (Riboflavin)",
+     "name_en": "Riboflavin",
+     "value": 0.17,
+     "unit": "mg",
+     "key": "riboflavin"
+    },
+    {
+     "name": "Vitamin B3 (Niacin)",
+     "name_en": "Niacin",
+     "value": 0.39,
+     "unit": "mg",
+     "key": "niacin"
+    }
+   ],
+   "energy": 449
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5ccd3",
+   "code": "12010",
+   "name_vi": "Bánh thỏi sô cô la",
+   "name_en": "Chocolate sweet",
+   "category": "Đồ ngọt (đường, bánh, mứt, kẹo)",
+   "categoryEn": "Sweets (sugar, cakes, jams, candies)",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 4.9,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 30.4,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 62.5,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Vit A-RAE",
+     "name_en": "Vit A-RAE",
+     "value": 0.17,
+     "unit": "mcg",
+     "key": "vit-a-rae"
+    },
+    {
+     "name": "ß-carotene",
+     "name_en": "ß-carotene",
+     "value": 2,
+     "unit": "mcg",
+     "key": "carotene"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 280,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 1.5,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 0.8,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 1.4,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 280,
+     "unit": "mg",
+     "key": "p"
+    },
+    {
+     "name": "Vitamin B1 (Thiamin)",
+     "name_en": "Thiamin",
+     "value": 0.03,
+     "unit": "mg",
+     "key": "thiamin"
+    },
+    {
+     "name": "Vitamin B2 (Riboflavin)",
+     "name_en": "Riboflavin",
+     "value": 0.01,
+     "unit": "mg",
+     "key": "riboflavin"
+    },
+    {
+     "name": "Vitamin B3 (Niacin)",
+     "name_en": "Niacin",
+     "value": 0.59,
+     "unit": "mg",
+     "key": "niacin"
+    }
+   ],
+   "energy": 543
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5ccd4",
+   "code": "12011",
+   "name_vi": "Bánh trứng nhện",
+   "name_en": "Small biscuit",
+   "category": "Đồ ngọt (đường, bánh, mứt, kẹo)",
+   "categoryEn": "Sweets (sugar, cakes, jams, candies)",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 9.6,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 3.7,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 74.4,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.2,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Retinol",
+     "name_en": "Retinol",
+     "value": 17,
+     "unit": "mcg",
+     "key": "retinol"
+    },
+    {
+     "name": "Vit A-RAE",
+     "name_en": "Vit A-RAE",
+     "value": 25.75,
+     "unit": "mcg",
+     "key": "vit-a-rae"
+    },
+    {
+     "name": "ß-carotene",
+     "name_en": "ß-carotene",
+     "value": 105,
+     "unit": "mcg",
+     "key": "carotene"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 76.4,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 3.9,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 11.6,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.7,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 140.4,
+     "unit": "mg",
+     "key": "p"
+    },
+    {
+     "name": "Vitamin B1 (Thiamin)",
+     "name_en": "Thiamin",
+     "value": 0.15,
+     "unit": "mg",
+     "key": "thiamin"
+    },
+    {
+     "name": "Vitamin B2 (Riboflavin)",
+     "name_en": "Riboflavin",
+     "value": 0.36,
+     "unit": "mg",
+     "key": "riboflavin"
+    },
+    {
+     "name": "Vitamin B3 (Niacin)",
+     "name_en": "Niacin",
+     "value": 0.9,
+     "unit": "mg",
+     "key": "niacin"
+    }
+   ],
+   "energy": 369
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5ccd5",
+   "code": "12012",
+   "name_vi": "Bột ca cao",
+   "name_en": "Cocoa powder",
+   "category": "Đồ ngọt (đường, bánh, mứt, kẹo)",
+   "categoryEn": "Sweets (sugar, cakes, jams, candies)",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 23.3,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 17,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 44.2,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 4.6,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 128,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 13.86,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Natri",
+     "name_en": "Na",
+     "value": 21,
+     "unit": "mg",
+     "key": "na"
+    },
+    {
+     "name": "Kali",
+     "name_en": "K",
+     "value": 1524,
+     "unit": "mg",
+     "key": "k"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 6.81,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 9.4,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Tryptophan",
+     "name_en": "Tryptophan",
+     "value": 293,
+     "unit": "mg",
+     "key": "tryptophan"
+    },
+    {
+     "name": "Threonine",
+     "name_en": "Threonine",
+     "value": 776,
+     "unit": "mg",
+     "key": "threonine"
+    },
+    {
+     "name": "Isoleucine",
+     "name_en": "Isoleucine",
+     "value": 760,
+     "unit": "mg",
+     "key": "isoleucine"
+    },
+    {
+     "name": "Leucine",
+     "name_en": "Leucine",
+     "value": 1189,
+     "unit": "mg",
+     "key": "leucine"
+    },
+    {
+     "name": "Lysine",
+     "name_en": "Lysine",
+     "value": 983,
+     "unit": "mg",
+     "key": "lysine"
+    },
+    {
+     "name": "Methionine",
+     "name_en": "Methionine",
+     "value": 202,
+     "unit": "mg",
+     "key": "methionine"
+    },
+    {
+     "name": "Cystine",
+     "name_en": "Cystine",
+     "value": 239,
+     "unit": "mg",
+     "key": "cystine"
+    },
+    {
+     "name": "Phenylalanine",
+     "name_en": "Phenylalanine",
+     "value": 941,
+     "unit": "mg",
+     "key": "phenylalanine"
+    },
+    {
+     "name": "Tyrosine",
+     "name_en": "Tyrosine",
+     "value": 735,
+     "unit": "mg",
+     "key": "tyrosine"
+    },
+    {
+     "name": "Valine",
+     "name_en": "Valine",
+     "value": 1177,
+     "unit": "mg",
+     "key": "valine"
+    },
+    {
+     "name": "Arginine",
+     "name_en": "Arginine",
+     "value": 1111,
+     "unit": "mg",
+     "key": "arginine"
+    },
+    {
+     "name": "Histidine",
+     "name_en": "Histidine",
+     "value": 339,
+     "unit": "mg",
+     "key": "histidine"
+    },
+    {
+     "name": "Alanine",
+     "name_en": "Alanine",
+     "value": 904,
+     "unit": "mg",
+     "key": "alanine"
+    },
+    {
+     "name": "Axit Aspartic",
+     "name_en": "Aspartic acid",
+     "value": 1953,
+     "unit": "mg",
+     "key": "aspartic-acid"
+    },
+    {
+     "name": "Axit Glutamic",
+     "name_en": "Glutamic acid",
+     "value": 2948,
+     "unit": "mg",
+     "key": "glutamic-acid"
+    },
+    {
+     "name": "Glycine",
+     "name_en": "Glycine",
+     "value": 879,
+     "unit": "mg",
+     "key": "glycine"
+    },
+    {
+     "name": "Proline",
+     "name_en": "Proline",
+     "value": 838,
+     "unit": "mg",
+     "key": "proline"
+    },
+    {
+     "name": "Serine",
+     "name_en": "Serine",
+     "value": 846,
+     "unit": "mg",
+     "key": "serine"
+    },
+    {
+     "name": "Axit béo bão hòa tổng số",
+     "name_en": "Fatty acids, total saturated",
+     "value": 8.07,
+     "unit": "g",
+     "key": "fatty-acids-total-saturated"
+    },
+    {
+     "name": "C16:0",
+     "name_en": "C16:0",
+     "value": 3.69,
+     "unit": "g",
+     "key": "c16-0"
+    },
+    {
+     "name": "C18:0",
+     "name_en": "C18:0",
+     "value": 4.25,
+     "unit": "g",
+     "key": "c18-0"
+    },
+    {
+     "name": "Axit béo không bão hòa đơn tổng số",
+     "name_en": "Fatty acids, total monounsaturated",
+     "value": 4.57,
+     "unit": "g",
+     "key": "fatty-acids-total-monounsaturated"
+    },
+    {
+     "name": "C18:1 c",
+     "name_en": "C18:1 c",
+     "value": 4.57,
+     "unit": "g",
+     "key": "c18-1-c"
+    },
+    {
+     "name": "Axit béo không bão hòa đa tổng số",
+     "name_en": "Fatty acids, total polyunsaturated",
+     "value": 0.44,
+     "unit": "g",
+     "key": "fatty-acids-total-polyunsaturated"
+    },
+    {
+     "name": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "name_en": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "value": 0.44,
+     "unit": "g",
+     "key": "c-18-2-cis-n-6-linoleic-acid"
+    },
+    {
+     "name": "Sugars, total",
+     "name_en": "Sugars, total",
+     "value": 1.75,
+     "unit": "g",
+     "key": "sugars-total"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 6.1,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Magie",
+     "name_en": "Mg",
+     "value": 499,
+     "unit": "mg",
+     "key": "mg"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 734,
+     "unit": "mg",
+     "key": "p"
+    },
+    {
+     "name": "Đồng",
+     "name_en": "Cu",
+     "value": 3.79,
+     "unit": "mg",
+     "key": "cu"
+    },
+    {
+     "name": "Mangan",
+     "name_en": "Mn",
+     "value": 3.84,
+     "unit": "mg",
+     "key": "mn"
+    },
+    {
+     "name": "Selen",
+     "name_en": "Se",
+     "value": 14.3,
+     "unit": "mcg",
+     "key": "se"
+    },
+    {
+     "name": "Lutein + zeaxanthin",
+     "name_en": "Lutein + zeaxanthin",
+     "value": 38,
+     "unit": "mcg",
+     "key": "lutein-zeaxanthin"
+    },
+    {
+     "name": "Vit E",
+     "name_en": "Vit E",
+     "value": 0.1,
+     "unit": "mg",
+     "key": "vit-e"
+    },
+    {
+     "name": "Vitamin B1 (Thiamin)",
+     "name_en": "Thiamin",
+     "value": 0.08,
+     "unit": "mg",
+     "key": "thiamin"
+    },
+    {
+     "name": "Vitamin B2 (Riboflavin)",
+     "name_en": "Riboflavin",
+     "value": 0.24,
+     "unit": "mg",
+     "key": "riboflavin"
+    },
+    {
+     "name": "Vitamin B3 (Niacin)",
+     "name_en": "Niacin",
+     "value": 2.19,
+     "unit": "mg",
+     "key": "niacin"
+    },
+    {
+     "name": "Vitamin B5 (axit pantothenic)",
+     "name_en": "Pantothenic acid",
+     "value": 0.25,
+     "unit": "mg",
+     "key": "pantothenic-acid"
+    },
+    {
+     "name": "Vit B6",
+     "name_en": "Vit B6",
+     "value": 0.12,
+     "unit": "mg",
+     "key": "vit-b6"
+    },
+    {
+     "name": "Folate tổng số",
+     "name_en": "Folate, total",
+     "value": 32,
+     "unit": "mcg",
+     "key": "folate-total"
+    },
+    {
+     "name": "Folate, food",
+     "name_en": "Folate, food",
+     "value": 32,
+     "unit": "mcg",
+     "key": "folate-food"
+    },
+    {
+     "name": "Vit K (phylloquinone)",
+     "name_en": "Vit K (phylloquinone)",
+     "value": 2.5,
+     "unit": "mcg",
+     "key": "vit-k-phylloquinone"
+    }
+   ],
+   "energy": 423
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5ccd6",
+   "code": "12013",
+   "name_vi": "Đường cát",
+   "name_en": "Sugar crude, brown",
+   "category": "Đồ ngọt (đường, bánh, mứt, kẹo)",
+   "categoryEn": "Sweets (sugar, cakes, jams, candies)",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 1.1,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 94.6,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 83,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.71,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Natri",
+     "name_en": "Na",
+     "value": 39,
+     "unit": "mg",
+     "key": "na"
+    },
+    {
+     "name": "Kali",
+     "name_en": "K",
+     "value": 346,
+     "unit": "mg",
+     "key": "k"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.18,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 2.4,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Sugars, total",
+     "name_en": "Sugars, total",
+     "value": 96.21,
+     "unit": "g",
+     "key": "sugars-total"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 1.9,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Magie",
+     "name_en": "Mg",
+     "value": 29,
+     "unit": "mg",
+     "key": "mg"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 72,
+     "unit": "mg",
+     "key": "p"
+    },
+    {
+     "name": "Đồng",
+     "name_en": "Cu",
+     "value": 0.3,
+     "unit": "mg",
+     "key": "cu"
+    },
+    {
+     "name": "Mangan",
+     "name_en": "Mn",
+     "value": 0.32,
+     "unit": "mg",
+     "key": "mn"
+    },
+    {
+     "name": "Selen",
+     "name_en": "Se",
+     "value": 1.2,
+     "unit": "mcg",
+     "key": "se"
+    },
+    {
+     "name": "Vitamin B1 (Thiamin)",
+     "name_en": "Thiamin",
+     "value": 0.05,
+     "unit": "mg",
+     "key": "thiamin"
+    },
+    {
+     "name": "Vitamin B2 (Riboflavin)",
+     "name_en": "Riboflavin",
+     "value": 0.1,
+     "unit": "mg",
+     "key": "riboflavin"
+    },
+    {
+     "name": "Vitamin B3 (Niacin)",
+     "name_en": "Niacin",
+     "value": 0.3,
+     "unit": "mg",
+     "key": "niacin"
+    },
+    {
+     "name": "Vitamin B5 (axit pantothenic)",
+     "name_en": "Pantothenic acid",
+     "value": 0.11,
+     "unit": "mg",
+     "key": "pantothenic-acid"
+    },
+    {
+     "name": "Vit B6",
+     "name_en": "Vit B6",
+     "value": 0.03,
+     "unit": "mg",
+     "key": "vit-b6"
+    },
+    {
+     "name": "Folate tổng số",
+     "name_en": "Folate, total",
+     "value": 1,
+     "unit": "mcg",
+     "key": "folate-total"
+    },
+    {
+     "name": "Folate, food",
+     "name_en": "Folate, food",
+     "value": 1,
+     "unit": "mcg",
+     "key": "folate-food"
+    }
+   ],
+   "energy": 383
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5ccd7",
+   "code": "12014",
+   "name_vi": "Đường kính",
+   "name_en": "Granulated sugar",
+   "category": "Đồ ngọt (đường, bánh, mứt, kẹo)",
+   "categoryEn": "Sweets (sugar, cakes, jams, candies)",
+   "nutrition": [
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 99.3,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 0.4,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.06,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kali",
+     "name_en": "K",
+     "value": 2,
+     "unit": "mg",
+     "key": "k"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 0.5,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.2,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 0.1,
+     "unit": "mg",
+     "key": "p"
+    },
+    {
+     "name": "Selen",
+     "name_en": "Se",
+     "value": 0.6,
+     "unit": "mcg",
+     "key": "se"
+    },
+    {
+     "name": "Vitamin B2 (Riboflavin)",
+     "name_en": "Riboflavin",
+     "value": 0.02,
+     "unit": "mg",
+     "key": "riboflavin"
+    }
+   ],
+   "energy": 397
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5ccd8",
+   "code": "12015",
+   "name_vi": "Kẹo bơ cứng",
+   "name_en": "Toffee, sweets",
+   "category": "Đồ ngọt (đường, bánh, mứt, kẹo)",
+   "categoryEn": "Sweets (sugar, cakes, jams, candies)",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 2.1,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 17.2,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 71.1,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 64,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.76,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 8.8,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.8,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 64,
+     "unit": "mg",
+     "key": "p"
+    },
+    {
+     "name": "Vitamin B3 (Niacin)",
+     "name_en": "Niacin",
+     "value": 0.4,
+     "unit": "mg",
+     "key": "niacin"
+    }
+   ],
+   "energy": 448
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5ccd9",
+   "code": "12016",
+   "name_vi": "Kẹo cà phê",
+   "name_en": "Coffee sweets",
+   "category": "Đồ ngọt (đường, bánh, mứt, kẹo)",
+   "categoryEn": "Sweets (sugar, cakes, jams, candies)",
+   "nutrition": [
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 1.3,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 91.5,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 6.6,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.6,
+     "unit": "g",
+     "key": "ash"
+    }
+   ],
+   "energy": 378
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5ccda",
+   "code": "12017",
+   "name_vi": "Kẹo cam chanh",
+   "name_en": "Sweets, caramel with citron, orange aroma",
+   "category": "Đồ ngọt (đường, bánh, mứt, kẹo)",
+   "categoryEn": "Sweets (sugar, cakes, jams, candies)",
+   "nutrition": [
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 0.5,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 93.4,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.3,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 23,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 1.4,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 5.4,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.7,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 12,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 378
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5ccdb",
+   "code": "12018",
+   "name_vi": "Kẹo dừa mềm",
+   "name_en": "Sweets with coconut aroma",
+   "category": "Đồ ngọt (đường, bánh, mứt, kẹo)",
+   "categoryEn": "Sweets (sugar, cakes, jams, candies)",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 0.6,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 12.2,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 78.1,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 2.5,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 15.6,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.4,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 8.5,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.6,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 6.6,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 425
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5ccdc",
+   "code": "12019",
+   "name_vi": "Kẹo dứa mềm",
+   "name_en": "Pineapple sweets candy",
+   "category": "Đồ ngọt (đường, bánh, mứt, kẹo)",
+   "categoryEn": "Sweets (sugar, cakes, jams, candies)",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 0.6,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 12.2,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 78.1,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 2.5,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 15.6,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.4,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 8.5,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.6,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 6.6,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 425
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5ccdd",
+   "code": "12020",
+   "name_vi": "Kẹo lạc",
+   "name_en": "Peanut candy",
+   "category": "Đồ ngọt (đường, bánh, mứt, kẹo)",
+   "categoryEn": "Sweets (sugar, cakes, jams, candies)",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 10.3,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 16.5,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 67,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 2.2,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 5,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 1.2,
+     "unit": "g",
+     "key": "ash"
+    }
+   ],
+   "energy": 458
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5ccde",
+   "code": "12021",
+   "name_vi": "Kẹo Pastille (kẹo ngậm bạc hà)",
+   "name_en": "Menthol pastille",
+   "category": "Đồ ngọt (đường, bánh, mứt, kẹo)",
+   "categoryEn": "Sweets (sugar, cakes, jams, candies)",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 5.2,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 83.8,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 96,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 1.6,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 10.2,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.8,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 18,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 356
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5ccdf",
+   "code": "12022",
+   "name_vi": "Kẹo sô cô la",
+   "name_en": "Sweets with chocolate",
+   "category": "Đồ ngọt (đường, bánh, mứt, kẹo)",
+   "categoryEn": "Sweets (sugar, cakes, jams, candies)",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 1.6,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 4.6,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 86.3,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 1.2,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 6.8,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "C16:0",
+     "name_en": "C16:0",
+     "value": 4.44,
+     "unit": "g",
+     "key": "c16-0"
+    },
+    {
+     "name": "C18:0",
+     "name_en": "C18:0",
+     "value": 5.15,
+     "unit": "g",
+     "key": "c18-0"
+    },
+    {
+     "name": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "name_en": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "value": 0.55,
+     "unit": "g",
+     "key": "c-18-2-cis-n-6-linoleic-acid"
+    },
+    {
+     "name": "C 18:3, cis, n-3 (Alpha-Linolenic Acid)",
+     "name_en": "C 18:3, cis, n-3 (Alpha-Linolenic Acid)",
+     "value": 0.05,
+     "unit": "g",
+     "key": "c-18-3-cis-n-3-alpha-linolenic-acid"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.7,
+     "unit": "g",
+     "key": "ash"
+    }
+   ],
+   "energy": 393
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cce0",
+   "code": "12023",
+   "name_vi": "Kẹo sữa",
+   "name_en": "Sweets with milk",
+   "category": "Đồ ngọt (đường, bánh, mứt, kẹo)",
+   "categoryEn": "Sweets (sugar, cakes, jams, candies)",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 2.9,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 5.2,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 83,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 8.4,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "C16:0",
+     "name_en": "C16:0",
+     "value": 8.61,
+     "unit": "g",
+     "key": "c16-0"
+    },
+    {
+     "name": "C18:0",
+     "name_en": "C18:0",
+     "value": 0.99,
+     "unit": "g",
+     "key": "c18-0"
+    },
+    {
+     "name": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "name_en": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "value": 0.11,
+     "unit": "g",
+     "key": "c-18-2-cis-n-6-linoleic-acid"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.5,
+     "unit": "g",
+     "key": "ash"
+    }
+   ],
+   "energy": 390
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cce1",
+   "code": "12024",
+   "name_vi": "Kẹo vừng viên",
+   "name_en": "Sesame candy",
+   "category": "Đồ ngọt (đường, bánh, mứt, kẹo)",
+   "categoryEn": "Sweets (sugar, cakes, jams, candies)",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 2.8,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 6.9,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 87.6,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 1.7,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 1.7,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "C16:0",
+     "name_en": "C16:0",
+     "value": 0.24,
+     "unit": "g",
+     "key": "c16-0"
+    },
+    {
+     "name": "C18:0",
+     "name_en": "C18:0",
+     "value": 1.75,
+     "unit": "g",
+     "key": "c18-0"
+    },
+    {
+     "name": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "name_en": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "value": 2.51,
+     "unit": "g",
+     "key": "c-18-2-cis-n-6-linoleic-acid"
+    },
+    {
+     "name": "C 18:3, cis, n-3 (Alpha-Linolenic Acid)",
+     "name_en": "C 18:3, cis, n-3 (Alpha-Linolenic Acid)",
+     "value": 0.49,
+     "unit": "g",
+     "key": "c-18-3-cis-n-3-alpha-linolenic-acid"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 1,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Vitamin B1 (Thiamin)",
+     "name_en": "Thiamin",
+     "value": 0.05,
+     "unit": "mg",
+     "key": "thiamin"
+    },
+    {
+     "name": "Vitamin B2 (Riboflavin)",
+     "name_en": "Riboflavin",
+     "value": 0.02,
+     "unit": "mg",
+     "key": "riboflavin"
+    }
+   ],
+   "energy": 424
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cce2",
+   "code": "12025",
+   "name_vi": "Mạch nha",
+   "name_en": "Malt",
+   "category": "Đồ ngọt (đường, bánh, mứt, kẹo)",
+   "categoryEn": "Sweets (sugar, cakes, jams, candies)",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 0.2,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 82.5,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 15,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 2.3,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Vitamin B2 (Riboflavin)",
+     "name_en": "Riboflavin",
+     "value": 0.1,
+     "unit": "mg",
+     "key": "riboflavin"
+    },
+    {
+     "name": "Vitamin B3 (Niacin)",
+     "name_en": "Niacin",
+     "value": 0.2,
+     "unit": "mg",
+     "key": "niacin"
+    }
+   ],
+   "energy": 331
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cce3",
+   "code": "12026",
+   "name_vi": "Mật ong",
+   "name_en": "Honey",
+   "category": "Đồ ngọt (đường, bánh, mứt, kẹo)",
+   "categoryEn": "Sweets (sugar, cakes, jams, candies)",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 0.4,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 81.3,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Vit C",
+     "name_en": "Vit C",
+     "value": 4,
+     "unit": "mg",
+     "key": "vit-c"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 5,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.9,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Natri",
+     "name_en": "Na",
+     "value": 4,
+     "unit": "mg",
+     "key": "na"
+    },
+    {
+     "name": "Kali",
+     "name_en": "K",
+     "value": 52,
+     "unit": "mg",
+     "key": "k"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.22,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 18,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Tryptophan",
+     "name_en": "Tryptophan",
+     "value": 4,
+     "unit": "mg",
+     "key": "tryptophan"
+    },
+    {
+     "name": "Threonine",
+     "name_en": "Threonine",
+     "value": 4,
+     "unit": "mg",
+     "key": "threonine"
+    },
+    {
+     "name": "Isoleucine",
+     "name_en": "Isoleucine",
+     "value": 8,
+     "unit": "mg",
+     "key": "isoleucine"
+    },
+    {
+     "name": "Leucine",
+     "name_en": "Leucine",
+     "value": 10,
+     "unit": "mg",
+     "key": "leucine"
+    },
+    {
+     "name": "Lysine",
+     "name_en": "Lysine",
+     "value": 8,
+     "unit": "mg",
+     "key": "lysine"
+    },
+    {
+     "name": "Methionine",
+     "name_en": "Methionine",
+     "value": 1,
+     "unit": "mg",
+     "key": "methionine"
+    },
+    {
+     "name": "Cystine",
+     "name_en": "Cystine",
+     "value": 3,
+     "unit": "mg",
+     "key": "cystine"
+    },
+    {
+     "name": "Phenylalanine",
+     "name_en": "Phenylalanine",
+     "value": 11,
+     "unit": "mg",
+     "key": "phenylalanine"
+    },
+    {
+     "name": "Tyrosine",
+     "name_en": "Tyrosine",
+     "value": 8,
+     "unit": "mg",
+     "key": "tyrosine"
+    },
+    {
+     "name": "Valine",
+     "name_en": "Valine",
+     "value": 9,
+     "unit": "mg",
+     "key": "valine"
+    },
+    {
+     "name": "Arginine",
+     "name_en": "Arginine",
+     "value": 5,
+     "unit": "mg",
+     "key": "arginine"
+    },
+    {
+     "name": "Histidine",
+     "name_en": "Histidine",
+     "value": 1,
+     "unit": "mg",
+     "key": "histidine"
+    },
+    {
+     "name": "Alanine",
+     "name_en": "Alanine",
+     "value": 6,
+     "unit": "mg",
+     "key": "alanine"
+    },
+    {
+     "name": "Axit Aspartic",
+     "name_en": "Aspartic acid",
+     "value": 27,
+     "unit": "mg",
+     "key": "aspartic-acid"
+    },
+    {
+     "name": "Axit Glutamic",
+     "name_en": "Glutamic acid",
+     "value": 18,
+     "unit": "mg",
+     "key": "glutamic-acid"
+    },
+    {
+     "name": "Glycine",
+     "name_en": "Glycine",
+     "value": 7,
+     "unit": "mg",
+     "key": "glycine"
+    },
+    {
+     "name": "Proline",
+     "name_en": "Proline",
+     "value": 90,
+     "unit": "mg",
+     "key": "proline"
+    },
+    {
+     "name": "Serine",
+     "name_en": "Serine",
+     "value": 6,
+     "unit": "mg",
+     "key": "serine"
+    },
+    {
+     "name": "Sugars, total",
+     "name_en": "Sugars, total",
+     "value": 82.12,
+     "unit": "g",
+     "key": "sugars-total"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.3,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Magie",
+     "name_en": "Mg",
+     "value": 2,
+     "unit": "mg",
+     "key": "mg"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 16,
+     "unit": "mg",
+     "key": "p"
+    },
+    {
+     "name": "Đồng",
+     "name_en": "Cu",
+     "value": 0.04,
+     "unit": "mg",
+     "key": "cu"
+    },
+    {
+     "name": "Mangan",
+     "name_en": "Mn",
+     "value": 0.08,
+     "unit": "mg",
+     "key": "mn"
+    },
+    {
+     "name": "Selen",
+     "name_en": "Se",
+     "value": 0.8,
+     "unit": "mcg",
+     "key": "se"
+    },
+    {
+     "name": "Vitamin B2 (Riboflavin)",
+     "name_en": "Riboflavin",
+     "value": 0.04,
+     "unit": "mg",
+     "key": "riboflavin"
+    },
+    {
+     "name": "Vitamin B3 (Niacin)",
+     "name_en": "Niacin",
+     "value": 0.2,
+     "unit": "mg",
+     "key": "niacin"
+    },
+    {
+     "name": "Vitamin B5 (axit pantothenic)",
+     "name_en": "Pantothenic acid",
+     "value": 0.07,
+     "unit": "mg",
+     "key": "pantothenic-acid"
+    },
+    {
+     "name": "Vit B6",
+     "name_en": "Vit B6",
+     "value": 0.02,
+     "unit": "mg",
+     "key": "vit-b6"
+    },
+    {
+     "name": "Folate tổng số",
+     "name_en": "Folate, total",
+     "value": 2,
+     "unit": "mcg",
+     "key": "folate-total"
+    },
+    {
+     "name": "Folate, food",
+     "name_en": "Folate, food",
+     "value": 2,
+     "unit": "mcg",
+     "key": "folate-food"
+    }
+   ],
+   "energy": 327
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cce4",
+   "code": "12027",
+   "name_vi": "Mứt lạc",
+   "name_en": "Peanut sugar (Jam)",
+   "category": "Đồ ngọt (đường, bánh, mứt, kẹo)",
+   "categoryEn": "Sweets (sugar, cakes, jams, candies)",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 5.4,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 8.6,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 83.6,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.7,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 1.8,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.6,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Vitamin B1 (Thiamin)",
+     "name_en": "Thiamin",
+     "value": 0.16,
+     "unit": "mg",
+     "key": "thiamin"
+    },
+    {
+     "name": "Vitamin B2 (Riboflavin)",
+     "name_en": "Riboflavin",
+     "value": 0.03,
+     "unit": "mg",
+     "key": "riboflavin"
+    },
+    {
+     "name": "Vitamin B3 (Niacin)",
+     "name_en": "Niacin",
+     "value": 3,
+     "unit": "mg",
+     "key": "niacin"
+    }
+   ],
+   "energy": 433
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cce5",
+   "code": "12044",
+   "name_vi": "Bánh chocopie",
+   "name_en": null,
+   "category": "Đồ ngọt (đường, bánh, mứt, kẹo)",
+   "categoryEn": "Sweets (sugar, cakes, jams, candies)",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 5.51,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 16.53,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 66.12,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Natri",
+     "name_en": "Na",
+     "value": 303.03,
+     "unit": "mg",
+     "key": "na"
+    },
+    {
+     "name": "Sugars, total",
+     "name_en": "Sugars, total",
+     "value": 33.06,
+     "unit": "g",
+     "key": "sugars-total"
+    }
+   ],
+   "energy": 435.3
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cce6",
+   "code": "12053",
+   "name_vi": "Bánh sữa",
+   "name_en": null,
+   "category": "Đồ ngọt (đường, bánh, mứt, kẹo)",
+   "categoryEn": "Sweets (sugar, cakes, jams, candies)",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 10.32,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 11.35,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 70.95,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    }
+   ],
+   "energy": 427
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cce7",
+   "code": "12063",
+   "name_vi": "Thạch POKE hương trái cây ",
+   "name_en": null,
+   "category": "Đồ ngọt (đường, bánh, mứt, kẹo)",
+   "categoryEn": "Sweets (sugar, cakes, jams, candies)",
+   "nutrition": [
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 63.16,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Tryptophan",
+     "name_en": "Tryptophan",
+     "value": null,
+     "unit": "mg",
+     "key": "tryptophan"
+    },
+    {
+     "name": "Threonine",
+     "name_en": "Threonine",
+     "value": null,
+     "unit": "mg",
+     "key": "threonine"
+    },
+    {
+     "name": "Isoleucine",
+     "name_en": "Isoleucine",
+     "value": null,
+     "unit": "mg",
+     "key": "isoleucine"
+    },
+    {
+     "name": "Leucine",
+     "name_en": "Leucine",
+     "value": null,
+     "unit": "mg",
+     "key": "leucine"
+    },
+    {
+     "name": "Lysine",
+     "name_en": "Lysine",
+     "value": null,
+     "unit": "mg",
+     "key": "lysine"
+    },
+    {
+     "name": "Methionine",
+     "name_en": "Methionine",
+     "value": null,
+     "unit": "mg",
+     "key": "methionine"
+    },
+    {
+     "name": "Cystine",
+     "name_en": "Cystine",
+     "value": null,
+     "unit": "mg",
+     "key": "cystine"
+    },
+    {
+     "name": "Phenylalanine",
+     "name_en": "Phenylalanine",
+     "value": null,
+     "unit": "mg",
+     "key": "phenylalanine"
+    },
+    {
+     "name": "Tyrosine",
+     "name_en": "Tyrosine",
+     "value": null,
+     "unit": "mg",
+     "key": "tyrosine"
+    },
+    {
+     "name": "Valine",
+     "name_en": "Valine",
+     "value": null,
+     "unit": "mg",
+     "key": "valine"
+    },
+    {
+     "name": "Arginine",
+     "name_en": "Arginine",
+     "value": null,
+     "unit": "mg",
+     "key": "arginine"
+    },
+    {
+     "name": "Histidine",
+     "name_en": "Histidine",
+     "value": null,
+     "unit": "mg",
+     "key": "histidine"
+    },
+    {
+     "name": "Alanine",
+     "name_en": "Alanine",
+     "value": null,
+     "unit": "mg",
+     "key": "alanine"
+    },
+    {
+     "name": "Axit Aspartic",
+     "name_en": "Aspartic acid",
+     "value": null,
+     "unit": "mg",
+     "key": "aspartic-acid"
+    },
+    {
+     "name": "Axit Glutamic",
+     "name_en": "Glutamic acid",
+     "value": null,
+     "unit": "mg",
+     "key": "glutamic-acid"
+    },
+    {
+     "name": "Glycine",
+     "name_en": "Glycine",
+     "value": null,
+     "unit": "mg",
+     "key": "glycine"
+    },
+    {
+     "name": "Proline",
+     "name_en": "Proline",
+     "value": null,
+     "unit": "mg",
+     "key": "proline"
+    },
+    {
+     "name": "Serine",
+     "name_en": "Serine",
+     "value": null,
+     "unit": "mg",
+     "key": "serine"
+    },
+    {
+     "name": "Sugars, total",
+     "name_en": "Sugars, total",
+     "value": 63.16,
+     "unit": "g",
+     "key": "sugars-total"
+    }
+   ],
+   "energy": 253
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cce8",
+   "code": "12066",
+   "name_vi": "Bim bim, gạo, mặn",
+   "name_en": null,
+   "category": "Đồ ngọt (đường, bánh, mứt, kẹo)",
+   "categoryEn": "Sweets (sugar, cakes, jams, candies)",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 5,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 27.5,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 47.5,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 2.5,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 125,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 4.05,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Natri",
+     "name_en": "Na",
+     "value": 185,
+     "unit": "mg",
+     "key": "na"
+    },
+    {
+     "name": "Cholesterol",
+     "name_en": "Cholesterol",
+     "value": 18,
+     "unit": "mg",
+     "key": "cholesterol"
+    }
+   ],
+   "energy": 458
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cce9",
+   "code": "12072",
+   "name_vi": "Đậu phộng da cá",
+   "name_en": null,
+   "category": "Đồ ngọt (đường, bánh, mứt, kẹo)",
+   "categoryEn": "Sweets (sugar, cakes, jams, candies)",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 13.33,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 33.33,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 46.67,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Sugars, total",
+     "name_en": "Sugars, total",
+     "value": 17,
+     "unit": "g",
+     "key": "sugars-total"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 2.5,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Magie",
+     "name_en": "Mg",
+     "value": 185,
+     "unit": "mg",
+     "key": "mg"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 420,
+     "unit": "mg",
+     "key": "p"
+    },
+    {
+     "name": "Đồng",
+     "name_en": "Cu",
+     "value": 0.42,
+     "unit": "mg",
+     "key": "cu"
+    },
+    {
+     "name": "Mangan",
+     "name_en": "Mn",
+     "value": 1.6,
+     "unit": "mg",
+     "key": "mn"
+    },
+    {
+     "name": "Vit E",
+     "name_en": "Vit E",
+     "value": 8.33,
+     "unit": "mg",
+     "key": "vit-e"
+    },
+    {
+     "name": "Vitamin B1 (Thiamin)",
+     "name_en": "Thiamin",
+     "value": 0.33,
+     "unit": "mg",
+     "key": "thiamin"
+    },
+    {
+     "name": "Vitamin B2 (Riboflavin)",
+     "name_en": "Riboflavin",
+     "value": 0.09,
+     "unit": "mg",
+     "key": "riboflavin"
+    },
+    {
+     "name": "Vitamin B3 (Niacin)",
+     "name_en": "Niacin",
+     "value": 12,
+     "unit": "mg",
+     "key": "niacin"
+    },
+    {
+     "name": "Vitamin B5 (axit pantothenic)",
+     "name_en": "Pantothenic acid",
+     "value": 1.33,
+     "unit": "mg",
+     "key": "pantothenic-acid"
+    },
+    {
+     "name": "Vit B6",
+     "name_en": "Vit B6",
+     "value": 0.28,
+     "unit": "mg",
+     "key": "vit-b6"
+    },
+    {
+     "name": "Folate tổng số",
+     "name_en": "Folate, total",
+     "value": 48,
+     "unit": "mcg",
+     "key": "folate-total"
+    }
+   ],
+   "energy": 540
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5ccea",
+   "code": "12073",
+   "name_vi": "Kem ngô",
+   "name_en": null,
+   "category": "Đồ ngọt (đường, bánh, mứt, kẹo)",
+   "categoryEn": "Sweets (sugar, cakes, jams, candies)",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 3.2,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 8.4,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 27.6,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.9,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Retinol",
+     "name_en": "Retinol",
+     "value": 96,
+     "unit": "mcg",
+     "key": "retinol"
+    },
+    {
+     "name": "Vit A-RAE",
+     "name_en": "Vit A-RAE",
+     "value": 96,
+     "unit": "mcg",
+     "key": "vit-a-rae"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 120,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.21,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Natri",
+     "name_en": "Na",
+     "value": 60,
+     "unit": "mg",
+     "key": "na"
+    },
+    {
+     "name": "Kali",
+     "name_en": "K",
+     "value": 188,
+     "unit": "mg",
+     "key": "k"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.34,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 60,
+     "unit": "g",
+     "key": "water"
+    }
+   ],
+   "energy": 199
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cceb",
+   "code": "12077",
+   "name_vi": "Kem que Merino Cacao - Sô cô la",
+   "name_en": null,
+   "category": "Đồ ngọt (đường, bánh, mứt, kẹo)",
+   "categoryEn": "Sweets (sugar, cakes, jams, candies)",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 3.8,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 11,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 28.2,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 1.2,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Retinol",
+     "name_en": "Retinol",
+     "value": 128,
+     "unit": "mcg",
+     "key": "retinol"
+    },
+    {
+     "name": "Vit A-RAE",
+     "name_en": "Vit A-RAE",
+     "value": 19,
+     "unit": "mcg",
+     "key": "vit-a-rae"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 109,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.93,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Natri",
+     "name_en": "Na",
+     "value": 76,
+     "unit": "mg",
+     "key": "na"
+    },
+    {
+     "name": "Kali",
+     "name_en": "K",
+     "value": 249,
+     "unit": "mg",
+     "key": "k"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.58,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 55.7,
+     "unit": "g",
+     "key": "water"
+    }
+   ],
+   "energy": 227
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5ccec",
+   "code": "12078",
+   "name_vi": "Kem đậu xanh",
+   "name_en": null,
+   "category": "Đồ ngọt (đường, bánh, mứt, kẹo)",
+   "categoryEn": "Sweets (sugar, cakes, jams, candies)",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 3.8,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 11,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 28.2,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 1.2,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Retinol",
+     "name_en": "Retinol",
+     "value": 128,
+     "unit": "mcg",
+     "key": "retinol"
+    },
+    {
+     "name": "Vit A-RAE",
+     "name_en": "Vit A-RAE",
+     "value": 19,
+     "unit": "mcg",
+     "key": "vit-a-rae"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 109,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.93,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Natri",
+     "name_en": "Na",
+     "value": 76,
+     "unit": "mg",
+     "key": "na"
+    },
+    {
+     "name": "Kali",
+     "name_en": "K",
+     "value": 249,
+     "unit": "mg",
+     "key": "k"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.58,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 55.7,
+     "unit": "g",
+     "key": "water"
+    }
+   ],
+   "energy": 227
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cced",
+   "code": "12079",
+   "name_vi": "Kem tươi",
+   "name_en": "Ice cream",
+   "category": "Đồ ngọt (đường, bánh, mứt, kẹo)",
+   "categoryEn": "Sweets (sugar, cakes, jams, candies)",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 2.4,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 35.5,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 3.1,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Calcium",
+     "value": 27,
+     "unit": "mg",
+     "key": "calcium"
+    }
+   ],
+   "energy": 1
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5ccee",
+   "code": "12084",
+   "name_vi": "Bánh bông lan",
+   "name_en": null,
+   "category": "Đồ ngọt (đường, bánh, mứt, kẹo)",
+   "categoryEn": "Sweets (sugar, cakes, jams, candies)",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 5.1,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 29.5,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 50.8,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Natri",
+     "name_en": "Na",
+     "value": 206,
+     "unit": "mg",
+     "key": "na"
+    },
+    {
+     "name": "Sugars, total",
+     "name_en": "Sugars, total",
+     "value": 28.6,
+     "unit": "g",
+     "key": "sugars-total"
+    }
+   ],
+   "energy": 489
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5ccef",
+   "code": "12085",
+   "name_vi": "Bánh gấu",
+   "name_en": null,
+   "category": "Đồ ngọt (đường, bánh, mứt, kẹo)",
+   "categoryEn": "Sweets (sugar, cakes, jams, candies)",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 5.41,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 21.62,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 64.86,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Natri",
+     "name_en": "Na",
+     "value": 229.73,
+     "unit": "mg",
+     "key": "na"
+    }
+   ],
+   "energy": 475.7
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5ccf0",
+   "code": "12086",
+   "name_vi": "Bánh ngũ cốc cao năng lượng",
+   "name_en": null,
+   "category": "Đồ ngọt (đường, bánh, mứt, kẹo)",
+   "categoryEn": "Sweets (sugar, cakes, jams, candies)",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 14.1,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 31.9,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 39.1,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    }
+   ],
+   "energy": 500
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5ccf1",
+   "code": "12087",
+   "name_vi": "Bánh quy tròn nhân kem Ritz",
+   "name_en": null,
+   "category": "Đồ ngọt (đường, bánh, mứt, kẹo)",
+   "categoryEn": "Sweets (sugar, cakes, jams, candies)",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 6.9,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 28.3,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 56.3,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    }
+   ],
+   "energy": 507
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5ccf2",
+   "code": "12088",
+   "name_vi": "Bánh trứng Custas",
+   "name_en": null,
+   "category": "Đồ ngọt (đường, bánh, mứt, kẹo)",
+   "categoryEn": "Sweets (sugar, cakes, jams, candies)",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 4.26,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 25.53,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 46.81,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 212.77,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 1.7,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Natri",
+     "name_en": "Na",
+     "value": 148.94,
+     "unit": "mg",
+     "key": "na"
+    },
+    {
+     "name": "Sugars, total",
+     "name_en": "Sugars, total",
+     "value": 21,
+     "unit": "g",
+     "key": "sugars-total"
+    }
+   ],
+   "energy": 434
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5ccf3",
+   "code": "12089",
+   "name_vi": "Bánh gối",
+   "name_en": null,
+   "category": "Đồ ngọt (đường, bánh, mứt, kẹo)",
+   "categoryEn": "Sweets (sugar, cakes, jams, candies)",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 3.7,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 9.1,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 55.42,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.18,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 18,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 31.6,
+     "unit": "g",
+     "key": "water"
+    }
+   ],
+   "energy": 318
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5ccf4",
+   "code": "12090",
+   "name_vi": "Bánh rán nhân đỗ",
+   "name_en": null,
+   "category": "Đồ ngọt (đường, bánh, mứt, kẹo)",
+   "categoryEn": "Sweets (sugar, cakes, jams, candies)",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 3.7,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 9.1,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 55.42,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.18,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 18,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 31.6,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Sugars, total",
+     "name_en": "Sugars, total",
+     "value": 35.4,
+     "unit": "g",
+     "key": "sugars-total"
+    }
+   ],
+   "energy": 318
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5ccf5",
+   "code": "12091",
+   "name_vi": "Bánh tiêu",
+   "name_en": null,
+   "category": "Đồ ngọt (đường, bánh, mứt, kẹo)",
+   "categoryEn": "Sweets (sugar, cakes, jams, candies)",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 3.7,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 9.1,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 55.42,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.18,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 18,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 31.6,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Sugars, total",
+     "name_en": "Sugars, total",
+     "value": 35.4,
+     "unit": "g",
+     "key": "sugars-total"
+    }
+   ],
+   "energy": 318
+  }
+ ],
+ "current_page": 1,
+ "per_page": 100,
+ "total": 44
+}

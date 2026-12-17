@@ -1,0 +1,1682 @@
+{
+  "catalogVersion": "COOK_HOME_EXISTING_WORKSPACE_V1",
+  "provenance": "Compiled read-only from existing workspace files: database/data/data05/recipe-normalization.pending.json, database/data/data07/authored-recipes.pending.json, and database/migrations/drafts/20261201_final_polish_03_recipes_editorial_forward.sql",
+  "yoloBaseFoodsCovered": 0,
+  "yoloBaseFoodsTotal": 20,
+  "homeCookedRecipesCount": 30,
+  "recipes": [
+    {
+      "recipeId": 1,
+      "recipeKey": "data03-sapa-boiled-mustard-yield2-v1",
+      "foodId": null,
+      "title": "Cải mèo luộc",
+      "category": "VEGETABLE_SOUP",
+      "servings": 2,
+      "verificationStatus": "ESTIMATED_EXISTING_DATASET",
+      "sourceName": "Vu et al.; CIP/PRC, Sa Pa Cookbook (2024)",
+      "notKitchenTested": false,
+      "allergenSafetyVerified": false,
+      "steps": [
+        "Nhặt bỏ gốc già, rửa sạch cải mèo dưới vòi nước rồi để ráo.",
+        "Đun sôi nồi nước, cho cải vào luộc trên lửa vừa khoảng 3–4 phút đến khi chín tới.",
+        "Vớt cải ra đĩa, dùng nóng kèm nước chấm tùy thích."
+      ],
+      "ingredients": [
+        {
+          "ingredientKey": "data03-hmong-mustard-greens",
+          "nameVi": "Bó 500g rau cải mèo",
+          "quantity": 300.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data05-ref-water-v1",
+          "nameVi": "data05 ref water v1",
+          "quantity": 1.5,
+          "unit": "L",
+          "state": "RAW"
+        }
+      ]
+    },
+    {
+      "recipeId": 2,
+      "recipeKey": "data03b-tomato-tofu-soup-v1",
+      "foodId": null,
+      "title": "Canh cà chua đậu phụ",
+      "category": "VEGETABLE_SOUP",
+      "servings": 2,
+      "verificationStatus": "ESTIMATED_EXISTING_DATASET",
+      "sourceName": "FoodAI AI-assisted draft; not kitchen-tested",
+      "notKitchenTested": true,
+      "allergenSafetyVerified": false,
+      "steps": [
+        "Cắt 200 g đậu phụ thành miếng, 200 g cà chua thành múi và 10 g hành lá thành đoạn nhỏ.",
+        "Đun sôi 600 ml nước, cho cà chua vào nấu khoảng 3 phút.",
+        "Cho đậu phụ và 2 g muối vào, đun nhẹ khoảng 3–5 phút cho đậu nóng đều và cà chua mềm.",
+        "Thêm hành lá, đun thêm khoảng 1 phút rồi chia thành 2 phần."
+      ],
+      "ingredients": [
+        {
+          "ingredientKey": "data05-ref-tofu-v1",
+          "nameVi": "data05 ref tofu v1",
+          "quantity": 200.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data05-ref-tomato-v1",
+          "nameVi": "data05 ref tomato v1",
+          "quantity": 200.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data05-ref-water-v1",
+          "nameVi": "data05 ref water v1",
+          "quantity": 600.0,
+          "unit": "ML",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data05-ref-salt-v1",
+          "nameVi": "data05 ref salt v1",
+          "quantity": 2.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data05-ref-scallion-v1",
+          "nameVi": "data05 ref scallion v1",
+          "quantity": 10.0,
+          "unit": "G",
+          "state": "RAW"
+        }
+      ]
+    },
+    {
+      "recipeId": 3,
+      "recipeKey": "data03b-cucumber-sweet-sour-v1",
+      "foodId": null,
+      "title": "Dưa chuột trộn chua ngọt",
+      "category": "VEGETABLE_SOUP",
+      "servings": 2,
+      "verificationStatus": "ESTIMATED_EXISTING_DATASET",
+      "sourceName": "FoodAI AI-assisted draft; not kitchen-tested",
+      "notKitchenTested": true,
+      "allergenSafetyVerified": false,
+      "steps": [
+        "Thái lát 300 g dưa chuột đã rửa sạch, bỏ hai đầu và để ráo.",
+        "Khuấy 15 ml giấm gạo thực phẩm với 8 g đường và 1 g muối đến khi hòa tan.",
+        "Trộn đều dưa chuột với toàn bộ hỗn hợp giấm, đường và muối.",
+        "Để khoảng 10 phút cho ngấm rồi chia thành 2 phần; không thêm thành phần ngoài danh sách."
+      ],
+      "ingredients": [
+        {
+          "ingredientKey": "data05-ref-cucumber-v1",
+          "nameVi": "data05 ref cucumber v1",
+          "quantity": 300.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-rice-vinegar",
+          "nameVi": "Chai 500ml giấm gạo",
+          "quantity": 15.0,
+          "unit": "ML",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data05-ref-sugar-v1",
+          "nameVi": "data05 ref sugar v1",
+          "quantity": 8.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data05-ref-salt-v1",
+          "nameVi": "data05 ref salt v1",
+          "quantity": 1.0,
+          "unit": "G",
+          "state": "RAW"
+        }
+      ]
+    },
+    {
+      "recipeId": 4,
+      "recipeKey": "data03b-steamed-pumpkin-v1",
+      "foodId": null,
+      "title": "Bí đỏ hấp",
+      "category": "VEGETABLE_SOUP",
+      "servings": 2,
+      "verificationStatus": "ESTIMATED_EXISTING_DATASET",
+      "sourceName": "FoodAI AI-assisted draft; not kitchen-tested",
+      "notKitchenTested": true,
+      "allergenSafetyVerified": false,
+      "steps": [
+        "Cắt 400 g bí đỏ đã bỏ vỏ và hạt thành miếng dày khoảng 2 cm.",
+        "Cho 500 ml nước vào đáy nồi hấp, đặt bí lên xửng phía trên mặt nước rồi đậy nắp.",
+        "Đun nước sôi nhẹ và hấp khoảng 15–20 phút; kiểm tra bí mềm bằng nĩa.",
+        "Gắp bí ra, chia thành 2 phần. Nước đáy nồi tạo hơi, không phải lượng phải ăn hết."
+      ],
+      "ingredients": [
+        {
+          "ingredientKey": "data03b-pumpkin",
+          "nameVi": "Miếng 500g bí đỏ",
+          "quantity": 400.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data05-ref-water-v1",
+          "nameVi": "data05 ref water v1",
+          "quantity": 500.0,
+          "unit": "ML",
+          "state": "RAW"
+        }
+      ]
+    },
+    {
+      "recipeId": 5,
+      "recipeKey": "data03b-carrot-mushroom-stirfry-v1",
+      "foodId": null,
+      "title": "Cà rốt xào nấm mỡ",
+      "category": "VEGETABLE_SOUP",
+      "servings": 2,
+      "verificationStatus": "ESTIMATED_EXISTING_DATASET",
+      "sourceName": "FoodAI AI-assisted draft; not kitchen-tested",
+      "notKitchenTested": true,
+      "allergenSafetyVerified": false,
+      "steps": [
+        "Thái 200 g cà rốt đã sơ chế và 150 g nấm mỡ thành lát mỏng.",
+        "Làm nóng 10 ml dầu ở lửa vừa, cho cà rốt vào đảo khoảng 2 phút.",
+        "Thêm nấm, 30 ml nước và 2 g muối; nấu khoảng 5–7 phút đến khi nấm và cà rốt chín mềm.",
+        "Tắt bếp và chia thành 2 phần; không thêm gia vị chưa định lượng."
+      ],
+      "ingredients": [
+        {
+          "ingredientKey": "data05-ref-carrot-v1",
+          "nameVi": "data05 ref carrot v1",
+          "quantity": 200.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data05-ref-button-mushroom-v1",
+          "nameVi": "data05 ref button mushroom v1",
+          "quantity": 150.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data05-ref-cooking-oil-v1",
+          "nameVi": "data05 ref cooking oil v1",
+          "quantity": 10.0,
+          "unit": "ML",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data05-ref-water-v1",
+          "nameVi": "data05 ref water v1",
+          "quantity": 30.0,
+          "unit": "ML",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data05-ref-salt-v1",
+          "nameVi": "data05 ref salt v1",
+          "quantity": 2.0,
+          "unit": "G",
+          "state": "RAW"
+        }
+      ]
+    },
+    {
+      "recipeId": 6,
+      "recipeKey": "data07-m01-v1",
+      "foodId": null,
+      "title": "Thăn heo rim gừng",
+      "category": "MAIN",
+      "servings": 2,
+      "verificationStatus": "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+      "sourceName": "FoodAI AI-assisted draft; not kitchen-tested",
+      "notKitchenTested": true,
+      "allergenSafetyVerified": false,
+      "steps": [
+        "Thái mỏng thịt thăn heo; gừng thái sợi, hành tím và tỏi băm nhỏ.",
+        "Phi thơm hành tỏi với chút dầu, cho thịt thăn vào đảo săn trên lửa vừa.",
+        "Thêm gừng và gia vị vừa ăn, rim nhỏ lửa đến khi thịt thấm đều và nước sánh nhẹ."
+      ],
+      "ingredients": [
+        {
+          "ingredientKey": "data03b-bulk-pork-tenderloin",
+          "nameVi": "Khay 500g thịt thăn heo",
+          "quantity": 300.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-bulk-ginger",
+          "nameVi": "Túi 200g gừng tươi",
+          "quantity": 15.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-bulk-shallot",
+          "nameVi": "Túi 200g hành tím",
+          "quantity": 30.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-bulk-garlic",
+          "nameVi": "Túi 200g tỏi",
+          "quantity": 5.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "nameVi": "Gói 500g muối ăn",
+          "quantity": 2.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        },
+        {
+          "ingredientKey": "data03b-sugar",
+          "nameVi": "Gói 1kg đường trắng",
+          "quantity": 4.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        },
+        {
+          "ingredientKey": "data03b-cooking-oil",
+          "nameVi": "Chai 1 lít dầu ăn",
+          "quantity": 5.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        },
+        {
+          "ingredientKey": "data03-water",
+          "nameVi": "1 lít nước nấu ăn (0đ nước máy - 5.000đ nước đóng chai)",
+          "quantity": 100.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "recipeId": 7,
+      "recipeKey": "data07-m02-v1",
+      "foodId": null,
+      "title": "Vai heo nạc xào hành tây",
+      "category": "MAIN",
+      "servings": 2,
+      "verificationStatus": "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+      "sourceName": "FoodAI AI-assisted draft; not kitchen-tested",
+      "notKitchenTested": true,
+      "allergenSafetyVerified": false,
+      "steps": [
+        "Thái thịt nạc vai miếng vừa ăn; hành tây và ớt chuông xanh thái múi cau.",
+        "Xào nhanh thịt heo trên lửa lớn đến khi săn lại rồi trút ra đĩa.",
+        "Xào hành tây và ớt chuông vừa chín tới, cho thịt vào đảo đều, nêm vừa ăn."
+      ],
+      "ingredients": [
+        {
+          "ingredientKey": "data03b-bulk-pork-shoulder",
+          "nameVi": "Khay 500g thịt vai heo",
+          "quantity": 300.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-bulk-onion",
+          "nameVi": "Túi 500g hành tây",
+          "quantity": 150.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-bulk-green-pepper",
+          "nameVi": "Túi 300g ớt chuông xanh",
+          "quantity": 100.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-bulk-garlic",
+          "nameVi": "Túi 200g tỏi",
+          "quantity": 5.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "nameVi": "Gói 500g muối ăn",
+          "quantity": 2.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        },
+        {
+          "ingredientKey": "data03b-cooking-oil",
+          "nameVi": "Chai 1 lít dầu ăn",
+          "quantity": 8.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "recipeId": 8,
+      "recipeKey": "data07-m03-v1",
+      "foodId": null,
+      "title": "Ba chỉ kho dứa",
+      "category": "MAIN",
+      "servings": 2,
+      "verificationStatus": "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+      "sourceName": "FoodAI AI-assisted draft; not kitchen-tested",
+      "notKitchenTested": true,
+      "allergenSafetyVerified": false,
+      "steps": [
+        "Thái thịt ba chỉ miếng vừa ăn, dứa cắt lát vừa, hành tím băm nhỏ.",
+        "Phi thơm hành tím, cho thịt ba chỉ vào đảo săn cho ra bớt mỡ.",
+        "Thêm dứa, nước lọc và gia vị, kho lửa nhỏ 15–20 phút đến khi thịt mềm thấm vị."
+      ],
+      "ingredients": [
+        {
+          "ingredientKey": "data03b-bulk-pork-belly",
+          "nameVi": "Khay 500g thịt ba chỉ",
+          "quantity": 250.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-bulk-pineapple",
+          "nameVi": "1 quả dứa (~700g)",
+          "quantity": 180.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-bulk-shallot",
+          "nameVi": "Túi 200g hành tím",
+          "quantity": 30.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "nameVi": "Gói 500g muối ăn",
+          "quantity": 2.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        },
+        {
+          "ingredientKey": "data03b-sugar",
+          "nameVi": "Gói 1kg đường trắng",
+          "quantity": 5.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        },
+        {
+          "ingredientKey": "data03-water",
+          "nameVi": "1 lít nước nấu ăn (0đ nước máy - 5.000đ nước đóng chai)",
+          "quantity": 180.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "recipeId": 9,
+      "recipeKey": "data07-m04-v1",
+      "foodId": null,
+      "title": "Ức gà xào nấm hương và ớt chuông",
+      "category": "MAIN",
+      "servings": 2,
+      "verificationStatus": "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+      "sourceName": "FoodAI AI-assisted draft; not kitchen-tested",
+      "notKitchenTested": true,
+      "allergenSafetyVerified": false,
+      "steps": [
+        "Thái lát ức gà, nấm hương tươi cắt đôi, hành tây và ớt chuông đỏ thái miếng vừa.",
+        "Xào nhanh ức gà trên lửa lớn cho chín săn rồi để riêng.",
+        "Xào nấm hương, hành tây và ớt chuông, cho gà vào đảo đều và nêm vừa ăn."
+      ],
+      "ingredients": [
+        {
+          "ingredientKey": "data03b-bulk-skinless-chicken-breast",
+          "nameVi": "Khay 500g ức gà bỏ da",
+          "quantity": 300.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-bulk-shiitake",
+          "nameVi": "Khay 200g nấm hương",
+          "quantity": 120.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-bulk-red-pepper",
+          "nameVi": "Túi 300g ớt chuông đỏ",
+          "quantity": 100.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-bulk-onion",
+          "nameVi": "Túi 500g hành tây",
+          "quantity": 80.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-bulk-garlic",
+          "nameVi": "Túi 200g tỏi",
+          "quantity": 5.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "nameVi": "Gói 500g muối ăn",
+          "quantity": 2.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        },
+        {
+          "ingredientKey": "data03b-cooking-oil",
+          "nameVi": "Chai 1 lít dầu ăn",
+          "quantity": 8.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "recipeId": 10,
+      "recipeKey": "data07-m05-v1",
+      "foodId": null,
+      "title": "Cá rô phi hấp gừng",
+      "category": "MAIN",
+      "servings": 2,
+      "verificationStatus": "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+      "sourceName": "FoodAI AI-assisted draft; not kitchen-tested",
+      "notKitchenTested": true,
+      "allergenSafetyVerified": false,
+      "steps": [
+        "Làm sạch phi lê cá rô phi, khứa nhẹ; gừng thái sợi, hành tây và hành lá cắt khúc.",
+        "Xếp cá vào đĩa sâu lòng, rải gừng và hành tây lên trên, ướp nhẹ gia vị.",
+        "Hấp cách thủy khoảng 10–12 phút cho cá chín mềm, rắc hành lá trước khi dùng nóng."
+      ],
+      "ingredients": [
+        {
+          "ingredientKey": "data03b-bulk-tilapia",
+          "nameVi": "Khay 500g cá rô phi",
+          "quantity": 300.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-bulk-ginger",
+          "nameVi": "Túi 200g gừng tươi",
+          "quantity": 20.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-bulk-onion",
+          "nameVi": "Túi 500g hành tây",
+          "quantity": 80.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-scallion",
+          "nameVi": "Bó 100g hành lá",
+          "quantity": 15.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "nameVi": "Gói 500g muối ăn",
+          "quantity": 2.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        },
+        {
+          "ingredientKey": "data03-water",
+          "nameVi": "1 lít nước nấu ăn (0đ nước máy - 5.000đ nước đóng chai)",
+          "quantity": 40.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "recipeId": 11,
+      "recipeKey": "data07-m06-v1",
+      "foodId": null,
+      "title": "Cá chép om cà chua",
+      "category": "MAIN",
+      "servings": 2,
+      "verificationStatus": "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+      "sourceName": "FoodAI AI-assisted draft; not kitchen-tested",
+      "notKitchenTested": true,
+      "allergenSafetyVerified": false,
+      "steps": [
+        "Sơ chế cá chép sạch, cắt khúc vừa; cà chua bổ múi cau, hành lá và thì là rửa sạch.",
+        "Xào cà chua với chút dầu đến khi mềm tạo màu, thêm nước vừa ngập cá và đun sôi.",
+        "Cho cá vào om lửa nhỏ 15 phút cho thấm vị, nêm lại rồi thêm hành lá trước khi tắt bếp."
+      ],
+      "ingredients": [
+        {
+          "ingredientKey": "data03b-bulk-carp",
+          "nameVi": "1kg cá chép tươi",
+          "quantity": 300.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-tomato",
+          "nameVi": "Túi 500g cà chua",
+          "quantity": 250.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-bulk-shallot",
+          "nameVi": "Túi 200g hành tím",
+          "quantity": 30.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-bulk-ginger",
+          "nameVi": "Túi 200g gừng tươi",
+          "quantity": 10.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "nameVi": "Gói 500g muối ăn",
+          "quantity": 2.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        },
+        {
+          "ingredientKey": "data03b-cooking-oil",
+          "nameVi": "Chai 1 lít dầu ăn",
+          "quantity": 5.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        },
+        {
+          "ingredientKey": "data03-water",
+          "nameVi": "1 lít nước nấu ăn (0đ nước máy - 5.000đ nước đóng chai)",
+          "quantity": 200.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "recipeId": 12,
+      "recipeKey": "data07-m07-v1",
+      "foodId": null,
+      "title": "Tôm xào đậu Hà Lan",
+      "category": "MAIN",
+      "servings": 2,
+      "verificationStatus": "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+      "sourceName": "FoodAI AI-assisted draft; not kitchen-tested",
+      "notKitchenTested": true,
+      "allergenSafetyVerified": false,
+      "steps": [
+        "Tôm bóc vỏ, bỏ chỉ lưng; cà rốt thái lát mỏng, đậu Hà Lan rửa sạch, tỏi băm.",
+        "Phi thơm tỏi, cho tôm vào xào nhanh đến khi chuyển màu hồng cam.",
+        "Thêm cà rốt và đậu Hà Lan vào đảo đều 2–3 phút trên lửa lớn, nêm vừa ăn."
+      ],
+      "ingredients": [
+        {
+          "ingredientKey": "data03b-bulk-shrimp",
+          "nameVi": "Khay 500g tôm tươi",
+          "quantity": 250.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-bulk-green-peas",
+          "nameVi": "Túi 300g đậu Hà Lan",
+          "quantity": 150.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-carrot",
+          "nameVi": "Túi 500g cà rốt",
+          "quantity": 100.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-bulk-garlic",
+          "nameVi": "Túi 200g tỏi",
+          "quantity": 5.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "nameVi": "Gói 500g muối ăn",
+          "quantity": 2.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        },
+        {
+          "ingredientKey": "data03b-cooking-oil",
+          "nameVi": "Chai 1 lít dầu ăn",
+          "quantity": 8.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "recipeId": 13,
+      "recipeKey": "data07-m08-v1",
+      "foodId": null,
+      "title": "Mực xào cần tây",
+      "category": "MAIN",
+      "servings": 2,
+      "verificationStatus": "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+      "sourceName": "FoodAI AI-assisted draft; not kitchen-tested",
+      "notKitchenTested": true,
+      "allergenSafetyVerified": false,
+      "steps": [
+        "Làm sạch mực, thái miếng vừa ăn; gừng thái sợi, hành tây bổ múi, cần tây cắt khúc.",
+        "Xào nhanh mực với gừng trên lửa lớn khoảng 2 phút cho săn rồi trút ra.",
+        "Xào hành tây và cần tây vừa chín tới, cho mực vào đảo đều rồi tắt bếp ngay."
+      ],
+      "ingredients": [
+        {
+          "ingredientKey": "data03b-bulk-squid",
+          "nameVi": "Khay 500g mực tươi",
+          "quantity": 300.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-bulk-celery",
+          "nameVi": "Bó 250g cần tây",
+          "quantity": 150.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-bulk-onion",
+          "nameVi": "Túi 500g hành tây",
+          "quantity": 80.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-bulk-ginger",
+          "nameVi": "Túi 200g gừng tươi",
+          "quantity": 10.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "nameVi": "Gói 500g muối ăn",
+          "quantity": 2.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        },
+        {
+          "ingredientKey": "data03b-cooking-oil",
+          "nameVi": "Chai 1 lít dầu ăn",
+          "quantity": 8.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "recipeId": 14,
+      "recipeKey": "data07-m09-v1",
+      "foodId": null,
+      "title": "Đậu phụ sốt cà tím cà chua",
+      "category": "MAIN",
+      "servings": 2,
+      "verificationStatus": "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+      "sourceName": "FoodAI AI-assisted draft; not kitchen-tested",
+      "notKitchenTested": true,
+      "allergenSafetyVerified": false,
+      "steps": [
+        "Cắt đậu phụ miếng vuông, cà tím thái khúc vừa, cà chua băm nhỏ.",
+        "Áp chảo vàng nhẹ đậu phụ và cà tím cho săn mặt.",
+        "Xào chín mềm cà chua thành sốt, cho đậu phụ và cà tím vào rim nhỏ lửa 5 phút."
+      ],
+      "ingredients": [
+        {
+          "ingredientKey": "data03b-tofu",
+          "nameVi": "Hộp 300g đậu phụ trắng",
+          "quantity": 300.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        },
+        {
+          "ingredientKey": "data03b-bulk-eggplant",
+          "nameVi": "Túi 500g cà tím",
+          "quantity": 200.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-tomato",
+          "nameVi": "Túi 500g cà chua",
+          "quantity": 200.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-bulk-garlic",
+          "nameVi": "Túi 200g tỏi",
+          "quantity": 5.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-scallion",
+          "nameVi": "Bó 100g hành lá",
+          "quantity": 10.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "nameVi": "Gói 500g muối ăn",
+          "quantity": 2.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        },
+        {
+          "ingredientKey": "data03b-cooking-oil",
+          "nameVi": "Chai 1 lít dầu ăn",
+          "quantity": 8.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        },
+        {
+          "ingredientKey": "data03-water",
+          "nameVi": "1 lít nước nấu ăn (0đ nước máy - 5.000đ nước đóng chai)",
+          "quantity": 100.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "recipeId": 15,
+      "recipeKey": "data07-m10-v1",
+      "foodId": null,
+      "title": "Trứng cút chiên cà chua",
+      "category": "MAIN",
+      "servings": 2,
+      "verificationStatus": "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+      "sourceName": "FoodAI AI-assisted draft; not kitchen-tested",
+      "notKitchenTested": true,
+      "allergenSafetyVerified": false,
+      "steps": [
+        "Đập trứng cút ra bát, đánh tan nhẹ; cà chua thái hạt lựu, hành lá thái nhỏ.",
+        "Xào mềm cà chua với chút dầu ăn và gia vị.",
+        "Đổ trứng cút vào đảo hoặc chiên chín tới, rắc hành lá rồi dùng nóng."
+      ],
+      "ingredients": [
+        {
+          "ingredientKey": "data03b-bulk-quail-egg",
+          "nameVi": "Vỉ ~200g trứng cút",
+          "quantity": 180.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-tomato",
+          "nameVi": "Túi 500g cà chua",
+          "quantity": 180.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-scallion",
+          "nameVi": "Bó 100g hành lá",
+          "quantity": 10.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "nameVi": "Gói 500g muối ăn",
+          "quantity": 2.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        },
+        {
+          "ingredientKey": "data03b-cooking-oil",
+          "nameVi": "Chai 1 lít dầu ăn",
+          "quantity": 8.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "recipeId": 16,
+      "recipeKey": "data07-c11-v1",
+      "foodId": null,
+      "title": "Canh rau dền nấu tôm",
+      "category": "SOUP",
+      "servings": 2,
+      "verificationStatus": "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+      "sourceName": "FoodAI AI-assisted draft; not kitchen-tested",
+      "notKitchenTested": true,
+      "allergenSafetyVerified": false,
+      "steps": [
+        "Nhặt rửa sạch rau dền; tôm bóc vỏ, băm nhỏ, hành tím băm nhuyễn.",
+        "Phi thơm hành tím, xào săn tôm rồi đổ nước vào đun sôi.",
+        "Cho rau dền vào nấu sôi lại 2–3 phút, nêm vừa ăn rồi tắt bếp."
+      ],
+      "ingredients": [
+        {
+          "ingredientKey": "data03b-bulk-amaranth-leaves",
+          "nameVi": "Bó 300g rau dền",
+          "quantity": 250.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-bulk-shrimp",
+          "nameVi": "Khay 500g tôm tươi",
+          "quantity": 100.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-bulk-shallot",
+          "nameVi": "Túi 200g hành tím",
+          "quantity": 20.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "nameVi": "Gói 500g muối ăn",
+          "quantity": 2.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        },
+        {
+          "ingredientKey": "data03-water",
+          "nameVi": "1 lít nước nấu ăn (0đ nước máy - 5.000đ nước đóng chai)",
+          "quantity": 800.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "recipeId": 17,
+      "recipeKey": "data07-c12-v1",
+      "foodId": null,
+      "title": "Canh cải bẹ xanh nấu thịt",
+      "category": "SOUP",
+      "servings": 2,
+      "verificationStatus": "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+      "sourceName": "FoodAI AI-assisted draft; not kitchen-tested",
+      "notKitchenTested": true,
+      "allergenSafetyVerified": false,
+      "steps": [
+        "Rửa sạch cải bẹ xanh, cắt khúc; thịt thăn heo băm nhỏ, gừng thái sợi.",
+        "Đun sôi nước với vài sợi gừng, thả thịt băm vào nấu chín và hớt bọt.",
+        "Cho cải bẹ xanh vào nấu chín tới, nêm gia vị vừa ăn."
+      ],
+      "ingredients": [
+        {
+          "ingredientKey": "data03b-bulk-mustard-greens",
+          "nameVi": "Bó 400g cải bẹ xanh",
+          "quantity": 250.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-bulk-pork-tenderloin",
+          "nameVi": "Khay 500g thịt thăn heo",
+          "quantity": 120.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-bulk-ginger",
+          "nameVi": "Túi 200g gừng tươi",
+          "quantity": 10.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "nameVi": "Gói 500g muối ăn",
+          "quantity": 2.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        },
+        {
+          "ingredientKey": "data03-water",
+          "nameVi": "1 lít nước nấu ăn (0đ nước máy - 5.000đ nước đóng chai)",
+          "quantity": 800.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "recipeId": 18,
+      "recipeKey": "data07-c13-v1",
+      "foodId": null,
+      "title": "Canh bắp cải cà rốt nấm bào ngư",
+      "category": "SOUP",
+      "servings": 2,
+      "verificationStatus": "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+      "sourceName": "FoodAI AI-assisted draft; not kitchen-tested",
+      "notKitchenTested": true,
+      "allergenSafetyVerified": false,
+      "steps": [
+        "Thái bắp cải, cà rốt thái lát mỏng, nấm bào ngư xé sợi vừa ăn, hành lá cắt nhỏ.",
+        "Đun sôi nước, cho cà rốt vào nấu trước 3 phút cho mềm nhẹ.",
+        "Thêm bắp cải và nấm bào ngư nấu sôi lại 2–3 phút, nêm vừa ăn và rắc hành lá."
+      ],
+      "ingredients": [
+        {
+          "ingredientKey": "data03b-bulk-cabbage",
+          "nameVi": "Bắp 800g cải bắp",
+          "quantity": 180.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-carrot",
+          "nameVi": "Túi 500g cà rốt",
+          "quantity": 120.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-bulk-oyster-mushroom",
+          "nameVi": "Khay 300g nấm bào ngư",
+          "quantity": 150.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-scallion",
+          "nameVi": "Bó 100g hành lá",
+          "quantity": 10.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "nameVi": "Gói 500g muối ăn",
+          "quantity": 2.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        },
+        {
+          "ingredientKey": "data03-water",
+          "nameVi": "1 lít nước nấu ăn (0đ nước máy - 5.000đ nước đóng chai)",
+          "quantity": 900.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "recipeId": 19,
+      "recipeKey": "data07-c14-v1",
+      "foodId": null,
+      "title": "Canh su su nấm mỡ",
+      "category": "SOUP",
+      "servings": 2,
+      "verificationStatus": "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+      "sourceName": "FoodAI AI-assisted draft; not kitchen-tested",
+      "notKitchenTested": true,
+      "allergenSafetyVerified": false,
+      "steps": [
+        "Gọt vỏ su su, bỏ lõi, thái miếng vừa ăn; nấm mỡ rửa sạch cắt lát, hành lá thái nhỏ.",
+        "Đun sôi nước, cho su su vào nấu khoảng 4–5 phút đến khi gần mềm.",
+        "Cho nấm mỡ vào nấu thêm 2 phút, nêm gia vị vừa ăn và rắc hành lá."
+      ],
+      "ingredients": [
+        {
+          "ingredientKey": "data03b-bulk-chayote",
+          "nameVi": "Túi 500g su su",
+          "quantity": 300.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-button-mushroom",
+          "nameVi": "Khay 200g nấm mỡ",
+          "quantity": 150.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-scallion",
+          "nameVi": "Bó 100g hành lá",
+          "quantity": 10.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "nameVi": "Gói 500g muối ăn",
+          "quantity": 2.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        },
+        {
+          "ingredientKey": "data03-water",
+          "nameVi": "1 lít nước nấu ăn (0đ nước máy - 5.000đ nước đóng chai)",
+          "quantity": 800.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "recipeId": 20,
+      "recipeKey": "data07-c15-v1",
+      "foodId": null,
+      "title": "Canh đậu xanh khoai môn",
+      "category": "SOUP",
+      "servings": 2,
+      "verificationStatus": "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+      "sourceName": "FoodAI AI-assisted draft; not kitchen-tested",
+      "notKitchenTested": true,
+      "allergenSafetyVerified": false,
+      "steps": [
+        "Vo sạch đậu xanh nguyên hạt, ngâm 30 phút; gọt vỏ khoai môn và cắt miếng vuông.",
+        "Nấu đậu xanh với nước đến khi hạt nở mềm.",
+        "Cho khoai môn vào nấu thêm 10 phút cho bở mềm, nêm nhẹ gia vị và thêm hành lá."
+      ],
+      "ingredients": [
+        {
+          "ingredientKey": "data03b-bulk-dry-mung-bean",
+          "nameVi": "Gói 500g đậu xanh khô",
+          "quantity": 70.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-bulk-taro",
+          "nameVi": "Túi 500g khoai môn",
+          "quantity": 250.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-scallion",
+          "nameVi": "Bó 100g hành lá",
+          "quantity": 10.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "nameVi": "Gói 500g muối ăn",
+          "quantity": 2.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        },
+        {
+          "ingredientKey": "data03-water",
+          "nameVi": "1 lít nước nấu ăn (0đ nước máy - 5.000đ nước đóng chai)",
+          "quantity": 1000.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "recipeId": 21,
+      "recipeKey": "data07-v16-v1",
+      "foodId": null,
+      "title": "Cải bắp xào tỏi",
+      "category": "SIDE",
+      "servings": 2,
+      "verificationStatus": "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+      "sourceName": "FoodAI AI-assisted draft; not kitchen-tested",
+      "notKitchenTested": true,
+      "allergenSafetyVerified": false,
+      "steps": [
+        "Rửa sạch cải bắp, thái sợi vừa ăn rồi để ráo; tỏi băm nhỏ.",
+        "Phi thơm tỏi với chút dầu ăn trên lửa vừa.",
+        "Cho cải bắp vào xào nhanh tay trên lửa lớn 2–3 phút, nêm vừa ăn."
+      ],
+      "ingredients": [
+        {
+          "ingredientKey": "data03b-bulk-cabbage",
+          "nameVi": "Bắp 800g cải bắp",
+          "quantity": 350.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-bulk-garlic",
+          "nameVi": "Túi 200g tỏi",
+          "quantity": 8.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "nameVi": "Gói 500g muối ăn",
+          "quantity": 2.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        },
+        {
+          "ingredientKey": "data03b-cooking-oil",
+          "nameVi": "Chai 1 lít dầu ăn",
+          "quantity": 8.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "recipeId": 22,
+      "recipeKey": "data07-v17-v1",
+      "foodId": null,
+      "title": "Đậu cô ve xào cà rốt",
+      "category": "SIDE",
+      "servings": 2,
+      "verificationStatus": "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+      "sourceName": "FoodAI AI-assisted draft; not kitchen-tested",
+      "notKitchenTested": true,
+      "allergenSafetyVerified": false,
+      "steps": [
+        "Tước xơ đậu cô ve, cắt khúc vát; cà rốt thái sợi hoặc lát mỏng, tỏi băm nhỏ.",
+        "Phi thơm tỏi, cho cà rốt vào đảo 1–2 phút trước.",
+        "Thêm đậu cô ve vào xào đều 3–4 phút cho chín giòn, nêm vừa ăn."
+      ],
+      "ingredients": [
+        {
+          "ingredientKey": "data03b-bulk-green-beans",
+          "nameVi": "Túi 500g đậu cô ve",
+          "quantity": 250.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-carrot",
+          "nameVi": "Túi 500g cà rốt",
+          "quantity": 150.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-bulk-garlic",
+          "nameVi": "Túi 200g tỏi",
+          "quantity": 5.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "nameVi": "Gói 500g muối ăn",
+          "quantity": 2.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        },
+        {
+          "ingredientKey": "data03b-cooking-oil",
+          "nameVi": "Chai 1 lít dầu ăn",
+          "quantity": 8.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "recipeId": 23,
+      "recipeKey": "data07-v18-v1",
+      "foodId": null,
+      "title": "Súp lơ xanh trắng hấp",
+      "category": "SIDE",
+      "servings": 2,
+      "verificationStatus": "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+      "sourceName": "FoodAI AI-assisted draft; not kitchen-tested",
+      "notKitchenTested": true,
+      "allergenSafetyVerified": false,
+      "steps": [
+        "Tách súp lơ xanh và súp lơ trắng thành từng nhánh nhỏ vừa ăn, rửa sạch.",
+        "Đun sôi nước trong xửng hấp, xếp súp lơ vào xửng.",
+        "Hấp 4–5 phút đến khi súp lơ chín tới, giữ được độ giòn và màu sắc tươi."
+      ],
+      "ingredients": [
+        {
+          "ingredientKey": "data03b-bulk-broccoli",
+          "nameVi": "Bông 400g súp lơ xanh",
+          "quantity": 200.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-bulk-cauliflower",
+          "nameVi": "Bông 500g súp lơ trắng",
+          "quantity": 200.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "nameVi": "Gói 500g muối ăn",
+          "quantity": 1.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "recipeId": 24,
+      "recipeKey": "data07-v19-v1",
+      "foodId": null,
+      "title": "Rau lang luộc",
+      "category": "SIDE",
+      "servings": 2,
+      "verificationStatus": "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+      "sourceName": "FoodAI AI-assisted draft; not kitchen-tested",
+      "notKitchenTested": true,
+      "allergenSafetyVerified": false,
+      "steps": [
+        "Nhặt lấy ngọn và lá rau lang non, rửa sạch và để ráo.",
+        "Đun sôi nồi nước với vài hạt muối.",
+        "Thả rau lang vào luộc 2–3 phút cho chín tới, vớt ra đĩa dùng nóng."
+      ],
+      "ingredients": [
+        {
+          "ingredientKey": "data03b-bulk-sweet-potato-leaves",
+          "nameVi": "Bó 300g rau lang",
+          "quantity": 350.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "nameVi": "Gói 500g muối ăn",
+          "quantity": 1.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "recipeId": 25,
+      "recipeKey": "data07-v20-v1",
+      "foodId": null,
+      "title": "Đậu bắp hấp gừng",
+      "category": "SIDE",
+      "servings": 2,
+      "verificationStatus": "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+      "sourceName": "FoodAI AI-assisted draft; not kitchen-tested",
+      "notKitchenTested": true,
+      "allergenSafetyVerified": false,
+      "steps": [
+        "Rửa sạch đậu bắp, cắt bỏ phần cuống cứng; gừng thái sợi mảnh.",
+        "Xếp đậu bắp vào đĩa, rải gừng sợi lên trên.",
+        "Hấp cách thủy khoảng 5 phút đến khi đậu bắp chín mềm vừa."
+      ],
+      "ingredients": [
+        {
+          "ingredientKey": "data03b-bulk-okra",
+          "nameVi": "Khay 300g đậu bắp",
+          "quantity": 300.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-bulk-ginger",
+          "nameVi": "Túi 200g gừng tươi",
+          "quantity": 10.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "nameVi": "Gói 500g muối ăn",
+          "quantity": 1.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "recipeId": 26,
+      "recipeKey": "data07-b21-v1",
+      "foodId": null,
+      "title": "Cháo gà gạo tẻ",
+      "category": "BREAKFAST",
+      "servings": 2,
+      "verificationStatus": "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+      "sourceName": "FoodAI AI-assisted draft; not kitchen-tested",
+      "notKitchenTested": true,
+      "allergenSafetyVerified": false,
+      "steps": [
+        "Vo sạch gạo tẻ; ức gà rửa sạch, gừng thái lát, hành lá và rau mùi thái nhỏ.",
+        "Nấu gạo với nước và ức gà trên lửa nhỏ đến khi gạo nhừ thành cháo và gà chín.",
+        "Vớt gà ra xé sợi, cho lại vào nồi cháo, nêm vừa ăn và rắc hành mùi."
+      ],
+      "ingredients": [
+        {
+          "ingredientKey": "data03b-bulk-white-rice",
+          "nameVi": "Túi 1kg gạo trắng",
+          "quantity": 120.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-bulk-skinless-chicken-breast",
+          "nameVi": "Khay 500g ức gà bỏ da",
+          "quantity": 200.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-bulk-ginger",
+          "nameVi": "Túi 200g gừng tươi",
+          "quantity": 10.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-scallion",
+          "nameVi": "Bó 100g hành lá",
+          "quantity": 15.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-bulk-coriander-leaves",
+          "nameVi": "Bó 100g rau mùi",
+          "quantity": 5.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "nameVi": "Gói 500g muối ăn",
+          "quantity": 2.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        },
+        {
+          "ingredientKey": "data03-water",
+          "nameVi": "1 lít nước nấu ăn (0đ nước máy - 5.000đ nước đóng chai)",
+          "quantity": 1300.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "recipeId": 27,
+      "recipeKey": "data07-b22-v1",
+      "foodId": null,
+      "title": "Cháo thịt bằm ngô",
+      "category": "BREAKFAST",
+      "servings": 2,
+      "verificationStatus": "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+      "sourceName": "FoodAI AI-assisted draft; not kitchen-tested",
+      "notKitchenTested": true,
+      "allergenSafetyVerified": false,
+      "steps": [
+        "Vo gạo; băm nhỏ thịt nạc vai, tách hạt ngô ngọt, thái hạt lựu cà rốt và hành lá.",
+        "Nấu gạo với nước đến khi hạt gạo nở mềm, cho ngô và cà rốt vào nấu cùng.",
+        "Thêm thịt bằm vào khuấy đều cho chín tơi, nêm gia vị vừa ăn và rắc hành lá."
+      ],
+      "ingredients": [
+        {
+          "ingredientKey": "data03b-bulk-white-rice",
+          "nameVi": "Túi 1kg gạo trắng",
+          "quantity": 120.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-bulk-pork-shoulder",
+          "nameVi": "Khay 500g thịt vai heo",
+          "quantity": 180.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-bulk-sweet-corn",
+          "nameVi": "Túi 500g ngô ngọt",
+          "quantity": 120.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-carrot",
+          "nameVi": "Túi 500g cà rốt",
+          "quantity": 80.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-scallion",
+          "nameVi": "Bó 100g hành lá",
+          "quantity": 10.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "nameVi": "Gói 500g muối ăn",
+          "quantity": 2.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        },
+        {
+          "ingredientKey": "data03-water",
+          "nameVi": "1 lít nước nấu ăn (0đ nước máy - 5.000đ nước đóng chai)",
+          "quantity": 1300.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "recipeId": 28,
+      "recipeKey": "data07-b23-v1",
+      "foodId": null,
+      "title": "Cháo đậu đỏ azuki",
+      "category": "BREAKFAST",
+      "servings": 2,
+      "verificationStatus": "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+      "sourceName": "FoodAI AI-assisted draft; not kitchen-tested",
+      "notKitchenTested": true,
+      "allergenSafetyVerified": false,
+      "steps": [
+        "Rửa sạch đậu đỏ azuki, ngâm nước sạch khoảng 1–2 giờ rồi chắt bỏ nước ngâm.",
+        "Ninh đậu đỏ với nước trước 20 phút cho mềm bớt.",
+        "Cho gạo vào nấu cùng trên lửa nhỏ đến khi cháo và đậu chín nhừ."
+      ],
+      "ingredients": [
+        {
+          "ingredientKey": "data03b-bulk-adzuki-bean",
+          "nameVi": "Gói 500g đậu đỏ khô",
+          "quantity": 90.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-bulk-white-rice",
+          "nameVi": "Túi 1kg gạo trắng",
+          "quantity": 70.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "nameVi": "Gói 500g muối ăn",
+          "quantity": 1.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        },
+        {
+          "ingredientKey": "data03-water",
+          "nameVi": "1 lít nước nấu ăn (0đ nước máy - 5.000đ nước đóng chai)",
+          "quantity": 1200.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "recipeId": 29,
+      "recipeKey": "data07-b24-v1",
+      "foodId": null,
+      "title": "Cháo đậu xanh rau bina",
+      "category": "BREAKFAST",
+      "servings": 2,
+      "verificationStatus": "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+      "sourceName": "FoodAI AI-assisted draft; not kitchen-tested",
+      "notKitchenTested": true,
+      "allergenSafetyVerified": false,
+      "steps": [
+        "Vo sạch gạo và đậu xanh nguyên hạt; rửa sạch rau bina và thái nhỏ.",
+        "Nấu gạo và đậu xanh với nước trên lửa nhỏ đến khi chín nhừ thành cháo.",
+        "Cho rau bina vào khuấy đều 1–2 phút, nêm nhẹ gia vị rồi tắt bếp."
+      ],
+      "ingredients": [
+        {
+          "ingredientKey": "data03b-bulk-dry-mung-bean",
+          "nameVi": "Gói 500g đậu xanh khô",
+          "quantity": 70.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-bulk-white-rice",
+          "nameVi": "Túi 1kg gạo trắng",
+          "quantity": 90.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-bulk-spinach",
+          "nameVi": "Gói 300g rau bina",
+          "quantity": 150.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "nameVi": "Gói 500g muối ăn",
+          "quantity": 2.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        },
+        {
+          "ingredientKey": "data03-water",
+          "nameVi": "1 lít nước nấu ăn (0đ nước máy - 5.000đ nước đóng chai)",
+          "quantity": 1300.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "recipeId": 30,
+      "recipeKey": "data07-b25-v1",
+      "foodId": null,
+      "title": "Cơm sáng trứng cút xào rau củ",
+      "category": "BREAKFAST",
+      "servings": 2,
+      "verificationStatus": "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+      "sourceName": "FoodAI AI-assisted draft; not kitchen-tested",
+      "notKitchenTested": true,
+      "allergenSafetyVerified": false,
+      "steps": [
+        "Nấu chín cơm trắng; thái hạt lựu cà rốt, ớt chuông và dưa chuột.",
+        "Đánh tan trứng cút, chiên chín tơi rồi để riêng.",
+        "Xào nhanh rau củ cho chín tới, cho trứng cút vào đảo đều và dùng kèm cơm nóng."
+      ],
+      "ingredients": [
+        {
+          "ingredientKey": "data03b-bulk-white-rice",
+          "nameVi": "Túi 1kg gạo trắng",
+          "quantity": 140.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-bulk-quail-egg",
+          "nameVi": "Vỉ ~200g trứng cút",
+          "quantity": 180.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-carrot",
+          "nameVi": "Túi 500g cà rốt",
+          "quantity": 100.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-bulk-red-pepper",
+          "nameVi": "Túi 300g ớt chuông đỏ",
+          "quantity": 100.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-cucumber",
+          "nameVi": "Túi 500g dưa chuột",
+          "quantity": 120.0,
+          "unit": "G",
+          "state": "RAW"
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "nameVi": "Gói 500g muối ăn",
+          "quantity": 2.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        },
+        {
+          "ingredientKey": "data03b-cooking-oil",
+          "nameVi": "Chai 1 lít dầu ăn",
+          "quantity": 8.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        },
+        {
+          "ingredientKey": "data03-water",
+          "nameVi": "1 lít nước nấu ăn (0đ nước máy - 5.000đ nước đóng chai)",
+          "quantity": 300.0,
+          "unit": "G",
+          "state": "UNKNOWN"
+        }
+      ]
+    }
+  ]
+}

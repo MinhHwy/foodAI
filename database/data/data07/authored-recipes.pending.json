@@ -1,0 +1,1539 @@
+{
+  "task": "DATA-07",
+  "schemaVersion": 1,
+  "status": "PENDING_OWNER_RECIPE_APPROVAL",
+  "approved": false,
+  "authoringPermission": true,
+  "sourceName": "FoodAI AI-assisted draft; not kitchen-tested",
+  "sourceUrl": "urn:foodai:authored:data07:v1",
+  "license": "USER_AUTHORIZED_ORIGINAL_DRAFT",
+  "retrievedAt": "2026-11-27T15:18:59.332Z",
+  "catalogContextSha256": "cb47f3271374c0460c9d7699c00e743d040760d10d19b69c354e27d6ee80fdb6",
+  "planningProposalSha256": "72ffb145248bf2dc884b9583978e13bec40992a9a802521bf2e32b4cea7181f7",
+  "basis": "RAW_INPUT_INGREDIENT_ESTIMATE_NOT_MEASURED_COOKED_RECIPE",
+  "recipes": [
+    {
+      "key": "data07-m01-v1",
+      "foodId": null,
+      "title": "Thăn heo rim gừng [tự biên soạn; chưa thử bếp]",
+      "category": "MAIN",
+      "servings": "2",
+      "verificationStatus": "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+      "timeEstimate": {
+        "prepMinutes": 10,
+        "cookMinMinutes": 20,
+        "cookMaxMinutes": 25,
+        "soakNote": "Không"
+      },
+      "processingAids": "Không",
+      "steps": [
+        "Cân phần nạc thăn sống đúng reference; thái thịt, gừng, hành tím và tỏi.",
+        "Làm nóng dầu, đảo hành tỏi rồi thêm thịt, gừng, muối, đường và nước đã cân.",
+        "Rim đến khi thịt chín hoàn toàn, nước sánh; chia hai khẩu phần cùng phần sốt."
+      ],
+      "lines": [
+        {
+          "ingredientKey": "data03b-bulk-pork-tenderloin",
+          "quantity": "300",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "7b8b806b30a264d71133e5275676a7c928f3274e4e2c4eb844707923c8d285bb"
+        },
+        {
+          "ingredientKey": "data03b-bulk-ginger",
+          "quantity": "15",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "d44497992cd86e4e29e3e081ff545843bbf2fa736fd4a65d02ac154a457781e0"
+        },
+        {
+          "ingredientKey": "data03b-bulk-shallot",
+          "quantity": "30",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "dc826313c94e85bbe5b54ca2015ebf12b575f821ad65aed195a03e874fc643cc"
+        },
+        {
+          "ingredientKey": "data03b-bulk-garlic",
+          "quantity": "5",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "71817fb5bf1d59a36bebc22e83c425d66eb4acb864ad3aa5a83a2bfd01bd827b"
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "quantity": "2",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "90f33a03051ecd2182598f0f5de84d46dfd1a3de0b555b5d124b527f84233189"
+        },
+        {
+          "ingredientKey": "data03b-sugar",
+          "quantity": "4",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "39b84711833bd84336a21d046f017a8ccbc6d2d25d7844a867eff286d983a48c"
+        },
+        {
+          "ingredientKey": "data03b-cooking-oil",
+          "quantity": "5",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "ac2881f3c0ce8147a643124d622db2ef27c1907a6909db35df998bd037c5886c"
+        },
+        {
+          "ingredientKey": "data03-water",
+          "quantity": "100",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "02f280e548cf0a062099f650c23f41aa2121696be3f3dfe877e3a04e7963c3c2"
+        }
+      ]
+    },
+    {
+      "key": "data07-m02-v1",
+      "foodId": null,
+      "title": "Vai heo nạc xào hành tây [tự biên soạn; chưa thử bếp]",
+      "category": "MAIN",
+      "servings": "2",
+      "verificationStatus": "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+      "timeEstimate": {
+        "prepMinutes": 15,
+        "cookMinMinutes": 12,
+        "cookMaxMinutes": 15,
+        "soakNote": "Không"
+      },
+      "processingAids": "Không",
+      "steps": [
+        "Dùng phần nạc vai tách mỡ đúng reference; thái thịt, hành tây và ớt chuông xanh.",
+        "Phi tỏi với dầu, xào thịt đến chín hoàn toàn.",
+        "Thêm rau và muối, đảo chín rồi chia hai phần."
+      ],
+      "lines": [
+        {
+          "ingredientKey": "data03b-bulk-pork-shoulder",
+          "quantity": "300",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "479a8952cccf87fbad31c3f46324846a14badab6e8454292268a3a9a48d830b2"
+        },
+        {
+          "ingredientKey": "data03b-bulk-onion",
+          "quantity": "150",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "334db8b69d9c8b7c56f0389703d39732838bfed99ef1615390e8c7930ff801da"
+        },
+        {
+          "ingredientKey": "data03b-bulk-green-pepper",
+          "quantity": "100",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "e66833e2b7a0b4c600f7a3d04064fe3aa5894edad4b124a62fe48ca285d7ee92"
+        },
+        {
+          "ingredientKey": "data03b-bulk-garlic",
+          "quantity": "5",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "71817fb5bf1d59a36bebc22e83c425d66eb4acb864ad3aa5a83a2bfd01bd827b"
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "quantity": "2",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "90f33a03051ecd2182598f0f5de84d46dfd1a3de0b555b5d124b527f84233189"
+        },
+        {
+          "ingredientKey": "data03b-cooking-oil",
+          "quantity": "8",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "ac2881f3c0ce8147a643124d622db2ef27c1907a6909db35df998bd037c5886c"
+        }
+      ]
+    },
+    {
+      "key": "data07-m03-v1",
+      "foodId": null,
+      "title": "Ba chỉ kho dứa [tự biên soạn; chưa thử bếp]",
+      "category": "MAIN",
+      "servings": "2",
+      "verificationStatus": "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+      "timeEstimate": {
+        "prepMinutes": 15,
+        "cookMinMinutes": 35,
+        "cookMaxMinutes": 45,
+        "soakNote": "Không"
+      },
+      "processingAids": "Không",
+      "steps": [
+        "Cân ba chỉ sống ăn được; thái thịt, dứa và hành tím.",
+        "Đảo thịt trong nồi cho săn, thêm hành, dứa, muối, đường và nước đã cân.",
+        "Kho đến khi thịt chín mềm; chia hai phần và giữ phần nước kho dùng cùng món."
+      ],
+      "lines": [
+        {
+          "ingredientKey": "data03b-bulk-pork-belly",
+          "quantity": "250",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "74c7c6c7857aad876c91f2537f78285b91d530434eefb38be9598889d4a64be8"
+        },
+        {
+          "ingredientKey": "data03b-bulk-pineapple",
+          "quantity": "180",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "a320c8329e65c66ce851b9fd4bcb35806d7b7643c636662ba97d57824b13d443"
+        },
+        {
+          "ingredientKey": "data03b-bulk-shallot",
+          "quantity": "30",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "dc826313c94e85bbe5b54ca2015ebf12b575f821ad65aed195a03e874fc643cc"
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "quantity": "2",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "90f33a03051ecd2182598f0f5de84d46dfd1a3de0b555b5d124b527f84233189"
+        },
+        {
+          "ingredientKey": "data03b-sugar",
+          "quantity": "5",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "39b84711833bd84336a21d046f017a8ccbc6d2d25d7844a867eff286d983a48c"
+        },
+        {
+          "ingredientKey": "data03-water",
+          "quantity": "180",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "02f280e548cf0a062099f650c23f41aa2121696be3f3dfe877e3a04e7963c3c2"
+        }
+      ]
+    },
+    {
+      "key": "data07-m04-v1",
+      "foodId": null,
+      "title": "Ức gà xào nấm hương và ớt chuông [tự biên soạn; chưa thử bếp]",
+      "category": "MAIN",
+      "servings": "2",
+      "verificationStatus": "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+      "timeEstimate": {
+        "prepMinutes": 15,
+        "cookMinMinutes": 15,
+        "cookMaxMinutes": 20,
+        "soakNote": "Không"
+      },
+      "processingAids": "Không",
+      "steps": [
+        "Dùng ức gà bỏ da, không xương; thái gà, nấm hương tươi, hành tây và ớt đỏ.",
+        "Phi tỏi bằng dầu đã cân, xào gà đến chín hoàn toàn.",
+        "Thêm nấm, hành, ớt và muối, đảo chín rồi chia hai phần."
+      ],
+      "lines": [
+        {
+          "ingredientKey": "data03b-bulk-skinless-chicken-breast",
+          "quantity": "300",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "75e1412fc7522219e2bb9828d8824667a9bde87b93f32cd702bd41998db0f5eb"
+        },
+        {
+          "ingredientKey": "data03b-bulk-shiitake",
+          "quantity": "120",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "0a8534f54626af603e64521ccd655f969d591fcf3f772c8ad6b121e23e41555e"
+        },
+        {
+          "ingredientKey": "data03b-bulk-red-pepper",
+          "quantity": "100",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "307a6c585077ea8a68fbaaa3eb6d88fe0c1437602005104a6038ad3ad75aff66"
+        },
+        {
+          "ingredientKey": "data03b-bulk-onion",
+          "quantity": "80",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "334db8b69d9c8b7c56f0389703d39732838bfed99ef1615390e8c7930ff801da"
+        },
+        {
+          "ingredientKey": "data03b-bulk-garlic",
+          "quantity": "5",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "71817fb5bf1d59a36bebc22e83c425d66eb4acb864ad3aa5a83a2bfd01bd827b"
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "quantity": "2",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "90f33a03051ecd2182598f0f5de84d46dfd1a3de0b555b5d124b527f84233189"
+        },
+        {
+          "ingredientKey": "data03b-cooking-oil",
+          "quantity": "8",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "ac2881f3c0ce8147a643124d622db2ef27c1907a6909db35df998bd037c5886c"
+        }
+      ]
+    },
+    {
+      "key": "data07-m05-v1",
+      "foodId": null,
+      "title": "Cá rô phi hấp gừng [tự biên soạn; chưa thử bếp]",
+      "category": "MAIN",
+      "servings": "2",
+      "verificationStatus": "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+      "timeEstimate": {
+        "prepMinutes": 15,
+        "cookMinMinutes": 20,
+        "cookMaxMinutes": 25,
+        "soakNote": "Không"
+      },
+      "processingAids": "Nước tạo hơi ngoài đĩa là processing aid; không tính là lượng nước ăn được hoặc suy lượng hấp thu.",
+      "steps": [
+        "Cân thịt cá sống ăn được đã bỏ xương đúng reference; thái gừng, hành tây và hành lá.",
+        "Đặt cá, gừng, hành tây, muối và 40g nước vào đĩa chịu nhiệt; hấp đến cá chín hoàn toàn.",
+        "Thêm hành lá, làm chín phần hành; dùng cả nước trong đĩa, chia hai phần."
+      ],
+      "lines": [
+        {
+          "ingredientKey": "data03b-bulk-tilapia",
+          "quantity": "300",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "e13c83b6fec5821659de33b25223e30c0e85c0a3c08eaaf4420278e2df4dddbb"
+        },
+        {
+          "ingredientKey": "data03b-bulk-ginger",
+          "quantity": "20",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "d44497992cd86e4e29e3e081ff545843bbf2fa736fd4a65d02ac154a457781e0"
+        },
+        {
+          "ingredientKey": "data03b-bulk-onion",
+          "quantity": "80",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "334db8b69d9c8b7c56f0389703d39732838bfed99ef1615390e8c7930ff801da"
+        },
+        {
+          "ingredientKey": "data03b-scallion",
+          "quantity": "15",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "d56fc198365c1f1dbec37da7fc51deba77f71e660fdd8e8a8d16cb33e21b7118"
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "quantity": "2",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "90f33a03051ecd2182598f0f5de84d46dfd1a3de0b555b5d124b527f84233189"
+        },
+        {
+          "ingredientKey": "data03-water",
+          "quantity": "40",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "02f280e548cf0a062099f650c23f41aa2121696be3f3dfe877e3a04e7963c3c2"
+        }
+      ]
+    },
+    {
+      "key": "data07-m06-v1",
+      "foodId": null,
+      "title": "Cá chép om cà chua [tự biên soạn; chưa thử bếp]",
+      "category": "MAIN",
+      "servings": "2",
+      "verificationStatus": "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+      "timeEstimate": {
+        "prepMinutes": 15,
+        "cookMinMinutes": 25,
+        "cookMaxMinutes": 30,
+        "soakNote": "Không"
+      },
+      "processingAids": "Không",
+      "steps": [
+        "Dùng thịt cá chép sống đã loại xương và phần không ăn được; không tính gram cá nguyên con như edible mass.",
+        "Phi hành với dầu, thêm cà chua, gừng, muối và nước để nấu sốt.",
+        "Cho cá vào om chín hoàn toàn, dùng cả sốt đã định lượng; chia hai phần."
+      ],
+      "lines": [
+        {
+          "ingredientKey": "data03b-bulk-carp",
+          "quantity": "300",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "1ee2d31e66b3e4aa557b2d7291d8ccff979e17c97bab41dfebfb6ae1c9acb8eb"
+        },
+        {
+          "ingredientKey": "data03b-tomato",
+          "quantity": "250",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "7605187bdb438c65e9dfd5fb066044ac41f0f007a645dc67ad15cddf0341fb16"
+        },
+        {
+          "ingredientKey": "data03b-bulk-shallot",
+          "quantity": "30",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "dc826313c94e85bbe5b54ca2015ebf12b575f821ad65aed195a03e874fc643cc"
+        },
+        {
+          "ingredientKey": "data03b-bulk-ginger",
+          "quantity": "10",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "d44497992cd86e4e29e3e081ff545843bbf2fa736fd4a65d02ac154a457781e0"
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "quantity": "2",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "90f33a03051ecd2182598f0f5de84d46dfd1a3de0b555b5d124b527f84233189"
+        },
+        {
+          "ingredientKey": "data03b-cooking-oil",
+          "quantity": "5",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "ac2881f3c0ce8147a643124d622db2ef27c1907a6909db35df998bd037c5886c"
+        },
+        {
+          "ingredientKey": "data03-water",
+          "quantity": "200",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "02f280e548cf0a062099f650c23f41aa2121696be3f3dfe877e3a04e7963c3c2"
+        }
+      ]
+    },
+    {
+      "key": "data07-m07-v1",
+      "foodId": null,
+      "title": "Tôm xào đậu Hà Lan [tự biên soạn; chưa thử bếp]",
+      "category": "MAIN",
+      "servings": "2",
+      "verificationStatus": "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+      "timeEstimate": {
+        "prepMinutes": 15,
+        "cookMinMinutes": 10,
+        "cookMaxMinutes": 15,
+        "soakNote": "Không"
+      },
+      "processingAids": "Không",
+      "steps": [
+        "Cân thịt tôm sống đã bỏ đầu/vỏ; thái cà rốt, chuẩn bị đậu Hà Lan tươi và tỏi.",
+        "Phi tỏi, xào cà rốt và đậu đến gần chín rồi thêm tôm.",
+        "Đảo đến tôm chín hoàn toàn, nêm muối và chia hai phần."
+      ],
+      "lines": [
+        {
+          "ingredientKey": "data03b-bulk-shrimp",
+          "quantity": "250",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "914bff12655e8f2399fcdca96fddce9634f35420243498ea8b03d7ee017a5fd4"
+        },
+        {
+          "ingredientKey": "data03b-bulk-green-peas",
+          "quantity": "150",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "1b7aa3e06b48d0f708a9014b00fa2b03d8478de11c93fa67cca05a3f24eefaf2"
+        },
+        {
+          "ingredientKey": "data03b-carrot",
+          "quantity": "100",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "ba86f4c6e03f796b322d59dc31f207aea210f25f3bdb95917f17987ac76847d5"
+        },
+        {
+          "ingredientKey": "data03b-bulk-garlic",
+          "quantity": "5",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "71817fb5bf1d59a36bebc22e83c425d66eb4acb864ad3aa5a83a2bfd01bd827b"
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "quantity": "2",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "90f33a03051ecd2182598f0f5de84d46dfd1a3de0b555b5d124b527f84233189"
+        },
+        {
+          "ingredientKey": "data03b-cooking-oil",
+          "quantity": "8",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "ac2881f3c0ce8147a643124d622db2ef27c1907a6909db35df998bd037c5886c"
+        }
+      ]
+    },
+    {
+      "key": "data07-m08-v1",
+      "foodId": null,
+      "title": "Mực xào cần tây [tự biên soạn; chưa thử bếp]",
+      "category": "MAIN",
+      "servings": "2",
+      "verificationStatus": "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+      "timeEstimate": {
+        "prepMinutes": 15,
+        "cookMinMinutes": 10,
+        "cookMaxMinutes": 15,
+        "soakNote": "Không"
+      },
+      "processingAids": "Không",
+      "steps": [
+        "Làm sạch, cân phần mực sống ăn được; thái mực, gừng, hành tây và cần tây.",
+        "Làm nóng dầu, đảo gừng và mực; nấu mực chín hoàn toàn.",
+        "Thêm rau và muối, đảo chín rồi chia hai phần."
+      ],
+      "lines": [
+        {
+          "ingredientKey": "data03b-bulk-squid",
+          "quantity": "300",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "792b70642f9d269afa91b8258e8f5c324e5524f7616fd2d833e8d918160a1a1c"
+        },
+        {
+          "ingredientKey": "data03b-bulk-celery",
+          "quantity": "150",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "5be2ce1fb8be3b8838a4ba01f928727d651478f6fd35d1c725bccacd0ef37d6b"
+        },
+        {
+          "ingredientKey": "data03b-bulk-onion",
+          "quantity": "80",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "334db8b69d9c8b7c56f0389703d39732838bfed99ef1615390e8c7930ff801da"
+        },
+        {
+          "ingredientKey": "data03b-bulk-ginger",
+          "quantity": "10",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "d44497992cd86e4e29e3e081ff545843bbf2fa736fd4a65d02ac154a457781e0"
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "quantity": "2",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "90f33a03051ecd2182598f0f5de84d46dfd1a3de0b555b5d124b527f84233189"
+        },
+        {
+          "ingredientKey": "data03b-cooking-oil",
+          "quantity": "8",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "ac2881f3c0ce8147a643124d622db2ef27c1907a6909db35df998bd037c5886c"
+        }
+      ]
+    },
+    {
+      "key": "data07-m09-v1",
+      "foodId": null,
+      "title": "Đậu phụ sốt cà tím cà chua [tự biên soạn; chưa thử bếp]",
+      "category": "MAIN",
+      "servings": "2",
+      "verificationStatus": "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+      "timeEstimate": {
+        "prepMinutes": 15,
+        "cookMinMinutes": 20,
+        "cookMaxMinutes": 25,
+        "soakNote": "Không"
+      },
+      "processingAids": "Không",
+      "steps": [
+        "Dùng đậu phụ trắng hiện hữu, không tự gán reference calcium sulfate; cắt đậu và cà tím.",
+        "Phi tỏi bằng dầu, nấu cà chua, cà tím, muối và nước thành sốt.",
+        "Thêm đậu phụ, om chín và rắc hành lá; chia hai phần, giữ nutrition đậu phụ UNKNOWN."
+      ],
+      "lines": [
+        {
+          "ingredientKey": "data03b-tofu",
+          "quantity": "300",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "233af48dfe6cfbe3976b7a0a6c4be184566327606711b876a22dc50ac9614350"
+        },
+        {
+          "ingredientKey": "data03b-bulk-eggplant",
+          "quantity": "200",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "775b1e4242da686b47d10100a5b38ce9b440c60ec9542c0b8ad730a4ecf7d7c1"
+        },
+        {
+          "ingredientKey": "data03b-tomato",
+          "quantity": "200",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "7605187bdb438c65e9dfd5fb066044ac41f0f007a645dc67ad15cddf0341fb16"
+        },
+        {
+          "ingredientKey": "data03b-bulk-garlic",
+          "quantity": "5",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "71817fb5bf1d59a36bebc22e83c425d66eb4acb864ad3aa5a83a2bfd01bd827b"
+        },
+        {
+          "ingredientKey": "data03b-scallion",
+          "quantity": "10",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "d56fc198365c1f1dbec37da7fc51deba77f71e660fdd8e8a8d16cb33e21b7118"
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "quantity": "2",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "90f33a03051ecd2182598f0f5de84d46dfd1a3de0b555b5d124b527f84233189"
+        },
+        {
+          "ingredientKey": "data03b-cooking-oil",
+          "quantity": "8",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "ac2881f3c0ce8147a643124d622db2ef27c1907a6909db35df998bd037c5886c"
+        },
+        {
+          "ingredientKey": "data03-water",
+          "quantity": "100",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "02f280e548cf0a062099f650c23f41aa2121696be3f3dfe877e3a04e7963c3c2"
+        }
+      ]
+    },
+    {
+      "key": "data07-m10-v1",
+      "foodId": null,
+      "title": "Trứng cút chiên cà chua [tự biên soạn; chưa thử bếp]",
+      "category": "MAIN",
+      "servings": "2",
+      "verificationStatus": "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+      "timeEstimate": {
+        "prepMinutes": 10,
+        "cookMinMinutes": 10,
+        "cookMaxMinutes": 15,
+        "soakNote": "Không"
+      },
+      "processingAids": "Không",
+      "steps": [
+        "Đập trứng cút, cân phần trứng sống không vỏ; thái cà chua và hành lá.",
+        "Xào cà chua với dầu và muối cho mềm.",
+        "Thêm trứng, nấu trứng chín hoàn toàn rồi thêm hành; chia hai phần."
+      ],
+      "lines": [
+        {
+          "ingredientKey": "data03b-bulk-quail-egg",
+          "quantity": "180",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "1fdc287d029966e11e5df820c6fc0d3e967d9ca5806d5009db157291bb45d71a"
+        },
+        {
+          "ingredientKey": "data03b-tomato",
+          "quantity": "180",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "7605187bdb438c65e9dfd5fb066044ac41f0f007a645dc67ad15cddf0341fb16"
+        },
+        {
+          "ingredientKey": "data03b-scallion",
+          "quantity": "10",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "d56fc198365c1f1dbec37da7fc51deba77f71e660fdd8e8a8d16cb33e21b7118"
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "quantity": "2",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "90f33a03051ecd2182598f0f5de84d46dfd1a3de0b555b5d124b527f84233189"
+        },
+        {
+          "ingredientKey": "data03b-cooking-oil",
+          "quantity": "8",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "ac2881f3c0ce8147a643124d622db2ef27c1907a6909db35df998bd037c5886c"
+        }
+      ]
+    },
+    {
+      "key": "data07-c11-v1",
+      "foodId": null,
+      "title": "Canh rau dền nấu tôm [tự biên soạn; chưa thử bếp]",
+      "category": "SOUP",
+      "servings": "2",
+      "verificationStatus": "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+      "timeEstimate": {
+        "prepMinutes": 15,
+        "cookMinMinutes": 15,
+        "cookMaxMinutes": 20,
+        "soakNote": "Không"
+      },
+      "processingAids": "Không",
+      "steps": [
+        "Nhặt rửa rau dền; cân thịt tôm sống đã bỏ đầu/vỏ, băm tôm và thái hành tím.",
+        "Đun nước đã cân cùng hành, cho tôm vào nấu chín.",
+        "Thêm rau và muối, nấu chín rồi chia cả cái/nước canh thành hai phần."
+      ],
+      "lines": [
+        {
+          "ingredientKey": "data03b-bulk-amaranth-leaves",
+          "quantity": "250",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "789aeb49265e646c2a8a9643caaaad10c56ef05aa71ca3cf068b81d4a847149e"
+        },
+        {
+          "ingredientKey": "data03b-bulk-shrimp",
+          "quantity": "100",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "914bff12655e8f2399fcdca96fddce9634f35420243498ea8b03d7ee017a5fd4"
+        },
+        {
+          "ingredientKey": "data03b-bulk-shallot",
+          "quantity": "20",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "dc826313c94e85bbe5b54ca2015ebf12b575f821ad65aed195a03e874fc643cc"
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "quantity": "2",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "90f33a03051ecd2182598f0f5de84d46dfd1a3de0b555b5d124b527f84233189"
+        },
+        {
+          "ingredientKey": "data03-water",
+          "quantity": "800",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "02f280e548cf0a062099f650c23f41aa2121696be3f3dfe877e3a04e7963c3c2"
+        }
+      ]
+    },
+    {
+      "key": "data07-c12-v1",
+      "foodId": null,
+      "title": "Canh cải bẹ xanh nấu thịt [tự biên soạn; chưa thử bếp]",
+      "category": "SOUP",
+      "servings": "2",
+      "verificationStatus": "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+      "timeEstimate": {
+        "prepMinutes": 15,
+        "cookMinMinutes": 15,
+        "cookMaxMinutes": 20,
+        "soakNote": "Không"
+      },
+      "processingAids": "Không",
+      "steps": [
+        "Rửa cắt cải bẹ xanh, băm nạc thăn sống và thái gừng.",
+        "Đun nước đã cân, cho thịt và gừng vào nấu thịt chín hoàn toàn.",
+        "Thêm cải và muối, nấu chín rồi chia hai phần cả nước canh."
+      ],
+      "lines": [
+        {
+          "ingredientKey": "data03b-bulk-mustard-greens",
+          "quantity": "250",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "528b3ae86ab918d5f68c0099d56e63776c09ee8b785bf393571dc1bc1f3bda9a"
+        },
+        {
+          "ingredientKey": "data03b-bulk-pork-tenderloin",
+          "quantity": "120",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "7b8b806b30a264d71133e5275676a7c928f3274e4e2c4eb844707923c8d285bb"
+        },
+        {
+          "ingredientKey": "data03b-bulk-ginger",
+          "quantity": "10",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "d44497992cd86e4e29e3e081ff545843bbf2fa736fd4a65d02ac154a457781e0"
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "quantity": "2",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "90f33a03051ecd2182598f0f5de84d46dfd1a3de0b555b5d124b527f84233189"
+        },
+        {
+          "ingredientKey": "data03-water",
+          "quantity": "800",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "02f280e548cf0a062099f650c23f41aa2121696be3f3dfe877e3a04e7963c3c2"
+        }
+      ]
+    },
+    {
+      "key": "data07-c13-v1",
+      "foodId": null,
+      "title": "Canh bắp cải cà rốt nấm bào ngư [tự biên soạn; chưa thử bếp]",
+      "category": "SOUP",
+      "servings": "2",
+      "verificationStatus": "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+      "timeEstimate": {
+        "prepMinutes": 15,
+        "cookMinMinutes": 20,
+        "cookMaxMinutes": 25,
+        "soakNote": "Không"
+      },
+      "processingAids": "Không",
+      "steps": [
+        "Rửa thái bắp cải, cà rốt, nấm bào ngư và hành lá; cân phần sống ăn được.",
+        "Đun nước đã cân, nấu cà rốt rồi cho bắp cải và nấm vào.",
+        "Nấu chín, thêm muối và hành lá; chia hai phần cùng nước canh."
+      ],
+      "lines": [
+        {
+          "ingredientKey": "data03b-bulk-cabbage",
+          "quantity": "180",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "bd7f263d145b082cfc28e8b72e67e783378cfdd9329e6a69428ca7ba4d0794bb"
+        },
+        {
+          "ingredientKey": "data03b-carrot",
+          "quantity": "120",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "ba86f4c6e03f796b322d59dc31f207aea210f25f3bdb95917f17987ac76847d5"
+        },
+        {
+          "ingredientKey": "data03b-bulk-oyster-mushroom",
+          "quantity": "150",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "21998ae10412fa908901d6590cbbe204def81b443e877631eb60b0c14fcd6aac"
+        },
+        {
+          "ingredientKey": "data03b-scallion",
+          "quantity": "10",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "d56fc198365c1f1dbec37da7fc51deba77f71e660fdd8e8a8d16cb33e21b7118"
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "quantity": "2",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "90f33a03051ecd2182598f0f5de84d46dfd1a3de0b555b5d124b527f84233189"
+        },
+        {
+          "ingredientKey": "data03-water",
+          "quantity": "900",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "02f280e548cf0a062099f650c23f41aa2121696be3f3dfe877e3a04e7963c3c2"
+        }
+      ]
+    },
+    {
+      "key": "data07-c14-v1",
+      "foodId": null,
+      "title": "Canh su su nấm mỡ [tự biên soạn; chưa thử bếp]",
+      "category": "SOUP",
+      "servings": "2",
+      "verificationStatus": "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+      "timeEstimate": {
+        "prepMinutes": 15,
+        "cookMinMinutes": 15,
+        "cookMaxMinutes": 20,
+        "soakNote": "Không"
+      },
+      "processingAids": "Không",
+      "steps": [
+        "Sơ chế su su đúng edible definition, rửa thái nấm mỡ và hành lá.",
+        "Đun nước đã cân, cho su su rồi nấm vào nấu chín.",
+        "Thêm muối và hành lá; chia hai phần cả nước canh."
+      ],
+      "lines": [
+        {
+          "ingredientKey": "data03b-bulk-chayote",
+          "quantity": "300",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "2b0417f070c4ab8092862a6254070e612f0ee676875062cc1043f0a038fc5851"
+        },
+        {
+          "ingredientKey": "data03b-button-mushroom",
+          "quantity": "150",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "c325aea1ce642da48fdc2eab019303ff58a0a8cf78905464991c90af67bd2254"
+        },
+        {
+          "ingredientKey": "data03b-scallion",
+          "quantity": "10",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "d56fc198365c1f1dbec37da7fc51deba77f71e660fdd8e8a8d16cb33e21b7118"
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "quantity": "2",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "90f33a03051ecd2182598f0f5de84d46dfd1a3de0b555b5d124b527f84233189"
+        },
+        {
+          "ingredientKey": "data03-water",
+          "quantity": "800",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "02f280e548cf0a062099f650c23f41aa2121696be3f3dfe877e3a04e7963c3c2"
+        }
+      ]
+    },
+    {
+      "key": "data07-c15-v1",
+      "foodId": null,
+      "title": "Canh đậu xanh khoai môn [tự biên soạn; chưa thử bếp]",
+      "category": "SOUP",
+      "servings": "2",
+      "verificationStatus": "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+      "timeEstimate": {
+        "prepMinutes": 15,
+        "cookMinMinutes": 40,
+        "cookMaxMinutes": 55,
+        "soakNote": "Không"
+      },
+      "processingAids": "Không",
+      "steps": [
+        "Dùng đậu xanh khô nguyên hạt đúng reference; không thay đậu cà vỏ; sơ chế khoai môn và hành lá.",
+        "Nấu đậu trong nước đã cân đến mềm, thêm khoai môn và nấu chín kỹ.",
+        "Thêm muối và hành lá; chia hai phần cả phần cái và nước."
+      ],
+      "lines": [
+        {
+          "ingredientKey": "data03b-bulk-dry-mung-bean",
+          "quantity": "70",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "b456ae6bce15034c97d2f93fa5dba64ce559c95c069b450bd6b89d352ddbf396"
+        },
+        {
+          "ingredientKey": "data03b-bulk-taro",
+          "quantity": "250",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "11fbe3708a882821a7352afe4f330fafbc283d8705cf080ff6ddd8ff2f981108"
+        },
+        {
+          "ingredientKey": "data03b-scallion",
+          "quantity": "10",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "d56fc198365c1f1dbec37da7fc51deba77f71e660fdd8e8a8d16cb33e21b7118"
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "quantity": "2",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "90f33a03051ecd2182598f0f5de84d46dfd1a3de0b555b5d124b527f84233189"
+        },
+        {
+          "ingredientKey": "data03-water",
+          "quantity": "1000",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "02f280e548cf0a062099f650c23f41aa2121696be3f3dfe877e3a04e7963c3c2"
+        }
+      ]
+    },
+    {
+      "key": "data07-v16-v1",
+      "foodId": null,
+      "title": "Cải bắp xào tỏi [tự biên soạn; chưa thử bếp]",
+      "category": "SIDE",
+      "servings": "2",
+      "verificationStatus": "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+      "timeEstimate": {
+        "prepMinutes": 10,
+        "cookMinMinutes": 8,
+        "cookMaxMinutes": 12,
+        "soakNote": "Không"
+      },
+      "processingAids": "Không",
+      "steps": [
+        "Rửa thái cải bắp và băm tỏi.",
+        "Làm nóng dầu, đảo tỏi rồi thêm cải bắp.",
+        "Xào chín, thêm muối; chia hai phần ăn kèm."
+      ],
+      "lines": [
+        {
+          "ingredientKey": "data03b-bulk-cabbage",
+          "quantity": "350",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "bd7f263d145b082cfc28e8b72e67e783378cfdd9329e6a69428ca7ba4d0794bb"
+        },
+        {
+          "ingredientKey": "data03b-bulk-garlic",
+          "quantity": "8",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "71817fb5bf1d59a36bebc22e83c425d66eb4acb864ad3aa5a83a2bfd01bd827b"
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "quantity": "2",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "90f33a03051ecd2182598f0f5de84d46dfd1a3de0b555b5d124b527f84233189"
+        },
+        {
+          "ingredientKey": "data03b-cooking-oil",
+          "quantity": "8",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "ac2881f3c0ce8147a643124d622db2ef27c1907a6909db35df998bd037c5886c"
+        }
+      ]
+    },
+    {
+      "key": "data07-v17-v1",
+      "foodId": null,
+      "title": "Đậu cô ve xào cà rốt [tự biên soạn; chưa thử bếp]",
+      "category": "SIDE",
+      "servings": "2",
+      "verificationStatus": "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+      "timeEstimate": {
+        "prepMinutes": 15,
+        "cookMinMinutes": 12,
+        "cookMaxMinutes": 18,
+        "soakNote": "Không"
+      },
+      "processingAids": "Không",
+      "steps": [
+        "Tước xơ, cắt đậu cô ve đúng edible portion; thái cà rốt và băm tỏi.",
+        "Phi tỏi rồi cho cà rốt, đậu vào xào.",
+        "Đảo đến đậu chín hoàn toàn, thêm muối; chia hai phần ăn kèm."
+      ],
+      "lines": [
+        {
+          "ingredientKey": "data03b-bulk-green-beans",
+          "quantity": "250",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "6027ffdb345f348a55ffeac4d9eb2446b7d251b6cc4cbdbb9b4b96c44d27e33a"
+        },
+        {
+          "ingredientKey": "data03b-carrot",
+          "quantity": "150",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "ba86f4c6e03f796b322d59dc31f207aea210f25f3bdb95917f17987ac76847d5"
+        },
+        {
+          "ingredientKey": "data03b-bulk-garlic",
+          "quantity": "5",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "71817fb5bf1d59a36bebc22e83c425d66eb4acb864ad3aa5a83a2bfd01bd827b"
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "quantity": "2",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "90f33a03051ecd2182598f0f5de84d46dfd1a3de0b555b5d124b527f84233189"
+        },
+        {
+          "ingredientKey": "data03b-cooking-oil",
+          "quantity": "8",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "ac2881f3c0ce8147a643124d622db2ef27c1907a6909db35df998bd037c5886c"
+        }
+      ]
+    },
+    {
+      "key": "data07-v18-v1",
+      "foodId": null,
+      "title": "Súp lơ xanh trắng hấp [tự biên soạn; chưa thử bếp]",
+      "category": "SIDE",
+      "servings": "2",
+      "verificationStatus": "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+      "timeEstimate": {
+        "prepMinutes": 10,
+        "cookMinMinutes": 10,
+        "cookMaxMinutes": 15,
+        "soakNote": "Không"
+      },
+      "processingAids": "Nước tạo hơi là processing aid; chưa có hệ số retention/leaching/yield.",
+      "steps": [
+        "Tách rửa súp lơ, cân phần ăn được trước hấp.",
+        "Hấp rau đến chín với dụng cụ phù hợp; không suy nutrient từ gram thành phẩm.",
+        "Dùng muối đã cân, chia hai phần; broccoli kcal vẫn NULL."
+      ],
+      "lines": [
+        {
+          "ingredientKey": "data03b-bulk-broccoli",
+          "quantity": "200",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "43e243791e32a10abb39747c952f20d1cba22ee8eeed30a9342142bab0fefc4f"
+        },
+        {
+          "ingredientKey": "data03b-bulk-cauliflower",
+          "quantity": "200",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "14baa336ca7e0f7fe572905e80db8dd69dc5bb046aeff2e530b1198b1baf2295"
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "quantity": "1",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "90f33a03051ecd2182598f0f5de84d46dfd1a3de0b555b5d124b527f84233189"
+        }
+      ]
+    },
+    {
+      "key": "data07-v19-v1",
+      "foodId": null,
+      "title": "Rau lang luộc [tự biên soạn; chưa thử bếp]",
+      "category": "SIDE",
+      "servings": "2",
+      "verificationStatus": "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+      "timeEstimate": {
+        "prepMinutes": 15,
+        "cookMinMinutes": 8,
+        "cookMaxMinutes": 12,
+        "soakNote": "Không"
+      },
+      "processingAids": "Nước luộc bỏ đi là processing aid, không đưa vào shopping/nutrition như phần ăn; nutrient leaching/yield chưa xác minh.",
+      "steps": [
+        "Nhặt rửa phần lá rau lang đúng reference, cân trước nấu; không thay bằng toàn bộ cọng chưa review.",
+        "Luộc rau trong nước đến chín.",
+        "Vớt để ráo, dùng muối đã cân kèm rau; chia hai phần và công bố nutrient chỉ là ước tính từ nguyên liệu."
+      ],
+      "lines": [
+        {
+          "ingredientKey": "data03b-bulk-sweet-potato-leaves",
+          "quantity": "350",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "43383982a3a6aa847539705ddcf4a79293b1fd8f15073b5dd485c7a26e52b5ae"
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "quantity": "1",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "90f33a03051ecd2182598f0f5de84d46dfd1a3de0b555b5d124b527f84233189"
+        }
+      ]
+    },
+    {
+      "key": "data07-v20-v1",
+      "foodId": null,
+      "title": "Đậu bắp hấp gừng [tự biên soạn; chưa thử bếp]",
+      "category": "SIDE",
+      "servings": "2",
+      "verificationStatus": "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+      "timeEstimate": {
+        "prepMinutes": 10,
+        "cookMinMinutes": 10,
+        "cookMaxMinutes": 15,
+        "soakNote": "Không"
+      },
+      "processingAids": "Nước tạo hơi nằm ngoài phần ăn; không suy conversion/yield.",
+      "steps": [
+        "Rửa sơ chế, cân phần đậu bắp ăn được và thái gừng.",
+        "Hấp đậu bắp cùng gừng đến chín.",
+        "Dùng muối đã cân kèm món, chia hai phần; không thêm nước chấm ngoài danh sách."
+      ],
+      "lines": [
+        {
+          "ingredientKey": "data03b-bulk-okra",
+          "quantity": "300",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "24154f69abcaeb274ef614e3da56ab28056158d610ebc7991e33e6a65e4c6a03"
+        },
+        {
+          "ingredientKey": "data03b-bulk-ginger",
+          "quantity": "10",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "d44497992cd86e4e29e3e081ff545843bbf2fa736fd4a65d02ac154a457781e0"
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "quantity": "1",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "90f33a03051ecd2182598f0f5de84d46dfd1a3de0b555b5d124b527f84233189"
+        }
+      ]
+    },
+    {
+      "key": "data07-b21-v1",
+      "foodId": null,
+      "title": "Cháo gà gạo tẻ [tự biên soạn; chưa thử bếp]",
+      "category": "BREAKFAST",
+      "servings": "2",
+      "verificationStatus": "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+      "timeEstimate": {
+        "prepMinutes": 15,
+        "cookMinMinutes": 45,
+        "cookMaxMinutes": 60,
+        "soakNote": "Không"
+      },
+      "processingAids": "Không",
+      "steps": [
+        "Cân gạo khô hạt dài không tăng cường và ức gà sống bỏ da/xương; sơ chế gừng, hành và rau mùi.",
+        "Nấu gạo trong nước đã cân, thêm gà và nấu chín hoàn toàn; xé gà bằng dụng cụ sạch.",
+        "Cho gà lại nồi, thêm muối và rau thơm; chia hai khẩu phần dự kiến."
+      ],
+      "lines": [
+        {
+          "ingredientKey": "data03b-bulk-white-rice",
+          "quantity": "120",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "1f05ec1f3e595e7398cc1a7b1c3dd2d0fc572b1dead1e9b8746ebe7812bd1bca"
+        },
+        {
+          "ingredientKey": "data03b-bulk-skinless-chicken-breast",
+          "quantity": "200",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "75e1412fc7522219e2bb9828d8824667a9bde87b93f32cd702bd41998db0f5eb"
+        },
+        {
+          "ingredientKey": "data03b-bulk-ginger",
+          "quantity": "10",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "d44497992cd86e4e29e3e081ff545843bbf2fa736fd4a65d02ac154a457781e0"
+        },
+        {
+          "ingredientKey": "data03b-scallion",
+          "quantity": "15",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "d56fc198365c1f1dbec37da7fc51deba77f71e660fdd8e8a8d16cb33e21b7118"
+        },
+        {
+          "ingredientKey": "data03b-bulk-coriander-leaves",
+          "quantity": "5",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "ea619d3ade8ba36e198f640c7248f9074a769b0eb5b79f445a2e4487ccfe03a9"
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "quantity": "2",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "90f33a03051ecd2182598f0f5de84d46dfd1a3de0b555b5d124b527f84233189"
+        },
+        {
+          "ingredientKey": "data03-water",
+          "quantity": "1300",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "02f280e548cf0a062099f650c23f41aa2121696be3f3dfe877e3a04e7963c3c2"
+        }
+      ]
+    },
+    {
+      "key": "data07-b22-v1",
+      "foodId": null,
+      "title": "Cháo thịt bằm ngô [tự biên soạn; chưa thử bếp]",
+      "category": "BREAKFAST",
+      "servings": "2",
+      "verificationStatus": "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+      "timeEstimate": {
+        "prepMinutes": 15,
+        "cookMinMinutes": 45,
+        "cookMaxMinutes": 60,
+        "soakNote": "Không"
+      },
+      "processingAids": "Không",
+      "steps": [
+        "Băm nạc vai sống tách mỡ, chuẩn bị gạo khô, ngô ngọt trắng, cà rốt và hành.",
+        "Nấu gạo, ngô và cà rốt trong nước đã cân rồi thêm thịt.",
+        "Nấu thịt chín hoàn toàn, thêm muối và hành; chia hai phần, không tự thay ngô vàng cho reference ngô trắng."
+      ],
+      "lines": [
+        {
+          "ingredientKey": "data03b-bulk-white-rice",
+          "quantity": "120",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "1f05ec1f3e595e7398cc1a7b1c3dd2d0fc572b1dead1e9b8746ebe7812bd1bca"
+        },
+        {
+          "ingredientKey": "data03b-bulk-pork-shoulder",
+          "quantity": "180",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "479a8952cccf87fbad31c3f46324846a14badab6e8454292268a3a9a48d830b2"
+        },
+        {
+          "ingredientKey": "data03b-bulk-sweet-corn",
+          "quantity": "120",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "da9ec6cce4f4013b9f7ad9ee1a94fb7016a3d0f40000d0f2044b5fb9e7081850"
+        },
+        {
+          "ingredientKey": "data03b-carrot",
+          "quantity": "80",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "ba86f4c6e03f796b322d59dc31f207aea210f25f3bdb95917f17987ac76847d5"
+        },
+        {
+          "ingredientKey": "data03b-scallion",
+          "quantity": "10",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "d56fc198365c1f1dbec37da7fc51deba77f71e660fdd8e8a8d16cb33e21b7118"
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "quantity": "2",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "90f33a03051ecd2182598f0f5de84d46dfd1a3de0b555b5d124b527f84233189"
+        },
+        {
+          "ingredientKey": "data03-water",
+          "quantity": "1300",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "02f280e548cf0a062099f650c23f41aa2121696be3f3dfe877e3a04e7963c3c2"
+        }
+      ]
+    },
+    {
+      "key": "data07-b23-v1",
+      "foodId": null,
+      "title": "Cháo đậu đỏ azuki [tự biên soạn; chưa thử bếp]",
+      "category": "BREAKFAST",
+      "servings": "2",
+      "verificationStatus": "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+      "timeEstimate": {
+        "prepMinutes": 15,
+        "cookMinMinutes": 90,
+        "cookMaxMinutes": 120,
+        "soakNote": "8–12 giờ ngâm dự kiến, bảo quản lạnh; chưa thử bếp; không tính trong 15 phút sơ chế"
+      },
+      "processingAids": "Nước ngâm bỏ đi là processing aid, không phải lượng ăn được.",
+      "steps": [
+        "Nhặt rửa đậu azuki khô đúng loại, ngâm có kiểm soát vệ sinh và bỏ nước ngâm; không thay mọi loại đậu đỏ.",
+        "Nấu đậu trong nước mới đã cân cho chín kỹ, mềm; thêm gạo và nấu nhừ.",
+        "Thêm muối, chia hai phần; thời gian phụ thuộc hạt/thiết bị, không xác nhận chín chỉ theo đồng hồ."
+      ],
+      "lines": [
+        {
+          "ingredientKey": "data03b-bulk-adzuki-bean",
+          "quantity": "90",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "57f7d78e04812d2d258194fedc7c337f1539c0685ced2e41d09187cc545c9f08"
+        },
+        {
+          "ingredientKey": "data03b-bulk-white-rice",
+          "quantity": "70",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "1f05ec1f3e595e7398cc1a7b1c3dd2d0fc572b1dead1e9b8746ebe7812bd1bca"
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "quantity": "1",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "90f33a03051ecd2182598f0f5de84d46dfd1a3de0b555b5d124b527f84233189"
+        },
+        {
+          "ingredientKey": "data03-water",
+          "quantity": "1200",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "02f280e548cf0a062099f650c23f41aa2121696be3f3dfe877e3a04e7963c3c2"
+        }
+      ]
+    },
+    {
+      "key": "data07-b24-v1",
+      "foodId": null,
+      "title": "Cháo đậu xanh rau bina [tự biên soạn; chưa thử bếp]",
+      "category": "BREAKFAST",
+      "servings": "2",
+      "verificationStatus": "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+      "timeEstimate": {
+        "prepMinutes": 15,
+        "cookMinMinutes": 50,
+        "cookMaxMinutes": 65,
+        "soakNote": "Không"
+      },
+      "processingAids": "Không",
+      "steps": [
+        "Dùng đậu xanh khô nguyên hạt đúng reference; cân gạo khô và nhặt rửa rau bina.",
+        "Nấu đậu và gạo trong nước đã cân đến chín mềm.",
+        "Thêm rau và muối, nấu chín rau rồi chia hai phần; không tự thay đậu cà vỏ."
+      ],
+      "lines": [
+        {
+          "ingredientKey": "data03b-bulk-dry-mung-bean",
+          "quantity": "70",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "b456ae6bce15034c97d2f93fa5dba64ce559c95c069b450bd6b89d352ddbf396"
+        },
+        {
+          "ingredientKey": "data03b-bulk-white-rice",
+          "quantity": "90",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "1f05ec1f3e595e7398cc1a7b1c3dd2d0fc572b1dead1e9b8746ebe7812bd1bca"
+        },
+        {
+          "ingredientKey": "data03b-bulk-spinach",
+          "quantity": "150",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "54018e9748d6c7b8321709e4c74b09a836fce8984ad2c2ac93716f9c69c25085"
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "quantity": "2",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "90f33a03051ecd2182598f0f5de84d46dfd1a3de0b555b5d124b527f84233189"
+        },
+        {
+          "ingredientKey": "data03-water",
+          "quantity": "1300",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "02f280e548cf0a062099f650c23f41aa2121696be3f3dfe877e3a04e7963c3c2"
+        }
+      ]
+    },
+    {
+      "key": "data07-b25-v1",
+      "foodId": null,
+      "title": "Cơm sáng trứng cút xào rau củ [tự biên soạn; chưa thử bếp]",
+      "category": "BREAKFAST",
+      "servings": "2",
+      "verificationStatus": "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+      "timeEstimate": {
+        "prepMinutes": 15,
+        "cookMinMinutes": 25,
+        "cookMaxMinutes": 35,
+        "soakNote": "Không"
+      },
+      "processingAids": "Không",
+      "steps": [
+        "Nấu gạo khô với 300g nước; cân trứng sống không vỏ, sơ chế cà rốt, ớt chuông và dưa chuột.",
+        "Xào cà rốt và ớt bằng dầu, thêm trứng và muối, nấu trứng chín hoàn toàn.",
+        "Chia cơm và trứng rau thành hai phần, dùng kèm dưa chuột có vỏ đã rửa; không đồng nhất gram cơm chín với gạo sống."
+      ],
+      "lines": [
+        {
+          "ingredientKey": "data03b-bulk-white-rice",
+          "quantity": "140",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "1f05ec1f3e595e7398cc1a7b1c3dd2d0fc572b1dead1e9b8746ebe7812bd1bca"
+        },
+        {
+          "ingredientKey": "data03b-bulk-quail-egg",
+          "quantity": "180",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "1fdc287d029966e11e5df820c6fc0d3e967d9ca5806d5009db157291bb45d71a"
+        },
+        {
+          "ingredientKey": "data03b-carrot",
+          "quantity": "100",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "ba86f4c6e03f796b322d59dc31f207aea210f25f3bdb95917f17987ac76847d5"
+        },
+        {
+          "ingredientKey": "data03b-bulk-red-pepper",
+          "quantity": "100",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "307a6c585077ea8a68fbaaa3eb6d88fe0c1437602005104a6038ad3ad75aff66"
+        },
+        {
+          "ingredientKey": "data03b-cucumber",
+          "quantity": "120",
+          "unit": "G",
+          "state": "RAW",
+          "ingredientRowSha256": "eb47bf1b42d59d8b8b28c18dd45a4698ebf6bce141fb122591cf50047f4dc65e"
+        },
+        {
+          "ingredientKey": "data03b-salt",
+          "quantity": "2",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "90f33a03051ecd2182598f0f5de84d46dfd1a3de0b555b5d124b527f84233189"
+        },
+        {
+          "ingredientKey": "data03b-cooking-oil",
+          "quantity": "8",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "ac2881f3c0ce8147a643124d622db2ef27c1907a6909db35df998bd037c5886c"
+        },
+        {
+          "ingredientKey": "data03-water",
+          "quantity": "300",
+          "unit": "G",
+          "state": "UNKNOWN",
+          "ingredientRowSha256": "02f280e548cf0a062099f650c23f41aa2121696be3f3dfe877e3a04e7963c3c2"
+        }
+      ]
+    }
+  ]
+}

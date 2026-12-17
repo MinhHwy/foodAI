@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "retrievedAt": "2026-11-25T18:59:57.243070+00:00",
+  "conversion": "NONE",
+  "files": [
+    {
+      "path": "frontend/vendor/fonts/inter/Inter-normal-variable.ttf",
+      "size": 876576,
+      "sha256": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031",
+      "kind": "font",
+      "license": "OFL-1.1",
+      "sourceUrl": "https://raw.githubusercontent.com/google/fonts/0b58fb370093f9a9f4ff785d94405710b79de67c/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf",
+      "commit": "0b58fb370093f9a9f4ff785d94405710b79de67c",
+      "sourcePath": "ofl/inter/Inter[opsz,wght].ttf",
+      "gitBlob": "047c92f6e2212473dc436020afed689527076d44"
+    },
+    {
+      "path": "frontend/vendor/fonts/inter/OFL.txt",
+      "size": 4377,
+      "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57",
+      "kind": "license",
+      "license": "OFL-1.1",
+      "sourceUrl": "https://raw.githubusercontent.com/google/fonts/0b58fb370093f9a9f4ff785d94405710b79de67c/ofl/inter/OFL.txt",
+      "commit": "0b58fb370093f9a9f4ff785d94405710b79de67c",
+      "sourcePath": "ofl/inter/OFL.txt",
+      "gitBlob": "21f6aff961064c2e429f570995e446bcdd555422"
+    },
+    {
+      "path": "frontend/vendor/fonts/plus-jakarta-sans/PlusJakartaSans-normal-variable.ttf",
+      "size": 176288,
+      "sha256": "89b3fb38aa0d275d7a731d0d817a4f1622b316b4d7fbdedcf02ee9099ff68bc8",
+      "kind": "font",
+      "license": "OFL-1.1",
+      "sourceUrl": "https://raw.githubusercontent.com/google/fonts/25a276f3bd3151971e8af3d56f43c9f9a168ee07/ofl/plusjakartasans/PlusJakartaSans%5Bwght%5D.ttf",
+      "commit": "25a276f3bd3151971e8af3d56f43c9f9a168ee07",
+      "sourcePath": "ofl/plusjakartasans/PlusJakartaSans[wght].ttf",
+      "gitBlob": "0cb13a998ed525ba226d911b10d6c4c4f923a961"
+    },
+    {
+      "path": "frontend/vendor/fonts/plus-jakarta-sans/OFL.txt",
+      "size": 4402,
+      "sha256": "995c7199cab65954f545996326755daee7b63cc6b42b06c13da1f9502ab08a99",
+      "kind": "license",
+      "license": "OFL-1.1",
+      "sourceUrl": "https://raw.githubusercontent.com/google/fonts/25a276f3bd3151971e8af3d56f43c9f9a168ee07/ofl/plusjakartasans/OFL.txt",
+      "commit": "25a276f3bd3151971e8af3d56f43c9f9a168ee07",
+      "sourcePath": "ofl/plusjakartasans/OFL.txt",
+      "gitBlob": "ea69b0ca12a02556c436680ea0a159efb7a748fa"
+    },
+    {
+      "path": "frontend/vendor/lucide/lucide-0.468.0.min.js",
+      "size": 357796,
+      "sha256": "3411692820cb8d47543f69496aa25fd603a358f4498046f41c508a5a3342210e",
+      "kind": "script",
+      "license": "ISC",
+      "sourceUrl": "https://registry.npmjs.org/lucide/-/lucide-0.468.0.tgz",
+      "version": "0.468.0",
+      "archiveIntegrity": "sha512-UFbgwji/ZnAV7iTTE4jujyTV7J95AILKyATDUrqOJrMcUGfXvGjw3c1mcuHZUX2oJfkrAGU9KoxkrLQk2jjtiA==",
+      "archiveMember": "package/dist/umd/lucide.min.js"
+    },
+    {
+      "path": "frontend/vendor/lucide/LICENSE",
+      "size": 880,
+      "sha256": "1e7290b35280a048667bbf0ebabac1c7fd52a75300e8b2946ac165715997f2bc",
+      "kind": "license",
+      "license": "ISC",
+      "sourceUrl": "https://registry.npmjs.org/lucide/-/lucide-0.468.0.tgz",
+      "version": "0.468.0",
+      "archiveIntegrity": "sha512-UFbgwji/ZnAV7iTTE4jujyTV7J95AILKyATDUrqOJrMcUGfXvGjw3c1mcuHZUX2oJfkrAGU9KoxkrLQk2jjtiA==",
+      "archiveMember": "package/LICENSE"
+    }
+  ],
+  "fontVerification": {
+    "method": "fontTools read-only cmap/name/fvar/metrics inspection; not browser rendering",
+    "fonts": [
+      {
+        "path": "frontend/vendor/fonts/inter/Inter-normal-variable.ttf",
+        "names": {
+          "1": "Inter",
+          "2": "Regular",
+          "5": "Version 4.001;git-66647c0bb",
+          "16": null,
+          "17": null
+        },
+        "axes": [
+          {
+            "tag": "opsz",
+            "min": 14.0,
+            "default": 14.0,
+            "max": 32.0
+          },
+          {
+            "tag": "wght",
+            "min": 100.0,
+            "default": 400.0,
+            "max": 900.0
+          }
+        ],
+        "missingRequiredCodepoints": [],
+        "requiredCodepointCount": 237,
+        "glyphCount": 2849,
+        "metrics": {
+          "unitsPerEm": 2048,
+          "ascent": 1984,
+          "descent": -494,
+          "lineGap": 0,
+          "typoAscent": 1984,
+          "typoDescent": -494,
+          "typoLineGap": 0,
+          "italicAngle": 0.0
+        }
+      },
+      {
+        "path": "frontend/vendor/fonts/plus-jakarta-sans/PlusJakartaSans-normal-variable.ttf",
+        "names": {
+          "1": "Plus Jakarta Sans",
+          "2": "Regular",
+          "5": "Version 2.071;gftools[0.9.30]",
+          "16": null,
+          "17": null
+        },
+        "axes": [
+          {
+            "tag": "wght",
+            "min": 200.0,
+            "default": 400.0,
+            "max": 800.0
+          }
+        ],
+        "missingRequiredCodepoints": [],
+        "requiredCodepointCount": 237,
+        "glyphCount": 721,
+        "metrics": {
+          "unitsPerEm": 1000,
+          "ascent": 1038,
+          "descent": -222,
+          "lineGap": 0,
+          "typoAscent": 1038,
+          "typoDescent": -222,
+          "typoLineGap": 0,
+          "italicAngle": 0.0
+        }
+      }
+    ]
+  }
+}

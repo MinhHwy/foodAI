@@ -1,0 +1,713 @@
+{
+  "fixtureOnly": "SYNTHETIC_TEST_ONLY",
+  "uncertain": {
+    "status": "UNVERIFIED_COST",
+    "budgetStatus": "UNVERIFIED_COST",
+    "dataStatus": "PARTIAL",
+    "budgetVnd": 3000,
+    "people": 2,
+    "mealCount": 1,
+    "region": "QA_REGION",
+    "meals": [
+      {
+        "mealNumber": 1,
+        "dishes": [
+          {
+            "recipeId": 1,
+            "recipeKey": "qa-recipe",
+            "foodId": null,
+            "title": "Công thức QA — không phải dữ liệu thật",
+            "servings": 2,
+            "ingredients": [
+              {
+                "key": "qa-ingredient",
+                "name": "Nguyên liệu QA — chỉ fixture",
+                "state": "RAW",
+                "quantity": 200,
+                "unit": "G",
+                "ingredientSource": {
+                  "source": "SYNTHETIC_TEST_ONLY",
+                  "externalId": "qa-only",
+                  "sourceUrl": "https://example.invalid/qa",
+                  "license": "TEST_ONLY",
+                  "permissionVerified": true,
+                  "updatedAt": null,
+                  "retrievedAt": "2026-11-28T08:00:00Z"
+                },
+                "nutritionSource": {
+                  "source": "SYNTHETIC_TEST_ONLY",
+                  "externalId": "qa-only",
+                  "sourceUrl": "https://example.invalid/qa",
+                  "license": "TEST_ONLY",
+                  "permissionVerified": true,
+                  "updatedAt": null,
+                  "retrievedAt": "2026-11-28T08:00:00Z"
+                },
+                "priceSource": {
+                  "source": "SYNTHETIC_TEST_ONLY",
+                  "externalId": "qa-only",
+                  "sourceUrl": "https://example.invalid/qa",
+                  "license": "TEST_ONLY",
+                  "permissionVerified": true,
+                  "updatedAt": null,
+                  "retrievedAt": "2026-11-28T08:00:00Z"
+                },
+                "pricing": {
+                  "basis": "PURCHASE_MASS_ESTIMATE",
+                  "quality": "ESTIMATED",
+                  "eligibility": "ELIGIBLE",
+                  "reasonCodes": [],
+                  "unitPrice": {
+                    "kind": "RANGE",
+                    "lower": 10000,
+                    "upper": 20000,
+                    "basisQuantity": 1,
+                    "unit": "KG",
+                    "currency": "VND",
+                    "region": "QA_REGION",
+                    "observedAt": "2026-11-28T08:00:00Z",
+                    "validUntil": null,
+                    "referenceOnly": true,
+                    "sources": [
+                      {
+                        "source": "SYNTHETIC_TEST_ONLY",
+                        "externalId": "qa-only",
+                        "sourceUrl": "https://example.invalid/qa",
+                        "license": "TEST_ONLY",
+                        "permissionVerified": true,
+                        "updatedAt": null,
+                        "retrievedAt": "2026-11-28T08:00:00Z"
+                      }
+                    ]
+                  },
+                  "cost": {
+                    "status": "COMPLETE",
+                    "basis": "PURCHASE_MASS_ESTIMATE",
+                    "lower": 2000,
+                    "upper": 4000,
+                    "knownLower": 2000,
+                    "knownUpper": 4000,
+                    "perPersonLower": 1000.0,
+                    "perPersonUpper": 2000.0,
+                    "missingIngredientCount": 0
+                  }
+                }
+              }
+            ],
+            "steps": [
+              "Bước mô phỏng QA"
+            ],
+            "recipeSource": {
+              "source": "SYNTHETIC_TEST_ONLY",
+              "externalId": "qa-only",
+              "sourceUrl": "https://example.invalid/qa",
+              "license": "TEST_ONLY",
+              "permissionVerified": true,
+              "updatedAt": null,
+              "retrievedAt": "2026-11-28T08:00:00Z"
+            },
+            "estimates": {
+              "metrics": {
+                "kcal": {
+                  "status": "COMPLETE",
+                  "total": 200,
+                  "knownSubtotal": 200,
+                  "perServing": 100,
+                  "knownPerServing": 100,
+                  "missingCount": 0
+                },
+                "proteinG": {
+                  "status": "COMPLETE",
+                  "total": 200,
+                  "knownSubtotal": 200,
+                  "perServing": 100,
+                  "knownPerServing": 100,
+                  "missingCount": 0
+                },
+                "fatG": {
+                  "status": "COMPLETE",
+                  "total": 200,
+                  "knownSubtotal": 200,
+                  "perServing": 100,
+                  "knownPerServing": 100,
+                  "missingCount": 0
+                },
+                "carbsG": {
+                  "status": "COMPLETE",
+                  "total": 200,
+                  "knownSubtotal": 200,
+                  "perServing": 100,
+                  "knownPerServing": 100,
+                  "missingCount": 0
+                },
+                "costVnd": {
+                  "status": "UNKNOWN",
+                  "total": null,
+                  "knownSubtotal": null,
+                  "perServing": null,
+                  "knownPerServing": null,
+                  "missingCount": 1
+                }
+              },
+              "basis": "INGREDIENT_ESTIMATE_NOT_MEASURED_COOKED_RECIPE",
+              "referenceOnly": true
+            },
+            "pricing": {
+              "status": "COMPLETE",
+              "basis": "PURCHASE_MASS_ESTIMATE",
+              "lower": 2000,
+              "upper": 4000,
+              "knownLower": 2000,
+              "knownUpper": 4000,
+              "perPersonLower": 1000.0,
+              "perPersonUpper": 2000.0,
+              "missingIngredientCount": 0
+            }
+          }
+        ],
+        "pricing": {
+          "status": "COMPLETE",
+          "basis": "PURCHASE_MASS_ESTIMATE",
+          "lower": 2000,
+          "upper": 4000,
+          "knownLower": 2000,
+          "knownUpper": 4000,
+          "perPersonLower": 1000.0,
+          "perPersonUpper": 2000.0,
+          "missingIngredientCount": 0
+        }
+      }
+    ],
+    "estimates": {
+      "kcal": {
+        "status": "COMPLETE",
+        "total": 200,
+        "knownSubtotal": 200,
+        "perPersonAllMeals": 100.0,
+        "missingIngredientCount": 0
+      },
+      "proteinG": {
+        "status": "COMPLETE",
+        "total": 200,
+        "knownSubtotal": 200,
+        "perPersonAllMeals": 100.0,
+        "missingIngredientCount": 0
+      },
+      "fatG": {
+        "status": "COMPLETE",
+        "total": 200,
+        "knownSubtotal": 200,
+        "perPersonAllMeals": 100.0,
+        "missingIngredientCount": 0
+      },
+      "carbsG": {
+        "status": "COMPLETE",
+        "total": 200,
+        "knownSubtotal": 200,
+        "perPersonAllMeals": 100.0,
+        "missingIngredientCount": 0
+      },
+      "costVnd": {
+        "status": "UNKNOWN",
+        "total": null,
+        "knownSubtotal": null,
+        "perPersonAllMeals": null,
+        "missingIngredientCount": 1
+      }
+    },
+    "referenceOnly": true,
+    "costBasis": "PURCHASE_MASS_ESTIMATE",
+    "algorithmVersion": "REC04_BEAM_V1",
+    "evaluatedRecipes": 1,
+    "searchExpansions": 1,
+    "searchTruncated": false,
+    "notices": [
+      "PURCHASE_MASS_NO_YIELD_OR_PACKAGE_GUARANTEE"
+    ],
+    "pricingVersion": "REC04_V1",
+    "pricing": {
+      "currency": "VND",
+      "quality": "ESTIMATED",
+      "evaluatedAt": "2026-11-28T08:00:00Z",
+      "menuCost": {
+        "status": "COMPLETE",
+        "basis": "PURCHASE_MASS_ESTIMATE",
+        "lower": 2000,
+        "upper": 4000,
+        "knownLower": 2000,
+        "knownUpper": 4000,
+        "perPersonLower": 1000.0,
+        "perPersonUpper": 2000.0,
+        "missingIngredientCount": 0
+      },
+      "budgetAssessment": {
+        "status": "UNCERTAIN_RANGE",
+        "budgetVnd": 3000,
+        "guaranteed": false
+      },
+      "shoppingScopes": [
+        {
+          "scope": "ALL_MENU",
+          "mealNumber": null,
+          "cost": {
+            "status": "COMPLETE",
+            "basis": "PURCHASE_MASS_ESTIMATE",
+            "lower": 2000,
+            "upper": 4000,
+            "knownLower": 2000,
+            "knownUpper": 4000,
+            "perPersonLower": 1000.0,
+            "perPersonUpper": 2000.0,
+            "missingIngredientCount": 0
+          },
+          "rows": [
+            {
+              "ingredientKey": "qa-ingredient",
+              "state": "RAW",
+              "quantity": 200,
+              "unit": "G",
+              "basis": "PURCHASE_MASS_ESTIMATE",
+              "sourceRefs": [
+                {
+                  "source": "SYNTHETIC_TEST_ONLY",
+                  "externalId": "qa-only",
+                  "sourceUrl": "https://example.invalid/qa",
+                  "license": "TEST_ONLY",
+                  "permissionVerified": true,
+                  "updatedAt": null,
+                  "retrievedAt": "2026-11-28T08:00:00Z"
+                }
+              ],
+              "cost": {
+                "status": "COMPLETE",
+                "basis": "PURCHASE_MASS_ESTIMATE",
+                "lower": 2000,
+                "upper": 4000,
+                "knownLower": 2000,
+                "knownUpper": 4000,
+                "perPersonLower": 1000.0,
+                "perPersonUpper": 2000.0,
+                "missingIngredientCount": 0
+              },
+              "contributingLines": [
+                {
+                  "mealNumber": 1,
+                  "recipeKey": "qa-recipe",
+                  "lineIndex": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "scope": "MEAL",
+          "mealNumber": 1,
+          "cost": {
+            "status": "COMPLETE",
+            "basis": "PURCHASE_MASS_ESTIMATE",
+            "lower": 2000,
+            "upper": 4000,
+            "knownLower": 2000,
+            "knownUpper": 4000,
+            "perPersonLower": 1000.0,
+            "perPersonUpper": 2000.0,
+            "missingIngredientCount": 0
+          },
+          "rows": [
+            {
+              "ingredientKey": "qa-ingredient",
+              "state": "RAW",
+              "quantity": 200,
+              "unit": "G",
+              "basis": "PURCHASE_MASS_ESTIMATE",
+              "sourceRefs": [
+                {
+                  "source": "SYNTHETIC_TEST_ONLY",
+                  "externalId": "qa-only",
+                  "sourceUrl": "https://example.invalid/qa",
+                  "license": "TEST_ONLY",
+                  "permissionVerified": true,
+                  "updatedAt": null,
+                  "retrievedAt": "2026-11-28T08:00:00Z"
+                }
+              ],
+              "cost": {
+                "status": "COMPLETE",
+                "basis": "PURCHASE_MASS_ESTIMATE",
+                "lower": 2000,
+                "upper": 4000,
+                "knownLower": 2000,
+                "knownUpper": 4000,
+                "perPersonLower": 1000.0,
+                "perPersonUpper": 2000.0,
+                "missingIngredientCount": 0
+              },
+              "contributingLines": [
+                {
+                  "mealNumber": 1,
+                  "recipeKey": "qa-recipe",
+                  "lineIndex": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "within": {
+    "status": "RECOMMENDED",
+    "budgetStatus": "WITHIN_ESTIMATED_BUDGET",
+    "dataStatus": "PARTIAL",
+    "budgetVnd": 4000,
+    "people": 2,
+    "mealCount": 1,
+    "region": "QA_REGION",
+    "meals": [
+      {
+        "mealNumber": 1,
+        "dishes": [
+          {
+            "recipeId": 1,
+            "recipeKey": "qa-recipe",
+            "foodId": null,
+            "title": "Công thức QA — không phải dữ liệu thật",
+            "servings": 2,
+            "ingredients": [
+              {
+                "key": "qa-ingredient",
+                "name": "Nguyên liệu QA — chỉ fixture",
+                "state": "RAW",
+                "quantity": 200,
+                "unit": "G",
+                "ingredientSource": {
+                  "source": "SYNTHETIC_TEST_ONLY",
+                  "externalId": "qa-only",
+                  "sourceUrl": "https://example.invalid/qa",
+                  "license": "TEST_ONLY",
+                  "permissionVerified": true,
+                  "updatedAt": null,
+                  "retrievedAt": "2026-11-28T08:00:00Z"
+                },
+                "nutritionSource": {
+                  "source": "SYNTHETIC_TEST_ONLY",
+                  "externalId": "qa-only",
+                  "sourceUrl": "https://example.invalid/qa",
+                  "license": "TEST_ONLY",
+                  "permissionVerified": true,
+                  "updatedAt": null,
+                  "retrievedAt": "2026-11-28T08:00:00Z"
+                },
+                "priceSource": {
+                  "source": "SYNTHETIC_TEST_ONLY",
+                  "externalId": "qa-only",
+                  "sourceUrl": "https://example.invalid/qa",
+                  "license": "TEST_ONLY",
+                  "permissionVerified": true,
+                  "updatedAt": null,
+                  "retrievedAt": "2026-11-28T08:00:00Z"
+                },
+                "pricing": {
+                  "basis": "PURCHASE_MASS_ESTIMATE",
+                  "quality": "ESTIMATED",
+                  "eligibility": "ELIGIBLE",
+                  "reasonCodes": [],
+                  "unitPrice": {
+                    "kind": "RANGE",
+                    "lower": 10000,
+                    "upper": 20000,
+                    "basisQuantity": 1,
+                    "unit": "KG",
+                    "currency": "VND",
+                    "region": "QA_REGION",
+                    "observedAt": "2026-11-28T08:00:00Z",
+                    "validUntil": null,
+                    "referenceOnly": true,
+                    "sources": [
+                      {
+                        "source": "SYNTHETIC_TEST_ONLY",
+                        "externalId": "qa-only",
+                        "sourceUrl": "https://example.invalid/qa",
+                        "license": "TEST_ONLY",
+                        "permissionVerified": true,
+                        "updatedAt": null,
+                        "retrievedAt": "2026-11-28T08:00:00Z"
+                      }
+                    ]
+                  },
+                  "cost": {
+                    "status": "COMPLETE",
+                    "basis": "PURCHASE_MASS_ESTIMATE",
+                    "lower": 2000,
+                    "upper": 4000,
+                    "knownLower": 2000,
+                    "knownUpper": 4000,
+                    "perPersonLower": 1000.0,
+                    "perPersonUpper": 2000.0,
+                    "missingIngredientCount": 0
+                  }
+                }
+              }
+            ],
+            "steps": [
+              "Bước mô phỏng QA"
+            ],
+            "recipeSource": {
+              "source": "SYNTHETIC_TEST_ONLY",
+              "externalId": "qa-only",
+              "sourceUrl": "https://example.invalid/qa",
+              "license": "TEST_ONLY",
+              "permissionVerified": true,
+              "updatedAt": null,
+              "retrievedAt": "2026-11-28T08:00:00Z"
+            },
+            "estimates": {
+              "metrics": {
+                "kcal": {
+                  "status": "COMPLETE",
+                  "total": 200,
+                  "knownSubtotal": 200,
+                  "perServing": 100,
+                  "knownPerServing": 100,
+                  "missingCount": 0
+                },
+                "proteinG": {
+                  "status": "COMPLETE",
+                  "total": 200,
+                  "knownSubtotal": 200,
+                  "perServing": 100,
+                  "knownPerServing": 100,
+                  "missingCount": 0
+                },
+                "fatG": {
+                  "status": "COMPLETE",
+                  "total": 200,
+                  "knownSubtotal": 200,
+                  "perServing": 100,
+                  "knownPerServing": 100,
+                  "missingCount": 0
+                },
+                "carbsG": {
+                  "status": "COMPLETE",
+                  "total": 200,
+                  "knownSubtotal": 200,
+                  "perServing": 100,
+                  "knownPerServing": 100,
+                  "missingCount": 0
+                },
+                "costVnd": {
+                  "status": "UNKNOWN",
+                  "total": null,
+                  "knownSubtotal": null,
+                  "perServing": null,
+                  "knownPerServing": null,
+                  "missingCount": 1
+                }
+              },
+              "basis": "INGREDIENT_ESTIMATE_NOT_MEASURED_COOKED_RECIPE",
+              "referenceOnly": true
+            },
+            "pricing": {
+              "status": "COMPLETE",
+              "basis": "PURCHASE_MASS_ESTIMATE",
+              "lower": 2000,
+              "upper": 4000,
+              "knownLower": 2000,
+              "knownUpper": 4000,
+              "perPersonLower": 1000.0,
+              "perPersonUpper": 2000.0,
+              "missingIngredientCount": 0
+            }
+          }
+        ],
+        "pricing": {
+          "status": "COMPLETE",
+          "basis": "PURCHASE_MASS_ESTIMATE",
+          "lower": 2000,
+          "upper": 4000,
+          "knownLower": 2000,
+          "knownUpper": 4000,
+          "perPersonLower": 1000.0,
+          "perPersonUpper": 2000.0,
+          "missingIngredientCount": 0
+        }
+      }
+    ],
+    "estimates": {
+      "kcal": {
+        "status": "COMPLETE",
+        "total": 200,
+        "knownSubtotal": 200,
+        "perPersonAllMeals": 100.0,
+        "missingIngredientCount": 0
+      },
+      "proteinG": {
+        "status": "COMPLETE",
+        "total": 200,
+        "knownSubtotal": 200,
+        "perPersonAllMeals": 100.0,
+        "missingIngredientCount": 0
+      },
+      "fatG": {
+        "status": "COMPLETE",
+        "total": 200,
+        "knownSubtotal": 200,
+        "perPersonAllMeals": 100.0,
+        "missingIngredientCount": 0
+      },
+      "carbsG": {
+        "status": "COMPLETE",
+        "total": 200,
+        "knownSubtotal": 200,
+        "perPersonAllMeals": 100.0,
+        "missingIngredientCount": 0
+      },
+      "costVnd": {
+        "status": "UNKNOWN",
+        "total": null,
+        "knownSubtotal": null,
+        "perPersonAllMeals": null,
+        "missingIngredientCount": 1
+      }
+    },
+    "referenceOnly": true,
+    "costBasis": "PURCHASE_MASS_ESTIMATE",
+    "algorithmVersion": "REC04_BEAM_V1",
+    "evaluatedRecipes": 1,
+    "searchExpansions": 1,
+    "searchTruncated": false,
+    "notices": [
+      "PURCHASE_MASS_NO_YIELD_OR_PACKAGE_GUARANTEE"
+    ],
+    "pricingVersion": "REC04_V1",
+    "pricing": {
+      "currency": "VND",
+      "quality": "ESTIMATED",
+      "evaluatedAt": "2026-11-28T08:00:00Z",
+      "menuCost": {
+        "status": "COMPLETE",
+        "basis": "PURCHASE_MASS_ESTIMATE",
+        "lower": 2000,
+        "upper": 4000,
+        "knownLower": 2000,
+        "knownUpper": 4000,
+        "perPersonLower": 1000.0,
+        "perPersonUpper": 2000.0,
+        "missingIngredientCount": 0
+      },
+      "budgetAssessment": {
+        "status": "WITHIN_REFERENCE_BUDGET",
+        "budgetVnd": 4000,
+        "guaranteed": false
+      },
+      "shoppingScopes": [
+        {
+          "scope": "ALL_MENU",
+          "mealNumber": null,
+          "cost": {
+            "status": "COMPLETE",
+            "basis": "PURCHASE_MASS_ESTIMATE",
+            "lower": 2000,
+            "upper": 4000,
+            "knownLower": 2000,
+            "knownUpper": 4000,
+            "perPersonLower": 1000.0,
+            "perPersonUpper": 2000.0,
+            "missingIngredientCount": 0
+          },
+          "rows": [
+            {
+              "ingredientKey": "qa-ingredient",
+              "state": "RAW",
+              "quantity": 200,
+              "unit": "G",
+              "basis": "PURCHASE_MASS_ESTIMATE",
+              "sourceRefs": [
+                {
+                  "source": "SYNTHETIC_TEST_ONLY",
+                  "externalId": "qa-only",
+                  "sourceUrl": "https://example.invalid/qa",
+                  "license": "TEST_ONLY",
+                  "permissionVerified": true,
+                  "updatedAt": null,
+                  "retrievedAt": "2026-11-28T08:00:00Z"
+                }
+              ],
+              "cost": {
+                "status": "COMPLETE",
+                "basis": "PURCHASE_MASS_ESTIMATE",
+                "lower": 2000,
+                "upper": 4000,
+                "knownLower": 2000,
+                "knownUpper": 4000,
+                "perPersonLower": 1000.0,
+                "perPersonUpper": 2000.0,
+                "missingIngredientCount": 0
+              },
+              "contributingLines": [
+                {
+                  "mealNumber": 1,
+                  "recipeKey": "qa-recipe",
+                  "lineIndex": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "scope": "MEAL",
+          "mealNumber": 1,
+          "cost": {
+            "status": "COMPLETE",
+            "basis": "PURCHASE_MASS_ESTIMATE",
+            "lower": 2000,
+            "upper": 4000,
+            "knownLower": 2000,
+            "knownUpper": 4000,
+            "perPersonLower": 1000.0,
+            "perPersonUpper": 2000.0,
+            "missingIngredientCount": 0
+          },
+          "rows": [
+            {
+              "ingredientKey": "qa-ingredient",
+              "state": "RAW",
+              "quantity": 200,
+              "unit": "G",
+              "basis": "PURCHASE_MASS_ESTIMATE",
+              "sourceRefs": [
+                {
+                  "source": "SYNTHETIC_TEST_ONLY",
+                  "externalId": "qa-only",
+                  "sourceUrl": "https://example.invalid/qa",
+                  "license": "TEST_ONLY",
+                  "permissionVerified": true,
+                  "updatedAt": null,
+                  "retrievedAt": "2026-11-28T08:00:00Z"
+                }
+              ],
+              "cost": {
+                "status": "COMPLETE",
+                "basis": "PURCHASE_MASS_ESTIMATE",
+                "lower": 2000,
+                "upper": 4000,
+                "knownLower": 2000,
+                "knownUpper": 4000,
+                "perPersonLower": 1000.0,
+                "perPersonUpper": 2000.0,
+                "missingIngredientCount": 0
+              },
+              "contributingLines": [
+                {
+                  "mealNumber": 1,
+                  "recipeKey": "qa-recipe",
+                  "lineIndex": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

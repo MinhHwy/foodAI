@@ -1,0 +1,248 @@
+{
+  "task": "DATA-08",
+  "schemaVersion": 1,
+  "status": "PENDING_OWNER_PRICE_APPROVAL",
+  "approved": false,
+  "region": "DN_PILOT",
+  "catalogContextSha256": "cb47f3271374c0460c9d7699c00e743d040760d10d19b69c354e27d6ee80fdb6",
+  "targets": [
+    {
+      "ingredientKey": "data03b-salt",
+      "nameVi": "Muối ăn",
+      "state": "UNKNOWN",
+      "ingredientRowSha256": "90f33a03051ecd2182598f0f5de84d46dfd1a3de0b555b5d124b527f84233189",
+      "priority": "P0",
+      "priceStatus": "UNKNOWN",
+      "reason": "NO_VERIFIED_PRICE_QUOTE",
+      "targetRecipes": [
+        "data07-v18-v1",
+        "data07-v19-v1",
+        "data07-v20-v1"
+      ]
+    },
+    {
+      "ingredientKey": "data03b-bulk-broccoli",
+      "nameVi": "súp lơ xanh — Broccoli, raw",
+      "state": "RAW",
+      "ingredientRowSha256": "43e243791e32a10abb39747c952f20d1cba22ee8eeed30a9342142bab0fefc4f",
+      "priority": "P0",
+      "priceStatus": "UNKNOWN",
+      "reason": "NO_VERIFIED_PRICE_QUOTE",
+      "targetRecipes": [
+        "data07-v18-v1"
+      ]
+    },
+    {
+      "ingredientKey": "data03b-bulk-cauliflower",
+      "nameVi": "Súp lơ trắng — Cauliflower, raw",
+      "state": "RAW",
+      "ingredientRowSha256": "14baa336ca7e0f7fe572905e80db8dd69dc5bb046aeff2e530b1198b1baf2295",
+      "priority": "P0",
+      "priceStatus": "UNKNOWN",
+      "reason": "NO_VERIFIED_PRICE_QUOTE",
+      "targetRecipes": [
+        "data07-v18-v1"
+      ]
+    },
+    {
+      "ingredientKey": "data03b-bulk-sweet-potato-leaves",
+      "nameVi": "rau lang — Sweet potato leaves, raw",
+      "state": "RAW",
+      "ingredientRowSha256": "43383982a3a6aa847539705ddcf4a79293b1fd8f15073b5dd485c7a26e52b5ae",
+      "priority": "P0",
+      "priceStatus": "UNKNOWN",
+      "reason": "NO_VERIFIED_PRICE_QUOTE",
+      "targetRecipes": [
+        "data07-v19-v1"
+      ]
+    },
+    {
+      "ingredientKey": "data03b-bulk-okra",
+      "nameVi": "đậu bắp — Okra, raw",
+      "state": "RAW",
+      "ingredientRowSha256": "24154f69abcaeb274ef614e3da56ab28056158d610ebc7991e33e6a65e4c6a03",
+      "priority": "P0",
+      "priceStatus": "UNKNOWN",
+      "reason": "NO_VERIFIED_PRICE_QUOTE",
+      "targetRecipes": [
+        "data07-v20-v1"
+      ]
+    },
+    {
+      "ingredientKey": "data03b-bulk-ginger",
+      "nameVi": "gừng — Ginger root, raw",
+      "state": "RAW",
+      "ingredientRowSha256": "d44497992cd86e4e29e3e081ff545843bbf2fa736fd4a65d02ac154a457781e0",
+      "priority": "P0",
+      "priceStatus": "UNKNOWN",
+      "reason": "NO_VERIFIED_PRICE_QUOTE",
+      "targetRecipes": [
+        "data07-v20-v1"
+      ]
+    },
+    {
+      "ingredientKey": "data03b-bulk-garlic",
+      "nameVi": "tỏi — Garlic, raw",
+      "state": "RAW",
+      "ingredientRowSha256": "71817fb5bf1d59a36bebc22e83c425d66eb4acb864ad3aa5a83a2bfd01bd827b",
+      "priority": "P1",
+      "priceStatus": "UNKNOWN",
+      "reason": "NO_VERIFIED_PRICE_QUOTE",
+      "targetRecipes": []
+    },
+    {
+      "ingredientKey": "data03b-bulk-cabbage",
+      "nameVi": "Cải bắp — Cabbage, raw",
+      "state": "RAW",
+      "ingredientRowSha256": "bd7f263d145b082cfc28e8b72e67e783378cfdd9329e6a69428ca7ba4d0794bb",
+      "priority": "P1",
+      "priceStatus": "UNKNOWN",
+      "reason": "NO_VERIFIED_PRICE_QUOTE",
+      "targetRecipes": []
+    },
+    {
+      "ingredientKey": "data03b-carrot",
+      "nameVi": "Cà rốt đã sơ chế",
+      "state": "RAW",
+      "ingredientRowSha256": "ba86f4c6e03f796b322d59dc31f207aea210f25f3bdb95917f17987ac76847d5",
+      "priority": "P1",
+      "priceStatus": "UNKNOWN",
+      "reason": "NO_VERIFIED_PRICE_QUOTE",
+      "targetRecipes": []
+    },
+    {
+      "ingredientKey": "data03b-bulk-green-beans",
+      "nameVi": "đậu cô ve — Beans, snap, green, raw",
+      "state": "RAW",
+      "ingredientRowSha256": "6027ffdb345f348a55ffeac4d9eb2446b7d251b6cc4cbdbb9b4b96c44d27e33a",
+      "priority": "P1",
+      "priceStatus": "UNKNOWN",
+      "reason": "NO_VERIFIED_PRICE_QUOTE",
+      "targetRecipes": []
+    },
+    {
+      "ingredientKey": "data03b-scallion",
+      "nameVi": "Hành lá",
+      "state": "RAW",
+      "ingredientRowSha256": "d56fc198365c1f1dbec37da7fc51deba77f71e660fdd8e8a8d16cb33e21b7118",
+      "priority": "P1",
+      "priceStatus": "UNKNOWN",
+      "reason": "NO_VERIFIED_PRICE_QUOTE",
+      "targetRecipes": []
+    },
+    {
+      "ingredientKey": "data03b-bulk-shallot",
+      "nameVi": "hành tím — Shallots, raw",
+      "state": "RAW",
+      "ingredientRowSha256": "dc826313c94e85bbe5b54ca2015ebf12b575f821ad65aed195a03e874fc643cc",
+      "priority": "P1",
+      "priceStatus": "UNKNOWN",
+      "reason": "NO_VERIFIED_PRICE_QUOTE",
+      "targetRecipes": []
+    },
+    {
+      "ingredientKey": "data03b-bulk-onion",
+      "nameVi": "hành tây — Onions, raw",
+      "state": "RAW",
+      "ingredientRowSha256": "334db8b69d9c8b7c56f0389703d39732838bfed99ef1615390e8c7930ff801da",
+      "priority": "P1",
+      "priceStatus": "UNKNOWN",
+      "reason": "NO_VERIFIED_PRICE_QUOTE",
+      "targetRecipes": []
+    },
+    {
+      "ingredientKey": "data03b-tomato",
+      "nameVi": "Cà chua",
+      "state": "RAW",
+      "ingredientRowSha256": "7605187bdb438c65e9dfd5fb066044ac41f0f007a645dc67ad15cddf0341fb16",
+      "priority": "P1",
+      "priceStatus": "UNKNOWN",
+      "reason": "NO_VERIFIED_PRICE_QUOTE",
+      "targetRecipes": []
+    },
+    {
+      "ingredientKey": "data03b-bulk-white-rice",
+      "nameVi": "Gạo trắng — Rice, white, long grain, unenriched, raw",
+      "state": "RAW",
+      "ingredientRowSha256": "1f05ec1f3e595e7398cc1a7b1c3dd2d0fc572b1dead1e9b8746ebe7812bd1bca",
+      "priority": "P1",
+      "priceStatus": "UNKNOWN",
+      "reason": "NO_VERIFIED_PRICE_QUOTE",
+      "targetRecipes": []
+    },
+    {
+      "ingredientKey": "data03b-bulk-pork-tenderloin",
+      "nameVi": "Thăn heo — Pork, fresh, loin, tenderloin, separable lean only, raw",
+      "state": "RAW",
+      "ingredientRowSha256": "7b8b806b30a264d71133e5275676a7c928f3274e4e2c4eb844707923c8d285bb",
+      "priority": "P1",
+      "priceStatus": "UNKNOWN",
+      "reason": "NO_VERIFIED_PRICE_QUOTE",
+      "targetRecipes": []
+    },
+    {
+      "ingredientKey": "data03b-bulk-skinless-chicken-breast",
+      "nameVi": "ức gà bỏ da — Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw",
+      "state": "RAW",
+      "ingredientRowSha256": "75e1412fc7522219e2bb9828d8824667a9bde87b93f32cd702bd41998db0f5eb",
+      "priority": "P1",
+      "priceStatus": "UNKNOWN",
+      "reason": "NO_VERIFIED_PRICE_QUOTE",
+      "targetRecipes": []
+    },
+    {
+      "ingredientKey": "data03b-cooking-oil",
+      "nameVi": "Dầu ăn thực vật",
+      "state": "UNKNOWN",
+      "ingredientRowSha256": "ac2881f3c0ce8147a643124d622db2ef27c1907a6909db35df998bd037c5886c",
+      "priority": "P1",
+      "priceStatus": "UNKNOWN",
+      "reason": "NO_VERIFIED_PRICE_QUOTE",
+      "targetRecipes": []
+    },
+    {
+      "ingredientKey": "data03-water",
+      "nameVi": "Nước",
+      "state": "UNKNOWN",
+      "ingredientRowSha256": "02f280e548cf0a062099f650c23f41aa2121696be3f3dfe877e3a04e7963c3c2",
+      "priority": "P1",
+      "priceStatus": "UNKNOWN",
+      "reason": "NO_VERIFIED_PRICE_QUOTE",
+      "targetRecipes": []
+    },
+    {
+      "ingredientKey": "data03b-sugar",
+      "nameVi": "Đường trắng",
+      "state": "UNKNOWN",
+      "ingredientRowSha256": "39b84711833bd84336a21d046f017a8ccbc6d2d25d7844a867eff286d983a48c",
+      "priority": "P1",
+      "priceStatus": "UNKNOWN",
+      "reason": "NO_VERIFIED_PRICE_QUOTE",
+      "targetRecipes": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "LOTTE_DA_NANG_CANDIDATE",
+      "name": "LOTTE MART Da Nang candidate only",
+      "url": "https://lottemart.com.vn/he-thong/sieu-thi-lotte-mart-da-nang/",
+      "license": "UNKNOWN",
+      "permissionStatus": "UNKNOWN",
+      "permissionEvidenceSha256": null
+    },
+    {
+      "id": "COOPMART_CANDIDATE",
+      "name": "Co.opmart regional brochure candidate only",
+      "url": "https://co-opmart.com.vn/trang-chu",
+      "license": "UNKNOWN",
+      "permissionStatus": "UNKNOWN",
+      "permissionEvidenceSha256": null
+    }
+  ],
+  "observations": [],
+  "limitations": [
+    "No price, source permission or merchant validity invented.",
+    "6 priority ingredients cover V18/V19/V20; other targets remain unknown.",
+    "No database or provider access; intervals are catalog-only, REC04 owns API/UI bounds."
+  ]
+}

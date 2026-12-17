@@ -1,0 +1,29 @@
+{
+  "task": "DATA-05",
+  "sources": [
+    {
+      "type": "FOUNDATION",
+      "release": "2026-10",
+      "releaseLabel": "October 2026",
+      "downloadUrl": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_csv_2026-10-29.zip",
+      "downloadedAt": "2026-11-26T10:43:32.810040+00:00",
+      "archive": "FoodData_Central_foundation_food_csv_2026-10-29.zip",
+      "sha256": "c3158a5d1b758f56ef20ec76d93603d2bf872e739d51f5f3079e3ef46181351a",
+      "checksumOrigin": "LOCALLY_COMPUTED",
+      "officialChecksumStatus": "NOT_VERIFIED",
+      "license": "CC0-1.0"
+    },
+    {
+      "type": "SR_LEGACY",
+      "release": "2018-04",
+      "releaseLabel": "April 2018",
+      "downloadUrl": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip",
+      "downloadedAt": "2026-11-26T10:44:50.286783+00:00",
+      "archive": "FoodData_Central_sr_legacy_food_csv_2018-04.zip",
+      "sha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
+      "checksumOrigin": "LOCALLY_COMPUTED",
+      "officialChecksumStatus": "NOT_VERIFIED",
+      "license": "CC0-1.0"
+    }
+  ]
+}

@@ -1,0 +1,6386 @@
+{
+ "data": [
+  {
+   "_id": "6877a6b660d6c84e9bd5ccf6",
+   "code": "13001",
+   "name_vi": "Cary bột",
+   "name_en": "Cari powder ",
+   "category": "Gia vị, nước chấm",
+   "categoryEn": "Spices, sauces",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 8.2,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 7.3,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 54.9,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 8.9,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Vit A-RAE",
+     "name_en": "Vit A-RAE",
+     "value": 31.67,
+     "unit": "mcg",
+     "key": "vit-a-rae"
+    },
+    {
+     "name": "ß-carotene",
+     "name_en": "ß-carotene",
+     "value": 380,
+     "unit": "mcg",
+     "key": "carotene"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 906,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 10,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 19.6,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 421,
+     "unit": "mg",
+     "key": "p"
+    },
+    {
+     "name": "Vitamin B1 (Thiamin)",
+     "name_en": "Thiamin",
+     "value": 0.03,
+     "unit": "mg",
+     "key": "thiamin"
+    },
+    {
+     "name": "Vitamin B2 (Riboflavin)",
+     "name_en": "Riboflavin",
+     "value": 0.4,
+     "unit": "mg",
+     "key": "riboflavin"
+    },
+    {
+     "name": "Vitamin B3 (Niacin)",
+     "name_en": "Niacin",
+     "value": 2.3,
+     "unit": "mg",
+     "key": "niacin"
+    }
+   ],
+   "energy": 318
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5ccf7",
+   "code": "13002",
+   "name_vi": "Gừng khô (bột)",
+   "name_en": "Ginger root dried",
+   "category": "Gia vị, nước chấm",
+   "categoryEn": "Spices, sauces",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 7.6,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 2.9,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 74.5,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 12.5,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Vit A-RAE",
+     "name_en": "Vit A-RAE",
+     "value": 7.33,
+     "unit": "mcg",
+     "key": "vit-a-rae"
+    },
+    {
+     "name": "ß-carotene",
+     "name_en": "ß-carotene",
+     "value": 88,
+     "unit": "mcg",
+     "key": "carotene"
+    },
+    {
+     "name": "Vit C",
+     "name_en": "Vit C",
+     "value": 7,
+     "unit": "mg",
+     "key": "vit-c"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 180,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 11.52,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Natri",
+     "name_en": "Na",
+     "value": 32,
+     "unit": "mg",
+     "key": "na"
+    },
+    {
+     "name": "Kali",
+     "name_en": "K",
+     "value": 1343,
+     "unit": "mg",
+     "key": "k"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 4.72,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 10.2,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Tryptophan",
+     "name_en": "Tryptophan",
+     "value": 63,
+     "unit": "mg",
+     "key": "tryptophan"
+    },
+    {
+     "name": "Threonine",
+     "name_en": "Threonine",
+     "value": 187,
+     "unit": "mg",
+     "key": "threonine"
+    },
+    {
+     "name": "Isoleucine",
+     "name_en": "Isoleucine",
+     "value": 266,
+     "unit": "mg",
+     "key": "isoleucine"
+    },
+    {
+     "name": "Leucine",
+     "name_en": "Leucine",
+     "value": 387,
+     "unit": "mg",
+     "key": "leucine"
+    },
+    {
+     "name": "Lysine",
+     "name_en": "Lysine",
+     "value": 299,
+     "unit": "mg",
+     "key": "lysine"
+    },
+    {
+     "name": "Methionine",
+     "name_en": "Methionine",
+     "value": 67,
+     "unit": "mg",
+     "key": "methionine"
+    },
+    {
+     "name": "Cystine",
+     "name_en": "Cystine",
+     "value": 42,
+     "unit": "mg",
+     "key": "cystine"
+    },
+    {
+     "name": "Phenylalanine",
+     "name_en": "Phenylalanine",
+     "value": 236,
+     "unit": "mg",
+     "key": "phenylalanine"
+    },
+    {
+     "name": "Tyrosine",
+     "name_en": "Tyrosine",
+     "value": 102,
+     "unit": "mg",
+     "key": "tyrosine"
+    },
+    {
+     "name": "Valine",
+     "name_en": "Valine",
+     "value": 382,
+     "unit": "mg",
+     "key": "valine"
+    },
+    {
+     "name": "Arginine",
+     "name_en": "Arginine",
+     "value": 226,
+     "unit": "mg",
+     "key": "arginine"
+    },
+    {
+     "name": "Histidine",
+     "name_en": "Histidine",
+     "value": 158,
+     "unit": "mg",
+     "key": "histidine"
+    },
+    {
+     "name": "Alanine",
+     "name_en": "Alanine",
+     "value": 163,
+     "unit": "mg",
+     "key": "alanine"
+    },
+    {
+     "name": "Axit Aspartic",
+     "name_en": "Aspartic acid",
+     "value": 1090,
+     "unit": "mg",
+     "key": "aspartic-acid"
+    },
+    {
+     "name": "Axit Glutamic",
+     "name_en": "Glutamic acid",
+     "value": 848,
+     "unit": "mg",
+     "key": "glutamic-acid"
+    },
+    {
+     "name": "Glycine",
+     "name_en": "Glycine",
+     "value": 226,
+     "unit": "mg",
+     "key": "glycine"
+    },
+    {
+     "name": "Proline",
+     "name_en": "Proline",
+     "value": 216,
+     "unit": "mg",
+     "key": "proline"
+    },
+    {
+     "name": "Serine",
+     "name_en": "Serine",
+     "value": 236,
+     "unit": "mg",
+     "key": "serine"
+    },
+    {
+     "name": "Axit béo bão hòa tổng số",
+     "name_en": "Fatty acids, total saturated",
+     "value": 1.78,
+     "unit": "g",
+     "key": "fatty-acids-total-saturated"
+    },
+    {
+     "name": "C16:0",
+     "name_en": "C16:0",
+     "value": 0.39,
+     "unit": "g",
+     "key": "c16-0"
+    },
+    {
+     "name": "C18:0",
+     "name_en": "C18:0",
+     "value": 0.16,
+     "unit": "g",
+     "key": "c18-0"
+    },
+    {
+     "name": "Axit béo không bão hòa đơn tổng số",
+     "name_en": "Fatty acids, total monounsaturated",
+     "value": 0.33,
+     "unit": "g",
+     "key": "fatty-acids-total-monounsaturated"
+    },
+    {
+     "name": "C14:1",
+     "name_en": "C14:1",
+     "value": 0.02,
+     "unit": "g",
+     "key": "c14-1"
+    },
+    {
+     "name": "C16:1 c",
+     "name_en": "C16:1 c",
+     "value": 0.02,
+     "unit": "g",
+     "key": "c16-1-c"
+    },
+    {
+     "name": "C18:1 c",
+     "name_en": "C18:1 c",
+     "value": 0.24,
+     "unit": "g",
+     "key": "c18-1-c"
+    },
+    {
+     "name": "Axit béo không bão hòa đa tổng số",
+     "name_en": "Fatty acids, total polyunsaturated",
+     "value": 0.64,
+     "unit": "g",
+     "key": "fatty-acids-total-polyunsaturated"
+    },
+    {
+     "name": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "name_en": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "value": 0.48,
+     "unit": "g",
+     "key": "c-18-2-cis-n-6-linoleic-acid"
+    },
+    {
+     "name": "C 18:3, cis, n-3 (Alpha-Linolenic Acid)",
+     "name_en": "C 18:3, cis, n-3 (Alpha-Linolenic Acid)",
+     "value": 0.15,
+     "unit": "g",
+     "key": "c-18-3-cis-n-3-alpha-linolenic-acid"
+    },
+    {
+     "name": "Sugars, total",
+     "name_en": "Sugars, total",
+     "value": 3.4,
+     "unit": "g",
+     "key": "sugars-total"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 4.8,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Magie",
+     "name_en": "Mg",
+     "value": 184,
+     "unit": "mg",
+     "key": "mg"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 148,
+     "unit": "mg",
+     "key": "p"
+    },
+    {
+     "name": "Đồng",
+     "name_en": "Cu",
+     "value": 0.48,
+     "unit": "mg",
+     "key": "cu"
+    },
+    {
+     "name": "Mangan",
+     "name_en": "Mn",
+     "value": 26.5,
+     "unit": "mg",
+     "key": "mn"
+    },
+    {
+     "name": "Selen",
+     "name_en": "Se",
+     "value": 38.5,
+     "unit": "mcg",
+     "key": "se"
+    },
+    {
+     "name": "Vit E",
+     "name_en": "Vit E",
+     "value": 18.02,
+     "unit": "mg",
+     "key": "vit-e"
+    },
+    {
+     "name": "Vitamin B1 (Thiamin)",
+     "name_en": "Thiamin",
+     "value": 0.16,
+     "unit": "mg",
+     "key": "thiamin"
+    },
+    {
+     "name": "Vitamin B2 (Riboflavin)",
+     "name_en": "Riboflavin",
+     "value": 0.27,
+     "unit": "mg",
+     "key": "riboflavin"
+    },
+    {
+     "name": "Vitamin B3 (Niacin)",
+     "name_en": "Niacin",
+     "value": 8.4,
+     "unit": "mg",
+     "key": "niacin"
+    },
+    {
+     "name": "Vit B6",
+     "name_en": "Vit B6",
+     "value": 0.84,
+     "unit": "mg",
+     "key": "vit-b6"
+    },
+    {
+     "name": "Folate tổng số",
+     "name_en": "Folate, total",
+     "value": 39,
+     "unit": "mcg",
+     "key": "folate-total"
+    },
+    {
+     "name": "Folate, food",
+     "name_en": "Folate, food",
+     "value": 39,
+     "unit": "mcg",
+     "key": "folate-food"
+    },
+    {
+     "name": "Vit K (phylloquinone)",
+     "name_en": "Vit K (phylloquinone)",
+     "value": 0.8,
+     "unit": "mcg",
+     "key": "vit-k-phylloquinone"
+    }
+   ],
+   "energy": 346
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5ccf8",
+   "code": "13003",
+   "name_vi": "Gừng tươi",
+   "name_en": "Ginger root fresh",
+   "category": "Gia vị, nước chấm",
+   "categoryEn": "Spices, sauces",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 0.4,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 0.51,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 8.59,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 3.3,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Vit C",
+     "name_en": "Vit C",
+     "value": 5.3,
+     "unit": "mg",
+     "key": "vit-c"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 60,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 2.5,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Natri",
+     "name_en": "Na",
+     "value": 7,
+     "unit": "mg",
+     "key": "na"
+    },
+    {
+     "name": "Kali",
+     "name_en": "K",
+     "value": 316,
+     "unit": "mg",
+     "key": "k"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.34,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 90,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Tryptophan",
+     "name_en": "Tryptophan",
+     "value": 12,
+     "unit": "mg",
+     "key": "tryptophan"
+    },
+    {
+     "name": "Threonine",
+     "name_en": "Threonine",
+     "value": 36,
+     "unit": "mg",
+     "key": "threonine"
+    },
+    {
+     "name": "Isoleucine",
+     "name_en": "Isoleucine",
+     "value": 51,
+     "unit": "mg",
+     "key": "isoleucine"
+    },
+    {
+     "name": "Leucine",
+     "name_en": "Leucine",
+     "value": 74,
+     "unit": "mg",
+     "key": "leucine"
+    },
+    {
+     "name": "Lysine",
+     "name_en": "Lysine",
+     "value": 57,
+     "unit": "mg",
+     "key": "lysine"
+    },
+    {
+     "name": "Methionine",
+     "name_en": "Methionine",
+     "value": 13,
+     "unit": "mg",
+     "key": "methionine"
+    },
+    {
+     "name": "Cystine",
+     "name_en": "Cystine",
+     "value": 8,
+     "unit": "mg",
+     "key": "cystine"
+    },
+    {
+     "name": "Phenylalanine",
+     "name_en": "Phenylalanine",
+     "value": 45,
+     "unit": "mg",
+     "key": "phenylalanine"
+    },
+    {
+     "name": "Tyrosine",
+     "name_en": "Tyrosine",
+     "value": 20,
+     "unit": "mg",
+     "key": "tyrosine"
+    },
+    {
+     "name": "Valine",
+     "name_en": "Valine",
+     "value": 73,
+     "unit": "mg",
+     "key": "valine"
+    },
+    {
+     "name": "Arginine",
+     "name_en": "Arginine",
+     "value": 43,
+     "unit": "mg",
+     "key": "arginine"
+    },
+    {
+     "name": "Histidine",
+     "name_en": "Histidine",
+     "value": 30,
+     "unit": "mg",
+     "key": "histidine"
+    },
+    {
+     "name": "Alanine",
+     "name_en": "Alanine",
+     "value": 31,
+     "unit": "mg",
+     "key": "alanine"
+    },
+    {
+     "name": "Axit Aspartic",
+     "name_en": "Aspartic acid",
+     "value": 208,
+     "unit": "mg",
+     "key": "aspartic-acid"
+    },
+    {
+     "name": "Axit Glutamic",
+     "name_en": "Glutamic acid",
+     "value": 162,
+     "unit": "mg",
+     "key": "glutamic-acid"
+    },
+    {
+     "name": "Glycine",
+     "name_en": "Glycine",
+     "value": 43,
+     "unit": "mg",
+     "key": "glycine"
+    },
+    {
+     "name": "Proline",
+     "name_en": "Proline",
+     "value": 41,
+     "unit": "mg",
+     "key": "proline"
+    },
+    {
+     "name": "Serine",
+     "name_en": "Serine",
+     "value": 45,
+     "unit": "mg",
+     "key": "serine"
+    },
+    {
+     "name": "Axit béo bão hòa tổng số",
+     "name_en": "Fatty acids, total saturated",
+     "value": 0.2,
+     "unit": "g",
+     "key": "fatty-acids-total-saturated"
+    },
+    {
+     "name": "C16:0",
+     "name_en": "C16:0",
+     "value": 0.12,
+     "unit": "g",
+     "key": "c16-0"
+    },
+    {
+     "name": "C18:0",
+     "name_en": "C18:0",
+     "value": 0.02,
+     "unit": "g",
+     "key": "c18-0"
+    },
+    {
+     "name": "Axit béo không bão hòa đơn tổng số",
+     "name_en": "Fatty acids, total monounsaturated",
+     "value": 0.15,
+     "unit": "g",
+     "key": "fatty-acids-total-monounsaturated"
+    },
+    {
+     "name": "C16:1 c",
+     "name_en": "C16:1 c",
+     "value": 0.02,
+     "unit": "g",
+     "key": "c16-1-c"
+    },
+    {
+     "name": "C18:1 c",
+     "name_en": "C18:1 c",
+     "value": 0.12,
+     "unit": "g",
+     "key": "c18-1-c"
+    },
+    {
+     "name": "Axit béo không bão hòa đa tổng số",
+     "name_en": "Fatty acids, total polyunsaturated",
+     "value": 0.15,
+     "unit": "g",
+     "key": "fatty-acids-total-polyunsaturated"
+    },
+    {
+     "name": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "name_en": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "value": 0.12,
+     "unit": "g",
+     "key": "c-18-2-cis-n-6-linoleic-acid"
+    },
+    {
+     "name": "C 18:3, cis, n-3 (Alpha-Linolenic Acid)",
+     "name_en": "C 18:3, cis, n-3 (Alpha-Linolenic Acid)",
+     "value": 0.03,
+     "unit": "g",
+     "key": "c-18-3-cis-n-3-alpha-linolenic-acid"
+    },
+    {
+     "name": "Sugars, total",
+     "name_en": "Sugars, total",
+     "value": 1.7,
+     "unit": "g",
+     "key": "sugars-total"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.5,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Magie",
+     "name_en": "Mg",
+     "value": 43,
+     "unit": "mg",
+     "key": "mg"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 8,
+     "unit": "mg",
+     "key": "p"
+    },
+    {
+     "name": "Đồng",
+     "name_en": "Cu",
+     "value": 0.23,
+     "unit": "mg",
+     "key": "cu"
+    },
+    {
+     "name": "Mangan",
+     "name_en": "Mn",
+     "value": 0.23,
+     "unit": "mg",
+     "key": "mn"
+    },
+    {
+     "name": "Selen",
+     "name_en": "Se",
+     "value": 0.7,
+     "unit": "mcg",
+     "key": "se"
+    },
+    {
+     "name": "Vit E",
+     "name_en": "Vit E",
+     "value": 0.26,
+     "unit": "mg",
+     "key": "vit-e"
+    },
+    {
+     "name": "Vitamin B1 (Thiamin)",
+     "name_en": "Thiamin",
+     "value": 0.04,
+     "unit": "mg",
+     "key": "thiamin"
+    },
+    {
+     "name": "Vitamin B2 (Riboflavin)",
+     "name_en": "Riboflavin",
+     "value": 0.04,
+     "unit": "mg",
+     "key": "riboflavin"
+    },
+    {
+     "name": "Vitamin B3 (Niacin)",
+     "name_en": "Niacin",
+     "value": 0.7,
+     "unit": "mg",
+     "key": "niacin"
+    },
+    {
+     "name": "Vitamin B5 (axit pantothenic)",
+     "name_en": "Pantothenic acid",
+     "value": 0.2,
+     "unit": "mg",
+     "key": "pantothenic-acid"
+    },
+    {
+     "name": "Vit B6",
+     "name_en": "Vit B6",
+     "value": 0.16,
+     "unit": "mg",
+     "key": "vit-b6"
+    },
+    {
+     "name": "Folate tổng số",
+     "name_en": "Folate, total",
+     "value": 11,
+     "unit": "mcg",
+     "key": "folate-total"
+    },
+    {
+     "name": "Folate, food",
+     "name_en": "Folate, food",
+     "value": 11,
+     "unit": "mcg",
+     "key": "folate-food"
+    },
+    {
+     "name": "Vit K (phylloquinone)",
+     "name_en": "Vit K (phylloquinone)",
+     "value": 0.1,
+     "unit": "mcg",
+     "key": "vit-k-phylloquinone"
+    }
+   ],
+   "energy": 41
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5ccf9",
+   "code": "13004",
+   "name_vi": "Hạt tiêu",
+   "name_en": "Pepper black seeds",
+   "category": "Gia vị, nước chấm",
+   "categoryEn": "Spices, sauces",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 7,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 7.4,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 67.6,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 33.5,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Vit A-RAE",
+     "name_en": "Vit A-RAE",
+     "value": 15,
+     "unit": "mcg",
+     "key": "vit-a-rae"
+    },
+    {
+     "name": "ß-carotene",
+     "name_en": "ß-carotene",
+     "value": 156,
+     "unit": "mcg",
+     "key": "carotene"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 732,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 4.6,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Natri",
+     "name_en": "Na",
+     "value": 44,
+     "unit": "mg",
+     "key": "na"
+    },
+    {
+     "name": "Kali",
+     "name_en": "K",
+     "value": 1259,
+     "unit": "mg",
+     "key": "k"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.3,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 13.5,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Axit béo bão hòa tổng số",
+     "name_en": "Fatty acids, total saturated",
+     "value": 0.98,
+     "unit": "g",
+     "key": "fatty-acids-total-saturated"
+    },
+    {
+     "name": "C16:0",
+     "name_en": "C16:0",
+     "value": 0.9,
+     "unit": "g",
+     "key": "c16-0"
+    },
+    {
+     "name": "Axit béo không bão hòa đơn tổng số",
+     "name_en": "Fatty acids, total monounsaturated",
+     "value": 1.01,
+     "unit": "g",
+     "key": "fatty-acids-total-monounsaturated"
+    },
+    {
+     "name": "C18:1 c",
+     "name_en": "C18:1 c",
+     "value": 1.01,
+     "unit": "g",
+     "key": "c18-1-c"
+    },
+    {
+     "name": "Axit béo không bão hòa đa tổng số",
+     "name_en": "Fatty acids, total polyunsaturated",
+     "value": 1.13,
+     "unit": "g",
+     "key": "fatty-acids-total-polyunsaturated"
+    },
+    {
+     "name": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "name_en": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "value": 0.97,
+     "unit": "g",
+     "key": "c-18-2-cis-n-6-linoleic-acid"
+    },
+    {
+     "name": "C 18:3, cis, n-3 (Alpha-Linolenic Acid)",
+     "name_en": "C 18:3, cis, n-3 (Alpha-Linolenic Acid)",
+     "value": 0.16,
+     "unit": "g",
+     "key": "c-18-3-cis-n-3-alpha-linolenic-acid"
+    },
+    {
+     "name": "Sugars, total",
+     "name_en": "Sugars, total",
+     "value": 0.64,
+     "unit": "g",
+     "key": "sugars-total"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 4.5,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Magie",
+     "name_en": "Mg",
+     "value": 19,
+     "unit": "mg",
+     "key": "mg"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 44,
+     "unit": "mg",
+     "key": "p"
+    },
+    {
+     "name": "Đồng",
+     "name_en": "Cu",
+     "value": 0.1,
+     "unit": "mg",
+     "key": "cu"
+    },
+    {
+     "name": "Mangan",
+     "name_en": "Mn",
+     "value": 0.1,
+     "unit": "mg",
+     "key": "mn"
+    },
+    {
+     "name": "Selen",
+     "name_en": "Se",
+     "value": 0.7,
+     "unit": "mcg",
+     "key": "se"
+    },
+    {
+     "name": "Lycopene",
+     "name_en": "Lycopene",
+     "value": 6,
+     "unit": "mcg",
+     "key": "lycopene"
+    },
+    {
+     "name": "Lutein + zeaxanthin",
+     "name_en": "Lutein + zeaxanthin",
+     "value": 205,
+     "unit": "mcg",
+     "key": "lutein-zeaxanthin"
+    },
+    {
+     "name": "Cryptoxanthin, beta",
+     "name_en": "Cryptoxanthin, beta",
+     "value": 48,
+     "unit": "mcg",
+     "key": "cryptoxanthin-beta"
+    },
+    {
+     "name": "Vit E",
+     "name_en": "Vit E",
+     "value": 0.72,
+     "unit": "mg",
+     "key": "vit-e"
+    },
+    {
+     "name": "Vitamin B1 (Thiamin)",
+     "name_en": "Thiamin",
+     "value": 0.05,
+     "unit": "mg",
+     "key": "thiamin"
+    },
+    {
+     "name": "Vitamin B2 (Riboflavin)",
+     "name_en": "Riboflavin",
+     "value": 0.06,
+     "unit": "mg",
+     "key": "riboflavin"
+    },
+    {
+     "name": "Vitamin B3 (Niacin)",
+     "name_en": "Niacin",
+     "value": 2.6,
+     "unit": "mg",
+     "key": "niacin"
+    },
+    {
+     "name": "Vit B6",
+     "name_en": "Vit B6",
+     "value": 0.34,
+     "unit": "mg",
+     "key": "vit-b6"
+    },
+    {
+     "name": "Folate tổng số",
+     "name_en": "Folate, total",
+     "value": 10,
+     "unit": "mcg",
+     "key": "folate-total"
+    },
+    {
+     "name": "Folate, food",
+     "name_en": "Folate, food",
+     "value": 10,
+     "unit": "mcg",
+     "key": "folate-food"
+    },
+    {
+     "name": "Vit K (phylloquinone)",
+     "name_en": "Vit K (phylloquinone)",
+     "value": 163.7,
+     "unit": "mcg",
+     "key": "vit-k-phylloquinone"
+    }
+   ],
+   "energy": 365
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5ccfa",
+   "code": "13005",
+   "name_vi": "Muối",
+   "name_en": "Table salt",
+   "category": "Gia vị, nước chấm",
+   "categoryEn": "Spices, sauces",
+   "nutrition": [
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 150,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.81,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Natri",
+     "name_en": "Na",
+     "value": 38758,
+     "unit": "mg",
+     "key": "na"
+    },
+    {
+     "name": "Kali",
+     "name_en": "K",
+     "value": 4,
+     "unit": "mg",
+     "key": "k"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 1,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 99,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 70,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 1
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5ccfb",
+   "code": "13006",
+   "name_vi": "Nghệ khô, bột",
+   "name_en": "Turmeric rhizome, dried",
+   "category": "Gia vị, nước chấm",
+   "categoryEn": "Spices, sauces",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 7.83,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 9.88,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 64.91,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 21.1,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Vit C",
+     "name_en": "Vit C",
+     "value": 25.9,
+     "unit": "mg",
+     "key": "vit-c"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 146,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 18.6,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Natri",
+     "name_en": "Na",
+     "value": 38,
+     "unit": "mg",
+     "key": "na"
+    },
+    {
+     "name": "Kali",
+     "name_en": "K",
+     "value": 2525,
+     "unit": "mg",
+     "key": "k"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 4.35,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 11.36,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Axit béo bão hòa tổng số",
+     "name_en": "Fatty acids, total saturated",
+     "value": 3.12,
+     "unit": "g",
+     "key": "fatty-acids-total-saturated"
+    },
+    {
+     "name": "C16:0",
+     "name_en": "C16:0",
+     "value": 1.69,
+     "unit": "g",
+     "key": "c16-0"
+    },
+    {
+     "name": "C18:0",
+     "name_en": "C18:0",
+     "value": 0.23,
+     "unit": "g",
+     "key": "c18-0"
+    },
+    {
+     "name": "Axit béo không bão hòa đơn tổng số",
+     "name_en": "Fatty acids, total monounsaturated",
+     "value": 1.66,
+     "unit": "g",
+     "key": "fatty-acids-total-monounsaturated"
+    },
+    {
+     "name": "C18:1 c",
+     "name_en": "C18:1 c",
+     "value": 1.66,
+     "unit": "g",
+     "key": "c18-1-c"
+    },
+    {
+     "name": "Axit béo không bão hòa đa tổng số",
+     "name_en": "Fatty acids, total polyunsaturated",
+     "value": 2.18,
+     "unit": "g",
+     "key": "fatty-acids-total-polyunsaturated"
+    },
+    {
+     "name": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "name_en": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "value": 1.69,
+     "unit": "g",
+     "key": "c-18-2-cis-n-6-linoleic-acid"
+    },
+    {
+     "name": "C 18:3, cis, n-3 (Alpha-Linolenic Acid)",
+     "name_en": "C 18:3, cis, n-3 (Alpha-Linolenic Acid)",
+     "value": 0.48,
+     "unit": "g",
+     "key": "c-18-3-cis-n-3-alpha-linolenic-acid"
+    },
+    {
+     "name": "Sugars, total",
+     "name_en": "Sugars, total",
+     "value": 3.21,
+     "unit": "g",
+     "key": "sugars-total"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 6.02,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Magie",
+     "name_en": "Mg",
+     "value": 193,
+     "unit": "mg",
+     "key": "mg"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 284,
+     "unit": "mg",
+     "key": "p"
+    },
+    {
+     "name": "Đồng",
+     "name_en": "Cu",
+     "value": 0.6,
+     "unit": "mg",
+     "key": "cu"
+    },
+    {
+     "name": "Mangan",
+     "name_en": "Mn",
+     "value": 7.83,
+     "unit": "mg",
+     "key": "mn"
+    },
+    {
+     "name": "Selen",
+     "name_en": "Se",
+     "value": 4.5,
+     "unit": "mcg",
+     "key": "se"
+    },
+    {
+     "name": "Vit E",
+     "name_en": "Vit E",
+     "value": 3.1,
+     "unit": "mg",
+     "key": "vit-e"
+    },
+    {
+     "name": "Vitamin B1 (Thiamin)",
+     "name_en": "Thiamin",
+     "value": 0.03,
+     "unit": "mg",
+     "key": "thiamin"
+    },
+    {
+     "name": "Vitamin B2 (Riboflavin)",
+     "name_en": "Riboflavin",
+     "value": 0.12,
+     "unit": "mg",
+     "key": "riboflavin"
+    },
+    {
+     "name": "Vitamin B3 (Niacin)",
+     "name_en": "Niacin",
+     "value": 2.3,
+     "unit": "mg",
+     "key": "niacin"
+    },
+    {
+     "name": "Vit B6",
+     "name_en": "Vit B6",
+     "value": 1.8,
+     "unit": "mg",
+     "key": "vit-b6"
+    },
+    {
+     "name": "Folate tổng số",
+     "name_en": "Folate, total",
+     "value": 39,
+     "unit": "mcg",
+     "key": "folate-total"
+    },
+    {
+     "name": "Folate, food",
+     "name_en": "Folate, food",
+     "value": 39,
+     "unit": "mcg",
+     "key": "folate-food"
+    },
+    {
+     "name": "Vit K (phylloquinone)",
+     "name_en": "Vit K (phylloquinone)",
+     "value": 13.4,
+     "unit": "mcg",
+     "key": "vit-k-phylloquinone"
+    }
+   ],
+   "energy": 380
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5ccfc",
+   "code": "13007",
+   "name_vi": "Nghệ tươi",
+   "name_en": "Turmeric, rhizome, fresh",
+   "category": "Gia vị, nước chấm",
+   "categoryEn": "Spices, sauces",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 1.1,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 0.3,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 11,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 6.5,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Vit C",
+     "name_en": "Vit C",
+     "value": 7,
+     "unit": "mg",
+     "key": "vit-c"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 12,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Natri",
+     "name_en": "Na",
+     "value": 5.36,
+     "unit": "mg",
+     "key": "na"
+    },
+    {
+     "name": "Kali",
+     "name_en": "K",
+     "value": 356.08,
+     "unit": "mg",
+     "key": "k"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.61,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 86.7,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Axit béo bão hòa tổng số",
+     "name_en": "Fatty acids, total saturated",
+     "value": 0.44,
+     "unit": "g",
+     "key": "fatty-acids-total-saturated"
+    },
+    {
+     "name": "C16:0",
+     "name_en": "C16:0",
+     "value": 0.24,
+     "unit": "g",
+     "key": "c16-0"
+    },
+    {
+     "name": "C18:0",
+     "name_en": "C18:0",
+     "value": 0.03,
+     "unit": "g",
+     "key": "c18-0"
+    },
+    {
+     "name": "Axit béo không bão hòa đơn tổng số",
+     "name_en": "Fatty acids, total monounsaturated",
+     "value": 0.23,
+     "unit": "g",
+     "key": "fatty-acids-total-monounsaturated"
+    },
+    {
+     "name": "C18:1 c",
+     "name_en": "C18:1 c",
+     "value": 0.23,
+     "unit": "g",
+     "key": "c18-1-c"
+    },
+    {
+     "name": "Axit béo không bão hòa đa tổng số",
+     "name_en": "Fatty acids, total polyunsaturated",
+     "value": 0.31,
+     "unit": "g",
+     "key": "fatty-acids-total-polyunsaturated"
+    },
+    {
+     "name": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "name_en": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "value": 0.24,
+     "unit": "g",
+     "key": "c-18-2-cis-n-6-linoleic-acid"
+    },
+    {
+     "name": "C 18:3, cis, n-3 (Alpha-Linolenic Acid)",
+     "name_en": "C 18:3, cis, n-3 (Alpha-Linolenic Acid)",
+     "value": 0.07,
+     "unit": "g",
+     "key": "c-18-3-cis-n-3-alpha-linolenic-acid"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.9,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Magie",
+     "name_en": "Mg",
+     "value": 27.22,
+     "unit": "mg",
+     "key": "mg"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 22,
+     "unit": "mg",
+     "key": "p"
+    },
+    {
+     "name": "Đồng",
+     "name_en": "Cu",
+     "value": 0.09,
+     "unit": "mg",
+     "key": "cu"
+    },
+    {
+     "name": "Mangan",
+     "name_en": "Mn",
+     "value": 1.1,
+     "unit": "mg",
+     "key": "mn"
+    },
+    {
+     "name": "Selen",
+     "name_en": "Se",
+     "value": 0.63,
+     "unit": "mcg",
+     "key": "se"
+    },
+    {
+     "name": "Vit E",
+     "name_en": "Vit E",
+     "value": 0.44,
+     "unit": "mg",
+     "key": "vit-e"
+    },
+    {
+     "name": "Vitamin B1 (Thiamin)",
+     "name_en": "Thiamin",
+     "value": 0,
+     "unit": "mg",
+     "key": "thiamin"
+    },
+    {
+     "name": "Vitamin B2 (Riboflavin)",
+     "name_en": "Riboflavin",
+     "value": 0.02,
+     "unit": "mg",
+     "key": "riboflavin"
+    },
+    {
+     "name": "Vitamin B3 (Niacin)",
+     "name_en": "Niacin",
+     "value": 0.32,
+     "unit": "mg",
+     "key": "niacin"
+    },
+    {
+     "name": "Vit B6",
+     "name_en": "Vit B6",
+     "value": 0.25,
+     "unit": "mg",
+     "key": "vit-b6"
+    },
+    {
+     "name": "Folate tổng số",
+     "name_en": "Folate, total",
+     "value": 5.5,
+     "unit": "mcg",
+     "key": "folate-total"
+    },
+    {
+     "name": "Folate, food",
+     "name_en": "Folate, food",
+     "value": 5.5,
+     "unit": "mcg",
+     "key": "folate-food"
+    },
+    {
+     "name": "Vit K (phylloquinone)",
+     "name_en": "Vit K (phylloquinone)",
+     "value": 1.89,
+     "unit": "mcg",
+     "key": "vit-k-phylloquinone"
+    }
+   ],
+   "energy": 51
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5ccfd",
+   "code": "13008",
+   "name_vi": "ớt khô bột",
+   "name_en": "Red pepper, dried powder",
+   "category": "Gia vị, nước chấm",
+   "categoryEn": "Spices, sauces",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 15.6,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 4.2,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 55.4,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 23.6,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Vit A-RAE",
+     "name_en": "Vit A-RAE",
+     "value": 703.5,
+     "unit": "mcg",
+     "key": "vit-a-rae"
+    },
+    {
+     "name": "ß-carotene",
+     "name_en": "ß-carotene",
+     "value": 8442,
+     "unit": "mcg",
+     "key": "carotene"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 85,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 17,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 12,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 12.8,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 380,
+     "unit": "mg",
+     "key": "p"
+    },
+    {
+     "name": "Vitamin B1 (Thiamin)",
+     "name_en": "Thiamin",
+     "value": 0.61,
+     "unit": "mg",
+     "key": "thiamin"
+    },
+    {
+     "name": "Vitamin B2 (Riboflavin)",
+     "name_en": "Riboflavin",
+     "value": 0.9,
+     "unit": "mg",
+     "key": "riboflavin"
+    },
+    {
+     "name": "Vitamin B3 (Niacin)",
+     "name_en": "Niacin",
+     "value": 8.1,
+     "unit": "mg",
+     "key": "niacin"
+    }
+   ],
+   "energy": 322
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5ccfe",
+   "code": "13009",
+   "name_vi": "Riềng",
+   "name_en": "Alpinia root",
+   "category": "Gia vị, nước chấm",
+   "categoryEn": "Spices, sauces",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 0.3,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 6.2,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 3.7,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 24,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 91.7,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 1.8,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 28,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 26
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5ccff",
+   "code": "13010",
+   "name_vi": "Magi",
+   "name_en": "Soybean sauce",
+   "category": "Gia vị, nước chấm",
+   "categoryEn": "Spices, sauces",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 10,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 0.1,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 6.1,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 20,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 2.38,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Natri",
+     "name_en": "Na",
+     "value": 5586,
+     "unit": "mg",
+     "key": "na"
+    },
+    {
+     "name": "Kali",
+     "name_en": "K",
+     "value": 212,
+     "unit": "mg",
+     "key": "k"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.43,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 66,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Tryptophan",
+     "name_en": "Tryptophan",
+     "value": 181,
+     "unit": "mg",
+     "key": "tryptophan"
+    },
+    {
+     "name": "Threonine",
+     "name_en": "Threonine",
+     "value": 407,
+     "unit": "mg",
+     "key": "threonine"
+    },
+    {
+     "name": "Isoleucine",
+     "name_en": "Isoleucine",
+     "value": 487,
+     "unit": "mg",
+     "key": "isoleucine"
+    },
+    {
+     "name": "Leucine",
+     "name_en": "Leucine",
+     "value": 735,
+     "unit": "mg",
+     "key": "leucine"
+    },
+    {
+     "name": "Lysine",
+     "name_en": "Lysine",
+     "value": 731,
+     "unit": "mg",
+     "key": "lysine"
+    },
+    {
+     "name": "Methionine",
+     "name_en": "Methionine",
+     "value": 167,
+     "unit": "mg",
+     "key": "methionine"
+    },
+    {
+     "name": "Cystine",
+     "name_en": "Cystine",
+     "value": 107,
+     "unit": "mg",
+     "key": "cystine"
+    },
+    {
+     "name": "Phenylalanine",
+     "name_en": "Phenylalanine",
+     "value": 534,
+     "unit": "mg",
+     "key": "phenylalanine"
+    },
+    {
+     "name": "Tyrosine",
+     "name_en": "Tyrosine",
+     "value": 342,
+     "unit": "mg",
+     "key": "tyrosine"
+    },
+    {
+     "name": "Valine",
+     "name_en": "Valine",
+     "value": 524,
+     "unit": "mg",
+     "key": "valine"
+    },
+    {
+     "name": "Arginine",
+     "name_en": "Arginine",
+     "value": 405,
+     "unit": "mg",
+     "key": "arginine"
+    },
+    {
+     "name": "Histidine",
+     "name_en": "Histidine",
+     "value": 215,
+     "unit": "mg",
+     "key": "histidine"
+    },
+    {
+     "name": "Alanine",
+     "name_en": "Alanine",
+     "value": 536,
+     "unit": "mg",
+     "key": "alanine"
+    },
+    {
+     "name": "Axit Aspartic",
+     "name_en": "Aspartic acid",
+     "value": 882,
+     "unit": "mg",
+     "key": "aspartic-acid"
+    },
+    {
+     "name": "Axit Glutamic",
+     "name_en": "Glutamic acid",
+     "value": 2411,
+     "unit": "mg",
+     "key": "glutamic-acid"
+    },
+    {
+     "name": "Glycine",
+     "name_en": "Glycine",
+     "value": 435,
+     "unit": "mg",
+     "key": "glycine"
+    },
+    {
+     "name": "Proline",
+     "name_en": "Proline",
+     "value": 806,
+     "unit": "mg",
+     "key": "proline"
+    },
+    {
+     "name": "Serine",
+     "name_en": "Serine",
+     "value": 483,
+     "unit": "mg",
+     "key": "serine"
+    },
+    {
+     "name": "Axit béo bão hòa tổng số",
+     "name_en": "Fatty acids, total saturated",
+     "value": 0.01,
+     "unit": "g",
+     "key": "fatty-acids-total-saturated"
+    },
+    {
+     "name": "C16:0",
+     "name_en": "C16:0",
+     "value": 0.01,
+     "unit": "g",
+     "key": "c16-0"
+    },
+    {
+     "name": "C18:0",
+     "name_en": "C18:0",
+     "value": 0,
+     "unit": "g",
+     "key": "c18-0"
+    },
+    {
+     "name": "Axit béo không bão hòa đơn tổng số",
+     "name_en": "Fatty acids, total monounsaturated",
+     "value": 0.02,
+     "unit": "g",
+     "key": "fatty-acids-total-monounsaturated"
+    },
+    {
+     "name": "C18:1 c",
+     "name_en": "C18:1 c",
+     "value": 0.02,
+     "unit": "g",
+     "key": "c18-1-c"
+    },
+    {
+     "name": "Axit béo không bão hòa đa tổng số",
+     "name_en": "Fatty acids, total polyunsaturated",
+     "value": 0.04,
+     "unit": "g",
+     "key": "fatty-acids-total-polyunsaturated"
+    },
+    {
+     "name": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "name_en": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "value": 0.04,
+     "unit": "g",
+     "key": "c-18-2-cis-n-6-linoleic-acid"
+    },
+    {
+     "name": "C 18:3, cis, n-3 (Alpha-Linolenic Acid)",
+     "name_en": "C 18:3, cis, n-3 (Alpha-Linolenic Acid)",
+     "value": 0.01,
+     "unit": "g",
+     "key": "c-18-3-cis-n-3-alpha-linolenic-acid"
+    },
+    {
+     "name": "Sugars, total",
+     "name_en": "Sugars, total",
+     "value": 1.7,
+     "unit": "g",
+     "key": "sugars-total"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 17.8,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Magie",
+     "name_en": "Mg",
+     "value": 40,
+     "unit": "mg",
+     "key": "mg"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 130,
+     "unit": "mg",
+     "key": "p"
+    },
+    {
+     "name": "Đồng",
+     "name_en": "Cu",
+     "value": 0.14,
+     "unit": "mg",
+     "key": "cu"
+    },
+    {
+     "name": "Mangan",
+     "name_en": "Mn",
+     "value": 0.5,
+     "unit": "mg",
+     "key": "mn"
+    },
+    {
+     "name": "Selen",
+     "name_en": "Se",
+     "value": 0.8,
+     "unit": "mcg",
+     "key": "se"
+    },
+    {
+     "name": "Vitamin B1 (Thiamin)",
+     "name_en": "Thiamin",
+     "value": 0.06,
+     "unit": "mg",
+     "key": "thiamin"
+    },
+    {
+     "name": "Vitamin B2 (Riboflavin)",
+     "name_en": "Riboflavin",
+     "value": 0.15,
+     "unit": "mg",
+     "key": "riboflavin"
+    },
+    {
+     "name": "Vitamin B3 (Niacin)",
+     "name_en": "Niacin",
+     "value": 3.95,
+     "unit": "mg",
+     "key": "niacin"
+    },
+    {
+     "name": "Vitamin B5 (axit pantothenic)",
+     "name_en": "Pantothenic acid",
+     "value": 0.38,
+     "unit": "mg",
+     "key": "pantothenic-acid"
+    },
+    {
+     "name": "Vit B6",
+     "name_en": "Vit B6",
+     "value": 0.2,
+     "unit": "mg",
+     "key": "vit-b6"
+    },
+    {
+     "name": "Folate tổng số",
+     "name_en": "Folate, total",
+     "value": 18,
+     "unit": "mcg",
+     "key": "folate-total"
+    },
+    {
+     "name": "Folate, food",
+     "name_en": "Folate, food",
+     "value": 18,
+     "unit": "mcg",
+     "key": "folate-food"
+    }
+   ],
+   "energy": 65
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd00",
+   "code": "13011",
+   "name_vi": "Mắm tôm đặc",
+   "name_en": "Shrimp sauce, concentrate",
+   "category": "Gia vị, nước chấm",
+   "categoryEn": "Spices, sauces",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 14.8,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 1.5,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 646,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Natri",
+     "name_en": "Na",
+     "value": 4054,
+     "unit": "mg",
+     "key": "na"
+    },
+    {
+     "name": "Kali",
+     "name_en": "K",
+     "value": 333,
+     "unit": "mg",
+     "key": "k"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 48,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 35.7,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Magie",
+     "name_en": "Mg",
+     "value": 321,
+     "unit": "mg",
+     "key": "mg"
+    }
+   ],
+   "energy": 73
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd01",
+   "code": "13012",
+   "name_vi": "Mắm tôm loãng",
+   "name_en": "Shrimp sauce",
+   "category": "Gia vị, nước chấm",
+   "categoryEn": "Spices, sauces",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 7,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 0.8,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 2.1,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 645,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 68.6,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 21.5,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 225.6,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 44
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd02",
+   "code": "13013",
+   "name_vi": "Mắm tép chua",
+   "name_en": "River shrimp (small) sauce",
+   "category": "Gia vị, nước chấm",
+   "categoryEn": "Spices, sauces",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 8.7,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 1.2,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 5.5,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 586,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Natri",
+     "name_en": "Na",
+     "value": 1087,
+     "unit": "mg",
+     "key": "na"
+    },
+    {
+     "name": "Kali",
+     "name_en": "K",
+     "value": 104,
+     "unit": "mg",
+     "key": "k"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 55.5,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 29.1,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Magie",
+     "name_en": "Mg",
+     "value": 121,
+     "unit": "mg",
+     "key": "mg"
+    }
+   ],
+   "energy": 68
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd03",
+   "code": "13014",
+   "name_vi": "Nước mắm cá (loại đặc biệt)",
+   "name_en": "Fish sauce (high quality)",
+   "category": "Gia vị, nước chấm",
+   "categoryEn": "Spices, sauces",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 15,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 386.7,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 2.7,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 60,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 25,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 246.7,
+     "unit": "mg",
+     "key": "p"
+    },
+    {
+     "name": "Vitamin B1 (Thiamin)",
+     "name_en": "Thiamin",
+     "value": 0.09,
+     "unit": "mg",
+     "key": "thiamin"
+    },
+    {
+     "name": "Vitamin B2 (Riboflavin)",
+     "name_en": "Riboflavin",
+     "value": 0.86,
+     "unit": "mg",
+     "key": "riboflavin"
+    }
+   ],
+   "energy": 60
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd04",
+   "code": "13015",
+   "name_vi": "Nước mắm loại I",
+   "name_en": "Fish sauce liquid, grade I",
+   "category": "Gia vị, nước chấm",
+   "categoryEn": "Spices, sauces",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 7.1,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 386.7,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 2.7,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 67.9,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 25,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 246.7,
+     "unit": "mg",
+     "key": "p"
+    },
+    {
+     "name": "Vitamin B1 (Thiamin)",
+     "name_en": "Thiamin",
+     "value": 0.03,
+     "unit": "mg",
+     "key": "thiamin"
+    },
+    {
+     "name": "Vitamin B2 (Riboflavin)",
+     "name_en": "Riboflavin",
+     "value": 0.27,
+     "unit": "mg",
+     "key": "riboflavin"
+    }
+   ],
+   "energy": 28
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd05",
+   "code": "13016",
+   "name_vi": "Nước mắm loại II",
+   "name_en": "Fish sauce liquid grade II",
+   "category": "Gia vị, nước chấm",
+   "categoryEn": "Spices, sauces",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 5.2,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 313.8,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 1.9,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 66.8,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 28,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 116.1,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 21
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd06",
+   "code": "13017",
+   "name_vi": "Nước mắm cá",
+   "name_en": "Fish sauce, ready-to-serve",
+   "category": "Gia vị, nước chấm",
+   "categoryEn": "Spices, sauces",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 5.06,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 0.01,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 3.64,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Retinol",
+     "name_en": "Retinol",
+     "value": 4,
+     "unit": "mcg",
+     "key": "retinol"
+    },
+    {
+     "name": "Vit A-RAE",
+     "name_en": "Vit A-RAE",
+     "value": 4,
+     "unit": "mcg",
+     "key": "vit-a-rae"
+    },
+    {
+     "name": "Vit C",
+     "name_en": "Vit C",
+     "value": 0.5,
+     "unit": "mg",
+     "key": "vit-c"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 43,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.78,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Natri",
+     "name_en": "Na",
+     "value": 7720,
+     "unit": "mg",
+     "key": "na"
+    },
+    {
+     "name": "Kali",
+     "name_en": "K",
+     "value": 288,
+     "unit": "mg",
+     "key": "k"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.2,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 71.07,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Axit béo bão hòa tổng số",
+     "name_en": "Fatty acids, total saturated",
+     "value": 0,
+     "unit": "g",
+     "key": "fatty-acids-total-saturated"
+    },
+    {
+     "name": "C16:0",
+     "name_en": "C16:0",
+     "value": 0,
+     "unit": "g",
+     "key": "c16-0"
+    },
+    {
+     "name": "C18:0",
+     "name_en": "C18:0",
+     "value": 0,
+     "unit": "g",
+     "key": "c18-0"
+    },
+    {
+     "name": "Axit béo không bão hòa đơn tổng số",
+     "name_en": "Fatty acids, total monounsaturated",
+     "value": 0,
+     "unit": "g",
+     "key": "fatty-acids-total-monounsaturated"
+    },
+    {
+     "name": "C16:1 c",
+     "name_en": "C16:1 c",
+     "value": 0,
+     "unit": "g",
+     "key": "c16-1-c"
+    },
+    {
+     "name": "C18:1 c",
+     "name_en": "C18:1 c",
+     "value": 0,
+     "unit": "g",
+     "key": "c18-1-c"
+    },
+    {
+     "name": "Axit béo không bão hòa đa tổng số",
+     "name_en": "Fatty acids, total polyunsaturated",
+     "value": 0,
+     "unit": "g",
+     "key": "fatty-acids-total-polyunsaturated"
+    },
+    {
+     "name": "C20:5 n-3 (EPA)",
+     "name_en": "C20:5 n-3 (EPA)",
+     "value": 0,
+     "unit": "g",
+     "key": "c20-5-n-3-epa"
+    },
+    {
+     "name": "C22:6 n-3 (DHA)",
+     "name_en": "C22:6 n-3 (DHA)",
+     "value": 0,
+     "unit": "g",
+     "key": "c22-6-n-3-dha"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 20.22,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Magie",
+     "name_en": "Mg",
+     "value": 175,
+     "unit": "mg",
+     "key": "mg"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 7,
+     "unit": "mg",
+     "key": "p"
+    },
+    {
+     "name": "Đồng",
+     "name_en": "Cu",
+     "value": 0.05,
+     "unit": "mg",
+     "key": "cu"
+    },
+    {
+     "name": "Mangan",
+     "name_en": "Mn",
+     "value": 0.23,
+     "unit": "mg",
+     "key": "mn"
+    },
+    {
+     "name": "Selen",
+     "name_en": "Se",
+     "value": 9.1,
+     "unit": "mcg",
+     "key": "se"
+    },
+    {
+     "name": "Vitamin B1 (Thiamin)",
+     "name_en": "Thiamin",
+     "value": 0.01,
+     "unit": "mg",
+     "key": "thiamin"
+    },
+    {
+     "name": "Vitamin B2 (Riboflavin)",
+     "name_en": "Riboflavin",
+     "value": 0.06,
+     "unit": "mg",
+     "key": "riboflavin"
+    },
+    {
+     "name": "Vitamin B3 (Niacin)",
+     "name_en": "Niacin",
+     "value": 2.31,
+     "unit": "mg",
+     "key": "niacin"
+    },
+    {
+     "name": "Vitamin B5 (axit pantothenic)",
+     "name_en": "Pantothenic acid",
+     "value": 0.12,
+     "unit": "mg",
+     "key": "pantothenic-acid"
+    },
+    {
+     "name": "Vit B6",
+     "name_en": "Vit B6",
+     "value": 0.4,
+     "unit": "mg",
+     "key": "vit-b6"
+    },
+    {
+     "name": "Folate tổng số",
+     "name_en": "Folate, total",
+     "value": 51,
+     "unit": "mcg",
+     "key": "folate-total"
+    },
+    {
+     "name": "Folate, food",
+     "name_en": "Folate, food",
+     "value": 51,
+     "unit": "mcg",
+     "key": "folate-food"
+    }
+   ],
+   "energy": 35
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd07",
+   "code": "13018",
+   "name_vi": "Nước mắm cô",
+   "name_en": "Fish sauce dried",
+   "category": "Gia vị, nước chấm",
+   "categoryEn": "Spices, sauces",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 32.8,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 20.2,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 47,
+     "unit": "g",
+     "key": "ash"
+    }
+   ],
+   "energy": 131
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd08",
+   "code": "13019",
+   "name_vi": "Tương ngô",
+   "name_en": "Soybean sauce with rice and maize",
+   "category": "Gia vị, nước chấm",
+   "categoryEn": "Spices, sauces",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 3.9,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 0.1,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 14.5,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 70.3,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 11.2,
+     "unit": "g",
+     "key": "ash"
+    }
+   ],
+   "energy": 75
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd09",
+   "code": "13020",
+   "name_vi": "Tương nếp",
+   "name_en": "Soybean sauce with glutinous rice",
+   "category": "Gia vị, nước chấm",
+   "categoryEn": "Spices, sauces",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 4.3,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 0.7,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 15.7,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 68.3,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 11,
+     "unit": "g",
+     "key": "ash"
+    }
+   ],
+   "energy": 86
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd0a",
+   "code": "13021",
+   "name_vi": "Tương ớt",
+   "name_en": "Chili sauce ",
+   "category": "Gia vị, nước chấm",
+   "categoryEn": "Spices, sauces",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 0.5,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 0.5,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 8.5,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.9,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Vit A-RAE",
+     "name_en": "Vit A-RAE",
+     "value": 22.92,
+     "unit": "mcg",
+     "key": "vit-a-rae"
+    },
+    {
+     "name": "ß-carotene",
+     "name_en": "ß-carotene",
+     "value": 257,
+     "unit": "mcg",
+     "key": "carotene"
+    },
+    {
+     "name": "Vit C",
+     "name_en": "Vit C",
+     "value": 30,
+     "unit": "mg",
+     "key": "vit-c"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 9,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.5,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Natri",
+     "name_en": "Na",
+     "value": 25,
+     "unit": "mg",
+     "key": "na"
+    },
+    {
+     "name": "Kali",
+     "name_en": "K",
+     "value": 564,
+     "unit": "mg",
+     "key": "k"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.15,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 84,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Axit béo bão hòa tổng số",
+     "name_en": "Fatty acids, total saturated",
+     "value": 0.08,
+     "unit": "g",
+     "key": "fatty-acids-total-saturated"
+    },
+    {
+     "name": "C16:0",
+     "name_en": "C16:0",
+     "value": 0.07,
+     "unit": "g",
+     "key": "c16-0"
+    },
+    {
+     "name": "C18:0",
+     "name_en": "C18:0",
+     "value": 0.01,
+     "unit": "g",
+     "key": "c18-0"
+    },
+    {
+     "name": "Axit béo không bão hòa đơn tổng số",
+     "name_en": "Fatty acids, total monounsaturated",
+     "value": 0.41,
+     "unit": "g",
+     "key": "fatty-acids-total-monounsaturated"
+    },
+    {
+     "name": "C16:1 c",
+     "name_en": "C16:1 c",
+     "value": 0.01,
+     "unit": "g",
+     "key": "c16-1-c"
+    },
+    {
+     "name": "C18:1 c",
+     "name_en": "C18:1 c",
+     "value": 0.4,
+     "unit": "g",
+     "key": "c18-1-c"
+    },
+    {
+     "name": "Axit béo không bão hòa đa tổng số",
+     "name_en": "Fatty acids, total polyunsaturated",
+     "value": 0.07,
+     "unit": "g",
+     "key": "fatty-acids-total-polyunsaturated"
+    },
+    {
+     "name": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "name_en": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "value": 0.07,
+     "unit": "g",
+     "key": "c-18-2-cis-n-6-linoleic-acid"
+    },
+    {
+     "name": "C 18:3, cis, n-3 (Alpha-Linolenic Acid)",
+     "name_en": "C 18:3, cis, n-3 (Alpha-Linolenic Acid)",
+     "value": 0,
+     "unit": "g",
+     "key": "c-18-3-cis-n-3-alpha-linolenic-acid"
+    },
+    {
+     "name": "Sugars, total",
+     "name_en": "Sugars, total",
+     "value": 2.55,
+     "unit": "g",
+     "key": "sugars-total"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 6.5,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Magie",
+     "name_en": "Mg",
+     "value": 12,
+     "unit": "mg",
+     "key": "mg"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 16,
+     "unit": "mg",
+     "key": "p"
+    },
+    {
+     "name": "Đồng",
+     "name_en": "Cu",
+     "value": 0.09,
+     "unit": "mg",
+     "key": "cu"
+    },
+    {
+     "name": "Selen",
+     "name_en": "Se",
+     "value": 0.2,
+     "unit": "mcg",
+     "key": "se"
+    },
+    {
+     "name": "Lutein + zeaxanthin",
+     "name_en": "Lutein + zeaxanthin",
+     "value": 341,
+     "unit": "mcg",
+     "key": "lutein-zeaxanthin"
+    },
+    {
+     "name": "Carotene, alpha",
+     "name_en": "Carotene, alpha",
+     "value": 17,
+     "unit": "mcg",
+     "key": "carotene-alpha"
+    },
+    {
+     "name": "Cryptoxanthin, beta",
+     "name_en": "Cryptoxanthin, beta",
+     "value": 19,
+     "unit": "mcg",
+     "key": "cryptoxanthin-beta"
+    },
+    {
+     "name": "Vit E",
+     "name_en": "Vit E",
+     "value": 0.36,
+     "unit": "mg",
+     "key": "vit-e"
+    },
+    {
+     "name": "Vitamin B1 (Thiamin)",
+     "name_en": "Thiamin",
+     "value": 0.01,
+     "unit": "mg",
+     "key": "thiamin"
+    },
+    {
+     "name": "Vitamin B2 (Riboflavin)",
+     "name_en": "Riboflavin",
+     "value": 0.09,
+     "unit": "mg",
+     "key": "riboflavin"
+    },
+    {
+     "name": "Vitamin B3 (Niacin)",
+     "name_en": "Niacin",
+     "value": 0.6,
+     "unit": "mg",
+     "key": "niacin"
+    },
+    {
+     "name": "Vit B6",
+     "name_en": "Vit B6",
+     "value": 0.14,
+     "unit": "mg",
+     "key": "vit-b6"
+    },
+    {
+     "name": "Folate tổng số",
+     "name_en": "Folate, total",
+     "value": 11,
+     "unit": "mcg",
+     "key": "folate-total"
+    },
+    {
+     "name": "Folate, food",
+     "name_en": "Folate, food",
+     "value": 11,
+     "unit": "mcg",
+     "key": "folate-food"
+    },
+    {
+     "name": "Vit K (phylloquinone)",
+     "name_en": "Vit K (phylloquinone)",
+     "value": 6.7,
+     "unit": "mcg",
+     "key": "vit-k-phylloquinone"
+    }
+   ],
+   "energy": 41
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd0b",
+   "code": "13022",
+   "name_vi": "Xì dầu",
+   "name_en": "Soybean sauce",
+   "category": "Gia vị, nước chấm",
+   "categoryEn": "Spices, sauces",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 6.3,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 0.04,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 7.46,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.8,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 19,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 1.93,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Natri",
+     "name_en": "Na",
+     "value": 5637,
+     "unit": "mg",
+     "key": "na"
+    },
+    {
+     "name": "Kali",
+     "name_en": "K",
+     "value": 217,
+     "unit": "mg",
+     "key": "k"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.52,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 70.8,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Tryptophan",
+     "name_en": "Tryptophan",
+     "value": 90,
+     "unit": "mg",
+     "key": "tryptophan"
+    },
+    {
+     "name": "Threonine",
+     "name_en": "Threonine",
+     "value": 254,
+     "unit": "mg",
+     "key": "threonine"
+    },
+    {
+     "name": "Isoleucine",
+     "name_en": "Isoleucine",
+     "value": 297,
+     "unit": "mg",
+     "key": "isoleucine"
+    },
+    {
+     "name": "Leucine",
+     "name_en": "Leucine",
+     "value": 503,
+     "unit": "mg",
+     "key": "leucine"
+    },
+    {
+     "name": "Lysine",
+     "name_en": "Lysine",
+     "value": 357,
+     "unit": "mg",
+     "key": "lysine"
+    },
+    {
+     "name": "Methionine",
+     "name_en": "Methionine",
+     "value": 91,
+     "unit": "mg",
+     "key": "methionine"
+    },
+    {
+     "name": "Cystine",
+     "name_en": "Cystine",
+     "value": 110,
+     "unit": "mg",
+     "key": "cystine"
+    },
+    {
+     "name": "Phenylalanine",
+     "name_en": "Phenylalanine",
+     "value": 330,
+     "unit": "mg",
+     "key": "phenylalanine"
+    },
+    {
+     "name": "Tyrosine",
+     "name_en": "Tyrosine",
+     "value": 228,
+     "unit": "mg",
+     "key": "tyrosine"
+    },
+    {
+     "name": "Valine",
+     "name_en": "Valine",
+     "value": 311,
+     "unit": "mg",
+     "key": "valine"
+    },
+    {
+     "name": "Arginine",
+     "name_en": "Arginine",
+     "value": 433,
+     "unit": "mg",
+     "key": "arginine"
+    },
+    {
+     "name": "Histidine",
+     "name_en": "Histidine",
+     "value": 163,
+     "unit": "mg",
+     "key": "histidine"
+    },
+    {
+     "name": "Alanine",
+     "name_en": "Alanine",
+     "value": 276,
+     "unit": "mg",
+     "key": "alanine"
+    },
+    {
+     "name": "Axit Aspartic",
+     "name_en": "Aspartic acid",
+     "value": 674,
+     "unit": "mg",
+     "key": "aspartic-acid"
+    },
+    {
+     "name": "Axit Glutamic",
+     "name_en": "Glutamic acid",
+     "value": 1479,
+     "unit": "mg",
+     "key": "glutamic-acid"
+    },
+    {
+     "name": "Glycine",
+     "name_en": "Glycine",
+     "value": 278,
+     "unit": "mg",
+     "key": "glycine"
+    },
+    {
+     "name": "Proline",
+     "name_en": "Proline",
+     "value": 461,
+     "unit": "mg",
+     "key": "proline"
+    },
+    {
+     "name": "Serine",
+     "name_en": "Serine",
+     "value": 363,
+     "unit": "mg",
+     "key": "serine"
+    },
+    {
+     "name": "Axit béo bão hòa tổng số",
+     "name_en": "Fatty acids, total saturated",
+     "value": 0.01,
+     "unit": "g",
+     "key": "fatty-acids-total-saturated"
+    },
+    {
+     "name": "C16:0",
+     "name_en": "C16:0",
+     "value": 0,
+     "unit": "g",
+     "key": "c16-0"
+    },
+    {
+     "name": "C18:0",
+     "name_en": "C18:0",
+     "value": 0,
+     "unit": "g",
+     "key": "c18-0"
+    },
+    {
+     "name": "Axit béo không bão hòa đơn tổng số",
+     "name_en": "Fatty acids, total monounsaturated",
+     "value": 0.01,
+     "unit": "g",
+     "key": "fatty-acids-total-monounsaturated"
+    },
+    {
+     "name": "C18:1 c",
+     "name_en": "C18:1 c",
+     "value": 0.01,
+     "unit": "g",
+     "key": "c18-1-c"
+    },
+    {
+     "name": "Axit béo không bão hòa đa tổng số",
+     "name_en": "Fatty acids, total polyunsaturated",
+     "value": 0.02,
+     "unit": "g",
+     "key": "fatty-acids-total-polyunsaturated"
+    },
+    {
+     "name": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "name_en": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "value": 0.02,
+     "unit": "g",
+     "key": "c-18-2-cis-n-6-linoleic-acid"
+    },
+    {
+     "name": "C 18:3, cis, n-3 (Alpha-Linolenic Acid)",
+     "name_en": "C 18:3, cis, n-3 (Alpha-Linolenic Acid)",
+     "value": 0,
+     "unit": "g",
+     "key": "c-18-3-cis-n-3-alpha-linolenic-acid"
+    },
+    {
+     "name": "Sugars, total",
+     "name_en": "Sugars, total",
+     "value": 1.7,
+     "unit": "g",
+     "key": "sugars-total"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 15.4,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Magie",
+     "name_en": "Mg",
+     "value": 43,
+     "unit": "mg",
+     "key": "mg"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 125,
+     "unit": "mg",
+     "key": "p"
+    },
+    {
+     "name": "Đồng",
+     "name_en": "Cu",
+     "value": 0.1,
+     "unit": "mg",
+     "key": "cu"
+    },
+    {
+     "name": "Mangan",
+     "name_en": "Mn",
+     "value": 0.42,
+     "unit": "mg",
+     "key": "mn"
+    },
+    {
+     "name": "Selen",
+     "name_en": "Se",
+     "value": 0.5,
+     "unit": "mcg",
+     "key": "se"
+    },
+    {
+     "name": "Vitamin B1 (Thiamin)",
+     "name_en": "Thiamin",
+     "value": 0.03,
+     "unit": "mg",
+     "key": "thiamin"
+    },
+    {
+     "name": "Vitamin B2 (Riboflavin)",
+     "name_en": "Riboflavin",
+     "value": 0.17,
+     "unit": "mg",
+     "key": "riboflavin"
+    },
+    {
+     "name": "Vitamin B3 (Niacin)",
+     "name_en": "Niacin",
+     "value": 2.2,
+     "unit": "mg",
+     "key": "niacin"
+    },
+    {
+     "name": "Vitamin B5 (axit pantothenic)",
+     "name_en": "Pantothenic acid",
+     "value": 0.3,
+     "unit": "mg",
+     "key": "pantothenic-acid"
+    },
+    {
+     "name": "Vit B6",
+     "name_en": "Vit B6",
+     "value": 0.15,
+     "unit": "mg",
+     "key": "vit-b6"
+    },
+    {
+     "name": "Folate tổng số",
+     "name_en": "Folate, total",
+     "value": 14,
+     "unit": "mcg",
+     "key": "folate-total"
+    },
+    {
+     "name": "Folate, food",
+     "name_en": "Folate, food",
+     "value": 14,
+     "unit": "mcg",
+     "key": "folate-food"
+    }
+   ],
+   "energy": 55
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd0c",
+   "code": "13023",
+   "name_vi": "Sốt mayonnaise",
+   "name_en": "Mayonnaise",
+   "category": "Gia vị, nước chấm",
+   "categoryEn": "Spices, sauces",
+   "nutrition": [
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 77.8,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 0.1,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 5.25,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.17,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Natri",
+     "name_en": "Na",
+     "value": 364.48,
+     "unit": "mg",
+     "key": "na"
+    },
+    {
+     "name": "Kali",
+     "name_en": "K",
+     "value": 10.5,
+     "unit": "mg",
+     "key": "k"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.1,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 21.7,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Axit béo bão hòa tổng số",
+     "name_en": "Fatty acids, total saturated",
+     "value": 10.78,
+     "unit": "g",
+     "key": "fatty-acids-total-saturated"
+    },
+    {
+     "name": "C16:0",
+     "name_en": "C16:0",
+     "value": 7.36,
+     "unit": "g",
+     "key": "c16-0"
+    },
+    {
+     "name": "C18:0",
+     "name_en": "C18:0",
+     "value": 1.95,
+     "unit": "g",
+     "key": "c18-0"
+    },
+    {
+     "name": "Axit béo không bão hòa đơn tổng số",
+     "name_en": "Fatty acids, total monounsaturated",
+     "value": 18.03,
+     "unit": "g",
+     "key": "fatty-acids-total-monounsaturated"
+    },
+    {
+     "name": "C18:1 c",
+     "name_en": "C18:1 c",
+     "value": 18.03,
+     "unit": "g",
+     "key": "c18-1-c"
+    },
+    {
+     "name": "Axit béo không bão hòa đa tổng số",
+     "name_en": "Fatty acids, total polyunsaturated",
+     "value": 45.54,
+     "unit": "g",
+     "key": "fatty-acids-total-polyunsaturated"
+    },
+    {
+     "name": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "name_en": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "value": 40.57,
+     "unit": "g",
+     "key": "c-18-2-cis-n-6-linoleic-acid"
+    },
+    {
+     "name": "C 18:3, cis, n-3 (Alpha-Linolenic Acid)",
+     "name_en": "C 18:3, cis, n-3 (Alpha-Linolenic Acid)",
+     "value": 4.97,
+     "unit": "g",
+     "key": "c-18-3-cis-n-3-alpha-linolenic-acid"
+    },
+    {
+     "name": "Sugars, total",
+     "name_en": "Sugars, total",
+     "value": 0.3,
+     "unit": "g",
+     "key": "sugars-total"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.4,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Magie",
+     "name_en": "Mg",
+     "value": 0.75,
+     "unit": "mg",
+     "key": "mg"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 18.75,
+     "unit": "mg",
+     "key": "p"
+    },
+    {
+     "name": "Selen",
+     "name_en": "Se",
+     "value": 1.2,
+     "unit": "mcg",
+     "key": "se"
+    },
+    {
+     "name": "Vit E",
+     "name_en": "Vit E",
+     "value": 11.79,
+     "unit": "mg",
+     "key": "vit-e"
+    },
+    {
+     "name": "Vitamin B1 (Thiamin)",
+     "name_en": "Thiamin",
+     "value": 0.01,
+     "unit": "mg",
+     "key": "thiamin"
+    },
+    {
+     "name": "Vitamin B2 (Riboflavin)",
+     "name_en": "Riboflavin",
+     "value": 0.06,
+     "unit": "mg",
+     "key": "riboflavin"
+    },
+    {
+     "name": "Vitamin B3 (Niacin)",
+     "name_en": "Niacin",
+     "value": 0.01,
+     "unit": "mg",
+     "key": "niacin"
+    },
+    {
+     "name": "Vit B6",
+     "name_en": "Vit B6",
+     "value": 0.01,
+     "unit": "mg",
+     "key": "vit-b6"
+    },
+    {
+     "name": "Vit K (phylloquinone)",
+     "name_en": "Vit K (phylloquinone)",
+     "value": 24.7,
+     "unit": "mcg",
+     "key": "vit-k-phylloquinone"
+    }
+   ],
+   "energy": 701
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd0d",
+   "code": "13024",
+   "name_vi": "Sả",
+   "name_en": null,
+   "category": "Gia vị, nước chấm",
+   "categoryEn": "Spices, sauces",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 0.8,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 1,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 16.5,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Vit A-RAE",
+     "name_en": "Vit A-RAE",
+     "value": 2,
+     "unit": "mcg",
+     "key": "vit-a-rae"
+    },
+    {
+     "name": "ß-carotene",
+     "name_en": "ß-carotene",
+     "value": 18,
+     "unit": "mcg",
+     "key": "carotene"
+    },
+    {
+     "name": "Vit C",
+     "name_en": "Vit C",
+     "value": 1,
+     "unit": "mg",
+     "key": "vit-c"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 31,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 2,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Natri",
+     "name_en": "Na",
+     "value": 7,
+     "unit": "mg",
+     "key": "na"
+    },
+    {
+     "name": "Kali",
+     "name_en": "K",
+     "value": 242,
+     "unit": "mg",
+     "key": "k"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.5,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 1.5,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 30,
+     "unit": "mg",
+     "key": "p"
+    },
+    {
+     "name": "Đồng",
+     "name_en": "Cu",
+     "value": 0.7,
+     "unit": "mg",
+     "key": "cu"
+    },
+    {
+     "name": "Vitamin B1 (Thiamin)",
+     "name_en": "Thiamin",
+     "value": 0.05,
+     "unit": "mg",
+     "key": "thiamin"
+    },
+    {
+     "name": "Vitamin B2 (Riboflavin)",
+     "name_en": "Riboflavin",
+     "value": 0.04,
+     "unit": "mg",
+     "key": "riboflavin"
+    },
+    {
+     "name": "Vitamin B3 (Niacin)",
+     "name_en": "Niacin",
+     "value": 1.1,
+     "unit": "mg",
+     "key": "niacin"
+    }
+   ],
+   "energy": 1
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd0e",
+   "code": "13025",
+   "name_vi": "Bột canh",
+   "name_en": null,
+   "category": "Gia vị, nước chấm",
+   "categoryEn": "Spices, sauces",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 1.05,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 14.5,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    }
+   ],
+   "energy": 62.2
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd0f",
+   "code": "13026",
+   "name_vi": "Bột nêm",
+   "name_en": null,
+   "category": "Gia vị, nước chấm",
+   "categoryEn": "Spices, sauces",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 12.73,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 1.82,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 30.18,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.36,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Natri",
+     "name_en": "Na",
+     "value": 21818.18,
+     "unit": "mg",
+     "key": "na"
+    },
+    {
+     "name": "Sugars, total",
+     "name_en": "Sugars, total",
+     "value": 13.45,
+     "unit": "g",
+     "key": "sugars-total"
+    }
+   ],
+   "energy": 188
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd10",
+   "code": "13027",
+   "name_vi": "Dầu hào",
+   "name_en": "Oyster sauce",
+   "category": "Gia vị, nước chấm",
+   "categoryEn": "Spices, sauces",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 2.9,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 0.3,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 14.7,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Vit A-RAE",
+     "name_en": "Vit A-RAE",
+     "value": 6,
+     "unit": "mcg",
+     "key": "vit-a-rae"
+    },
+    {
+     "name": "Vit C",
+     "name_en": "Vit C",
+     "value": 7,
+     "unit": "mg",
+     "key": "vit-c"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 17,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 1.1,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Natri",
+     "name_en": "Na",
+     "value": 3379,
+     "unit": "mg",
+     "key": "na"
+    },
+    {
+     "name": "Kali",
+     "name_en": "K",
+     "value": 74,
+     "unit": "mg",
+     "key": "k"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 71.1,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Tryptophan",
+     "name_en": "Tryptophan",
+     "value": null,
+     "unit": "mg",
+     "key": "tryptophan"
+    },
+    {
+     "name": "Threonine",
+     "name_en": "Threonine",
+     "value": null,
+     "unit": "mg",
+     "key": "threonine"
+    },
+    {
+     "name": "Isoleucine",
+     "name_en": "Isoleucine",
+     "value": null,
+     "unit": "mg",
+     "key": "isoleucine"
+    },
+    {
+     "name": "Leucine",
+     "name_en": "Leucine",
+     "value": null,
+     "unit": "mg",
+     "key": "leucine"
+    },
+    {
+     "name": "Lysine",
+     "name_en": "Lysine",
+     "value": null,
+     "unit": "mg",
+     "key": "lysine"
+    },
+    {
+     "name": "Methionine",
+     "name_en": "Methionine",
+     "value": null,
+     "unit": "mg",
+     "key": "methionine"
+    },
+    {
+     "name": "Cystine",
+     "name_en": "Cystine",
+     "value": null,
+     "unit": "mg",
+     "key": "cystine"
+    },
+    {
+     "name": "Phenylalanine",
+     "name_en": "Phenylalanine",
+     "value": null,
+     "unit": "mg",
+     "key": "phenylalanine"
+    },
+    {
+     "name": "Tyrosine",
+     "name_en": "Tyrosine",
+     "value": null,
+     "unit": "mg",
+     "key": "tyrosine"
+    },
+    {
+     "name": "Valine",
+     "name_en": "Valine",
+     "value": null,
+     "unit": "mg",
+     "key": "valine"
+    },
+    {
+     "name": "Arginine",
+     "name_en": "Arginine",
+     "value": null,
+     "unit": "mg",
+     "key": "arginine"
+    },
+    {
+     "name": "Histidine",
+     "name_en": "Histidine",
+     "value": null,
+     "unit": "mg",
+     "key": "histidine"
+    },
+    {
+     "name": "Alanine",
+     "name_en": "Alanine",
+     "value": null,
+     "unit": "mg",
+     "key": "alanine"
+    },
+    {
+     "name": "Axit Aspartic",
+     "name_en": "Aspartic acid",
+     "value": null,
+     "unit": "mg",
+     "key": "aspartic-acid"
+    },
+    {
+     "name": "Axit Glutamic",
+     "name_en": "Glutamic acid",
+     "value": null,
+     "unit": "mg",
+     "key": "glutamic-acid"
+    },
+    {
+     "name": "Glycine",
+     "name_en": "Glycine",
+     "value": null,
+     "unit": "mg",
+     "key": "glycine"
+    },
+    {
+     "name": "Proline",
+     "name_en": "Proline",
+     "value": null,
+     "unit": "mg",
+     "key": "proline"
+    },
+    {
+     "name": "Serine",
+     "name_en": "Serine",
+     "value": null,
+     "unit": "mg",
+     "key": "serine"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 11,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 32,
+     "unit": "mg",
+     "key": "p"
+    },
+    {
+     "name": "Đồng",
+     "name_en": "Cu",
+     "value": null,
+     "unit": "mg",
+     "key": "cu"
+    },
+    {
+     "name": "Lutein + zeaxanthin",
+     "name_en": "Lutein + zeaxanthin",
+     "value": 6,
+     "unit": "mcg",
+     "key": "lutein-zeaxanthin"
+    },
+    {
+     "name": "Vitamin B1 (Thiamin)",
+     "name_en": "Thiamin",
+     "value": 0.01,
+     "unit": "mg",
+     "key": "thiamin"
+    },
+    {
+     "name": "Vitamin B2 (Riboflavin)",
+     "name_en": "Riboflavin",
+     "value": 0.04,
+     "unit": "mg",
+     "key": "riboflavin"
+    },
+    {
+     "name": "Vitamin B3 (Niacin)",
+     "name_en": "Niacin",
+     "value": 0.4,
+     "unit": "mg",
+     "key": "niacin"
+    }
+   ],
+   "energy": 73
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd11",
+   "code": "13028",
+   "name_vi": "Gia vị",
+   "name_en": null,
+   "category": "Gia vị, nước chấm",
+   "categoryEn": "Spices, sauces",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 1.05,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 14.5,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    }
+   ],
+   "energy": 62.2
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd12",
+   "code": "13029",
+   "name_vi": "Mỳ chính",
+   "name_en": null,
+   "category": "Gia vị, nước chấm",
+   "categoryEn": "Spices, sauces",
+   "nutrition": [
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 21.2,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.4,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Natri",
+     "name_en": "Na",
+     "value": 12300,
+     "unit": "mg",
+     "key": "na"
+    },
+    {
+     "name": "Kali",
+     "name_en": "K",
+     "value": 0.8,
+     "unit": "mg",
+     "key": "k"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 0.2,
+     "unit": "g",
+     "key": "water"
+    }
+   ],
+   "energy": 282
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd13",
+   "code": "13030",
+   "name_vi": "Ngũ vị hương",
+   "name_en": "Five-spice seasoning",
+   "category": "Gia vị, nước chấm",
+   "categoryEn": "Spices, sauces",
+   "nutrition": [
+    {
+     "name": "Tryptophan",
+     "name_en": "Tryptophan",
+     "value": null,
+     "unit": "mg",
+     "key": "tryptophan"
+    },
+    {
+     "name": "Threonine",
+     "name_en": "Threonine",
+     "value": null,
+     "unit": "mg",
+     "key": "threonine"
+    },
+    {
+     "name": "Isoleucine",
+     "name_en": "Isoleucine",
+     "value": null,
+     "unit": "mg",
+     "key": "isoleucine"
+    },
+    {
+     "name": "Leucine",
+     "name_en": "Leucine",
+     "value": null,
+     "unit": "mg",
+     "key": "leucine"
+    },
+    {
+     "name": "Lysine",
+     "name_en": "Lysine",
+     "value": null,
+     "unit": "mg",
+     "key": "lysine"
+    },
+    {
+     "name": "Methionine",
+     "name_en": "Methionine",
+     "value": null,
+     "unit": "mg",
+     "key": "methionine"
+    },
+    {
+     "name": "Cystine",
+     "name_en": "Cystine",
+     "value": null,
+     "unit": "mg",
+     "key": "cystine"
+    },
+    {
+     "name": "Phenylalanine",
+     "name_en": "Phenylalanine",
+     "value": null,
+     "unit": "mg",
+     "key": "phenylalanine"
+    },
+    {
+     "name": "Tyrosine",
+     "name_en": "Tyrosine",
+     "value": null,
+     "unit": "mg",
+     "key": "tyrosine"
+    },
+    {
+     "name": "Valine",
+     "name_en": "Valine",
+     "value": null,
+     "unit": "mg",
+     "key": "valine"
+    },
+    {
+     "name": "Arginine",
+     "name_en": "Arginine",
+     "value": null,
+     "unit": "mg",
+     "key": "arginine"
+    },
+    {
+     "name": "Histidine",
+     "name_en": "Histidine",
+     "value": null,
+     "unit": "mg",
+     "key": "histidine"
+    },
+    {
+     "name": "Alanine",
+     "name_en": "Alanine",
+     "value": null,
+     "unit": "mg",
+     "key": "alanine"
+    },
+    {
+     "name": "Axit Aspartic",
+     "name_en": "Aspartic acid",
+     "value": null,
+     "unit": "mg",
+     "key": "aspartic-acid"
+    },
+    {
+     "name": "Axit Glutamic",
+     "name_en": "Glutamic acid",
+     "value": null,
+     "unit": "mg",
+     "key": "glutamic-acid"
+    },
+    {
+     "name": "Glycine",
+     "name_en": "Glycine",
+     "value": null,
+     "unit": "mg",
+     "key": "glycine"
+    },
+    {
+     "name": "Proline",
+     "name_en": "Proline",
+     "value": null,
+     "unit": "mg",
+     "key": "proline"
+    },
+    {
+     "name": "Serine",
+     "name_en": "Serine",
+     "value": null,
+     "unit": "mg",
+     "key": "serine"
+    },
+    {
+     "name": "Đồng",
+     "name_en": "Cu",
+     "value": null,
+     "unit": "mg",
+     "key": "cu"
+    }
+   ],
+   "energy": 1
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd14",
+   "code": "13031",
+   "name_vi": "Nước hàng",
+   "name_en": "Sugar cooked to make color",
+   "category": "Gia vị, nước chấm",
+   "categoryEn": "Spices, sauces",
+   "nutrition": [
+    {
+     "name": "Tryptophan",
+     "name_en": "Tryptophan",
+     "value": null,
+     "unit": "mg",
+     "key": "tryptophan"
+    },
+    {
+     "name": "Threonine",
+     "name_en": "Threonine",
+     "value": null,
+     "unit": "mg",
+     "key": "threonine"
+    },
+    {
+     "name": "Isoleucine",
+     "name_en": "Isoleucine",
+     "value": null,
+     "unit": "mg",
+     "key": "isoleucine"
+    },
+    {
+     "name": "Leucine",
+     "name_en": "Leucine",
+     "value": null,
+     "unit": "mg",
+     "key": "leucine"
+    },
+    {
+     "name": "Lysine",
+     "name_en": "Lysine",
+     "value": null,
+     "unit": "mg",
+     "key": "lysine"
+    },
+    {
+     "name": "Methionine",
+     "name_en": "Methionine",
+     "value": null,
+     "unit": "mg",
+     "key": "methionine"
+    },
+    {
+     "name": "Cystine",
+     "name_en": "Cystine",
+     "value": null,
+     "unit": "mg",
+     "key": "cystine"
+    },
+    {
+     "name": "Phenylalanine",
+     "name_en": "Phenylalanine",
+     "value": null,
+     "unit": "mg",
+     "key": "phenylalanine"
+    },
+    {
+     "name": "Tyrosine",
+     "name_en": "Tyrosine",
+     "value": null,
+     "unit": "mg",
+     "key": "tyrosine"
+    },
+    {
+     "name": "Valine",
+     "name_en": "Valine",
+     "value": null,
+     "unit": "mg",
+     "key": "valine"
+    },
+    {
+     "name": "Arginine",
+     "name_en": "Arginine",
+     "value": null,
+     "unit": "mg",
+     "key": "arginine"
+    },
+    {
+     "name": "Histidine",
+     "name_en": "Histidine",
+     "value": null,
+     "unit": "mg",
+     "key": "histidine"
+    },
+    {
+     "name": "Alanine",
+     "name_en": "Alanine",
+     "value": null,
+     "unit": "mg",
+     "key": "alanine"
+    },
+    {
+     "name": "Axit Aspartic",
+     "name_en": "Aspartic acid",
+     "value": null,
+     "unit": "mg",
+     "key": "aspartic-acid"
+    },
+    {
+     "name": "Axit Glutamic",
+     "name_en": "Glutamic acid",
+     "value": null,
+     "unit": "mg",
+     "key": "glutamic-acid"
+    },
+    {
+     "name": "Glycine",
+     "name_en": "Glycine",
+     "value": null,
+     "unit": "mg",
+     "key": "glycine"
+    },
+    {
+     "name": "Proline",
+     "name_en": "Proline",
+     "value": null,
+     "unit": "mg",
+     "key": "proline"
+    },
+    {
+     "name": "Serine",
+     "name_en": "Serine",
+     "value": null,
+     "unit": "mg",
+     "key": "serine"
+    },
+    {
+     "name": "Đồng",
+     "name_en": "Cu",
+     "value": null,
+     "unit": "mg",
+     "key": "cu"
+    }
+   ],
+   "energy": 1
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd15",
+   "code": "13032",
+   "name_vi": "Nước sốt cà chua",
+   "name_en": null,
+   "category": "Gia vị, nước chấm",
+   "categoryEn": "Spices, sauces",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 1.1,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 0.1,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 27.4,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.3,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "ß-carotene",
+     "name_en": "ß-carotene",
+     "value": 316,
+     "unit": "mcg",
+     "key": "carotene"
+    },
+    {
+     "name": "Vit C",
+     "name_en": "Vit C",
+     "value": 4.1,
+     "unit": "mg",
+     "key": "vit-c"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 15,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.35,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Natri",
+     "name_en": "Na",
+     "value": 907,
+     "unit": "mg",
+     "key": "na"
+    },
+    {
+     "name": "Kali",
+     "name_en": "K",
+     "value": 281,
+     "unit": "mg",
+     "key": "k"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.17,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Sugars, total",
+     "name_en": "Sugars, total",
+     "value": 21.27,
+     "unit": "g",
+     "key": "sugars-total"
+    },
+    {
+     "name": "Đồng",
+     "name_en": "Cu",
+     "value": 0.09,
+     "unit": "mg",
+     "key": "cu"
+    },
+    {
+     "name": "Selen",
+     "name_en": "Se",
+     "value": 0.7,
+     "unit": "mcg",
+     "key": "se"
+    },
+    {
+     "name": "Vit A- RE",
+     "name_en": "Vit A- RE",
+     "value": 26,
+     "unit": "mcg",
+     "key": "vit-a-re"
+    },
+    {
+     "name": "Tocopherol, alpha",
+     "name_en": "Tocopherol, alpha",
+     "value": 1.46,
+     "unit": "mg",
+     "key": "tocopherol-alpha"
+    },
+    {
+     "name": "Vitamin B1 (Thiamin)",
+     "name_en": "Thiamin",
+     "value": 0.01,
+     "unit": "mg",
+     "key": "thiamin"
+    },
+    {
+     "name": "Vitamin B2 (Riboflavin)",
+     "name_en": "Riboflavin",
+     "value": 0.17,
+     "unit": "mg",
+     "key": "riboflavin"
+    },
+    {
+     "name": "Vitamin B3 (Niacin)",
+     "name_en": "Niacin",
+     "value": 1.43,
+     "unit": "mg",
+     "key": "niacin"
+    },
+    {
+     "name": "Vit B6",
+     "name_en": "Vit B6",
+     "value": 0.16,
+     "unit": "mg",
+     "key": "vit-b6"
+    },
+    {
+     "name": "Folate tổng số",
+     "name_en": "Folate, total",
+     "value": 9,
+     "unit": "mcg",
+     "key": "folate-total"
+    },
+    {
+     "name": "Folate, food",
+     "name_en": "Folate, food",
+     "value": 9,
+     "unit": "mcg",
+     "key": "folate-food"
+    },
+    {
+     "name": "Folate, DFE",
+     "name_en": "Folate, DFE",
+     "value": 9,
+     "unit": "mcg",
+     "key": "folate-dfe"
+    },
+    {
+     "name": "Choline, total",
+     "name_en": "Choline, total",
+     "value": 12.5,
+     "unit": "mg",
+     "key": "choline-total"
+    }
+   ],
+   "energy": 1
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd16",
+   "code": "13034",
+   "name_vi": "Giấm ăn",
+   "name_en": null,
+   "category": "Gia vị, nước chấm",
+   "categoryEn": "Spices, sauces",
+   "nutrition": [
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 0.93,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 7,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.2,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Natri",
+     "name_en": "Na",
+     "value": 5,
+     "unit": "mg",
+     "key": "na"
+    },
+    {
+     "name": "Kali",
+     "name_en": "K",
+     "value": 73,
+     "unit": "mg",
+     "key": "k"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.04,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 93.81,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Tryptophan",
+     "name_en": "Tryptophan",
+     "value": null,
+     "unit": "mg",
+     "key": "tryptophan"
+    },
+    {
+     "name": "Threonine",
+     "name_en": "Threonine",
+     "value": null,
+     "unit": "mg",
+     "key": "threonine"
+    },
+    {
+     "name": "Isoleucine",
+     "name_en": "Isoleucine",
+     "value": null,
+     "unit": "mg",
+     "key": "isoleucine"
+    },
+    {
+     "name": "Leucine",
+     "name_en": "Leucine",
+     "value": null,
+     "unit": "mg",
+     "key": "leucine"
+    },
+    {
+     "name": "Lysine",
+     "name_en": "Lysine",
+     "value": null,
+     "unit": "mg",
+     "key": "lysine"
+    },
+    {
+     "name": "Methionine",
+     "name_en": "Methionine",
+     "value": null,
+     "unit": "mg",
+     "key": "methionine"
+    },
+    {
+     "name": "Cystine",
+     "name_en": "Cystine",
+     "value": null,
+     "unit": "mg",
+     "key": "cystine"
+    },
+    {
+     "name": "Phenylalanine",
+     "name_en": "Phenylalanine",
+     "value": null,
+     "unit": "mg",
+     "key": "phenylalanine"
+    },
+    {
+     "name": "Tyrosine",
+     "name_en": "Tyrosine",
+     "value": null,
+     "unit": "mg",
+     "key": "tyrosine"
+    },
+    {
+     "name": "Valine",
+     "name_en": "Valine",
+     "value": null,
+     "unit": "mg",
+     "key": "valine"
+    },
+    {
+     "name": "Arginine",
+     "name_en": "Arginine",
+     "value": null,
+     "unit": "mg",
+     "key": "arginine"
+    },
+    {
+     "name": "Histidine",
+     "name_en": "Histidine",
+     "value": null,
+     "unit": "mg",
+     "key": "histidine"
+    },
+    {
+     "name": "Alanine",
+     "name_en": "Alanine",
+     "value": null,
+     "unit": "mg",
+     "key": "alanine"
+    },
+    {
+     "name": "Axit Aspartic",
+     "name_en": "Aspartic acid",
+     "value": null,
+     "unit": "mg",
+     "key": "aspartic-acid"
+    },
+    {
+     "name": "Axit Glutamic",
+     "name_en": "Glutamic acid",
+     "value": null,
+     "unit": "mg",
+     "key": "glutamic-acid"
+    },
+    {
+     "name": "Glycine",
+     "name_en": "Glycine",
+     "value": null,
+     "unit": "mg",
+     "key": "glycine"
+    },
+    {
+     "name": "Proline",
+     "name_en": "Proline",
+     "value": null,
+     "unit": "mg",
+     "key": "proline"
+    },
+    {
+     "name": "Serine",
+     "name_en": "Serine",
+     "value": null,
+     "unit": "mg",
+     "key": "serine"
+    },
+    {
+     "name": "Sugars, total",
+     "name_en": "Sugars, total",
+     "value": 0.4,
+     "unit": "g",
+     "key": "sugars-total"
+    }
+   ],
+   "energy": 21
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd17",
+   "code": "13039",
+   "name_vi": "Ớt tươi",
+   "name_en": "Chilli (fresh) ",
+   "category": "Gia vị, nước chấm",
+   "categoryEn": "Spices, sauces",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 1.4,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 0.2,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 2.6,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "ß-carotene",
+     "name_en": "ß-carotene",
+     "value": 53,
+     "unit": "mcg",
+     "key": "carotene"
+    },
+    {
+     "name": "Vit C",
+     "name_en": "Vit C",
+     "value": 250,
+     "unit": "mg",
+     "key": "vit-c"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 10,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.5,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Natri",
+     "name_en": "Na",
+     "value": 9,
+     "unit": "mg",
+     "key": "na"
+    },
+    {
+     "name": "Kali",
+     "name_en": "K",
+     "value": 183,
+     "unit": "mg",
+     "key": "k"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.2,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 92,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Tryptophan",
+     "name_en": "Tryptophan",
+     "value": null,
+     "unit": "mg",
+     "key": "tryptophan"
+    },
+    {
+     "name": "Threonine",
+     "name_en": "Threonine",
+     "value": null,
+     "unit": "mg",
+     "key": "threonine"
+    },
+    {
+     "name": "Isoleucine",
+     "name_en": "Isoleucine",
+     "value": null,
+     "unit": "mg",
+     "key": "isoleucine"
+    },
+    {
+     "name": "Leucine",
+     "name_en": "Leucine",
+     "value": null,
+     "unit": "mg",
+     "key": "leucine"
+    },
+    {
+     "name": "Lysine",
+     "name_en": "Lysine",
+     "value": null,
+     "unit": "mg",
+     "key": "lysine"
+    },
+    {
+     "name": "Methionine",
+     "name_en": "Methionine",
+     "value": null,
+     "unit": "mg",
+     "key": "methionine"
+    },
+    {
+     "name": "Cystine",
+     "name_en": "Cystine",
+     "value": null,
+     "unit": "mg",
+     "key": "cystine"
+    },
+    {
+     "name": "Phenylalanine",
+     "name_en": "Phenylalanine",
+     "value": null,
+     "unit": "mg",
+     "key": "phenylalanine"
+    },
+    {
+     "name": "Tyrosine",
+     "name_en": "Tyrosine",
+     "value": null,
+     "unit": "mg",
+     "key": "tyrosine"
+    },
+    {
+     "name": "Valine",
+     "name_en": "Valine",
+     "value": null,
+     "unit": "mg",
+     "key": "valine"
+    },
+    {
+     "name": "Arginine",
+     "name_en": "Arginine",
+     "value": null,
+     "unit": "mg",
+     "key": "arginine"
+    },
+    {
+     "name": "Histidine",
+     "name_en": "Histidine",
+     "value": null,
+     "unit": "mg",
+     "key": "histidine"
+    },
+    {
+     "name": "Alanine",
+     "name_en": "Alanine",
+     "value": null,
+     "unit": "mg",
+     "key": "alanine"
+    },
+    {
+     "name": "Axit Aspartic",
+     "name_en": "Aspartic acid",
+     "value": null,
+     "unit": "mg",
+     "key": "aspartic-acid"
+    },
+    {
+     "name": "Axit Glutamic",
+     "name_en": "Glutamic acid",
+     "value": null,
+     "unit": "mg",
+     "key": "glutamic-acid"
+    },
+    {
+     "name": "Glycine",
+     "name_en": "Glycine",
+     "value": null,
+     "unit": "mg",
+     "key": "glycine"
+    },
+    {
+     "name": "Proline",
+     "name_en": "Proline",
+     "value": null,
+     "unit": "mg",
+     "key": "proline"
+    },
+    {
+     "name": "Serine",
+     "name_en": "Serine",
+     "value": null,
+     "unit": "mg",
+     "key": "serine"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.6,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 37,
+     "unit": "mg",
+     "key": "p"
+    },
+    {
+     "name": "Đồng",
+     "name_en": "Cu",
+     "value": 0.07,
+     "unit": "mg",
+     "key": "cu"
+    },
+    {
+     "name": "Vitamin B1 (Thiamin)",
+     "name_en": "Thiamin",
+     "value": 0.22,
+     "unit": "mg",
+     "key": "thiamin"
+    }
+   ],
+   "energy": 18
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd18",
+   "code": "13044",
+   "name_vi": "Mù tạt",
+   "name_en": null,
+   "category": "Gia vị, nước chấm",
+   "categoryEn": "Spices, sauces",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 4.25,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 3.38,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 5.3,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 4.3,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "ß-carotene",
+     "name_en": "ß-carotene",
+     "value": 31,
+     "unit": "mcg",
+     "key": "carotene"
+    },
+    {
+     "name": "Vit C",
+     "name_en": "Vit C",
+     "value": 0.4,
+     "unit": "mg",
+     "key": "vit-c"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 63,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 1.59,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Natri",
+     "name_en": "Na",
+     "value": 1100,
+     "unit": "mg",
+     "key": "na"
+    },
+    {
+     "name": "Kali",
+     "name_en": "K",
+     "value": 150,
+     "unit": "mg",
+     "key": "k"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.64,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 83.7,
+     "unit": "g",
+     "key": "water"
+    }
+   ],
+   "energy": 69
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd19",
+   "code": "13045",
+   "name_vi": "Bột chiên giòn",
+   "name_en": null,
+   "category": "Gia vị, nước chấm",
+   "categoryEn": "Spices, sauces",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 8.5,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 2,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 74.9,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    }
+   ],
+   "energy": 351.6
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd1a",
+   "code": "13046",
+   "name_vi": "Bột năng",
+   "name_en": "Tapioca Starch/Tapioca Flour",
+   "category": "Gia vị, nước chấm",
+   "categoryEn": "Spices, sauces",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 0.7,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 85.1,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.8,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 18,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 1.5,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 14,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.2,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 20,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 343
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd1b",
+   "code": "13049",
+   "name_vi": "Mẻ",
+   "name_en": "Fermented rice or rice noodle",
+   "category": "Gia vị, nước chấm",
+   "categoryEn": "Spices, sauces",
+   "nutrition": [
+    {
+     "name": "Tryptophan",
+     "name_en": "Tryptophan",
+     "value": null,
+     "unit": "mg",
+     "key": "tryptophan"
+    },
+    {
+     "name": "Threonine",
+     "name_en": "Threonine",
+     "value": null,
+     "unit": "mg",
+     "key": "threonine"
+    },
+    {
+     "name": "Isoleucine",
+     "name_en": "Isoleucine",
+     "value": null,
+     "unit": "mg",
+     "key": "isoleucine"
+    },
+    {
+     "name": "Leucine",
+     "name_en": "Leucine",
+     "value": null,
+     "unit": "mg",
+     "key": "leucine"
+    },
+    {
+     "name": "Lysine",
+     "name_en": "Lysine",
+     "value": null,
+     "unit": "mg",
+     "key": "lysine"
+    },
+    {
+     "name": "Methionine",
+     "name_en": "Methionine",
+     "value": null,
+     "unit": "mg",
+     "key": "methionine"
+    },
+    {
+     "name": "Cystine",
+     "name_en": "Cystine",
+     "value": null,
+     "unit": "mg",
+     "key": "cystine"
+    },
+    {
+     "name": "Phenylalanine",
+     "name_en": "Phenylalanine",
+     "value": null,
+     "unit": "mg",
+     "key": "phenylalanine"
+    },
+    {
+     "name": "Tyrosine",
+     "name_en": "Tyrosine",
+     "value": null,
+     "unit": "mg",
+     "key": "tyrosine"
+    },
+    {
+     "name": "Valine",
+     "name_en": "Valine",
+     "value": null,
+     "unit": "mg",
+     "key": "valine"
+    },
+    {
+     "name": "Arginine",
+     "name_en": "Arginine",
+     "value": null,
+     "unit": "mg",
+     "key": "arginine"
+    },
+    {
+     "name": "Histidine",
+     "name_en": "Histidine",
+     "value": null,
+     "unit": "mg",
+     "key": "histidine"
+    },
+    {
+     "name": "Alanine",
+     "name_en": "Alanine",
+     "value": null,
+     "unit": "mg",
+     "key": "alanine"
+    },
+    {
+     "name": "Axit Aspartic",
+     "name_en": "Aspartic acid",
+     "value": null,
+     "unit": "mg",
+     "key": "aspartic-acid"
+    },
+    {
+     "name": "Axit Glutamic",
+     "name_en": "Glutamic acid",
+     "value": null,
+     "unit": "mg",
+     "key": "glutamic-acid"
+    },
+    {
+     "name": "Glycine",
+     "name_en": "Glycine",
+     "value": null,
+     "unit": "mg",
+     "key": "glycine"
+    },
+    {
+     "name": "Proline",
+     "name_en": "Proline",
+     "value": null,
+     "unit": "mg",
+     "key": "proline"
+    },
+    {
+     "name": "Serine",
+     "name_en": "Serine",
+     "value": null,
+     "unit": "mg",
+     "key": "serine"
+    },
+    {
+     "name": "Đồng",
+     "name_en": "Cu",
+     "value": null,
+     "unit": "mg",
+     "key": "cu"
+    }
+   ],
+   "energy": 1
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd1c",
+   "code": "13054",
+   "name_vi": "Sa tế",
+   "name_en": "Chilli paste",
+   "category": "Gia vị, nước chấm",
+   "categoryEn": "Spices, sauces",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 1.1,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 5.5,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 4.1,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Natri",
+     "name_en": "Na",
+     "value": 2500,
+     "unit": "mg",
+     "key": "na"
+    },
+    {
+     "name": "Tryptophan",
+     "name_en": "Tryptophan",
+     "value": null,
+     "unit": "mg",
+     "key": "tryptophan"
+    },
+    {
+     "name": "Threonine",
+     "name_en": "Threonine",
+     "value": null,
+     "unit": "mg",
+     "key": "threonine"
+    },
+    {
+     "name": "Isoleucine",
+     "name_en": "Isoleucine",
+     "value": null,
+     "unit": "mg",
+     "key": "isoleucine"
+    },
+    {
+     "name": "Leucine",
+     "name_en": "Leucine",
+     "value": null,
+     "unit": "mg",
+     "key": "leucine"
+    },
+    {
+     "name": "Lysine",
+     "name_en": "Lysine",
+     "value": null,
+     "unit": "mg",
+     "key": "lysine"
+    },
+    {
+     "name": "Methionine",
+     "name_en": "Methionine",
+     "value": null,
+     "unit": "mg",
+     "key": "methionine"
+    },
+    {
+     "name": "Cystine",
+     "name_en": "Cystine",
+     "value": null,
+     "unit": "mg",
+     "key": "cystine"
+    },
+    {
+     "name": "Phenylalanine",
+     "name_en": "Phenylalanine",
+     "value": null,
+     "unit": "mg",
+     "key": "phenylalanine"
+    },
+    {
+     "name": "Tyrosine",
+     "name_en": "Tyrosine",
+     "value": null,
+     "unit": "mg",
+     "key": "tyrosine"
+    },
+    {
+     "name": "Valine",
+     "name_en": "Valine",
+     "value": null,
+     "unit": "mg",
+     "key": "valine"
+    },
+    {
+     "name": "Arginine",
+     "name_en": "Arginine",
+     "value": null,
+     "unit": "mg",
+     "key": "arginine"
+    },
+    {
+     "name": "Histidine",
+     "name_en": "Histidine",
+     "value": null,
+     "unit": "mg",
+     "key": "histidine"
+    },
+    {
+     "name": "Alanine",
+     "name_en": "Alanine",
+     "value": null,
+     "unit": "mg",
+     "key": "alanine"
+    },
+    {
+     "name": "Axit Aspartic",
+     "name_en": "Aspartic acid",
+     "value": null,
+     "unit": "mg",
+     "key": "aspartic-acid"
+    },
+    {
+     "name": "Axit Glutamic",
+     "name_en": "Glutamic acid",
+     "value": null,
+     "unit": "mg",
+     "key": "glutamic-acid"
+    },
+    {
+     "name": "Glycine",
+     "name_en": "Glycine",
+     "value": null,
+     "unit": "mg",
+     "key": "glycine"
+    },
+    {
+     "name": "Proline",
+     "name_en": "Proline",
+     "value": null,
+     "unit": "mg",
+     "key": "proline"
+    },
+    {
+     "name": "Serine",
+     "name_en": "Serine",
+     "value": null,
+     "unit": "mg",
+     "key": "serine"
+    },
+    {
+     "name": "Sugars, total",
+     "name_en": "Sugars, total",
+     "value": 2.8,
+     "unit": "g",
+     "key": "sugars-total"
+    },
+    {
+     "name": "Đồng",
+     "name_en": "Cu",
+     "value": null,
+     "unit": "mg",
+     "key": "cu"
+    }
+   ],
+   "energy": 70
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd1d",
+   "code": "13056",
+   "name_vi": "Bột hạt điều đỏ",
+   "name_en": "Annatto seed powder",
+   "category": "Gia vị, nước chấm",
+   "categoryEn": "Spices, sauces",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 11.5,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 2.23,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 42.2,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 28.48,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 6.75,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Tryptophan",
+     "name_en": "Tryptophan",
+     "value": null,
+     "unit": "mg",
+     "key": "tryptophan"
+    },
+    {
+     "name": "Threonine",
+     "name_en": "Threonine",
+     "value": null,
+     "unit": "mg",
+     "key": "threonine"
+    },
+    {
+     "name": "Isoleucine",
+     "name_en": "Isoleucine",
+     "value": null,
+     "unit": "mg",
+     "key": "isoleucine"
+    },
+    {
+     "name": "Leucine",
+     "name_en": "Leucine",
+     "value": null,
+     "unit": "mg",
+     "key": "leucine"
+    },
+    {
+     "name": "Lysine",
+     "name_en": "Lysine",
+     "value": null,
+     "unit": "mg",
+     "key": "lysine"
+    },
+    {
+     "name": "Methionine",
+     "name_en": "Methionine",
+     "value": null,
+     "unit": "mg",
+     "key": "methionine"
+    },
+    {
+     "name": "Cystine",
+     "name_en": "Cystine",
+     "value": null,
+     "unit": "mg",
+     "key": "cystine"
+    },
+    {
+     "name": "Phenylalanine",
+     "name_en": "Phenylalanine",
+     "value": null,
+     "unit": "mg",
+     "key": "phenylalanine"
+    },
+    {
+     "name": "Tyrosine",
+     "name_en": "Tyrosine",
+     "value": null,
+     "unit": "mg",
+     "key": "tyrosine"
+    },
+    {
+     "name": "Valine",
+     "name_en": "Valine",
+     "value": null,
+     "unit": "mg",
+     "key": "valine"
+    },
+    {
+     "name": "Arginine",
+     "name_en": "Arginine",
+     "value": null,
+     "unit": "mg",
+     "key": "arginine"
+    },
+    {
+     "name": "Histidine",
+     "name_en": "Histidine",
+     "value": null,
+     "unit": "mg",
+     "key": "histidine"
+    },
+    {
+     "name": "Alanine",
+     "name_en": "Alanine",
+     "value": null,
+     "unit": "mg",
+     "key": "alanine"
+    },
+    {
+     "name": "Axit Aspartic",
+     "name_en": "Aspartic acid",
+     "value": null,
+     "unit": "mg",
+     "key": "aspartic-acid"
+    },
+    {
+     "name": "Axit Glutamic",
+     "name_en": "Glutamic acid",
+     "value": null,
+     "unit": "mg",
+     "key": "glutamic-acid"
+    },
+    {
+     "name": "Glycine",
+     "name_en": "Glycine",
+     "value": null,
+     "unit": "mg",
+     "key": "glycine"
+    },
+    {
+     "name": "Proline",
+     "name_en": "Proline",
+     "value": null,
+     "unit": "mg",
+     "key": "proline"
+    },
+    {
+     "name": "Serine",
+     "name_en": "Serine",
+     "value": null,
+     "unit": "mg",
+     "key": "serine"
+    },
+    {
+     "name": "Đồng",
+     "name_en": "Cu",
+     "value": null,
+     "unit": "mg",
+     "key": "cu"
+    }
+   ],
+   "energy": 1
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd1e",
+   "code": "13059",
+   "name_vi": "Lá chanh",
+   "name_en": "Lemon leaf",
+   "category": "Gia vị, nước chấm",
+   "categoryEn": "Spices, sauces",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 4.25,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 18.46,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 72.61,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Tryptophan",
+     "name_en": "Tryptophan",
+     "value": null,
+     "unit": "mg",
+     "key": "tryptophan"
+    },
+    {
+     "name": "Threonine",
+     "name_en": "Threonine",
+     "value": null,
+     "unit": "mg",
+     "key": "threonine"
+    },
+    {
+     "name": "Isoleucine",
+     "name_en": "Isoleucine",
+     "value": null,
+     "unit": "mg",
+     "key": "isoleucine"
+    },
+    {
+     "name": "Leucine",
+     "name_en": "Leucine",
+     "value": null,
+     "unit": "mg",
+     "key": "leucine"
+    },
+    {
+     "name": "Lysine",
+     "name_en": "Lysine",
+     "value": null,
+     "unit": "mg",
+     "key": "lysine"
+    },
+    {
+     "name": "Methionine",
+     "name_en": "Methionine",
+     "value": null,
+     "unit": "mg",
+     "key": "methionine"
+    },
+    {
+     "name": "Cystine",
+     "name_en": "Cystine",
+     "value": null,
+     "unit": "mg",
+     "key": "cystine"
+    },
+    {
+     "name": "Phenylalanine",
+     "name_en": "Phenylalanine",
+     "value": null,
+     "unit": "mg",
+     "key": "phenylalanine"
+    },
+    {
+     "name": "Tyrosine",
+     "name_en": "Tyrosine",
+     "value": null,
+     "unit": "mg",
+     "key": "tyrosine"
+    },
+    {
+     "name": "Valine",
+     "name_en": "Valine",
+     "value": null,
+     "unit": "mg",
+     "key": "valine"
+    },
+    {
+     "name": "Arginine",
+     "name_en": "Arginine",
+     "value": null,
+     "unit": "mg",
+     "key": "arginine"
+    },
+    {
+     "name": "Histidine",
+     "name_en": "Histidine",
+     "value": null,
+     "unit": "mg",
+     "key": "histidine"
+    },
+    {
+     "name": "Alanine",
+     "name_en": "Alanine",
+     "value": null,
+     "unit": "mg",
+     "key": "alanine"
+    },
+    {
+     "name": "Axit Aspartic",
+     "name_en": "Aspartic acid",
+     "value": null,
+     "unit": "mg",
+     "key": "aspartic-acid"
+    },
+    {
+     "name": "Axit Glutamic",
+     "name_en": "Glutamic acid",
+     "value": null,
+     "unit": "mg",
+     "key": "glutamic-acid"
+    },
+    {
+     "name": "Glycine",
+     "name_en": "Glycine",
+     "value": null,
+     "unit": "mg",
+     "key": "glycine"
+    },
+    {
+     "name": "Proline",
+     "name_en": "Proline",
+     "value": null,
+     "unit": "mg",
+     "key": "proline"
+    },
+    {
+     "name": "Serine",
+     "name_en": "Serine",
+     "value": null,
+     "unit": "mg",
+     "key": "serine"
+    },
+    {
+     "name": "Đồng",
+     "name_en": "Cu",
+     "value": null,
+     "unit": "mg",
+     "key": "cu"
+    }
+   ],
+   "energy": 91
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd1f",
+   "code": "13067",
+   "name_vi": "Bột chiên xù",
+   "name_en": null,
+   "category": "Gia vị, nước chấm",
+   "categoryEn": "Spices, sauces",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 11.4,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 3.75,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 75.9,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    }
+   ],
+   "energy": 383
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd20",
+   "code": "13072",
+   "name_vi": "Hạt ý dĩ",
+   "name_en": null,
+   "category": "Gia vị, nước chấm",
+   "categoryEn": "Spices, sauces",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 14.2,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 3.6,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 67.2,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 49,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 2.9,
+     "unit": "mg",
+     "key": "fe"
+    }
+   ],
+   "energy": 358
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd21",
+   "code": "13073",
+   "name_vi": "Nước ướp gà nướng",
+   "name_en": null,
+   "category": "Gia vị, nước chấm",
+   "categoryEn": "Spices, sauces",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 0.82,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 0.63,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 40.8,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 54.7,
+     "unit": "g",
+     "key": "water"
+    }
+   ],
+   "energy": 1
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd22",
+   "code": "13074",
+   "name_vi": "Nước ướp thịt kho",
+   "name_en": null,
+   "category": "Gia vị, nước chấm",
+   "categoryEn": "Spices, sauces",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 2.8,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 6.7,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 49.6,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 54.7,
+     "unit": "g",
+     "key": "water"
+    }
+   ],
+   "energy": 269.9
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd23",
+   "code": "13075",
+   "name_vi": "Gói thuốc bắc (dùng để hầm thịt)",
+   "name_en": null,
+   "category": "Gia vị, nước chấm",
+   "categoryEn": "Spices, sauces",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 4.72,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 0.5,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 72.5,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 6,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Vit C",
+     "name_en": "Vit C",
+     "value": 218,
+     "unit": "mg",
+     "key": "vit-c"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 63,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 5.09,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Natri",
+     "name_en": "Na",
+     "value": 5,
+     "unit": "mg",
+     "key": "na"
+    },
+    {
+     "name": "Kali",
+     "name_en": "K",
+     "value": 217,
+     "unit": "mg",
+     "key": "k"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.39,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 20.2,
+     "unit": "g",
+     "key": "water"
+    }
+   ],
+   "energy": 281
+  }
+ ],
+ "current_page": 1,
+ "per_page": 100,
+ "total": 46
+}

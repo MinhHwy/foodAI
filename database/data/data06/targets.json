@@ -1,0 +1,2405 @@
+{
+  "task": "DATA-06",
+  "targets": [
+    {
+      "ingredientKey": "data03b-bulk-white-rice",
+      "nameVi": "Gạo trắng",
+      "nameEn": "white rice",
+      "aliases": [
+        "Gạo trắng",
+        "white rice"
+      ],
+      "group": "A Ngũ cốc/tinh bột",
+      "state": "UNKNOWN",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-brown-rice",
+      "nameVi": "gạo lứt",
+      "nameEn": "brown rice",
+      "aliases": [
+        "gạo lứt",
+        "brown rice"
+      ],
+      "group": "A Ngũ cốc/tinh bột",
+      "state": "UNKNOWN",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-glutinous-rice",
+      "nameVi": "gạo nếp",
+      "nameEn": "glutinous rice",
+      "aliases": [
+        "gạo nếp",
+        "glutinous rice"
+      ],
+      "group": "A Ngũ cốc/tinh bột",
+      "state": "UNKNOWN",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-cooked-white-rice",
+      "nameVi": "cơm trắng",
+      "nameEn": "cooked white rice",
+      "aliases": [
+        "cơm trắng",
+        "cooked white rice"
+      ],
+      "group": "A Ngũ cốc/tinh bột",
+      "state": "COOKED",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-cooked-brown-rice",
+      "nameVi": "cơm gạo lứt",
+      "nameEn": "cooked brown rice",
+      "aliases": [
+        "cơm gạo lứt",
+        "cooked brown rice"
+      ],
+      "group": "A Ngũ cốc/tinh bột",
+      "state": "COOKED",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-rice-noodles",
+      "nameVi": "bún gạo",
+      "nameEn": "rice noodles",
+      "aliases": [
+        "bún gạo",
+        "rice noodles"
+      ],
+      "group": "A Ngũ cốc/tinh bột",
+      "state": "UNKNOWN",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-rice-noodles-flat",
+      "nameVi": "phở gạo",
+      "nameEn": "rice noodles flat",
+      "aliases": [
+        "phở gạo",
+        "rice noodles flat"
+      ],
+      "group": "A Ngũ cốc/tinh bột",
+      "state": "UNKNOWN",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-rice-paper",
+      "nameVi": "bánh tráng",
+      "nameEn": "rice paper",
+      "aliases": [
+        "bánh tráng",
+        "rice paper"
+      ],
+      "group": "A Ngũ cốc/tinh bột",
+      "state": "UNKNOWN",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-white-bread",
+      "nameVi": "bánh mì trắng",
+      "nameEn": "white bread",
+      "aliases": [
+        "bánh mì trắng",
+        "white bread"
+      ],
+      "group": "A Ngũ cốc/tinh bột",
+      "state": "UNKNOWN",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-oats",
+      "nameVi": "yến mạch",
+      "nameEn": "oats",
+      "aliases": [
+        "yến mạch",
+        "oats"
+      ],
+      "group": "A Ngũ cốc/tinh bột",
+      "state": "UNKNOWN",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-sweet-corn",
+      "nameVi": "ngô ngọt",
+      "nameEn": "sweet corn",
+      "aliases": [
+        "ngô ngọt",
+        "sweet corn"
+      ],
+      "group": "A Ngũ cốc/tinh bột",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-wheat-flour",
+      "nameVi": "bột mì",
+      "nameEn": "wheat flour",
+      "aliases": [
+        "bột mì",
+        "wheat flour"
+      ],
+      "group": "A Ngũ cốc/tinh bột",
+      "state": "UNKNOWN",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-rice-flour",
+      "nameVi": "bột gạo",
+      "nameEn": "rice flour",
+      "aliases": [
+        "bột gạo",
+        "rice flour"
+      ],
+      "group": "A Ngũ cốc/tinh bột",
+      "state": "UNKNOWN",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-tapioca-starch",
+      "nameVi": "bột năng",
+      "nameEn": "tapioca starch",
+      "aliases": [
+        "bột năng",
+        "tapioca starch"
+      ],
+      "group": "A Ngũ cốc/tinh bột",
+      "state": "UNKNOWN",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-canna-starch-noodles",
+      "nameVi": "miến dong",
+      "nameEn": "canna starch noodles",
+      "aliases": [
+        "miến dong",
+        "canna starch noodles"
+      ],
+      "group": "A Ngũ cốc/tinh bột",
+      "state": "UNKNOWN",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-potato",
+      "nameVi": "Khoai tây",
+      "nameEn": "potato",
+      "aliases": [
+        "Khoai tây",
+        "potato"
+      ],
+      "group": "B Củ/quả rau",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-sweet-potato",
+      "nameVi": "khoai lang",
+      "nameEn": "sweet potato",
+      "aliases": [
+        "khoai lang",
+        "sweet potato"
+      ],
+      "group": "B Củ/quả rau",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-taro",
+      "nameVi": "khoai môn",
+      "nameEn": "taro",
+      "aliases": [
+        "khoai môn",
+        "taro"
+      ],
+      "group": "B Củ/quả rau",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-cassava",
+      "nameVi": "sắn",
+      "nameEn": "cassava",
+      "aliases": [
+        "sắn",
+        "cassava"
+      ],
+      "group": "B Củ/quả rau",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-carrot",
+      "nameVi": "cà rốt",
+      "nameEn": "carrot",
+      "aliases": [
+        "cà rốt",
+        "carrot"
+      ],
+      "group": "B Củ/quả rau",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 1,
+      "priorityEvidence": "Existing recipe ingredient/reference review",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-daikon",
+      "nameVi": "củ cải trắng",
+      "nameEn": "daikon",
+      "aliases": [
+        "củ cải trắng",
+        "daikon"
+      ],
+      "group": "B Củ/quả rau",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-beet",
+      "nameVi": "củ dền",
+      "nameEn": "beet",
+      "aliases": [
+        "củ dền",
+        "beet"
+      ],
+      "group": "B Củ/quả rau",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-pumpkin",
+      "nameVi": "bí đỏ",
+      "nameEn": "pumpkin",
+      "aliases": [
+        "bí đỏ",
+        "pumpkin"
+      ],
+      "group": "B Củ/quả rau",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 1,
+      "priorityEvidence": "Existing recipe ingredient/reference review",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-wax-gourd",
+      "nameVi": "bí xanh",
+      "nameEn": "wax gourd",
+      "aliases": [
+        "bí xanh",
+        "wax gourd"
+      ],
+      "group": "B Củ/quả rau",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-chayote",
+      "nameVi": "su su",
+      "nameEn": "chayote",
+      "aliases": [
+        "su su",
+        "chayote"
+      ],
+      "group": "B Củ/quả rau",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-bottle-gourd",
+      "nameVi": "bầu",
+      "nameEn": "bottle gourd",
+      "aliases": [
+        "bầu",
+        "bottle gourd"
+      ],
+      "group": "B Củ/quả rau",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-luffa",
+      "nameVi": "mướp",
+      "nameEn": "luffa",
+      "aliases": [
+        "mướp",
+        "luffa"
+      ],
+      "group": "B Củ/quả rau",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-cucumber",
+      "nameVi": "dưa chuột giữ vỏ",
+      "nameEn": "cucumber with peel",
+      "aliases": [
+        "dưa chuột giữ vỏ",
+        "cucumber with peel"
+      ],
+      "group": "B Củ/quả rau",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 1,
+      "priorityEvidence": "Existing recipe ingredient/reference review",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-tomato",
+      "nameVi": "cà chua đỏ",
+      "nameEn": "red tomato",
+      "aliases": [
+        "cà chua đỏ",
+        "red tomato"
+      ],
+      "group": "B Củ/quả rau",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 1,
+      "priorityEvidence": "Existing recipe ingredient/reference review",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-eggplant",
+      "nameVi": "cà tím",
+      "nameEn": "eggplant",
+      "aliases": [
+        "cà tím",
+        "eggplant"
+      ],
+      "group": "B Củ/quả rau",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-cabbage",
+      "nameVi": "Cải bắp",
+      "nameEn": "cabbage",
+      "aliases": [
+        "Cải bắp",
+        "cabbage"
+      ],
+      "group": "C Rau lá",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-napa-cabbage",
+      "nameVi": "cải thảo",
+      "nameEn": "napa cabbage",
+      "aliases": [
+        "cải thảo",
+        "napa cabbage"
+      ],
+      "group": "C Rau lá",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-bok-choy",
+      "nameVi": "cải thìa",
+      "nameEn": "bok choy",
+      "aliases": [
+        "cải thìa",
+        "bok choy"
+      ],
+      "group": "C Rau lá",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-mustard-greens",
+      "nameVi": "cải bẹ xanh",
+      "nameEn": "mustard greens",
+      "aliases": [
+        "cải bẹ xanh",
+        "mustard greens"
+      ],
+      "group": "C Rau lá",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-choy-sum",
+      "nameVi": "cải ngọt",
+      "nameEn": "choy sum",
+      "aliases": [
+        "cải ngọt",
+        "choy sum"
+      ],
+      "group": "C Rau lá",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03-hmong-mustard-greens",
+      "nameVi": "cải mèo",
+      "nameEn": "Hmong mustard greens",
+      "aliases": [
+        "cải mèo",
+        "Hmong mustard greens"
+      ],
+      "group": "C Rau lá",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 1,
+      "priorityEvidence": "Existing recipe ingredient/reference review",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-water-spinach",
+      "nameVi": "rau muống",
+      "nameEn": "water spinach",
+      "aliases": [
+        "rau muống",
+        "water spinach"
+      ],
+      "group": "C Rau lá",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-amaranth-leaves",
+      "nameVi": "rau dền",
+      "nameEn": "amaranth leaves",
+      "aliases": [
+        "rau dền",
+        "amaranth leaves"
+      ],
+      "group": "C Rau lá",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-malabar-spinach",
+      "nameVi": "mồng tơi",
+      "nameEn": "Malabar spinach",
+      "aliases": [
+        "mồng tơi",
+        "Malabar spinach"
+      ],
+      "group": "C Rau lá",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-sweet-leaf",
+      "nameVi": "rau ngót",
+      "nameEn": "sweet leaf",
+      "aliases": [
+        "rau ngót",
+        "sweet leaf"
+      ],
+      "group": "C Rau lá",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-sweet-potato-leaves",
+      "nameVi": "rau lang",
+      "nameEn": "sweet potato leaves",
+      "aliases": [
+        "rau lang",
+        "sweet potato leaves"
+      ],
+      "group": "C Rau lá",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-spinach",
+      "nameVi": "rau bina",
+      "nameEn": "spinach",
+      "aliases": [
+        "rau bina",
+        "spinach"
+      ],
+      "group": "C Rau lá",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-leaf-lettuce",
+      "nameVi": "xà lách lá",
+      "nameEn": "leaf lettuce",
+      "aliases": [
+        "xà lách lá",
+        "leaf lettuce"
+      ],
+      "group": "C Rau lá",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-kale",
+      "nameVi": "cải xoăn",
+      "nameEn": "kale",
+      "aliases": [
+        "cải xoăn",
+        "kale"
+      ],
+      "group": "C Rau lá",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-broccoli",
+      "nameVi": "súp lơ xanh",
+      "nameEn": "broccoli",
+      "aliases": [
+        "súp lơ xanh",
+        "broccoli"
+      ],
+      "group": "C Rau lá",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-cauliflower",
+      "nameVi": "Súp lơ trắng",
+      "nameEn": "cauliflower",
+      "aliases": [
+        "Súp lơ trắng",
+        "cauliflower"
+      ],
+      "group": "D Rau/nấm khác",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-okra",
+      "nameVi": "đậu bắp",
+      "nameEn": "okra",
+      "aliases": [
+        "đậu bắp",
+        "okra"
+      ],
+      "group": "D Rau/nấm khác",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-green-beans",
+      "nameVi": "đậu cô ve",
+      "nameEn": "green beans",
+      "aliases": [
+        "đậu cô ve",
+        "green beans"
+      ],
+      "group": "D Rau/nấm khác",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-yardlong-beans",
+      "nameVi": "đậu đũa",
+      "nameEn": "yardlong beans",
+      "aliases": [
+        "đậu đũa",
+        "yardlong beans"
+      ],
+      "group": "D Rau/nấm khác",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-green-peas",
+      "nameVi": "đậu Hà Lan",
+      "nameEn": "green peas",
+      "aliases": [
+        "đậu Hà Lan",
+        "green peas"
+      ],
+      "group": "D Rau/nấm khác",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-mung-bean-sprouts",
+      "nameVi": "giá đậu xanh",
+      "nameEn": "mung bean sprouts",
+      "aliases": [
+        "giá đậu xanh",
+        "mung bean sprouts"
+      ],
+      "group": "D Rau/nấm khác",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-asparagus",
+      "nameVi": "măng tây",
+      "nameEn": "asparagus",
+      "aliases": [
+        "măng tây",
+        "asparagus"
+      ],
+      "group": "D Rau/nấm khác",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-celery",
+      "nameVi": "cần tây",
+      "nameEn": "celery",
+      "aliases": [
+        "cần tây",
+        "celery"
+      ],
+      "group": "D Rau/nấm khác",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-green-pepper",
+      "nameVi": "ớt chuông xanh",
+      "nameEn": "green pepper",
+      "aliases": [
+        "ớt chuông xanh",
+        "green pepper"
+      ],
+      "group": "D Rau/nấm khác",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-red-pepper",
+      "nameVi": "ớt chuông đỏ",
+      "nameEn": "red pepper",
+      "aliases": [
+        "ớt chuông đỏ",
+        "red pepper"
+      ],
+      "group": "D Rau/nấm khác",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-bitter-melon",
+      "nameVi": "khổ qua",
+      "nameEn": "bitter melon",
+      "aliases": [
+        "khổ qua",
+        "bitter melon"
+      ],
+      "group": "D Rau/nấm khác",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-lotus-stem",
+      "nameVi": "ngó sen",
+      "nameEn": "lotus stem",
+      "aliases": [
+        "ngó sen",
+        "lotus stem"
+      ],
+      "group": "D Rau/nấm khác",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-button-mushroom",
+      "nameVi": "nấm mỡ trắng",
+      "nameEn": "white button mushroom",
+      "aliases": [
+        "nấm mỡ trắng",
+        "white button mushroom"
+      ],
+      "group": "D Rau/nấm khác",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 1,
+      "priorityEvidence": "Existing recipe ingredient/reference review",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-shiitake",
+      "nameVi": "nấm hương",
+      "nameEn": "shiitake",
+      "aliases": [
+        "nấm hương",
+        "shiitake"
+      ],
+      "group": "D Rau/nấm khác",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-oyster-mushroom",
+      "nameVi": "nấm bào ngư",
+      "nameEn": "oyster mushroom",
+      "aliases": [
+        "nấm bào ngư",
+        "oyster mushroom"
+      ],
+      "group": "D Rau/nấm khác",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-tofu",
+      "nameVi": "Đậu phụ regular calcium sulfate",
+      "nameEn": "tofu regular calcium sulfate",
+      "aliases": [
+        "Đậu phụ regular calcium sulfate",
+        "tofu regular calcium sulfate"
+      ],
+      "group": "E Đậu/hạt",
+      "state": "UNKNOWN",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 1,
+      "priorityEvidence": "Existing recipe ingredient/reference review",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-dry-soybean",
+      "nameVi": "đậu nành khô",
+      "nameEn": "dry soybean",
+      "aliases": [
+        "đậu nành khô",
+        "dry soybean"
+      ],
+      "group": "E Đậu/hạt",
+      "state": "UNKNOWN",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-dry-mung-bean",
+      "nameVi": "đậu xanh khô",
+      "nameEn": "dry mung bean",
+      "aliases": [
+        "đậu xanh khô",
+        "dry mung bean"
+      ],
+      "group": "E Đậu/hạt",
+      "state": "UNKNOWN",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-dry-black-bean",
+      "nameVi": "đậu đen khô",
+      "nameEn": "dry black bean",
+      "aliases": [
+        "đậu đen khô",
+        "dry black bean"
+      ],
+      "group": "E Đậu/hạt",
+      "state": "UNKNOWN",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-adzuki-bean",
+      "nameVi": "đậu đỏ azuki",
+      "nameEn": "adzuki bean",
+      "aliases": [
+        "đậu đỏ azuki",
+        "adzuki bean"
+      ],
+      "group": "E Đậu/hạt",
+      "state": "UNKNOWN",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-white-bean",
+      "nameVi": "đậu trắng",
+      "nameEn": "white bean",
+      "aliases": [
+        "đậu trắng",
+        "white bean"
+      ],
+      "group": "E Đậu/hạt",
+      "state": "UNKNOWN",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-chickpea",
+      "nameVi": "đậu gà",
+      "nameEn": "chickpea",
+      "aliases": [
+        "đậu gà",
+        "chickpea"
+      ],
+      "group": "E Đậu/hạt",
+      "state": "UNKNOWN",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-lentil",
+      "nameVi": "đậu lăng",
+      "nameEn": "lentil",
+      "aliases": [
+        "đậu lăng",
+        "lentil"
+      ],
+      "group": "E Đậu/hạt",
+      "state": "UNKNOWN",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-peanut",
+      "nameVi": "lạc",
+      "nameEn": "peanut",
+      "aliases": [
+        "lạc",
+        "peanut"
+      ],
+      "group": "E Đậu/hạt",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-sesame",
+      "nameVi": "mè trắng",
+      "nameEn": "sesame",
+      "aliases": [
+        "mè trắng",
+        "sesame"
+      ],
+      "group": "E Đậu/hạt",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-cashew",
+      "nameVi": "hạt điều",
+      "nameEn": "cashew",
+      "aliases": [
+        "hạt điều",
+        "cashew"
+      ],
+      "group": "E Đậu/hạt",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-almond",
+      "nameVi": "hạnh nhân",
+      "nameEn": "almond",
+      "aliases": [
+        "hạnh nhân",
+        "almond"
+      ],
+      "group": "E Đậu/hạt",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-walnut",
+      "nameVi": "óc chó",
+      "nameEn": "walnut",
+      "aliases": [
+        "óc chó",
+        "walnut"
+      ],
+      "group": "E Đậu/hạt",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-pumpkin-seed",
+      "nameVi": "hạt bí",
+      "nameEn": "pumpkin seed",
+      "aliases": [
+        "hạt bí",
+        "pumpkin seed"
+      ],
+      "group": "E Đậu/hạt",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-sunflower-seed",
+      "nameVi": "hạt hướng dương",
+      "nameEn": "sunflower seed",
+      "aliases": [
+        "hạt hướng dương",
+        "sunflower seed"
+      ],
+      "group": "E Đậu/hạt",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-pork-tenderloin",
+      "nameVi": "Thăn heo",
+      "nameEn": "pork tenderloin",
+      "aliases": [
+        "Thăn heo",
+        "pork tenderloin"
+      ],
+      "group": "F Thịt/trứng",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-pork-shoulder",
+      "nameVi": "vai heo",
+      "nameEn": "pork shoulder",
+      "aliases": [
+        "vai heo",
+        "pork shoulder"
+      ],
+      "group": "F Thịt/trứng",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-pork-belly",
+      "nameVi": "ba chỉ heo",
+      "nameEn": "pork belly",
+      "aliases": [
+        "ba chỉ heo",
+        "pork belly"
+      ],
+      "group": "F Thịt/trứng",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-pork-ribs",
+      "nameVi": "sườn heo",
+      "nameEn": "pork ribs",
+      "aliases": [
+        "sườn heo",
+        "pork ribs"
+      ],
+      "group": "F Thịt/trứng",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-pork-liver",
+      "nameVi": "gan heo",
+      "nameEn": "pork liver",
+      "aliases": [
+        "gan heo",
+        "pork liver"
+      ],
+      "group": "F Thịt/trứng",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-beef-tenderloin",
+      "nameVi": "bò thăn",
+      "nameEn": "beef tenderloin",
+      "aliases": [
+        "bò thăn",
+        "beef tenderloin"
+      ],
+      "group": "F Thịt/trứng",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-beef-chuck",
+      "nameVi": "bò nạc vai",
+      "nameEn": "beef chuck",
+      "aliases": [
+        "bò nạc vai",
+        "beef chuck"
+      ],
+      "group": "F Thịt/trứng",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-beef-shank",
+      "nameVi": "bò bắp",
+      "nameEn": "beef shank",
+      "aliases": [
+        "bò bắp",
+        "beef shank"
+      ],
+      "group": "F Thịt/trứng",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-beef-liver",
+      "nameVi": "gan bò",
+      "nameEn": "beef liver",
+      "aliases": [
+        "gan bò",
+        "beef liver"
+      ],
+      "group": "F Thịt/trứng",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-skinless-chicken-breast",
+      "nameVi": "ức gà bỏ da",
+      "nameEn": "skinless chicken breast",
+      "aliases": [
+        "ức gà bỏ da",
+        "skinless chicken breast"
+      ],
+      "group": "F Thịt/trứng",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-skinless-chicken-thigh",
+      "nameVi": "đùi gà bỏ da",
+      "nameEn": "skinless chicken thigh",
+      "aliases": [
+        "đùi gà bỏ da",
+        "skinless chicken thigh"
+      ],
+      "group": "F Thịt/trứng",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-chicken-wing-with-skin",
+      "nameVi": "cánh gà có da",
+      "nameEn": "chicken wing with skin",
+      "aliases": [
+        "cánh gà có da",
+        "chicken wing with skin"
+      ],
+      "group": "F Thịt/trứng",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-duck-meat-without-skin",
+      "nameVi": "vịt phần thịt bỏ da",
+      "nameEn": "duck meat without skin",
+      "aliases": [
+        "vịt phần thịt bỏ da",
+        "duck meat without skin"
+      ],
+      "group": "F Thịt/trứng",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-whole-chicken-egg",
+      "nameVi": "trứng gà nguyên quả",
+      "nameEn": "whole chicken egg",
+      "aliases": [
+        "trứng gà nguyên quả",
+        "whole chicken egg"
+      ],
+      "group": "F Thịt/trứng",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-quail-egg",
+      "nameVi": "trứng cút",
+      "nameEn": "quail egg",
+      "aliases": [
+        "trứng cút",
+        "quail egg"
+      ],
+      "group": "F Thịt/trứng",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-tilapia",
+      "nameVi": "Cá rô phi",
+      "nameEn": "tilapia",
+      "aliases": [
+        "Cá rô phi",
+        "tilapia"
+      ],
+      "group": "G Thủy sản",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-pangasius",
+      "nameVi": "cá tra",
+      "nameEn": "pangasius",
+      "aliases": [
+        "cá tra",
+        "pangasius"
+      ],
+      "group": "G Thủy sản",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-snakehead-fish",
+      "nameVi": "cá lóc",
+      "nameEn": "snakehead fish",
+      "aliases": [
+        "cá lóc",
+        "snakehead fish"
+      ],
+      "group": "G Thủy sản",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-carp",
+      "nameVi": "cá chép",
+      "nameEn": "carp",
+      "aliases": [
+        "cá chép",
+        "carp"
+      ],
+      "group": "G Thủy sản",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-mackerel",
+      "nameVi": "cá thu",
+      "nameEn": "mackerel",
+      "aliases": [
+        "cá thu",
+        "mackerel"
+      ],
+      "group": "G Thủy sản",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-tuna",
+      "nameVi": "cá ngừ",
+      "nameEn": "tuna",
+      "aliases": [
+        "cá ngừ",
+        "tuna"
+      ],
+      "group": "G Thủy sản",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-salmon",
+      "nameVi": "cá hồi",
+      "nameEn": "salmon",
+      "aliases": [
+        "cá hồi",
+        "salmon"
+      ],
+      "group": "G Thủy sản",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-sardine",
+      "nameVi": "cá mòi",
+      "nameEn": "sardine",
+      "aliases": [
+        "cá mòi",
+        "sardine"
+      ],
+      "group": "G Thủy sản",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-anchovy",
+      "nameVi": "cá cơm",
+      "nameEn": "anchovy",
+      "aliases": [
+        "cá cơm",
+        "anchovy"
+      ],
+      "group": "G Thủy sản",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-shrimp",
+      "nameVi": "tôm",
+      "nameEn": "shrimp",
+      "aliases": [
+        "tôm",
+        "shrimp"
+      ],
+      "group": "G Thủy sản",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-crab",
+      "nameVi": "cua",
+      "nameEn": "crab",
+      "aliases": [
+        "cua",
+        "crab"
+      ],
+      "group": "G Thủy sản",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-squid",
+      "nameVi": "mực ống",
+      "nameEn": "squid",
+      "aliases": [
+        "mực ống",
+        "squid"
+      ],
+      "group": "G Thủy sản",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-octopus",
+      "nameVi": "bạch tuộc",
+      "nameEn": "octopus",
+      "aliases": [
+        "bạch tuộc",
+        "octopus"
+      ],
+      "group": "G Thủy sản",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-clam",
+      "nameVi": "nghêu",
+      "nameEn": "clam",
+      "aliases": [
+        "nghêu",
+        "clam"
+      ],
+      "group": "G Thủy sản",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-oyster",
+      "nameVi": "hàu",
+      "nameEn": "oyster",
+      "aliases": [
+        "hàu",
+        "oyster"
+      ],
+      "group": "G Thủy sản",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-banana",
+      "nameVi": "Chuối",
+      "nameEn": "banana",
+      "aliases": [
+        "Chuối",
+        "banana"
+      ],
+      "group": "H Trái cây",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-orange",
+      "nameVi": "cam",
+      "nameEn": "orange",
+      "aliases": [
+        "cam",
+        "orange"
+      ],
+      "group": "H Trái cây",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-mandarin",
+      "nameVi": "quýt",
+      "nameEn": "mandarin",
+      "aliases": [
+        "quýt",
+        "mandarin"
+      ],
+      "group": "H Trái cây",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-pomelo",
+      "nameVi": "bưởi",
+      "nameEn": "pomelo",
+      "aliases": [
+        "bưởi",
+        "pomelo"
+      ],
+      "group": "H Trái cây",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-lime",
+      "nameVi": "chanh",
+      "nameEn": "lime",
+      "aliases": [
+        "chanh",
+        "lime"
+      ],
+      "group": "H Trái cây",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-mango",
+      "nameVi": "xoài",
+      "nameEn": "mango",
+      "aliases": [
+        "xoài",
+        "mango"
+      ],
+      "group": "H Trái cây",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-papaya",
+      "nameVi": "đu đủ",
+      "nameEn": "papaya",
+      "aliases": [
+        "đu đủ",
+        "papaya"
+      ],
+      "group": "H Trái cây",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-pineapple",
+      "nameVi": "dứa",
+      "nameEn": "pineapple",
+      "aliases": [
+        "dứa",
+        "pineapple"
+      ],
+      "group": "H Trái cây",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-guava",
+      "nameVi": "ổi",
+      "nameEn": "guava",
+      "aliases": [
+        "ổi",
+        "guava"
+      ],
+      "group": "H Trái cây",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-watermelon",
+      "nameVi": "dưa hấu",
+      "nameEn": "watermelon",
+      "aliases": [
+        "dưa hấu",
+        "watermelon"
+      ],
+      "group": "H Trái cây",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-dragon-fruit",
+      "nameVi": "thanh long",
+      "nameEn": "dragon fruit",
+      "aliases": [
+        "thanh long",
+        "dragon fruit"
+      ],
+      "group": "H Trái cây",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-lychee",
+      "nameVi": "vải",
+      "nameEn": "lychee",
+      "aliases": [
+        "vải",
+        "lychee"
+      ],
+      "group": "H Trái cây",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-longan",
+      "nameVi": "nhãn",
+      "nameEn": "longan",
+      "aliases": [
+        "nhãn",
+        "longan"
+      ],
+      "group": "H Trái cây",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-jackfruit",
+      "nameVi": "mít",
+      "nameEn": "jackfruit",
+      "aliases": [
+        "mít",
+        "jackfruit"
+      ],
+      "group": "H Trái cây",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-avocado",
+      "nameVi": "bơ",
+      "nameEn": "avocado",
+      "aliases": [
+        "bơ",
+        "avocado"
+      ],
+      "group": "H Trái cây",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-scallion",
+      "nameVi": "Hành lá trắng/xanh bỏ rễ",
+      "nameEn": "scallion",
+      "aliases": [
+        "Hành lá trắng/xanh bỏ rễ",
+        "scallion"
+      ],
+      "group": "I Gia vị/rau thơm",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 1,
+      "priorityEvidence": "Existing recipe ingredient/reference review",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-onion",
+      "nameVi": "hành tây",
+      "nameEn": "onion",
+      "aliases": [
+        "hành tây",
+        "onion"
+      ],
+      "group": "I Gia vị/rau thơm",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-shallot",
+      "nameVi": "hành tím",
+      "nameEn": "shallot",
+      "aliases": [
+        "hành tím",
+        "shallot"
+      ],
+      "group": "I Gia vị/rau thơm",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-garlic",
+      "nameVi": "tỏi",
+      "nameEn": "garlic",
+      "aliases": [
+        "tỏi",
+        "garlic"
+      ],
+      "group": "I Gia vị/rau thơm",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-ginger",
+      "nameVi": "gừng",
+      "nameEn": "ginger",
+      "aliases": [
+        "gừng",
+        "ginger"
+      ],
+      "group": "I Gia vị/rau thơm",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-lemongrass",
+      "nameVi": "sả",
+      "nameEn": "lemongrass",
+      "aliases": [
+        "sả",
+        "lemongrass"
+      ],
+      "group": "I Gia vị/rau thơm",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-turmeric-root",
+      "nameVi": "nghệ củ",
+      "nameEn": "turmeric root",
+      "aliases": [
+        "nghệ củ",
+        "turmeric root"
+      ],
+      "group": "I Gia vị/rau thơm",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-chili-pepper",
+      "nameVi": "ớt tươi",
+      "nameEn": "chili pepper",
+      "aliases": [
+        "ớt tươi",
+        "chili pepper"
+      ],
+      "group": "I Gia vị/rau thơm",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-coriander-leaves",
+      "nameVi": "rau mùi",
+      "nameEn": "coriander leaves",
+      "aliases": [
+        "rau mùi",
+        "coriander leaves"
+      ],
+      "group": "I Gia vị/rau thơm",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-basil",
+      "nameVi": "húng quế",
+      "nameEn": "basil",
+      "aliases": [
+        "húng quế",
+        "basil"
+      ],
+      "group": "I Gia vị/rau thơm",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-mint",
+      "nameVi": "bạc hà",
+      "nameEn": "mint",
+      "aliases": [
+        "bạc hà",
+        "mint"
+      ],
+      "group": "I Gia vị/rau thơm",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-dill",
+      "nameVi": "thì là",
+      "nameEn": "dill",
+      "aliases": [
+        "thì là",
+        "dill"
+      ],
+      "group": "I Gia vị/rau thơm",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-black-pepper",
+      "nameVi": "hạt tiêu đen",
+      "nameEn": "black pepper",
+      "aliases": [
+        "hạt tiêu đen",
+        "black pepper"
+      ],
+      "group": "I Gia vị/rau thơm",
+      "state": "RAW",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-salt",
+      "nameVi": "muối ăn",
+      "nameEn": "table salt",
+      "aliases": [
+        "muối ăn",
+        "table salt"
+      ],
+      "group": "I Gia vị/rau thơm",
+      "state": "UNKNOWN",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 1,
+      "priorityEvidence": "Existing recipe ingredient/reference review",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-sugar",
+      "nameVi": "đường trắng hạt",
+      "nameEn": "granulated sugar",
+      "aliases": [
+        "đường trắng hạt",
+        "granulated sugar"
+      ],
+      "group": "I Gia vị/rau thơm",
+      "state": "UNKNOWN",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 1,
+      "priorityEvidence": "Existing recipe ingredient/reference review",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03-water",
+      "nameVi": "Nước không phụ gia",
+      "nameEn": "plain water",
+      "aliases": [
+        "Nước không phụ gia",
+        "plain water"
+      ],
+      "group": "J Dầu/sữa/chất lỏng",
+      "state": "UNKNOWN",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 1,
+      "priorityEvidence": "Existing recipe ingredient/reference review",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-cooking-oil",
+      "nameVi": "dầu đậu nành",
+      "nameEn": "soybean oil",
+      "aliases": [
+        "dầu đậu nành",
+        "soybean oil"
+      ],
+      "group": "J Dầu/sữa/chất lỏng",
+      "state": "UNKNOWN",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 1,
+      "priorityEvidence": "Existing recipe ingredient/reference review",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-peanut-oil",
+      "nameVi": "dầu lạc",
+      "nameEn": "peanut oil",
+      "aliases": [
+        "dầu lạc",
+        "peanut oil"
+      ],
+      "group": "J Dầu/sữa/chất lỏng",
+      "state": "UNKNOWN",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-sesame-oil",
+      "nameVi": "dầu mè",
+      "nameEn": "sesame oil",
+      "aliases": [
+        "dầu mè",
+        "sesame oil"
+      ],
+      "group": "J Dầu/sữa/chất lỏng",
+      "state": "UNKNOWN",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-olive-oil",
+      "nameVi": "dầu ôliu",
+      "nameEn": "olive oil",
+      "aliases": [
+        "dầu ôliu",
+        "olive oil"
+      ],
+      "group": "J Dầu/sữa/chất lỏng",
+      "state": "UNKNOWN",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-lard",
+      "nameVi": "mỡ heo",
+      "nameEn": "lard",
+      "aliases": [
+        "mỡ heo",
+        "lard"
+      ],
+      "group": "J Dầu/sữa/chất lỏng",
+      "state": "UNKNOWN",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-unsalted-butter",
+      "nameVi": "bơ sữa không muối",
+      "nameEn": "unsalted butter",
+      "aliases": [
+        "bơ sữa không muối",
+        "unsalted butter"
+      ],
+      "group": "J Dầu/sữa/chất lỏng",
+      "state": "UNKNOWN",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-whole-milk",
+      "nameVi": "sữa bò nguyên kem",
+      "nameEn": "whole milk",
+      "aliases": [
+        "sữa bò nguyên kem",
+        "whole milk"
+      ],
+      "group": "J Dầu/sữa/chất lỏng",
+      "state": "UNKNOWN",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-low-fat-milk",
+      "nameVi": "sữa bò ít béo",
+      "nameEn": "low fat milk",
+      "aliases": [
+        "sữa bò ít béo",
+        "low fat milk"
+      ],
+      "group": "J Dầu/sữa/chất lỏng",
+      "state": "UNKNOWN",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-plain-yogurt",
+      "nameVi": "sữa chua không đường",
+      "nameEn": "plain yogurt",
+      "aliases": [
+        "sữa chua không đường",
+        "plain yogurt"
+      ],
+      "group": "J Dầu/sữa/chất lỏng",
+      "state": "UNKNOWN",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-unsweetened-soy-milk",
+      "nameVi": "sữa đậu nành không đường",
+      "nameEn": "unsweetened soy milk",
+      "aliases": [
+        "sữa đậu nành không đường",
+        "unsweetened soy milk"
+      ],
+      "group": "J Dầu/sữa/chất lỏng",
+      "state": "UNKNOWN",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-coconut-milk",
+      "nameVi": "nước cốt dừa",
+      "nameEn": "coconut milk",
+      "aliases": [
+        "nước cốt dừa",
+        "coconut milk"
+      ],
+      "group": "J Dầu/sữa/chất lỏng",
+      "state": "UNKNOWN",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-fish-sauce",
+      "nameVi": "nước mắm",
+      "nameEn": "fish sauce",
+      "aliases": [
+        "nước mắm",
+        "fish sauce"
+      ],
+      "group": "J Dầu/sữa/chất lỏng",
+      "state": "UNKNOWN",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-bulk-soy-sauce",
+      "nameVi": "nước tương",
+      "nameEn": "soy sauce",
+      "aliases": [
+        "nước tương",
+        "soy sauce"
+      ],
+      "group": "J Dầu/sữa/chất lỏng",
+      "state": "UNKNOWN",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 2,
+      "priorityEvidence": "Owner-approved Vietnamese staple target list; dish recipe equivalence not inferred",
+      "status": "PENDING",
+      "approved": false
+    },
+    {
+      "ingredientKey": "data03b-rice-vinegar",
+      "nameVi": "giấm gạo",
+      "nameEn": "rice vinegar",
+      "aliases": [
+        "giấm gạo",
+        "rice vinegar"
+      ],
+      "group": "J Dầu/sữa/chất lỏng",
+      "state": "UNKNOWN",
+      "ediblePortion": "Review edible tissue, peel/skin/bone/seed inclusion against exact source record",
+      "priority": 1,
+      "priorityEvidence": "Existing recipe ingredient/reference review",
+      "status": "PENDING",
+      "approved": false
+    }
+  ]
+}

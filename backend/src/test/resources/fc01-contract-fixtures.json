@@ -1,0 +1,33 @@
+{
+  "description": "SYNTHETIC_TEST_ONLY; not real source, price or restaurant data",
+  "menuContextHash": "05677af214eee090d2d77d208229623305f0be75ecff3cef7b885928e671ccb7",
+  "canonicalMenuContext": {
+    "version": "FC01_MENU_CONTEXT_V1",
+    "region": "DN_PILOT",
+    "people": 2,
+    "meals": [
+      {
+        "mealNumber": 1,
+        "dishes": [
+          {
+            "recipeId": 1,
+            "recipeKey": "qa-recipe",
+            "sourceVersionSha256": "2193c31d83df57172c0e5f396d2a81b695217ee359cc88bfc2c1971d0f6328b3",
+            "ingredients": [
+              {
+                "ingredientKey": "qa-rice",
+                "state": "RAW",
+                "unit": "G",
+                "quantity": "200",
+                "ingredientVersionSha256": "d2a66b714310435ee06431f8b8751f5d00b53967ebb485ef08056d54cf7d1a43"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "canonicalUtf8": "{\"version\":\"FC01_MENU_CONTEXT_V1\",\"region\":\"DN_PILOT\",\"people\":2,\"meals\":[{\"mealNumber\":1,\"dishes\":[{\"recipeId\":1,\"recipeKey\":\"qa-recipe\",\"sourceVersionSha256\":\"2193c31d83df57172c0e5f396d2a81b695217ee359cc88bfc2c1971d0f6328b3\",\"ingredients\":[{\"ingredientKey\":\"qa-rice\",\"state\":\"RAW\",\"unit\":\"G\",\"quantity\":\"200\",\"ingredientVersionSha256\":\"d2a66b714310435ee06431f8b8751f5d00b53967ebb485ef08056d54cf7d1a43\"}]}]}]}",
+  "recipeVersionHash": "2193c31d83df57172c0e5f396d2a81b695217ee359cc88bfc2c1971d0f6328b3",
+  "ingredientVersionHash": "d2a66b714310435ee06431f8b8751f5d00b53967ebb485ef08056d54cf7d1a43"
+}

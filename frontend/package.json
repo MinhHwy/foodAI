@@ -1,0 +1,20 @@
+{
+  "name": "foodai-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "test:core-stability": "node --test tests/core-stability-01.test.cjs",
+    "test:meal-review": "node --test tests/meal-review.test.cjs",
+    "vendor:leaflet": "node tools/vendor-leaflet.cjs",
+    "test": "node --test tests/eat-out.test.cjs tests/chain-pricing.test.cjs ../database/tests/fc01-chain-schema.test.cjs tests/local-stores.test.cjs tests/catalog-nutrition.test.cjs tests/mvp-integration.test.cjs tests/geolocation.test.cjs tests/nearby-places.test.cjs tests/nearby-ux.test.cjs tests/recommendations.test.cjs tests/meal-shopping-context.test.cjs tests/places-scenarios.test.cjs ../database/tests/bootstrap-schema.test.cjs tests/cook-home.test.cjs",
+    "test:hitl": "node --test tests/meal-review.test.cjs tests/diary-phase29.test.cjs tests/health-goal-phase38.test.cjs tests/cook-home-phase395.test.cjs tests/cook-home-phase396-behavior.test.cjs tests/master-consolidation-behavior.test.cjs tests/admin-unification-behavior.test.cjs tests/phase-ab-location-eatout.test.cjs tests/daily-nutrition-sync.test.cjs tests/discovery-gacha.test.cjs tests/final-polish-unit.test.cjs",
+    "test:places:browser": "node tests/places-browser.cjs",
+    "test:maps:browser": "node tests/geolocation-browser.cjs",
+    "test:e2e": "node tests/phase11-real-services.cjs",
+    "browser:install": "playwright install chromium"
+  },
+  "devDependencies": {
+    "leaflet": "1.9.4",
+    "playwright": "1.56.1"
+  }
+}

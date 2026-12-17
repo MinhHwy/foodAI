@@ -1,0 +1,5274 @@
+{
+ "schema": "foodai-variant-catalog/v1",
+ "createdAt": "2026-12-15",
+ "modelVersion": "foodai-yolov8-v1",
+ "policy": [
+  "Base foods are resolved through model_food_classes(model_version, class_label); food IDs are never hard-coded.",
+  "Every base food has an 'Khác' (is_other) variant so users can log foods missing from the catalog.",
+  "This catalog is a practical starting set, not an exhaustive list of every Vietnamese variant. New variants are added as data rows; the AI model is not retrained.",
+  "A variant has nutrition only when a documented recipe of sourced components exists (see nutrition-components.v1.json). All other variants stay PENDING and the UI shows 'chưa có dữ liệu dinh dưỡng'.",
+  "Portion grams are FoodAI team estimates of common servings (weight_basis = ESTIMATED_SERVING). They are not measurements. Users can always enter measured grams."
+ ],
+ "portionScale": {
+  "SMALL": 0.75,
+  "MEDIUM": 1.0,
+  "LARGE": 1.25
+ },
+ "foods": {
+  "banh_bao": {
+   "servingUnit": "cái",
+   "mediumGrams": 150,
+   "variants": [
+    {
+     "key": "nhan_thit",
+     "nameVi": "Bánh bao nhân thịt",
+     "aliases": [
+      "bánh bao thịt"
+     ],
+     "direct": {
+      "component": "DISH_BANH_BAO_THIT",
+      "equivalence": "SAME_DISH"
+     }
+    },
+    {
+     "key": "thit_trung_cut",
+     "nameVi": "Bánh bao thịt trứng cút",
+     "aliases": [
+      "bánh bao trứng cút"
+     ],
+     "aiKeys": [
+      "thit_trung"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "DISH_BANH_BAO_THIT",
+        135
+       ],
+       [
+        "EGG_QUAIL_RAW",
+        15,
+        "1 trứng cút luộc"
+       ]
+      ],
+      "assumptions": [
+       "NIN bánh bao nhân thịt plus one boiled quail egg."
+      ]
+     }
+    },
+    {
+     "key": "trung_muoi",
+     "nameVi": "Bánh bao trứng muối",
+     "aliases": [
+      "bánh bao kim sa trứng muối"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "DISH_BANH_BAO_THIT",
+        130
+       ],
+       [
+        "EGG_DUCK_YOLK",
+        15,
+        "1 lòng đỏ trứng muối (đại diện)"
+       ]
+      ],
+      "assumptions": [
+       "NIN bánh bao nhân thịt plus one duck egg yolk as proxy for salted duck egg yolk."
+      ]
+     }
+    },
+    {
+     "key": "xa_xiu",
+     "nameVi": "Bánh bao xá xíu",
+     "aliases": [
+      "bánh bao xíu"
+     ],
+     "aiKeys": [
+      "xa_xiu"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "DISH_BANH_BAO_KHONG_NHAN",
+        95
+       ],
+       [
+        "XA_XIU",
+        45
+       ],
+       [
+        "SUGAR",
+        5,
+        "sốt xá xíu"
+       ]
+      ],
+      "assumptions": [
+       "Plain steamed bun (NIN 1038) filled with NIN xá xíu and sweet glaze."
+      ]
+     }
+    },
+    {
+     "key": "chay",
+     "nameVi": "Bánh bao chay nhân rau nấm (đồ chay)",
+     "aliases": [
+      "bánh bao chay nhân rau",
+      "bánh bao ăn chay"
+     ],
+     "aiKeys": [
+      "chay"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "DISH_BANH_BAO_KHONG_NHAN",
+        95
+       ],
+       [
+        "TOFU_RAW",
+        25
+       ],
+       [
+        "SHIITAKE_FRESH",
+        20
+       ],
+       [
+        "CARROT",
+        10
+       ],
+       [
+        "OIL_MIXED",
+        3
+       ]
+      ],
+      "assumptions": [
+       "Plain steamed bun filled with tofu, shiitake mushrooms, carrot and 3 g oil."
+      ]
+     }
+    },
+    {
+     "key": "nhan_ngot",
+     "nameVi": "Bánh bao nhân ngọt (đậu xanh, khoai môn…)",
+     "aliases": [
+      "bánh bao đậu xanh",
+      "bánh bao khoai môn"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "DISH_BANH_BAO_KHONG_NHAN",
+        95
+       ],
+       [
+        "MUNG_BEAN_COOKED",
+        45,
+        "nhân đậu xanh"
+       ],
+       [
+        "SUGAR",
+        10
+       ],
+       [
+        "OIL_MIXED",
+        3
+       ]
+      ],
+      "assumptions": [
+       "Plain steamed bun with sweetened mung-bean paste filling."
+      ]
+     }
+    },
+    {
+     "key": "khong_nhan",
+     "nameVi": "Bánh bao không nhân",
+     "aliases": [
+      "bánh bao trắng",
+      "màn thầu",
+      "bánh bao chay (miền Bắc, không nhân)"
+     ],
+     "aiKeys": [
+      "khong_nhan"
+     ],
+     "direct": {
+      "component": "DISH_BANH_BAO_KHONG_NHAN",
+      "equivalence": "SAME_DISH",
+      "note": "NIN 'Bánh bao chay' = plain bun without filling."
+     },
+     "mediumGrams": 80
+    }
+   ]
+  },
+  "banh_can": {
+   "servingUnit": "tô",
+   "mediumGrams": 500,
+   "nameNote": "Model label 'banh_can' maps to the existing catalog food 'Bánh canh'. The label is not renamed to preserve the trained class id; note that 'bánh căn' is a different dish.",
+   "variants": [
+    {
+     "key": "ca_loc",
+     "nameVi": "Bánh canh cá lóc",
+     "aliases": [
+      "bánh canh cá lóc Huế"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "BANH_PHO_FRESH",
+        200,
+        "sợi bánh canh tươi (đại diện)"
+       ],
+       [
+        "FISH_SNAKEHEAD_RAW",
+        75,
+        "cá lóc phi lê sống trước khi nấu"
+       ],
+       [
+        "FISH_STOCK",
+        250
+       ],
+       [
+        "FISH_SAUCE",
+        5
+       ],
+       [
+        "SCALLION",
+        5
+       ],
+       [
+        "OIL_MIXED",
+        3
+       ]
+      ],
+      "finalEdibleGrams": 527,
+      "assumptions": [
+       "Fresh rice noodle (bánh phở tươi) used as proxy for bánh canh noodles.",
+       "Poaching snakehead fish removes ~11 g moisture (yield ~85%, assumed)."
+      ]
+     }
+    },
+    {
+     "key": "cua",
+     "nameVi": "Bánh canh cua",
+     "aliases": [
+      "bánh canh cua đồng"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "BANH_PHO_FRESH",
+        200,
+        "sợi bánh canh tươi (đại diện)"
+       ],
+       [
+        "CRAB_MEAT",
+        60
+       ],
+       [
+        "CHICKEN_STOCK",
+        250,
+        "nước dùng xương"
+       ],
+       [
+        "RICE_FLOUR",
+        10,
+        "bột tạo sánh"
+       ],
+       [
+        "FISH_SAUCE",
+        5
+       ],
+       [
+        "SCALLION",
+        5
+       ],
+       [
+        "OIL_MIXED",
+        3
+       ]
+      ],
+      "assumptions": [
+       "Rice flour used as proxy for tapioca thickener; crab meat from NIN 8069."
+      ]
+     }
+    },
+    {
+     "key": "gio_heo",
+     "nameVi": "Bánh canh giò heo",
+     "aliases": [
+      "bánh canh chân giò"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "BANH_PHO_FRESH",
+        200,
+        "sợi bánh canh tươi (đại diện)"
+       ],
+       [
+        "PORK_LEG_BOILED",
+        100
+       ],
+       [
+        "CHICKEN_STOCK",
+        250,
+        "nước dùng xương"
+       ],
+       [
+        "FISH_SAUCE",
+        5
+       ],
+       [
+        "SCALLION",
+        5
+       ],
+       [
+        "OIL_MIXED",
+        3,
+        "hành phi/mỡ"
+       ]
+      ],
+      "assumptions": [
+       "NIN has no bánh canh noodle entry; fresh rice noodle (bánh phở tươi) is used as proxy.",
+       "No usable NIN pork-bone broth; USDA home-prepared stock used as proxy."
+      ]
+     }
+    },
+    {
+     "key": "cha_ca",
+     "nameVi": "Bánh canh chả cá",
+     "aliases": [
+      "bánh canh chả cá Nha Trang"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "BANH_PHO_FRESH",
+        200,
+        "sợi bánh canh tươi (đại diện)"
+       ],
+       [
+        "CHA_CA_BASA_FRIED",
+        60
+       ],
+       [
+        "FISH_STOCK",
+        250
+       ],
+       [
+        "FISH_SAUCE",
+        5
+       ],
+       [
+        "SCALLION",
+        5
+       ]
+      ],
+      "assumptions": [
+       "Noodle and broth proxies as for bánh canh giò heo."
+      ]
+     }
+    },
+    {
+     "key": "tom",
+     "nameVi": "Bánh canh tôm",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "BANH_PHO_FRESH",
+        200,
+        "sợi bánh canh tươi (đại diện)"
+       ],
+       [
+        "SHRIMP_BOILED",
+        60
+       ],
+       [
+        "CHICKEN_STOCK",
+        250
+       ],
+       [
+        "FISH_SAUCE",
+        5
+       ],
+       [
+        "SCALLION",
+        5
+       ],
+       [
+        "OIL_MIXED",
+        3
+       ]
+      ],
+      "assumptions": [
+       "Noodle and broth proxies as for bánh canh giò heo."
+      ]
+     }
+    },
+    {
+     "key": "hai_san",
+     "nameVi": "Bánh canh hải sản",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "BANH_PHO_FRESH",
+        200,
+        "sợi bánh canh tươi (đại diện)"
+       ],
+       [
+        "SHRIMP_BOILED",
+        35
+       ],
+       [
+        "SQUID_STEAMED",
+        35
+       ],
+       [
+        "FISH_STOCK",
+        250
+       ],
+       [
+        "FISH_SAUCE",
+        5
+       ],
+       [
+        "SCALLION",
+        5
+       ],
+       [
+        "OIL_MIXED",
+        3
+       ]
+      ],
+      "assumptions": [
+       "Mixed shrimp and steamed squid topping; noodle proxy as bánh canh giò heo."
+      ]
+     }
+    },
+    {
+     "key": "ghe",
+     "nameVi": "Bánh canh ghẹ",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "BANH_PHO_FRESH",
+        200,
+        "sợi bánh canh tươi (đại diện)"
+       ],
+       [
+        "CRAB_FLOWER_RAW",
+        65,
+        "thịt ghẹ trước khi nấu"
+       ],
+       [
+        "FISH_STOCK",
+        250
+       ],
+       [
+        "FISH_SAUCE",
+        5
+       ],
+       [
+        "SCALLION",
+        5
+       ],
+       [
+        "OIL_MIXED",
+        3
+       ]
+      ],
+      "finalEdibleGrams": 520,
+      "assumptions": [
+       "Edible flower crab meat (shell excluded); ~8 g cooking moisture loss assumed."
+      ]
+     }
+    },
+    {
+     "key": "trang_bang",
+     "nameVi": "Bánh canh Trảng Bàng",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "BANH_PHO_FRESH",
+        200,
+        "sợi bánh canh tươi (đại diện)"
+       ],
+       [
+        "PORK_MED_FAT_BOILED",
+        70,
+        "thịt heo luộc thái lát"
+       ],
+       [
+        "CHICKEN_STOCK",
+        250,
+        "nước dùng trong"
+       ],
+       [
+        "FISH_SAUCE",
+        5
+       ],
+       [
+        "SCALLION",
+        5
+       ]
+      ],
+      "assumptions": [
+       "Trảng Bàng style with sliced boiled pork and clear broth; herbs served on side excluded."
+      ]
+     }
+    },
+    {
+     "key": "nam_pho",
+     "nameVi": "Bánh canh Nam Phổ",
+     "aliases": [
+      "bánh canh Huế"
+     ]
+    }
+   ]
+  },
+  "banh_cuon": {
+   "servingUnit": "đĩa",
+   "mediumGrams": 300,
+   "variants": [
+    {
+     "key": "nhan_thit",
+     "nameVi": "Bánh cuốn nhân thịt mộc nhĩ",
+     "aliases": [
+      "bánh cuốn nhân thịt"
+     ],
+     "aiKeys": [
+      "nhan_thit",
+      "nhan_thit_cha"
+     ],
+     "direct": {
+      "component": "DISH_BANH_CUON_THIT",
+      "equivalence": "SAME_DISH"
+     }
+    },
+    {
+     "key": "trung",
+     "nameVi": "Bánh cuốn trứng",
+     "aliases": [
+      "bánh cuốn Cao Bằng"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "RICE_FLOUR",
+        80
+       ],
+       [
+        "WATER",
+        160
+       ],
+       [
+        "EGG_HEN_RAW",
+        50,
+        "1 trứng gà tráng cùng bánh"
+       ],
+       [
+        "OIL_MIXED",
+        3
+       ],
+       [
+        "FISH_SAUCE",
+        20
+       ],
+       [
+        "SUGAR",
+        5
+       ],
+       [
+        "WATER",
+        30
+       ]
+      ],
+      "finalEdibleGrams": 335,
+      "assumptions": [
+       "Plain rice sheets steamed with one hen egg plus dipping sauce."
+      ]
+     }
+    },
+    {
+     "key": "khong_nhan",
+     "nameVi": "Bánh cuốn không nhân (bánh cuốn chay)",
+     "aliases": [
+      "bánh cuốn trơn",
+      "bánh ướt"
+     ],
+     "aiKeys": [
+      "khong_nhan"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "RICE_FLOUR",
+        80
+       ],
+       [
+        "WATER",
+        160,
+        "nước pha bột hấp"
+       ],
+       [
+        "OIL_MIXED",
+        3
+       ],
+       [
+        "FISH_SAUCE",
+        20,
+        "nước mắm pha"
+       ],
+       [
+        "SUGAR",
+        5,
+        "nước mắm pha"
+       ],
+       [
+        "WATER",
+        30,
+        "nước mắm pha"
+       ]
+      ],
+      "finalEdibleGrams": 290,
+      "assumptions": [
+       "Plain steamed rice sheets (~235 g) plus dipping sauce (~55 g); ~8 g steam loss assumed."
+      ]
+     }
+    },
+    {
+     "key": "tom",
+     "nameVi": "Bánh cuốn tôm",
+     "aliases": [
+      "bánh cuốn tôm chấy"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "RICE_FLOUR",
+        80
+       ],
+       [
+        "WATER",
+        160
+       ],
+       [
+        "SHRIMP_BOILED",
+        45,
+        "tôm chấy/tôm luộc"
+       ],
+       [
+        "OIL_MIXED",
+        3
+       ],
+       [
+        "FISH_SAUCE",
+        20
+       ],
+       [
+        "SUGAR",
+        5
+       ],
+       [
+        "WATER",
+        30
+       ]
+      ],
+      "finalEdibleGrams": 335,
+      "assumptions": [
+       "Rice sheets with boiled/shredded shrimp filling plus dipping sauce."
+      ]
+     }
+    },
+    {
+     "key": "cha_lua",
+     "nameVi": "Bánh cuốn chả lụa",
+     "aliases": [
+      "bánh cuốn giò"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "DISH_BANH_CUON_THIT",
+        230
+       ],
+       [
+        "GIO_LUA",
+        50,
+        "chả lụa ăn kèm"
+       ]
+      ],
+      "assumptions": [
+       "NIN bánh cuốn nhân thịt (15010) served with 50 g NIN giò lụa (7069)."
+      ]
+     }
+    },
+    {
+     "key": "thanh_tri",
+     "nameVi": "Bánh cuốn Thanh Trì",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "RICE_FLOUR",
+        80
+       ],
+       [
+        "WATER",
+        160
+       ],
+       [
+        "OIL_MIXED",
+        5,
+        "mỡ hành"
+       ],
+       [
+        "SCALLION",
+        5,
+        "hành phi"
+       ],
+       [
+        "GIO_LUA",
+        40,
+        "chả lụa ăn kèm"
+       ],
+       [
+        "FISH_SAUCE",
+        20
+       ],
+       [
+        "SUGAR",
+        5
+       ],
+       [
+        "WATER",
+        30
+       ]
+      ],
+      "finalEdibleGrams": 335,
+      "assumptions": [
+       "Thanh Trì thin plain sheets brushed with scallion oil, served with chả lụa and dipping sauce."
+      ]
+     }
+    }
+   ]
+  },
+  "banh_khot": {
+   "servingUnit": "đĩa",
+   "mediumGrams": 200,
+   "variants": [
+    {
+     "key": "tom",
+     "nameVi": "Bánh khọt tôm",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "RICE_FLOUR",
+        60
+       ],
+       [
+        "COCONUT_MILK",
+        30
+       ],
+       [
+        "WATER",
+        100,
+        "nước pha bột"
+       ],
+       [
+        "SHRIMP_BOILED",
+        40
+       ],
+       [
+        "OIL_MIXED",
+        15,
+        "dầu hấp thụ khi chiên"
+       ],
+       [
+        "SCALLION",
+        5
+       ]
+      ],
+      "finalEdibleGrams": 200,
+      "assumptions": [
+       "One plate (~8 small cakes).",
+       "Final edible weight assumed 200 g (≈ 50 g water evaporates); oil absorption assumed 15 g. Not measured."
+      ]
+     }
+    },
+    {
+     "key": "thit",
+     "nameVi": "Bánh khọt thịt",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "RICE_FLOUR",
+        60
+       ],
+       [
+        "COCONUT_MILK",
+        30
+       ],
+       [
+        "WATER",
+        100,
+        "nước pha bột"
+       ],
+       [
+        "OIL_MIXED",
+        15,
+        "dầu hấp thụ khi chiên"
+       ],
+       [
+        "SCALLION",
+        5
+       ],
+       [
+        "PORK_MED_FAT_BOILED",
+        45
+       ]
+      ],
+      "finalEdibleGrams": 205,
+      "assumptions": [
+       "One plate (~8 cakes); pork filling; ~50 g evaporation and 15 g oil absorption assumed."
+      ]
+     }
+    },
+    {
+     "key": "tom_thit",
+     "nameVi": "Bánh khọt tôm thịt",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "RICE_FLOUR",
+        60
+       ],
+       [
+        "COCONUT_MILK",
+        30
+       ],
+       [
+        "WATER",
+        100
+       ],
+       [
+        "SHRIMP_BOILED",
+        30
+       ],
+       [
+        "PORK_MED_FAT_BOILED",
+        20
+       ],
+       [
+        "OIL_MIXED",
+        15
+       ],
+       [
+        "SCALLION",
+        5
+       ]
+      ],
+      "finalEdibleGrams": 200,
+      "assumptions": [
+       "As bánh khọt tôm; part of the shrimp replaced by pork."
+      ]
+     }
+    },
+    {
+     "key": "muc",
+     "nameVi": "Bánh khọt mực",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "RICE_FLOUR",
+        60
+       ],
+       [
+        "COCONUT_MILK",
+        30
+       ],
+       [
+        "WATER",
+        100,
+        "nước pha bột"
+       ],
+       [
+        "OIL_MIXED",
+        15,
+        "dầu hấp thụ khi chiên"
+       ],
+       [
+        "SCALLION",
+        5
+       ],
+       [
+        "SQUID_STEAMED",
+        40
+       ]
+      ],
+      "finalEdibleGrams": 200,
+      "assumptions": [
+       "One plate (~8 cakes); squid filling; ~50 g evaporation and 15 g oil absorption assumed."
+      ]
+     }
+    },
+    {
+     "key": "hai_san",
+     "nameVi": "Bánh khọt hải sản",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "RICE_FLOUR",
+        60
+       ],
+       [
+        "COCONUT_MILK",
+        30
+       ],
+       [
+        "WATER",
+        100,
+        "nước pha bột"
+       ],
+       [
+        "OIL_MIXED",
+        15,
+        "dầu hấp thụ khi chiên"
+       ],
+       [
+        "SCALLION",
+        5
+       ],
+       [
+        "SHRIMP_BOILED",
+        25
+       ],
+       [
+        "SQUID_STEAMED",
+        25
+       ]
+      ],
+      "finalEdibleGrams": 205,
+      "assumptions": [
+       "One plate (~8 cakes); shrimp and squid filling; ~55 g evaporation assumed."
+      ]
+     }
+    },
+    {
+     "key": "chay",
+     "nameVi": "Bánh khọt chay",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "RICE_FLOUR",
+        60
+       ],
+       [
+        "COCONUT_MILK",
+        30
+       ],
+       [
+        "WATER",
+        100,
+        "nước pha bột"
+       ],
+       [
+        "OIL_MIXED",
+        15,
+        "dầu hấp thụ khi chiên"
+       ],
+       [
+        "SCALLION",
+        5
+       ],
+       [
+        "TOFU_RAW",
+        45
+       ],
+       [
+        "MUNG_BEAN_COOKED",
+        15
+       ]
+      ],
+      "finalEdibleGrams": 210,
+      "assumptions": [
+       "Vegetarian filling of tofu and cooked mung beans; ~60 g evaporation assumed."
+      ]
+     }
+    }
+   ]
+  },
+  "banh_xeo": {
+   "servingUnit": "cái",
+   "mediumGrams": 220,
+   "variants": [
+    {
+     "key": "tom_thit",
+     "nameVi": "Bánh xèo tôm thịt",
+     "aliases": [],
+     "aiKeys": [
+      "tom_thit"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "RICE_FLOUR",
+        40
+       ],
+       [
+        "COCONUT_MILK",
+        20
+       ],
+       [
+        "WATER",
+        80
+       ],
+       [
+        "SHRIMP_BOILED",
+        30
+       ],
+       [
+        "PORK_MED_FAT_BOILED",
+        30
+       ],
+       [
+        "BEAN_SPROUT",
+        40
+       ],
+       [
+        "OIL_MIXED",
+        15
+       ],
+       [
+        "SCALLION",
+        5
+       ]
+      ],
+      "finalEdibleGrams": 220,
+      "assumptions": [
+       "One medium crêpe without the lettuce/herb wrap and dipping sauce.",
+       "Final edible weight assumed 220 g (≈ 40 g water evaporates); oil absorption 15 g. Not measured."
+      ]
+     }
+    },
+    {
+     "key": "hai_san",
+     "nameVi": "Bánh xèo hải sản",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "RICE_FLOUR",
+        40
+       ],
+       [
+        "COCONUT_MILK",
+        20
+       ],
+       [
+        "WATER",
+        80
+       ],
+       [
+        "BEAN_SPROUT",
+        40
+       ],
+       [
+        "OIL_MIXED",
+        15,
+        "dầu hấp thụ khi chiên"
+       ],
+       [
+        "SCALLION",
+        5
+       ],
+       [
+        "SHRIMP_BOILED",
+        30
+       ],
+       [
+        "SQUID_STEAMED",
+        30
+       ]
+      ],
+      "finalEdibleGrams": 220,
+      "assumptions": [
+       "One medium crêpe without herbs/dipping sauce; ~40 g evaporation and 15 g oil assumed."
+      ]
+     }
+    },
+    {
+     "key": "muc",
+     "nameVi": "Bánh xèo mực",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "RICE_FLOUR",
+        40
+       ],
+       [
+        "COCONUT_MILK",
+        20
+       ],
+       [
+        "WATER",
+        80
+       ],
+       [
+        "BEAN_SPROUT",
+        40
+       ],
+       [
+        "OIL_MIXED",
+        15,
+        "dầu hấp thụ khi chiên"
+       ],
+       [
+        "SCALLION",
+        5
+       ],
+       [
+        "SQUID_STEAMED",
+        55
+       ]
+      ],
+      "finalEdibleGrams": 215,
+      "assumptions": [
+       "Squid filling; evaporation and oil as bánh xèo tôm thịt."
+      ]
+     }
+    },
+    {
+     "key": "bo",
+     "nameVi": "Bánh xèo bò",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "RICE_FLOUR",
+        40
+       ],
+       [
+        "COCONUT_MILK",
+        20
+       ],
+       [
+        "WATER",
+        80
+       ],
+       [
+        "BEAN_SPROUT",
+        40
+       ],
+       [
+        "OIL_MIXED",
+        15,
+        "dầu hấp thụ khi chiên"
+       ],
+       [
+        "SCALLION",
+        5
+       ],
+       [
+        "BEEF_ROUND_GRILLED",
+        55
+       ]
+      ],
+      "finalEdibleGrams": 215,
+      "assumptions": [
+       "Beef filling; evaporation and oil as bánh xèo tôm thịt."
+      ]
+     }
+    },
+    {
+     "key": "chay",
+     "nameVi": "Bánh xèo chay",
+     "aliases": [],
+     "aiKeys": [
+      "chay"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "RICE_FLOUR",
+        40
+       ],
+       [
+        "COCONUT_MILK",
+        20
+       ],
+       [
+        "WATER",
+        80
+       ],
+       [
+        "BEAN_SPROUT",
+        60
+       ],
+       [
+        "SHIITAKE_FRESH",
+        30
+       ],
+       [
+        "OIL_MIXED",
+        15
+       ]
+      ],
+      "finalEdibleGrams": 205,
+      "assumptions": [
+       "Vegetarian filling of bean sprouts and mushrooms; evaporation/oil as bánh xèo tôm thịt."
+      ]
+     }
+    },
+    {
+     "key": "mien_trung",
+     "nameVi": "Bánh xèo miền Trung (cỡ nhỏ)",
+     "aliases": [
+      "bánh xèo Quảng Ngãi",
+      "bánh xèo Bình Định"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "RICE_FLOUR",
+        35
+       ],
+       [
+        "WATER",
+        70
+       ],
+       [
+        "SHRIMP_BOILED",
+        25
+       ],
+       [
+        "PORK_MED_FAT_BOILED",
+        20
+       ],
+       [
+        "BEAN_SPROUT",
+        30
+       ],
+       [
+        "OIL_MIXED",
+        15
+       ],
+       [
+        "SCALLION",
+        5
+       ]
+      ],
+      "finalEdibleGrams": 165,
+      "assumptions": [
+       "Central-region smaller crisp crêpe without coconut milk; ~35 g evaporation assumed."
+      ]
+     }
+    },
+    {
+     "key": "mien_tay",
+     "nameVi": "Bánh xèo miền Tây (cỡ lớn)",
+     "aliases": [
+      "bánh xèo Nam Bộ"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "RICE_FLOUR",
+        55
+       ],
+       [
+        "COCONUT_MILK",
+        35
+       ],
+       [
+        "WATER",
+        100
+       ],
+       [
+        "SHRIMP_BOILED",
+        40
+       ],
+       [
+        "PORK_MED_FAT_BOILED",
+        40
+       ],
+       [
+        "MUNG_BEAN_COOKED",
+        25
+       ],
+       [
+        "BEAN_SPROUT",
+        50
+       ],
+       [
+        "OIL_MIXED",
+        20
+       ],
+       [
+        "SCALLION",
+        5
+       ]
+      ],
+      "finalEdibleGrams": 310,
+      "assumptions": [
+       "Mekong-delta large crêpe with coconut milk and mung bean; ~60 g evaporation assumed."
+      ]
+     }
+    }
+   ]
+  },
+  "bun_bo": {
+   "servingUnit": "tô",
+   "mediumGrams": 550,
+   "variants": [
+    {
+     "key": "tai",
+     "nameVi": "Bún bò tái",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "BUN_FRESH",
+        200
+       ],
+       [
+        "BEEF_SHANK_STEAMED",
+        70,
+        "thịt bò chín trong nước dùng"
+       ],
+       [
+        "BEEF_STOCK",
+        300
+       ],
+       [
+        "SA_TE",
+        5
+       ],
+       [
+        "FISH_SAUCE",
+        5
+       ],
+       [
+        "SCALLION",
+        5
+       ]
+      ],
+      "assumptions": [
+       "Beef is assumed fully cooked by the hot broth; steamed shank used as the cooked-beef component.",
+       "Pork-blood cubes, chả and herbs not included."
+      ]
+     }
+    },
+    {
+     "key": "nam",
+     "nameVi": "Bún bò nạm",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "BUN_FRESH",
+        200
+       ],
+       [
+        "BEEF_STOCK",
+        300
+       ],
+       [
+        "SA_TE",
+        5
+       ],
+       [
+        "FISH_SAUCE",
+        5
+       ],
+       [
+        "SCALLION",
+        5
+       ],
+       [
+        "BEEF_BRISKET_LEAN_COOKED",
+        70
+       ]
+      ],
+      "assumptions": [
+       "USDA braised lean brisket used for nạm bò."
+      ]
+     }
+    },
+    {
+     "key": "gan",
+     "nameVi": "Bún bò gân",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "BUN_FRESH",
+        200
+       ],
+       [
+        "BEEF_STOCK",
+        300
+       ],
+       [
+        "SA_TE",
+        5
+       ],
+       [
+        "FISH_SAUCE",
+        5
+       ],
+       [
+        "SCALLION",
+        5
+       ],
+       [
+        "BEEF_TENDON_BRAISED",
+        70
+       ]
+      ],
+      "assumptions": [
+       "NIN braised beef tendon (7043006)."
+      ]
+     }
+    },
+    {
+     "key": "gio_heo",
+     "nameVi": "Bún bò giò heo",
+     "aliases": [
+      "bún bò chân giò"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "BUN_FRESH",
+        200
+       ],
+       [
+        "PORK_LEG_BOILED",
+        100
+       ],
+       [
+        "BEEF_STOCK",
+        300
+       ],
+       [
+        "SA_TE",
+        5
+       ],
+       [
+        "FISH_SAUCE",
+        5
+       ],
+       [
+        "SCALLION",
+        5
+       ]
+      ],
+      "assumptions": [
+       "Edible pork-knuckle meat 100 g (bone excluded)."
+      ]
+     }
+    },
+    {
+     "key": "cha_cua",
+     "nameVi": "Bún bò chả cua",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "BUN_FRESH",
+        200
+       ],
+       [
+        "BEEF_STOCK",
+        300
+       ],
+       [
+        "SA_TE",
+        5
+       ],
+       [
+        "FISH_SAUCE",
+        5
+       ],
+       [
+        "SCALLION",
+        5
+       ],
+       [
+        "CRAB_MEAT",
+        40
+       ],
+       [
+        "PORK_MED_FAT_BOILED",
+        35
+       ]
+      ],
+      "assumptions": [
+       "Chả cua modeled as 40 g crab meat + 35 g pork; pork-blood cube excluded."
+      ]
+     }
+    },
+    {
+     "key": "bo_vien",
+     "nameVi": "Bún bò bò viên",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "BUN_FRESH",
+        200
+       ],
+       [
+        "BEEF_STOCK",
+        300
+       ],
+       [
+        "SA_TE",
+        5
+       ],
+       [
+        "FISH_SAUCE",
+        5
+       ],
+       [
+        "SCALLION",
+        5
+       ],
+       [
+        "GIO_BO",
+        65,
+        "bò viên (đại diện bằng giò bò)"
+       ]
+      ],
+      "assumptions": [
+       "NIN steamed minced beef (giò bò 7068) used as proxy for bò viên."
+      ]
+     }
+    },
+    {
+     "key": "dac_biet",
+     "nameVi": "Bún bò đặc biệt (thập cẩm)",
+     "aliases": [
+      "bún bò Huế đặc biệt"
+     ],
+     "aiKeys": [
+      "dac_biet"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "BUN_FRESH",
+        200
+       ],
+       [
+        "BEEF_STOCK",
+        300
+       ],
+       [
+        "SA_TE",
+        5
+       ],
+       [
+        "FISH_SAUCE",
+        5
+       ],
+       [
+        "SCALLION",
+        5
+       ],
+       [
+        "BEEF_SHANK_STEAMED",
+        35
+       ],
+       [
+        "PORK_LEG_BOILED",
+        45
+       ],
+       [
+        "GIO_BO",
+        30
+       ],
+       [
+        "PORK_BLOOD_BOILED",
+        25
+       ]
+      ],
+      "assumptions": [
+       "Mixed special bowl: beef, pork knuckle meat, bò viên proxy and boiled pork blood."
+      ]
+     }
+    }
+   ]
+  },
+  "bun_cha": {
+   "servingUnit": "suất",
+   "mediumGrams": 400,
+   "variants": [
+    {
+     "key": "cha_mieng",
+     "nameVi": "Bún chả miếng (thịt nướng thái miếng)",
+     "aliases": [
+      "bún chả thịt nướng"
+     ]
+    },
+    {
+     "key": "cha_vien",
+     "nameVi": "Bún chả viên",
+     "aliases": [
+      "bún chả băm"
+     ]
+    },
+    {
+     "key": "thap_cam",
+     "nameVi": "Bún chả thập cẩm (chả miếng và chả viên)",
+     "aliases": [],
+     "aiKeys": [
+      "thuong"
+     ],
+     "direct": {
+      "component": "DISH_BUN_CHA",
+      "equivalence": "SAME_DISH",
+      "note": "NIN 'Bún chả' (Hà Nội style, chả miếng + chả viên)."
+     }
+    },
+    {
+     "key": "co_nem",
+     "nameVi": "Bún chả kèm nem rán",
+     "aliases": [
+      "bún chả nem"
+     ],
+     "aiKeys": [
+      "co_nem"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "DISH_BUN_CHA",
+        350
+       ],
+       [
+        "NEM_RAN",
+        60,
+        "1 cái nem rán"
+       ]
+      ],
+      "assumptions": [
+       "NIN bún chả (15034) plus one NIN fried spring roll (15063)."
+      ]
+     }
+    }
+   ]
+  },
+  "ca_chien": {
+   "servingUnit": "phần",
+   "mediumGrams": 150,
+   "variants": [
+    {
+     "key": "ro_phi",
+     "nameVi": "Cá rô phi chiên",
+     "aliases": [],
+     "direct": {
+      "component": "DISH_CA_RO_PHI_CHIEN",
+      "equivalence": "SAME_DISH"
+     }
+    },
+    {
+     "key": "dieu_hong",
+     "nameVi": "Cá diêu hồng chiên",
+     "aliases": [
+      "cá điêu hồng chiên"
+     ]
+    },
+    {
+     "key": "loc",
+     "nameVi": "Cá lóc chiên",
+     "aliases": [
+      "cá quả chiên"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "FISH_SNAKEHEAD_RAW",
+        160
+       ],
+       [
+        "OIL_MIXED",
+        12,
+        "dầu hấp thụ khi chiên"
+       ]
+      ],
+      "finalEdibleGrams": 140,
+      "assumptions": [
+       "Pan-fried snakehead fillet: ~20% moisture loss and 12 g oil absorption assumed."
+      ]
+     }
+    },
+    {
+     "key": "basa",
+     "nameVi": "Cá basa chiên",
+     "aliases": [
+      "cá tra chiên"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "FISH_BASA_RAW",
+        160
+       ],
+       [
+        "OIL_MIXED",
+        12,
+        "dầu hấp thụ khi chiên"
+       ]
+      ],
+      "finalEdibleGrams": 140,
+      "assumptions": [
+       "Pan-fried basa fillet: ~20% moisture loss and 12 g oil absorption assumed."
+      ]
+     }
+    },
+    {
+     "key": "thu",
+     "nameVi": "Cá thu chiên",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "FISH_MACKEREL_RAW",
+        160
+       ],
+       [
+        "OIL_MIXED",
+        10,
+        "dầu hấp thụ khi chiên"
+       ]
+      ],
+      "finalEdibleGrams": 140,
+      "assumptions": [
+       "Pan-fried mackerel steak: ~19% moisture loss and 10 g oil absorption assumed."
+      ]
+     }
+    },
+    {
+     "key": "nuc",
+     "nameVi": "Cá nục chiên",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "FISH_ANCHOVY_RAW",
+        160
+       ],
+       [
+        "OIL_MIXED",
+        12,
+        "dầu hấp thụ khi chiên"
+       ]
+      ],
+      "finalEdibleGrams": 140,
+      "assumptions": [
+       "Pan-fried scad/anchovy (cá nục): ~20% moisture loss and 12 g oil absorption assumed."
+      ]
+     }
+    },
+    {
+     "key": "chim",
+     "nameVi": "Cá chim chiên",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "FISH_POMFRET_RAW",
+        160
+       ],
+       [
+        "OIL_MIXED",
+        12,
+        "dầu hấp thụ khi chiên"
+       ]
+      ],
+      "finalEdibleGrams": 140,
+      "assumptions": [
+       "Pan-fried pomfret: ~20% moisture loss and 12 g oil absorption assumed."
+      ]
+     }
+    },
+    {
+     "key": "chien_xu",
+     "nameVi": "Cá chiên xù (tẩm bột chiên giòn)",
+     "aliases": [
+      "cá tẩm bột chiên"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "FISH_BASA_RAW",
+        140
+       ],
+       [
+        "BREADING_PANKO",
+        25,
+        "bột chiên xù"
+       ],
+       [
+        "OIL_MIXED",
+        18,
+        "dầu hấp thụ"
+       ]
+      ],
+      "finalEdibleGrams": 155,
+      "assumptions": [
+       "Breaded deep-fried basa fillet; ~28 g moisture loss and 18 g oil absorption assumed."
+      ]
+     }
+    },
+    {
+     "key": "sot_ca_chua",
+     "nameVi": "Cá chiên sốt cà chua",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "DISH_CA_RO_PHI_CHIEN",
+        130
+       ],
+       [
+        "TOMATO_RAW",
+        60
+       ],
+       [
+        "OIL_MIXED",
+        5
+       ],
+       [
+        "FISH_SAUCE",
+        5
+       ],
+       [
+        "SUGAR",
+        3
+       ],
+       [
+        "SCALLION",
+        3
+       ]
+      ],
+      "finalEdibleGrams": 185,
+      "assumptions": [
+       "Fried tilapia simmered in tomato sauce; ~21 g sauce reduction assumed."
+      ]
+     }
+    },
+    {
+     "key": "chien_nuoc_mam",
+     "nameVi": "Cá chiên nước mắm",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "DISH_CA_RO_PHI_CHIEN",
+        140
+       ],
+       [
+        "FISH_SAUCE",
+        10
+       ],
+       [
+        "SUGAR",
+        6
+       ],
+       [
+        "OIL_MIXED",
+        5
+       ]
+      ],
+      "finalEdibleGrams": 155,
+      "assumptions": [
+       "Fried tilapia glazed with fish sauce and sugar."
+      ]
+     }
+    }
+   ]
+  },
+  "chao_long": {
+   "servingUnit": "tô",
+   "mediumGrams": 450,
+   "variants": [
+    {
+     "key": "thap_cam",
+     "nameVi": "Cháo lòng thập cẩm",
+     "aliases": [
+      "cháo lòng đầy đủ"
+     ],
+     "direct": {
+      "component": "DISH_CHAO_LONG",
+      "equivalence": "SAME_DISH"
+     }
+    },
+    {
+     "key": "long_tiet",
+     "nameVi": "Cháo lòng tiết",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "RICE_WHITE_RAW",
+        40,
+        "gạo nấu cháo"
+       ],
+       [
+        "CHICKEN_STOCK",
+        320,
+        "nước dùng xương (đại diện)"
+       ],
+       [
+        "FISH_SAUCE",
+        5
+       ],
+       [
+        "SCALLION",
+        3
+       ],
+       [
+        "PORK_INTESTINE_SMALL_BOILED",
+        45
+       ],
+       [
+        "PORK_BLOOD_BOILED",
+        45
+       ]
+      ],
+      "finalEdibleGrams": 440,
+      "assumptions": [
+       "Bone-broth porridge with boiled small intestine and pork blood."
+      ]
+     }
+    },
+    {
+     "key": "doi",
+     "nameVi": "Cháo lòng dồi",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "RICE_WHITE_RAW",
+        40,
+        "gạo nấu cháo"
+       ],
+       [
+        "CHICKEN_STOCK",
+        320,
+        "nước dùng xương (đại diện)"
+       ],
+       [
+        "FISH_SAUCE",
+        5
+       ],
+       [
+        "SCALLION",
+        3
+       ],
+       [
+        "PORK_DOI_BOILED",
+        80
+       ]
+      ],
+      "finalEdibleGrams": 430,
+      "assumptions": [
+       "Bone-broth porridge with boiled dồi lợn (NIN 7067)."
+      ]
+     }
+    },
+    {
+     "key": "gan_tim",
+     "nameVi": "Cháo lòng gan tim",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "RICE_WHITE_RAW",
+        40,
+        "gạo nấu cháo"
+       ],
+       [
+        "CHICKEN_STOCK",
+        320,
+        "nước dùng xương (đại diện)"
+       ],
+       [
+        "FISH_SAUCE",
+        5
+       ],
+       [
+        "SCALLION",
+        3
+       ],
+       [
+        "PORK_LIVER_BOILED",
+        45
+       ],
+       [
+        "PORK_HEART_BOILED",
+        45
+       ]
+      ],
+      "finalEdibleGrams": 440,
+      "assumptions": [
+       "Bone-broth porridge with boiled pork liver and heart."
+      ]
+     }
+    },
+    {
+     "key": "kem_quay",
+     "nameVi": "Cháo lòng kèm quẩy",
+     "aliases": [
+      "cháo lòng ăn với quẩy"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "DISH_CHAO_LONG",
+        420
+       ],
+       [
+        "BANH_QUAY",
+        40,
+        "quẩy ăn kèm"
+       ]
+      ],
+      "assumptions": [
+       "NIN cháo lòng (15042) served with 40 g NIN quẩy (1014)."
+      ]
+     }
+    },
+    {
+     "key": "chao_trang",
+     "nameVi": "Cháo nấu nước lòng (không lòng)",
+     "aliases": [
+      "cháo trắng lòng"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "RICE_WHITE_RAW",
+        40,
+        "gạo nấu cháo"
+       ],
+       [
+        "CHICKEN_STOCK",
+        320,
+        "nước dùng xương (đại diện)"
+       ],
+       [
+        "FISH_SAUCE",
+        5
+       ],
+       [
+        "SCALLION",
+        3
+       ]
+      ],
+      "finalEdibleGrams": 350,
+      "assumptions": [
+       "Rice porridge cooked in bone broth without offal; ~18 g evaporation assumed."
+      ]
+     }
+    }
+   ]
+  },
+  "com_ga": {
+   "servingUnit": "đĩa",
+   "mediumGrams": 350,
+   "variants": [
+    {
+     "key": "ga_xe",
+     "nameVi": "Cơm gà xé",
+     "aliases": [],
+     "aiKeys": [
+      "ga_xe"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "RICE_COOKED",
+        250
+       ],
+       [
+        "CHICKEN_LOCAL_BOILED",
+        90,
+        "gà ta luộc xé"
+       ],
+       [
+        "OIL_MIXED",
+        5,
+        "mỡ gà/dầu"
+       ],
+       [
+        "FISH_SAUCE",
+        10
+       ],
+       [
+        "CUCUMBER",
+        25
+       ],
+       [
+        "HERBS",
+        10
+       ]
+      ],
+      "assumptions": [
+       "Shredded boiled chicken over rice lightly seasoned with chicken fat/oil."
+      ]
+     }
+    },
+    {
+     "key": "ga_luoc",
+     "nameVi": "Cơm gà luộc",
+     "aliases": [],
+     "aiKeys": [
+      "ga_luoc"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "RICE_COOKED",
+        250
+       ],
+       [
+        "CHICKEN_LOCAL_BOILED",
+        100
+       ],
+       [
+        "FISH_SAUCE",
+        10,
+        "nước mắm gừng"
+       ],
+       [
+        "CUCUMBER",
+        30
+       ]
+      ],
+      "assumptions": [
+       "Plain cooked rice; rice cooked in chicken fat (cơm gà Hội An/Hải Nam) would be higher in fat."
+      ]
+     }
+    },
+    {
+     "key": "ga_chien",
+     "nameVi": "Cơm gà chiên",
+     "aliases": [],
+     "aiKeys": [
+      "ga_chien"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "RICE_COOKED",
+        250
+       ],
+       [
+        "FF_CHICKEN_DRUMSTICK",
+        120,
+        "đùi gà chiên tẩm bột (đại diện)"
+       ],
+       [
+        "FISH_SAUCE",
+        10
+       ],
+       [
+        "CUCUMBER",
+        30
+       ]
+      ],
+      "assumptions": [
+       "USDA breaded fried drumstick used as proxy for Vietnamese fried chicken."
+      ]
+     }
+    },
+    {
+     "key": "ga_nuong",
+     "nameVi": "Cơm gà nướng",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "RICE_COOKED",
+        250
+       ],
+       [
+        "CHICKEN_DRUMSTICK_ROASTED",
+        120
+       ],
+       [
+        "FISH_SAUCE",
+        10
+       ],
+       [
+        "CUCUMBER",
+        30
+       ]
+      ],
+      "assumptions": [
+       "Roasted drumstick without marinade (honey/sugar not included)."
+      ]
+     }
+    },
+    {
+     "key": "ga_xoi_mo",
+     "nameVi": "Cơm gà xối mỡ (gà giòn)",
+     "aliases": [
+      "cơm gà giòn"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "RICE_COOKED",
+        250
+       ],
+       [
+        "FF_CHICKEN_DRUMSTICK",
+        120,
+        "đùi gà chiên giòn (đại diện)"
+       ],
+       [
+        "OIL_MIXED",
+        8,
+        "dầu chiên cơm"
+       ],
+       [
+        "FISH_SAUCE",
+        10
+       ],
+       [
+        "CUCUMBER",
+        25
+       ]
+      ],
+      "assumptions": [
+       "Crispy-skin chicken (USDA fried drumstick proxy) over oil-fried rice."
+      ]
+     }
+    },
+    {
+     "key": "hoi_an",
+     "nameVi": "Cơm gà Hội An",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "RICE_COOKED",
+        250
+       ],
+       [
+        "CHICKEN_LOCAL_BOILED",
+        90
+       ],
+       [
+        "OIL_MIXED",
+        10,
+        "mỡ gà nấu cơm"
+       ],
+       [
+        "FISH_SAUCE",
+        10
+       ],
+       [
+        "CARROT",
+        20,
+        "đồ chua"
+       ],
+       [
+        "HERBS",
+        10
+       ]
+      ],
+      "assumptions": [
+       "Hội An style: rice cooked with chicken fat (~10 g oil proxy) and shredded local chicken."
+      ]
+     }
+    },
+    {
+     "key": "tam_ky",
+     "nameVi": "Cơm gà Tam Kỳ",
+     "aliases": []
+    },
+    {
+     "key": "hai_nam",
+     "nameVi": "Cơm gà Hải Nam",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "RICE_COOKED",
+        250
+       ],
+       [
+        "CHICKEN_LOCAL_BOILED",
+        110
+       ],
+       [
+        "OIL_MIXED",
+        10,
+        "mỡ gà nấu cơm"
+       ],
+       [
+        "FISH_SAUCE",
+        10
+       ],
+       [
+        "CUCUMBER",
+        30
+       ]
+      ],
+      "assumptions": [
+       "Hainanese style: poached chicken with oil/fat-cooked rice; ginger-garlic sauce excluded."
+      ]
+     }
+    }
+   ]
+  },
+  "com_tam": {
+   "servingUnit": "đĩa",
+   "mediumGrams": 400,
+   "variants": [
+    {
+     "key": "suon",
+     "nameVi": "Cơm tấm sườn nướng",
+     "aliases": [
+      "cơm tấm sườn"
+     ],
+     "aiKeys": [
+      "suon"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "RICE_COOKED",
+        250,
+        "cơm tấm (gạo tấm, cùng thành phần gạo trắng)"
+       ],
+       [
+        "PORK_RIBS_RAW",
+        130,
+        "sườn sống trước khi nướng"
+       ],
+       [
+        "SUGAR",
+        5,
+        "ướp"
+       ],
+       [
+        "FISH_SAUCE",
+        5,
+        "ướp"
+       ],
+       [
+        "OIL_MIXED",
+        5,
+        "mỡ hành"
+       ],
+       [
+        "SCALLION",
+        5
+       ],
+       [
+        "FISH_SAUCE",
+        10,
+        "nước mắm pha"
+       ],
+       [
+        "SUGAR",
+        8,
+        "nước mắm pha"
+       ],
+       [
+        "WATER",
+        20,
+        "nước mắm pha"
+       ],
+       [
+        "CUCUMBER",
+        20
+       ],
+       [
+        "CARROT",
+        10,
+        "đồ chua"
+       ],
+       [
+        "WHITE_RADISH",
+        10,
+        "đồ chua"
+       ]
+      ],
+      "finalEdibleGrams": 443,
+      "assumptions": [
+       "Grilling removes ≈ 35 g water from 130 g raw pork chop (yield ≈ 73%, assumed, not measured).",
+       "All dipping sauce assumed consumed."
+      ]
+     }
+    },
+    {
+     "key": "suon_bi",
+     "nameVi": "Cơm tấm sườn bì",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "RICE_COOKED",
+        250
+       ],
+       [
+        "PORK_RIBS_RAW",
+        130
+       ],
+       [
+        "SUGAR",
+        5
+       ],
+       [
+        "FISH_SAUCE",
+        5
+       ],
+       [
+        "OIL_MIXED",
+        5,
+        "mỡ hành"
+       ],
+       [
+        "SCALLION",
+        5
+       ],
+       [
+        "FISH_SAUCE",
+        10,
+        "nước mắm pha"
+       ],
+       [
+        "SUGAR",
+        8,
+        "nước mắm pha"
+       ],
+       [
+        "WATER",
+        20,
+        "nước mắm pha"
+       ],
+       [
+        "CUCUMBER",
+        20
+       ],
+       [
+        "CARROT",
+        10,
+        "đồ chua"
+       ],
+       [
+        "WHITE_RADISH",
+        10,
+        "đồ chua"
+       ],
+       [
+        "PORK_SKIN_RAW",
+        30,
+        "bì"
+       ]
+      ],
+      "finalEdibleGrams": 473,
+      "assumptions": [
+       "As cơm tấm sườn plus 30 g pork skin (bì); thính not included."
+      ]
+     }
+    },
+    {
+     "key": "suon_bi_cha",
+     "nameVi": "Cơm tấm sườn bì chả",
+     "aliases": [],
+     "aiKeys": [
+      "suon_bi_cha"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "RICE_COOKED",
+        250
+       ],
+       [
+        "PORK_RIBS_RAW",
+        130
+       ],
+       [
+        "SUGAR",
+        5
+       ],
+       [
+        "FISH_SAUCE",
+        5
+       ],
+       [
+        "OIL_MIXED",
+        5
+       ],
+       [
+        "SCALLION",
+        5
+       ],
+       [
+        "FISH_SAUCE",
+        10
+       ],
+       [
+        "SUGAR",
+        8
+       ],
+       [
+        "WATER",
+        20
+       ],
+       [
+        "CUCUMBER",
+        20
+       ],
+       [
+        "CARROT",
+        10,
+        "đồ chua"
+       ],
+       [
+        "WHITE_RADISH",
+        10,
+        "đồ chua"
+       ],
+       [
+        "PORK_SKIN_RAW",
+        30,
+        "bì (da heo luộc thái sợi)"
+       ],
+       [
+        "EGG_HEN_RAW",
+        25,
+        "chả trứng hấp"
+       ],
+       [
+        "PORK_MED_FAT_RAW",
+        25,
+        "chả trứng hấp"
+       ]
+      ],
+      "finalEdibleGrams": 523,
+      "assumptions": [
+       "As cơm tấm sườn plus bì 30 g and steamed egg-pork meatloaf 50 g; thính (rice powder) in bì not included.",
+       "Steaming/boiling weight changes of bì and chả assumed negligible."
+      ]
+     }
+    },
+    {
+     "key": "suon_op_la",
+     "nameVi": "Cơm tấm sườn ốp la",
+     "aliases": [
+      "cơm tấm sườn trứng"
+     ],
+     "aiKeys": [
+      "suon_trung"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "RICE_COOKED",
+        250
+       ],
+       [
+        "PORK_RIBS_RAW",
+        130
+       ],
+       [
+        "SUGAR",
+        5
+       ],
+       [
+        "FISH_SAUCE",
+        5
+       ],
+       [
+        "OIL_MIXED",
+        5
+       ],
+       [
+        "SCALLION",
+        5
+       ],
+       [
+        "FISH_SAUCE",
+        10
+       ],
+       [
+        "SUGAR",
+        8
+       ],
+       [
+        "WATER",
+        20
+       ],
+       [
+        "CUCUMBER",
+        20
+       ],
+       [
+        "CARROT",
+        10,
+        "đồ chua"
+       ],
+       [
+        "WHITE_RADISH",
+        10,
+        "đồ chua"
+       ],
+       [
+        "EGG_FRIED",
+        50,
+        "1 trứng ốp la"
+       ]
+      ],
+      "finalEdibleGrams": 493,
+      "assumptions": [
+       "As cơm tấm sườn plus one fried egg."
+      ]
+     }
+    },
+    {
+     "key": "bi_cha",
+     "nameVi": "Cơm tấm bì chả",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "RICE_COOKED",
+        250
+       ],
+       [
+        "PORK_SKIN_RAW",
+        40,
+        "bì"
+       ],
+       [
+        "EGG_HEN_RAW",
+        35,
+        "chả trứng hấp"
+       ],
+       [
+        "PORK_MED_FAT_RAW",
+        35,
+        "chả trứng hấp"
+       ],
+       [
+        "OIL_MIXED",
+        5,
+        "mỡ hành"
+       ],
+       [
+        "SCALLION",
+        5
+       ],
+       [
+        "FISH_SAUCE",
+        10,
+        "nước mắm pha"
+       ],
+       [
+        "SUGAR",
+        8,
+        "nước mắm pha"
+       ],
+       [
+        "WATER",
+        20,
+        "nước mắm pha"
+       ],
+       [
+        "CUCUMBER",
+        20
+       ],
+       [
+        "CARROT",
+        10,
+        "đồ chua"
+       ],
+       [
+        "WHITE_RADISH",
+        10,
+        "đồ chua"
+       ]
+      ],
+      "finalEdibleGrams": 448,
+      "assumptions": [
+       "Broken rice with bì and steamed egg-pork meatloaf (chả trứng)."
+      ]
+     }
+    },
+    {
+     "key": "dac_biet",
+     "nameVi": "Cơm tấm đặc biệt (sườn, bì, chả, trứng)",
+     "aliases": [
+      "cơm tấm thập cẩm"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "RICE_COOKED",
+        250
+       ],
+       [
+        "PORK_RIBS_RAW",
+        130
+       ],
+       [
+        "SUGAR",
+        5
+       ],
+       [
+        "FISH_SAUCE",
+        5
+       ],
+       [
+        "OIL_MIXED",
+        5,
+        "mỡ hành"
+       ],
+       [
+        "SCALLION",
+        5
+       ],
+       [
+        "FISH_SAUCE",
+        10,
+        "nước mắm pha"
+       ],
+       [
+        "SUGAR",
+        8,
+        "nước mắm pha"
+       ],
+       [
+        "WATER",
+        20,
+        "nước mắm pha"
+       ],
+       [
+        "CUCUMBER",
+        20
+       ],
+       [
+        "CARROT",
+        10,
+        "đồ chua"
+       ],
+       [
+        "WHITE_RADISH",
+        10,
+        "đồ chua"
+       ],
+       [
+        "PORK_SKIN_RAW",
+        30
+       ],
+       [
+        "EGG_HEN_RAW",
+        25
+       ],
+       [
+        "PORK_MED_FAT_RAW",
+        25
+       ],
+       [
+        "EGG_FRIED",
+        50,
+        "1 trứng ốp la"
+       ]
+      ],
+      "finalEdibleGrams": 573,
+      "assumptions": [
+       "Full combo: grilled chop, bì, chả trứng and fried egg; ~35 g grilling moisture loss assumed."
+      ]
+     }
+    },
+    {
+     "key": "ga_nuong",
+     "nameVi": "Cơm tấm gà nướng",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "RICE_COOKED",
+        250
+       ],
+       [
+        "CHICKEN_DRUMSTICK_ROASTED",
+        120
+       ],
+       [
+        "OIL_MIXED",
+        5,
+        "mỡ hành"
+       ],
+       [
+        "SCALLION",
+        5
+       ],
+       [
+        "FISH_SAUCE",
+        10,
+        "nước mắm pha"
+       ],
+       [
+        "SUGAR",
+        8,
+        "nước mắm pha"
+       ],
+       [
+        "WATER",
+        20,
+        "nước mắm pha"
+       ],
+       [
+        "CUCUMBER",
+        20
+       ],
+       [
+        "CARROT",
+        10,
+        "đồ chua"
+       ],
+       [
+        "WHITE_RADISH",
+        10,
+        "đồ chua"
+       ]
+      ],
+      "finalEdibleGrams": 458,
+      "assumptions": [
+       "Broken rice with roasted chicken drumstick, scallion oil and dipping sauce."
+      ]
+     }
+    }
+   ]
+  },
+  "ga_nuong": {
+   "servingUnit": "phần",
+   "mediumGrams": 180,
+   "variants": [
+    {
+     "key": "dui",
+     "nameVi": "Đùi gà nướng",
+     "aliases": [],
+     "direct": {
+      "component": "CHICKEN_DRUMSTICK_ROASTED",
+      "equivalence": "PROXY",
+      "note": "USDA roasted drumstick without Vietnamese marinade."
+     }
+    },
+    {
+     "key": "canh",
+     "nameVi": "Cánh gà nướng",
+     "aliases": [],
+     "direct": {
+      "component": "CHICKEN_WING_ROASTED",
+      "equivalence": "PROXY",
+      "note": "USDA roasted wing without Vietnamese marinade."
+     }
+    },
+    {
+     "key": "uc",
+     "nameVi": "Ức gà nướng",
+     "aliases": [],
+     "direct": {
+      "component": "CHICKEN_BREAST_ROASTED",
+      "equivalence": "PROXY",
+      "note": "USDA roasted breast with skin, without marinade."
+     }
+    },
+    {
+     "key": "chan",
+     "nameVi": "Chân gà nướng",
+     "aliases": [],
+     "direct": {
+      "component": "CHICKEN_FEET_BOILED",
+      "equivalence": "PROXY",
+      "note": "USDA boiled chicken feet used as proxy for grilled chicken feet (marinade excluded)."
+     }
+    },
+    {
+     "key": "nguyen_con",
+     "nameVi": "Gà nướng nguyên con (phần chia)",
+     "aliases": [],
+     "direct": {
+      "component": "CHICKEN_WHOLE_ROASTED",
+      "equivalence": "PROXY",
+      "note": "USDA whole roasted chicken meat & skin (Vietnamese marinade excluded)."
+     }
+    },
+    {
+     "key": "mat_ong",
+     "nameVi": "Gà nướng mật ong",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "CHICKEN_WHOLE_ROASTED",
+        160
+       ],
+       [
+        "HONEY",
+        15,
+        "mật ong phết"
+       ],
+       [
+        "OIL_MIXED",
+        5
+       ]
+      ],
+      "assumptions": [
+       "Roasted chicken glazed with 15 g honey and 5 g oil."
+      ]
+     }
+    },
+    {
+     "key": "muoi_ot",
+     "nameVi": "Gà nướng muối ớt",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "CHICKEN_WHOLE_ROASTED",
+        170
+       ],
+       [
+        "OIL_MIXED",
+        5
+       ],
+       [
+        "CHILI_SAUCE",
+        5,
+        "sốt ớt ướp"
+       ]
+      ],
+      "assumptions": [
+       "Roasted chicken with chili-salt oil rub."
+      ]
+     }
+    },
+    {
+     "key": "lu",
+     "nameVi": "Gà nướng lu (gà nướng đất sét)",
+     "aliases": [
+      "gà nướng đất"
+     ]
+    }
+   ]
+  },
+  "ga_ran": {
+   "servingUnit": "phần",
+   "mediumGrams": 180,
+   "variants": [
+    {
+     "key": "dui",
+     "nameVi": "Đùi gà rán",
+     "aliases": [
+      "đùi gà chiên"
+     ],
+     "direct": {
+      "component": "FF_CHICKEN_DRUMSTICK",
+      "equivalence": "PROXY",
+      "note": "USDA fast-food breaded drumstick."
+     }
+    },
+    {
+     "key": "canh",
+     "nameVi": "Cánh gà rán",
+     "aliases": [
+      "cánh gà chiên"
+     ],
+     "direct": {
+      "component": "FF_CHICKEN_WING",
+      "equivalence": "PROXY",
+      "note": "USDA fast-food breaded wing."
+     }
+    },
+    {
+     "key": "uc",
+     "nameVi": "Ức gà rán",
+     "aliases": [],
+     "direct": {
+      "component": "FF_CHICKEN_BREAST",
+      "equivalence": "PROXY",
+      "note": "USDA fast-food breaded breast."
+     }
+    },
+    {
+     "key": "khong_xuong",
+     "nameVi": "Gà rán không xương (gà viên, popcorn)",
+     "aliases": [
+      "gà popcorn"
+     ],
+     "direct": {
+      "component": "CHICKEN_NUGGETS",
+      "equivalence": "PROXY",
+      "note": "USDA white-meat chicken nuggets used as proxy for boneless fried chicken."
+     }
+    },
+    {
+     "key": "gion_cay",
+     "nameVi": "Gà rán giòn cay",
+     "aliases": []
+    },
+    {
+     "key": "chien_nuoc_mam",
+     "nameVi": "Gà chiên nước mắm",
+     "aliases": [
+      "cánh gà chiên nước mắm"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "FF_CHICKEN_WING",
+        155
+       ],
+       [
+        "FISH_SAUCE",
+        10
+       ],
+       [
+        "SUGAR",
+        10
+       ],
+       [
+        "OIL_MIXED",
+        5
+       ]
+      ],
+      "assumptions": [
+       "Fried chicken wings glazed with fish sauce, sugar and garlic oil."
+      ]
+     }
+    },
+    {
+     "key": "sot_han",
+     "nameVi": "Gà rán sốt kiểu Hàn",
+     "aliases": [
+      "gà sốt Hàn Quốc"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "FF_CHICKEN_WING",
+        150
+       ],
+       [
+        "CHILI_SAUCE",
+        15,
+        "sốt cay ngọt"
+       ],
+       [
+        "HONEY",
+        10
+       ],
+       [
+        "SUGAR",
+        5
+       ]
+      ],
+      "assumptions": [
+       "Fried chicken glazed with sweet-spicy Korean-style sauce."
+      ]
+     }
+    }
+   ]
+  },
+  "goi_cuon": {
+   "servingUnit": "cuốn",
+   "mediumGrams": 160,
+   "variants": [
+    {
+     "key": "tom_thit",
+     "nameVi": "Gỏi cuốn tôm thịt",
+     "aliases": [],
+     "aiKeys": [
+      "tom_thit"
+     ],
+     "direct": {
+      "component": "DISH_FRESH_ROLL",
+      "equivalence": "PROXY",
+      "note": "USDA FNDDS 'Roll with meat and/or shrimp, vegetables and rice paper, not fried'; dipping sauce excluded."
+     }
+    },
+    {
+     "key": "tom",
+     "nameVi": "Gỏi cuốn tôm",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "RICE_PAPER",
+        10
+       ],
+       [
+        "SHRIMP_BOILED",
+        35
+       ],
+       [
+        "BUN_FRESH",
+        40
+       ],
+       [
+        "HERBS",
+        15,
+        "rau sống"
+       ]
+      ],
+      "assumptions": [
+       "Per roll; dipping sauce excluded."
+      ]
+     }
+    },
+    {
+     "key": "thit",
+     "nameVi": "Gỏi cuốn thịt",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "RICE_PAPER",
+        10
+       ],
+       [
+        "PORK_MED_FAT_BOILED",
+        30
+       ],
+       [
+        "BUN_FRESH",
+        40
+       ],
+       [
+        "HERBS",
+        15,
+        "rau sống"
+       ]
+      ],
+      "assumptions": [
+       "Per roll; dipping sauce excluded."
+      ]
+     }
+    },
+    {
+     "key": "bo",
+     "nameVi": "Gỏi cuốn bò",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "RICE_PAPER",
+        10
+       ],
+       [
+        "BEEF_ROUND_GRILLED",
+        30
+       ],
+       [
+        "BUN_FRESH",
+        40
+       ],
+       [
+        "HERBS",
+        15
+       ]
+      ],
+      "assumptions": [
+       "Per roll; dipping sauce excluded."
+      ]
+     }
+    },
+    {
+     "key": "ga",
+     "nameVi": "Gỏi cuốn gà",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "RICE_PAPER",
+        10
+       ],
+       [
+        "CHICKEN_LOCAL_BOILED",
+        35
+       ],
+       [
+        "BUN_FRESH",
+        40
+       ],
+       [
+        "HERBS",
+        15
+       ]
+      ],
+      "assumptions": [
+       "Per roll; dipping sauce excluded."
+      ]
+     }
+    },
+    {
+     "key": "bi",
+     "nameVi": "Bì cuốn",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "RICE_PAPER",
+        10
+       ],
+       [
+        "PORK_SKIN_RAW",
+        30
+       ],
+       [
+        "PORK_MED_FAT_BOILED",
+        15
+       ],
+       [
+        "BUN_FRESH",
+        35
+       ],
+       [
+        "HERBS",
+        15
+       ]
+      ],
+      "assumptions": [
+       "Per roll; thính and dipping sauce excluded."
+      ]
+     }
+    },
+    {
+     "key": "chay",
+     "nameVi": "Gỏi cuốn chay",
+     "aliases": [],
+     "aiKeys": [
+      "chay"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "RICE_PAPER",
+        10
+       ],
+       [
+        "TOFU_FRIED",
+        35
+       ],
+       [
+        "BUN_FRESH",
+        40
+       ],
+       [
+        "HERBS",
+        15
+       ]
+      ],
+      "assumptions": [
+       "Per roll with fried tofu; dipping sauce excluded."
+      ]
+     }
+    }
+   ]
+  },
+  "mi_quang": {
+   "servingUnit": "tô",
+   "mediumGrams": 450,
+   "variants": [
+    {
+     "key": "ga",
+     "nameVi": "Mì Quảng gà",
+     "aliases": [],
+     "aiKeys": [
+      "ga"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "MI_QUANG_NOODLE_DRY",
+        70
+       ],
+       [
+        "WATER",
+        110,
+        "nước ngậm vào sợi khi nấu"
+       ],
+       [
+        "CHICKEN_LOCAL_BOILED",
+        80
+       ],
+       [
+        "EGG_QUAIL_RAW",
+        20
+       ],
+       [
+        "PEANUT_DRIED",
+        10,
+        "đậu phộng rang"
+       ],
+       [
+        "RICE_PAPER",
+        10,
+        "bánh tráng nướng"
+       ],
+       [
+        "CHICKEN_STOCK",
+        150
+       ],
+       [
+        "OIL_MIXED",
+        5,
+        "dầu điều/mỡ"
+       ],
+       [
+        "BEAN_SPROUT",
+        30
+       ],
+       [
+        "SCALLION",
+        5
+       ]
+      ],
+      "assumptions": [
+       "NIN lists dry Quảng noodles; 70 g dry assumed to absorb 110 g water (≈180 g cooked). Not measured.",
+       "Peanut roasting without oil assumed."
+      ]
+     }
+    },
+    {
+     "key": "tom_thit",
+     "nameVi": "Mì Quảng tôm thịt",
+     "aliases": [],
+     "aiKeys": [
+      "tom_thit"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "MI_QUANG_NOODLE_DRY",
+        70
+       ],
+       [
+        "WATER",
+        110
+       ],
+       [
+        "SHRIMP_BOILED",
+        40
+       ],
+       [
+        "PORK_MED_FAT_BOILED",
+        40
+       ],
+       [
+        "EGG_QUAIL_RAW",
+        20
+       ],
+       [
+        "PEANUT_DRIED",
+        10
+       ],
+       [
+        "RICE_PAPER",
+        10
+       ],
+       [
+        "CHICKEN_STOCK",
+        150
+       ],
+       [
+        "OIL_MIXED",
+        5
+       ],
+       [
+        "BEAN_SPROUT",
+        30
+       ],
+       [
+        "SCALLION",
+        5
+       ]
+      ],
+      "assumptions": [
+       "Noodle hydration as mì Quảng gà."
+      ]
+     }
+    },
+    {
+     "key": "bo",
+     "nameVi": "Mì Quảng bò",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "MI_QUANG_NOODLE_DRY",
+        70
+       ],
+       [
+        "WATER",
+        110,
+        "nước ngậm vào sợi khi nấu"
+       ],
+       [
+        "PEANUT_DRIED",
+        10,
+        "đậu phộng rang"
+       ],
+       [
+        "RICE_PAPER",
+        10,
+        "bánh tráng nướng"
+       ],
+       [
+        "OIL_MIXED",
+        5,
+        "dầu điều/mỡ"
+       ],
+       [
+        "BEAN_SPROUT",
+        30
+       ],
+       [
+        "SCALLION",
+        5
+       ],
+       [
+        "BEEF_BRISKET_LEAN_COOKED",
+        75
+       ],
+       [
+        "BEEF_STOCK",
+        150
+       ]
+      ],
+      "assumptions": [
+       "Noodle hydration as mì Quảng gà; braised lean beef brisket topping."
+      ]
+     }
+    },
+    {
+     "key": "ca",
+     "nameVi": "Mì Quảng cá",
+     "aliases": [
+      "mì Quảng cá lóc"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "MI_QUANG_NOODLE_DRY",
+        70
+       ],
+       [
+        "WATER",
+        110,
+        "nước ngậm vào sợi khi nấu"
+       ],
+       [
+        "PEANUT_DRIED",
+        10,
+        "đậu phộng rang"
+       ],
+       [
+        "RICE_PAPER",
+        10,
+        "bánh tráng nướng"
+       ],
+       [
+        "OIL_MIXED",
+        5,
+        "dầu điều/mỡ"
+       ],
+       [
+        "BEAN_SPROUT",
+        30
+       ],
+       [
+        "SCALLION",
+        5
+       ],
+       [
+        "FISH_SNAKEHEAD_RAW",
+        90
+       ],
+       [
+        "FISH_STOCK",
+        150
+       ]
+      ],
+      "finalEdibleGrams": 465,
+      "assumptions": [
+       "Snakehead fish topping; ~15 g fish cooking moisture loss assumed."
+      ]
+     }
+    },
+    {
+     "key": "ech",
+     "nameVi": "Mì Quảng ếch",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "MI_QUANG_NOODLE_DRY",
+        70
+       ],
+       [
+        "WATER",
+        110,
+        "nước ngậm vào sợi khi nấu"
+       ],
+       [
+        "PEANUT_DRIED",
+        10,
+        "đậu phộng rang"
+       ],
+       [
+        "RICE_PAPER",
+        10,
+        "bánh tráng nướng"
+       ],
+       [
+        "OIL_MIXED",
+        5,
+        "dầu điều/mỡ"
+       ],
+       [
+        "BEAN_SPROUT",
+        30
+       ],
+       [
+        "SCALLION",
+        5
+       ],
+       [
+        "FROG_LEG_RAW",
+        95
+       ],
+       [
+        "CHICKEN_STOCK",
+        150
+       ]
+      ],
+      "finalEdibleGrams": 470,
+      "assumptions": [
+       "Frog-leg meat (bone excluded); ~15 g cooking moisture loss assumed."
+      ]
+     }
+    },
+    {
+     "key": "chay",
+     "nameVi": "Mì Quảng chay",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "MI_QUANG_NOODLE_DRY",
+        70
+       ],
+       [
+        "WATER",
+        110,
+        "nước ngậm vào sợi khi nấu"
+       ],
+       [
+        "PEANUT_DRIED",
+        10,
+        "đậu phộng rang"
+       ],
+       [
+        "RICE_PAPER",
+        10,
+        "bánh tráng nướng"
+       ],
+       [
+        "OIL_MIXED",
+        5,
+        "dầu điều/mỡ"
+       ],
+       [
+        "BEAN_SPROUT",
+        30
+       ],
+       [
+        "SCALLION",
+        5
+       ],
+       [
+        "TOFU_FRIED",
+        65
+       ],
+       [
+        "SHIITAKE_FRESH",
+        35
+       ],
+       [
+        "WATER",
+        150,
+        "nước dùng rau củ"
+       ],
+       [
+        "SUGAR",
+        5
+       ]
+      ],
+      "assumptions": [
+       "Vegetarian broth modeled as water + sugar; fried tofu and shiitake topping."
+      ]
+     }
+    },
+    {
+     "key": "thap_cam",
+     "nameVi": "Mì Quảng thập cẩm (đặc biệt)",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "MI_QUANG_NOODLE_DRY",
+        70
+       ],
+       [
+        "WATER",
+        110,
+        "nước ngậm vào sợi khi nấu"
+       ],
+       [
+        "PEANUT_DRIED",
+        10,
+        "đậu phộng rang"
+       ],
+       [
+        "RICE_PAPER",
+        10,
+        "bánh tráng nướng"
+       ],
+       [
+        "OIL_MIXED",
+        5,
+        "dầu điều/mỡ"
+       ],
+       [
+        "BEAN_SPROUT",
+        30
+       ],
+       [
+        "SCALLION",
+        5
+       ],
+       [
+        "SHRIMP_BOILED",
+        35
+       ],
+       [
+        "PORK_MED_FAT_BOILED",
+        35
+       ],
+       [
+        "CHICKEN_LOCAL_BOILED",
+        35
+       ],
+       [
+        "EGG_QUAIL_RAW",
+        20
+       ],
+       [
+        "CHICKEN_STOCK",
+        150
+       ]
+      ],
+      "assumptions": [
+       "Mixed shrimp, pork, chicken and quail egg bowl."
+      ]
+     }
+    }
+   ]
+  },
+  "nem_nuong": {
+   "servingUnit": "phần",
+   "mediumGrams": 150,
+   "variants": [
+    {
+     "key": "nha_trang",
+     "nameVi": "Nem nướng Nha Trang",
+     "aliases": []
+    },
+    {
+     "key": "ninh_hoa",
+     "nameVi": "Nem nướng Ninh Hòa",
+     "aliases": []
+    },
+    {
+     "key": "hue",
+     "nameVi": "Nem nướng Huế",
+     "aliases": []
+    },
+    {
+     "key": "cuon_banh_trang",
+     "nameVi": "Nem nướng cuốn bánh tráng",
+     "aliases": [],
+     "aiKeys": [
+      "cuon_banh_trang"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "DISH_NEM_LUI",
+        80
+       ],
+       [
+        "RICE_PAPER",
+        15
+       ],
+       [
+        "BUN_FRESH",
+        30
+       ],
+       [
+        "CUCUMBER",
+        25
+       ],
+       [
+        "HERBS",
+        20
+       ],
+       [
+        "FISH_SAUCE",
+        20
+       ],
+       [
+        "PEANUT_DRIED",
+        5
+       ]
+      ],
+      "assumptions": [
+       "Nem nướng wrapped with rice paper, vermicelli, herbs and peanut dipping sauce."
+      ]
+     }
+    },
+    {
+     "key": "chi_nem",
+     "nameVi": "Nem nướng xiên (chỉ có nem)",
+     "aliases": [
+      "nem nướng que"
+     ],
+     "aiKeys": [
+      "chi_nem"
+     ],
+     "direct": {
+      "component": "DISH_NEM_LUI",
+      "equivalence": "PROXY",
+      "note": "NIN 'Nem lụi' (grilled minced pork) used as proxy for nem nướng skewers."
+     }
+    },
+    {
+     "key": "bun_nem",
+     "nameVi": "Bún nem nướng",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "BUN_FRESH",
+        180
+       ],
+       [
+        "DISH_NEM_LUI",
+        90
+       ],
+       [
+        "CUCUMBER",
+        30
+       ],
+       [
+        "HERBS",
+        25
+       ],
+       [
+        "PEANUT_DRIED",
+        10
+       ],
+       [
+        "FISH_SAUCE",
+        25
+       ],
+       [
+        "SUGAR",
+        10
+       ],
+       [
+        "WATER",
+        20
+       ]
+      ],
+      "assumptions": [
+       "Vermicelli bowl with grilled pork skewers, herbs, peanuts and sweet fish sauce."
+      ]
+     }
+    }
+   ]
+  },
+  "pho_bo": {
+   "servingUnit": "tô",
+   "mediumGrams": 550,
+   "variants": [
+    {
+     "key": "tai",
+     "nameVi": "Phở bò tái",
+     "aliases": [],
+     "aiKeys": [
+      "tai"
+     ],
+     "direct": {
+      "component": "DISH_PHO_BO_TAI",
+      "equivalence": "SAME_DISH"
+     }
+    },
+    {
+     "key": "chin",
+     "nameVi": "Phở bò chín",
+     "aliases": [],
+     "aiKeys": [
+      "chin"
+     ],
+     "direct": {
+      "component": "DISH_PHO_BO_CHIN",
+      "equivalence": "SAME_DISH"
+     }
+    },
+    {
+     "key": "nam",
+     "nameVi": "Phở bò nạm",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "BANH_PHO_FRESH",
+        180
+       ],
+       [
+        "BEEF_STOCK",
+        300
+       ],
+       [
+        "FISH_SAUCE",
+        5
+       ],
+       [
+        "SCALLION",
+        5
+       ],
+       [
+        "BEEF_BRISKET_LEAN_COOKED",
+        70
+       ]
+      ],
+      "assumptions": [
+       "USDA braised lean brisket (nạm) with fresh bánh phở and beef stock."
+      ]
+     }
+    },
+    {
+     "key": "gau",
+     "nameVi": "Phở bò gầu",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "BANH_PHO_FRESH",
+        180
+       ],
+       [
+        "BEEF_STOCK",
+        300
+       ],
+       [
+        "FISH_SAUCE",
+        5
+       ],
+       [
+        "SCALLION",
+        5
+       ],
+       [
+        "BEEF_BRISKET_FATTY_COOKED",
+        70
+       ]
+      ],
+      "assumptions": [
+       "USDA braised fatty brisket (gầu) with fresh bánh phở and beef stock."
+      ]
+     }
+    },
+    {
+     "key": "gan",
+     "nameVi": "Phở bò gân",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "BANH_PHO_FRESH",
+        180
+       ],
+       [
+        "BEEF_STOCK",
+        300
+       ],
+       [
+        "FISH_SAUCE",
+        5
+       ],
+       [
+        "SCALLION",
+        5
+       ],
+       [
+        "BEEF_TENDON_BRAISED",
+        70
+       ]
+      ],
+      "assumptions": [
+       "NIN braised beef tendon (7043006) with fresh bánh phở and beef stock."
+      ]
+     }
+    },
+    {
+     "key": "bo_vien",
+     "nameVi": "Phở bò viên",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "BANH_PHO_FRESH",
+        180
+       ],
+       [
+        "BEEF_STOCK",
+        300
+       ],
+       [
+        "FISH_SAUCE",
+        5
+       ],
+       [
+        "SCALLION",
+        5
+       ],
+       [
+        "GIO_BO",
+        70,
+        "bò viên (đại diện bằng giò bò)"
+       ]
+      ],
+      "assumptions": [
+       "NIN giò bò (7068) used as proxy for beef meatballs (bò viên)."
+      ]
+     }
+    },
+    {
+     "key": "tai_nam",
+     "nameVi": "Phở tái nạm",
+     "aliases": [],
+     "aiKeys": [
+      "tai_nam"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "BANH_PHO_FRESH",
+        180
+       ],
+       [
+        "BEEF_STOCK",
+        300
+       ],
+       [
+        "FISH_SAUCE",
+        5
+       ],
+       [
+        "SCALLION",
+        5
+       ],
+       [
+        "BEEF_SHANK_STEAMED",
+        40
+       ],
+       [
+        "BEEF_BRISKET_LEAN_COOKED",
+        40
+       ]
+      ],
+      "assumptions": [
+       "Combined rare/poached shank and lean brisket."
+      ]
+     }
+    },
+    {
+     "key": "tai_bo_vien",
+     "nameVi": "Phở tái bò viên",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "BANH_PHO_FRESH",
+        180
+       ],
+       [
+        "BEEF_STOCK",
+        300
+       ],
+       [
+        "FISH_SAUCE",
+        5
+       ],
+       [
+        "SCALLION",
+        5
+       ],
+       [
+        "BEEF_SHANK_STEAMED",
+        40
+       ],
+       [
+        "GIO_BO",
+        40
+       ]
+      ],
+      "assumptions": [
+       "Combined rare/poached shank and bò viên proxy."
+      ]
+     }
+    },
+    {
+     "key": "dac_biet",
+     "nameVi": "Phở bò đặc biệt (tái, nạm, gầu, gân, bò viên)",
+     "aliases": [
+      "phở thập cẩm"
+     ],
+     "aiKeys": [
+      "dac_biet"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "BANH_PHO_FRESH",
+        180
+       ],
+       [
+        "BEEF_STOCK",
+        300
+       ],
+       [
+        "FISH_SAUCE",
+        5
+       ],
+       [
+        "SCALLION",
+        5
+       ],
+       [
+        "BEEF_SHANK_STEAMED",
+        30
+       ],
+       [
+        "BEEF_BRISKET_LEAN_COOKED",
+        25
+       ],
+       [
+        "BEEF_BRISKET_FATTY_COOKED",
+        20
+       ],
+       [
+        "BEEF_TENDON_BRAISED",
+        20
+       ],
+       [
+        "GIO_BO",
+        25
+       ]
+      ],
+      "assumptions": [
+       "Special mixed bowl: tái, nạm, gầu, gân, bò viên."
+      ]
+     }
+    }
+   ]
+  },
+  "thit_kho_trung": {
+   "servingUnit": "phần",
+   "mediumGrams": 200,
+   "variants": [
+    {
+     "key": "trung_ga",
+     "nameVi": "Thịt kho trứng gà",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "PORK_MED_FAT_RAW",
+        150
+       ],
+       [
+        "EGG_HEN_RAW",
+        55,
+        "1 trứng gà luộc"
+       ],
+       [
+        "FISH_SAUCE",
+        10
+       ],
+       [
+        "SUGAR",
+        8
+       ],
+       [
+        "WATER",
+        40
+       ]
+      ],
+      "finalEdibleGrams": 225,
+      "assumptions": [
+       "As thịt kho trứng vịt with one hen egg."
+      ]
+     }
+    },
+    {
+     "key": "trung_vit",
+     "nameVi": "Thịt kho trứng vịt",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "PORK_MED_FAT_RAW",
+        150,
+        "thịt sống trước khi kho"
+       ],
+       [
+        "EGG_DUCK_RAW",
+        65,
+        "1 trứng vịt luộc"
+       ],
+       [
+        "FISH_SAUCE",
+        10
+       ],
+       [
+        "SUGAR",
+        8
+       ],
+       [
+        "WATER",
+        40,
+        "nước kho ăn kèm"
+       ]
+      ],
+      "finalEdibleGrams": 235,
+      "assumptions": [
+       "Braising removes ≈ 25% of raw pork weight as water (assumed); rendered fat stays in the served sauce."
+      ]
+     }
+    },
+    {
+     "key": "trung_cut",
+     "nameVi": "Thịt kho trứng cút",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "PORK_MED_FAT_RAW",
+        150
+       ],
+       [
+        "EGG_QUAIL_RAW",
+        50,
+        "5 trứng cút luộc"
+       ],
+       [
+        "FISH_SAUCE",
+        10
+       ],
+       [
+        "SUGAR",
+        8
+       ],
+       [
+        "WATER",
+        40
+       ]
+      ],
+      "finalEdibleGrams": 220,
+      "assumptions": [
+       "As thịt kho trứng vịt with five quail eggs."
+      ]
+     }
+    },
+    {
+     "key": "ba_roi",
+     "nameVi": "Thịt ba rọi kho trứng",
+     "aliases": [
+      "thịt ba chỉ kho trứng"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "PORK_BELLY_RAW",
+        150,
+        "thịt ba rọi sống"
+       ],
+       [
+        "EGG_DUCK_RAW",
+        65
+       ],
+       [
+        "FISH_SAUCE",
+        10
+       ],
+       [
+        "SUGAR",
+        8
+       ],
+       [
+        "WATER",
+        40
+       ]
+      ],
+      "finalEdibleGrams": 235,
+      "assumptions": [
+       "Pork belly cut (higher fat); ~25% pork moisture loss during braising assumed."
+      ]
+     }
+    },
+    {
+     "key": "nac",
+     "nameVi": "Thịt nạc kho trứng",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "PORK_LEAN_RAW",
+        150,
+        "thịt nạc thăn sống"
+       ],
+       [
+        "EGG_DUCK_RAW",
+        65
+       ],
+       [
+        "FISH_SAUCE",
+        10
+       ],
+       [
+        "SUGAR",
+        8
+       ],
+       [
+        "WATER",
+        40
+       ]
+      ],
+      "finalEdibleGrams": 235,
+      "assumptions": [
+       "Lean pork tenderloin cut; ~25% pork moisture loss during braising assumed."
+      ]
+     }
+    },
+    {
+     "key": "nuoc_dua",
+     "nameVi": "Thịt kho nước dừa (thịt kho tàu)",
+     "aliases": [
+      "thịt kho tàu"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "PORK_MED_FAT_RAW",
+        150
+       ],
+       [
+        "EGG_DUCK_RAW",
+        65
+       ],
+       [
+        "FISH_SAUCE",
+        10
+       ],
+       [
+        "SUGAR",
+        8
+       ],
+       [
+        "COCONUT_WATER",
+        80,
+        "nước dừa tươi"
+       ]
+      ],
+      "finalEdibleGrams": 255,
+      "assumptions": [
+       "Southern thịt kho tàu braised in fresh coconut water; ~58 g reduction assumed."
+      ]
+     }
+    }
+   ]
+  },
+  "xoi_man": {
+   "servingUnit": "gói",
+   "mediumGrams": 220,
+   "variants": [
+    {
+     "key": "ga",
+     "nameVi": "Xôi gà",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "XOI_NEP_CAM",
+        150
+       ],
+       [
+        "CHICKEN_LOCAL_BOILED",
+        50
+       ],
+       [
+        "OIL_MIXED",
+        5
+       ],
+       [
+        "SCALLION",
+        3
+       ]
+      ],
+      "assumptions": [
+       "Sticky-rice proxy as xôi mặn thập cẩm."
+      ]
+     }
+    },
+    {
+     "key": "lap_xuong",
+     "nameVi": "Xôi lạp xưởng",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "XOI_NEP_CAM",
+        150
+       ],
+       [
+        "LAP_XUONG",
+        30
+       ],
+       [
+        "OIL_MIXED",
+        5
+       ],
+       [
+        "SCALLION",
+        3
+       ]
+      ],
+      "assumptions": [
+       "Sticky-rice proxy as xôi mặn thập cẩm."
+      ]
+     }
+    },
+    {
+     "key": "cha_lua",
+     "nameVi": "Xôi chả lụa",
+     "aliases": [
+      "xôi giò"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "XOI_NEP_CAM",
+        150
+       ],
+       [
+        "GIO_LUA",
+        40
+       ],
+       [
+        "OIL_MIXED",
+        5
+       ],
+       [
+        "SCALLION",
+        3
+       ]
+      ],
+      "assumptions": [
+       "Sticky-rice proxy as xôi mặn thập cẩm."
+      ]
+     }
+    },
+    {
+     "key": "ruoc",
+     "nameVi": "Xôi ruốc (chà bông)",
+     "aliases": [
+      "xôi chà bông"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "XOI_NEP_CAM",
+        150
+       ],
+       [
+        "RUOC_PORK",
+        15
+       ],
+       [
+        "OIL_MIXED",
+        5
+       ],
+       [
+        "SCALLION",
+        3
+       ]
+      ],
+      "assumptions": [
+       "Sticky-rice proxy as xôi mặn thập cẩm."
+      ]
+     }
+    },
+    {
+     "key": "trung",
+     "nameVi": "Xôi trứng",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "XOI_NEP_CAM",
+        150
+       ],
+       [
+        "EGG_FRIED",
+        50
+       ],
+       [
+        "OIL_MIXED",
+        5
+       ],
+       [
+        "SCALLION",
+        3
+       ]
+      ],
+      "assumptions": [
+       "Sticky-rice proxy with one fried egg and scallion oil."
+      ]
+     }
+    },
+    {
+     "key": "pate",
+     "nameVi": "Xôi pate",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "XOI_NEP_CAM",
+        150
+       ],
+       [
+        "PATE_PORK",
+        30
+       ],
+       [
+        "OIL_MIXED",
+        5
+       ],
+       [
+        "SCALLION",
+        3
+       ]
+      ],
+      "assumptions": [
+       "Sticky-rice proxy with NIN pork liver pate and scallion oil."
+      ]
+     }
+    },
+    {
+     "key": "xa_xiu",
+     "nameVi": "Xôi xá xíu",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "XOI_NEP_CAM",
+        150
+       ],
+       [
+        "XA_XIU",
+        45
+       ],
+       [
+        "OIL_MIXED",
+        5
+       ],
+       [
+        "SCALLION",
+        3
+       ]
+      ],
+      "assumptions": [
+       "Sticky-rice proxy with NIN xá xíu and scallion oil."
+      ]
+     }
+    },
+    {
+     "key": "thap_cam",
+     "nameVi": "Xôi mặn thập cẩm",
+     "aliases": [
+      "xôi mặn đầy đủ"
+     ],
+     "aiKeys": [
+      "day_du"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "XOI_NEP_CAM",
+        150,
+        "xôi nếp (đại diện)"
+       ],
+       [
+        "LAP_XUONG",
+        15
+       ],
+       [
+        "GIO_LUA",
+        20
+       ],
+       [
+        "RUOC_PORK",
+        5
+       ],
+       [
+        "EGG_QUAIL_RAW",
+        20
+       ],
+       [
+        "OIL_MIXED",
+        5,
+        "mỡ hành"
+       ],
+       [
+        "SCALLION",
+        3
+       ]
+      ],
+      "assumptions": [
+       "Steamed purple sticky rice (NIN) used as proxy for plain steamed sticky rice."
+      ]
+     }
+    }
+   ]
+  },
+  "banh_mi": {
+   "servingUnit": "ổ",
+   "mediumGrams": 145,
+   "variants": [
+    {
+     "key": "khong_nhan",
+     "nameVi": "Bánh mì không nhân",
+     "aliases": [
+      "bánh mì không",
+      "bánh mì trắng",
+      "bánh mì vỏ"
+     ],
+     "aiKeys": [
+      "khong"
+     ],
+     "direct": {
+      "component": "BREAD_VN",
+      "equivalence": "SAME_DISH"
+     },
+     "mediumGrams": 80
+    },
+    {
+     "key": "thit",
+     "nameVi": "Bánh mì thịt",
+     "aliases": [
+      "bánh mì thịt nguội chả lụa pate"
+     ],
+     "aiKeys": [
+      "thit"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "BREAD_VN",
+        80
+       ],
+       [
+        "HAM_PORK",
+        25
+       ],
+       [
+        "GIO_LUA",
+        25
+       ],
+       [
+        "PATE_PORK",
+        15
+       ],
+       [
+        "MAYONNAISE",
+        5,
+        "bơ trứng"
+       ],
+       [
+        "CARROT",
+        10,
+        "đồ chua"
+       ],
+       [
+        "WHITE_RADISH",
+        10,
+        "đồ chua"
+       ],
+       [
+        "CUCUMBER",
+        10
+       ]
+      ],
+      "assumptions": [
+       "Bread 80 g (one typical street-vendor ổ, FoodAI estimate).",
+       "Classic thịt nguội + chả lụa + pate; sauces other than bơ trứng excluded."
+      ]
+     }
+    },
+    {
+     "key": "thit_nguoi",
+     "nameVi": "Bánh mì thịt nguội",
+     "aliases": [
+      "bánh mì giăm bông"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "BREAD_VN",
+        80
+       ],
+       [
+        "HAM_PORK",
+        50
+       ],
+       [
+        "MAYONNAISE",
+        5,
+        "bơ trứng"
+       ],
+       [
+        "CARROT",
+        10,
+        "đồ chua"
+       ],
+       [
+        "WHITE_RADISH",
+        10,
+        "đồ chua"
+       ],
+       [
+        "CUCUMBER",
+        10
+       ]
+      ],
+      "assumptions": [
+       "Bread 80 g (one typical street-vendor ổ, FoodAI estimate)."
+      ]
+     }
+    },
+    {
+     "key": "trung",
+     "nameVi": "Bánh mì trứng",
+     "aliases": [
+      "bánh mì trứng chiên"
+     ],
+     "aiKeys": [
+      "trung"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "BREAD_VN",
+        80
+       ],
+       [
+        "EGG_FRIED",
+        90,
+        "2 trứng chiên"
+       ]
+      ],
+      "assumptions": [
+       "Bread 80 g (one typical street-vendor ổ, FoodAI estimate).",
+       "Same composition per gram as bánh mì ốp la (both fried hen eggs)."
+      ]
+     }
+    },
+    {
+     "key": "op_la",
+     "nameVi": "Bánh mì ốp la",
+     "aliases": [
+      "bánh mì chảo ốp la"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "BREAD_VN",
+        80
+       ],
+       [
+        "EGG_FRIED",
+        90,
+        "2 trứng ốp la"
+       ]
+      ],
+      "assumptions": [
+       "Bread 80 g (one typical street-vendor ổ, FoodAI estimate)."
+      ]
+     }
+    },
+    {
+     "key": "pate",
+     "nameVi": "Bánh mì pate",
+     "aliases": [],
+     "direct": {
+      "component": "DISH_BANH_MI_PATE",
+      "equivalence": "SAME_DISH"
+     }
+    },
+    {
+     "key": "pate_trung",
+     "nameVi": "Bánh mì pate trứng",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "BREAD_VN",
+        80
+       ],
+       [
+        "PATE_PORK",
+        20
+       ],
+       [
+        "EGG_FRIED",
+        90
+       ]
+      ],
+      "assumptions": [
+       "Bread 80 g (one typical street-vendor ổ, FoodAI estimate)."
+      ]
+     }
+    },
+    {
+     "key": "xiu_mai",
+     "nameVi": "Bánh mì xíu mại",
+     "aliases": [],
+     "aiKeys": [
+      "xiu_mai"
+     ],
+     "direct": {
+      "component": "DISH_BANH_MI_XIU_MAI",
+      "equivalence": "SAME_DISH",
+      "note": "Matched by Vietnamese name; NIN English label differs."
+     }
+    },
+    {
+     "key": "cha_lua",
+     "nameVi": "Bánh mì chả lụa",
+     "aliases": [
+      "bánh mì giò lụa"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "BREAD_VN",
+        80
+       ],
+       [
+        "GIO_LUA",
+        50
+       ],
+       [
+        "CARROT",
+        10,
+        "đồ chua"
+       ],
+       [
+        "WHITE_RADISH",
+        10,
+        "đồ chua"
+       ]
+      ],
+      "assumptions": [
+       "Bread 80 g (one typical street-vendor ổ, FoodAI estimate)."
+      ]
+     }
+    },
+    {
+     "key": "cha_ca",
+     "nameVi": "Bánh mì chả cá",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "BREAD_VN",
+        80
+       ],
+       [
+        "CHA_CA_BASA_FRIED",
+        50,
+        "chả cá basa rán làm đại diện"
+       ],
+       [
+        "CARROT",
+        10,
+        "đồ chua"
+       ],
+       [
+        "WHITE_RADISH",
+        10,
+        "đồ chua"
+       ]
+      ],
+      "assumptions": [
+       "Bread 80 g (one typical street-vendor ổ, FoodAI estimate).",
+       "Fried basa fish cake used as the fish-cake component."
+      ]
+     }
+    },
+    {
+     "key": "heo_quay",
+     "nameVi": "Bánh mì heo quay",
+     "aliases": [
+      "bánh mì thịt quay"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "BREAD_VN",
+        80
+       ],
+       [
+        "PORK_LOIN_ROASTED",
+        50,
+        "thịt heo quay (đại diện)"
+       ],
+       [
+        "CARROT",
+        10,
+        "đồ chua"
+       ],
+       [
+        "WHITE_RADISH",
+        10,
+        "đồ chua"
+       ],
+       [
+        "CUCUMBER",
+        10
+       ]
+      ],
+      "assumptions": [
+       "Bread 80 g (one typical street-vendor ổ, FoodAI estimate).",
+       "USDA roasted pork loin lean & fat used as proxy for crispy roast pork; sauce excluded."
+      ]
+     }
+    },
+    {
+     "key": "thit_nuong",
+     "nameVi": "Bánh mì thịt nướng",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "BREAD_VN",
+        80
+       ],
+       [
+        "PORK_GRILLED",
+        50
+       ],
+       [
+        "CARROT",
+        10,
+        "đồ chua"
+       ],
+       [
+        "WHITE_RADISH",
+        10,
+        "đồ chua"
+       ],
+       [
+        "CUCUMBER",
+        10
+       ]
+      ],
+      "assumptions": [
+       "Bread 80 g (one typical street-vendor ổ, FoodAI estimate).",
+       "Marinade sugar/oil not added separately (included in the grilled pork record only as cooked meat)."
+      ]
+     }
+    },
+    {
+     "key": "xa_xiu",
+     "nameVi": "Bánh mì xá xíu",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "BREAD_VN",
+        80
+       ],
+       [
+        "XA_XIU",
+        50
+       ],
+       [
+        "CUCUMBER",
+        10
+       ]
+      ],
+      "assumptions": [
+       "Bread 80 g (one typical street-vendor ổ, FoodAI estimate).",
+       "Xá xíu sauce excluded."
+      ]
+     }
+    },
+    {
+     "key": "ga",
+     "nameVi": "Bánh mì gà",
+     "aliases": [
+      "bánh mì gà xé"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "BREAD_VN",
+        80
+       ],
+       [
+        "CHICKEN_LOCAL_BOILED",
+        50,
+        "gà luộc xé"
+       ],
+       [
+        "MAYONNAISE",
+        5
+       ],
+       [
+        "CUCUMBER",
+        10
+       ]
+      ],
+      "assumptions": [
+       "Bread 80 g (one typical street-vendor ổ, FoodAI estimate)."
+      ]
+     }
+    },
+    {
+     "key": "bo",
+     "nameVi": "Bánh mì bò",
+     "aliases": [
+      "bánh mì bò kho",
+      "bánh mì bò nướng"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "BREAD_VN",
+        80
+       ],
+       [
+        "BEEF_ROUND_GRILLED",
+        55,
+        "thịt bò xào/nướng"
+       ],
+       [
+        "OIL_MIXED",
+        5
+       ],
+       [
+        "CARROT",
+        10,
+        "đồ chua"
+       ],
+       [
+        "WHITE_RADISH",
+        10,
+        "đồ chua"
+       ],
+       [
+        "CUCUMBER",
+        10
+       ]
+      ],
+      "assumptions": [
+       "Bread 80 g (one typical street-vendor ổ, FoodAI estimate).",
+       "Lean grilled beef round plus 5 g cooking oil."
+      ]
+     }
+    },
+    {
+     "key": "xuc_xich",
+     "nameVi": "Bánh mì xúc xích",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "BREAD_VN",
+        80
+       ],
+       [
+        "XUC_XICH",
+        50
+       ],
+       [
+        "CUCUMBER",
+        10
+       ]
+      ],
+      "assumptions": [
+       "Bread 80 g (one typical street-vendor ổ, FoodAI estimate)."
+      ]
+     }
+    },
+    {
+     "key": "ca_hop",
+     "nameVi": "Bánh mì cá hộp",
+     "aliases": [
+      "bánh mì cá mòi"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "BREAD_VN",
+        80
+       ],
+       [
+        "CA_NUC_HOP",
+        50,
+        "cá hộp sốt cà"
+       ],
+       [
+        "CUCUMBER",
+        10
+       ]
+      ],
+      "assumptions": [
+       "Bread 80 g (one typical street-vendor ổ, FoodAI estimate)."
+      ]
+     }
+    },
+    {
+     "key": "ca_ngu",
+     "nameVi": "Bánh mì cá ngừ",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "BREAD_VN",
+        80
+       ],
+       [
+        "CA_NGU_HOP",
+        40
+       ],
+       [
+        "MAYONNAISE",
+        10
+       ],
+       [
+        "CUCUMBER",
+        10
+       ]
+      ],
+      "assumptions": [
+       "Bread 80 g (one typical street-vendor ổ, FoodAI estimate)."
+      ]
+     }
+    },
+    {
+     "key": "bo_duong",
+     "nameVi": "Bánh mì bơ đường",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "BREAD_VN",
+        80
+       ],
+       [
+        "BUTTER",
+        10
+       ],
+       [
+        "SUGAR",
+        10
+       ]
+      ],
+      "assumptions": [
+       "Bread 80 g (one typical street-vendor ổ, FoodAI estimate)."
+      ]
+     }
+    },
+    {
+     "key": "pho_mai",
+     "nameVi": "Bánh mì phô mai",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "BREAD_VN",
+        80
+       ],
+       [
+        "CHEESE_SPREAD",
+        20,
+        "phô mai phết (1 miếng)"
+       ]
+      ],
+      "assumptions": [
+       "Bread 80 g (one typical street-vendor ổ, FoodAI estimate)."
+      ]
+     }
+    },
+    {
+     "key": "thap_cam",
+     "nameVi": "Bánh mì thập cẩm",
+     "aliases": [
+      "bánh mì đặc biệt"
+     ],
+     "recipe": {
+      "items": [
+       [
+        "BREAD_VN",
+        80
+       ],
+       [
+        "HAM_PORK",
+        20
+       ],
+       [
+        "GIO_LUA",
+        20
+       ],
+       [
+        "PATE_PORK",
+        15
+       ],
+       [
+        "XA_XIU",
+        20
+       ],
+       [
+        "MAYONNAISE",
+        5
+       ],
+       [
+        "CARROT",
+        10,
+        "đồ chua"
+       ],
+       [
+        "WHITE_RADISH",
+        10,
+        "đồ chua"
+       ],
+       [
+        "CUCUMBER",
+        10
+       ]
+      ],
+      "assumptions": [
+       "Bread 80 g (one typical street-vendor ổ, FoodAI estimate)."
+      ]
+     }
+    },
+    {
+     "key": "chay",
+     "nameVi": "Bánh mì chay",
+     "aliases": [],
+     "recipe": {
+      "items": [
+       [
+        "BREAD_VN",
+        80
+       ],
+       [
+        "TOFU_FRIED",
+        45,
+        "đậu phụ chiên"
+       ],
+       [
+        "CARROT",
+        10,
+        "đồ chua"
+       ],
+       [
+        "WHITE_RADISH",
+        10,
+        "đồ chua"
+       ],
+       [
+        "CUCUMBER",
+        10
+       ]
+      ],
+      "assumptions": [
+       "Bread 80 g (one typical street-vendor ổ, FoodAI estimate).",
+       "Fried tofu filling; soy sauce excluded."
+      ]
+     }
+    },
+    {
+     "key": "que",
+     "nameVi": "Bánh mì que",
+     "aliases": [
+      "bánh mì que Hải Phòng"
+     ],
+     "mediumGrams": 50,
+     "servingUnit": "que",
+     "recipe": {
+      "items": [
+       [
+        "BREAD_VN",
+        35,
+        "ổ bánh mì que nhỏ"
+       ],
+       [
+        "PATE_PORK",
+        15
+       ]
+      ],
+      "assumptions": [
+       "Mini baguette (35 g) with pork liver pate (15 g); chili sauce excluded."
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "nutritionPolicy": [
+  "direct = one national/USDA table entry. SAME_DISH entries from primary records -> data_quality VERIFIED; PROXY entries -> ESTIMATED.",
+  "recipe = FoodAI calculation from primary component records; always ESTIMATED. Ingredient grams, yields and evaporation are stated assumptions.",
+  "Variants without a spec stay PENDING; 'Khác' never has nutrition."
+ ]
+}

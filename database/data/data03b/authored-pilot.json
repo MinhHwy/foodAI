@@ -1,0 +1,242 @@
+{
+    "pilotId":  "DATA03B_AUTHORED_V1",
+    "source":  {
+                   "permissionVerified":  true,
+                   "origin":  "Original AI-assisted drafts prepared at user request; no external recipe text copied.",
+                   "verificationStatus":  "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+                   "massBasis":  "Khối lượng sau sơ chế, trước nấu; nước hấp là processing aid, không phải lượng ăn được. Không suy ra yield, nutrition hoặc giá.",
+                   "yieldBasis":  "2 khẩu phần dự kiến; chưa thử bếp.",
+                   "limitations":  [
+                                       "Chưa được chuyên gia xác nhận.",
+                                       "Thời gian nấu là dự thảo; kiểm tra độ chín thực tế.",
+                                       "Cần mô hình hóa processing aids trước khi tính nutrition đầy đủ."
+                                   ]
+               },
+    "sourceName":  "FoodAI AI-assisted draft; not kitchen-tested",
+    "sourceUrl":  "urn:foodai:authored:data03b:v1",
+    "license":  "USER_AUTHORIZED_ORIGINAL_DRAFT",
+    "retrievedAt":  "2026-11-16T16:06:16.588914+00:00",
+    "referencedIngredients":  [
+                                  {
+                                      "key":  "data03-water",
+                                      "name":  "Nước",
+                                      "state":  "UNKNOWN"
+                                  }
+                              ],
+    "ingredients":  [
+                        {
+                            "key":  "data03b-tofu",
+                            "name":  "Đậu phụ trắng không gia vị",
+                            "state":  "UNKNOWN",
+                            "sourceId":  "DATA03B:ingredient:tofu:v1"
+                        },
+                        {
+                            "key":  "data03b-tomato",
+                            "name":  "Cà chua",
+                            "state":  "RAW",
+                            "sourceId":  "DATA03B:ingredient:tomato:v1"
+                        },
+                        {
+                            "key":  "data03b-salt",
+                            "name":  "Muối ăn",
+                            "state":  "UNKNOWN",
+                            "sourceId":  "DATA03B:ingredient:salt:v1"
+                        },
+                        {
+                            "key":  "data03b-scallion",
+                            "name":  "Hành lá",
+                            "state":  "RAW",
+                            "sourceId":  "DATA03B:ingredient:scallion:v1"
+                        },
+                        {
+                            "key":  "data03b-cucumber",
+                            "name":  "Dưa chuột",
+                            "state":  "RAW",
+                            "sourceId":  "DATA03B:ingredient:cucumber:v1"
+                        },
+                        {
+                            "key":  "data03b-rice-vinegar",
+                            "name":  "Giấm gạo thực phẩm",
+                            "state":  "UNKNOWN",
+                            "sourceId":  "DATA03B:ingredient:rice-vinegar:v1"
+                        },
+                        {
+                            "key":  "data03b-sugar",
+                            "name":  "Đường trắng",
+                            "state":  "UNKNOWN",
+                            "sourceId":  "DATA03B:ingredient:sugar:v1"
+                        },
+                        {
+                            "key":  "data03b-pumpkin",
+                            "name":  "Bí đỏ đã bỏ vỏ và hạt",
+                            "state":  "RAW",
+                            "sourceId":  "DATA03B:ingredient:pumpkin:v1"
+                        },
+                        {
+                            "key":  "data03b-carrot",
+                            "name":  "Cà rốt đã sơ chế",
+                            "state":  "RAW",
+                            "sourceId":  "DATA03B:ingredient:carrot:v1"
+                        },
+                        {
+                            "key":  "data03b-button-mushroom",
+                            "name":  "Nấm mỡ đã sơ chế",
+                            "state":  "RAW",
+                            "sourceId":  "DATA03B:ingredient:button-mushroom:v1"
+                        },
+                        {
+                            "key":  "data03b-cooking-oil",
+                            "name":  "Dầu ăn thực vật",
+                            "state":  "UNKNOWN",
+                            "sourceId":  "DATA03B:ingredient:cooking-oil:v1"
+                        }
+                    ],
+    "recipes":  [
+                    {
+                        "key":  "data03b-tomato-tofu-soup-v1",
+                        "sourceId":  "DATA03B:tomato-tofu-soup:v1",
+                        "title":  "Canh cà chua đậu phụ [tự biên soạn; chưa thử bếp]",
+                        "servings":  2,
+                        "foodId":  null,
+                        "verificationStatus":  "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+                        "lines":  [
+                                      {
+                                          "ingredientKey":  "data03b-tofu",
+                                          "quantity":  200,
+                                          "unit":  "G"
+                                      },
+                                      {
+                                          "ingredientKey":  "data03b-tomato",
+                                          "quantity":  200,
+                                          "unit":  "G"
+                                      },
+                                      {
+                                          "ingredientKey":  "data03-water",
+                                          "quantity":  600,
+                                          "unit":  "ML"
+                                      },
+                                      {
+                                          "ingredientKey":  "data03b-salt",
+                                          "quantity":  2,
+                                          "unit":  "G"
+                                      },
+                                      {
+                                          "ingredientKey":  "data03b-scallion",
+                                          "quantity":  10,
+                                          "unit":  "G"
+                                      }
+                                  ],
+                        "steps":  [
+                                      "Cắt 200 g đậu phụ thành miếng, 200 g cà chua thành múi và 10 g hành lá thành đoạn nhỏ.",
+                                      "Đun sôi 600 ml nước, cho cà chua vào nấu khoảng 3 phút.",
+                                      "Cho đậu phụ và 2 g muối vào, đun nhẹ khoảng 3–5 phút cho đậu nóng đều và cà chua mềm.",
+                                      "Thêm hành lá, đun thêm khoảng 1 phút rồi chia thành 2 phần."
+                                  ]
+                    },
+                    {
+                        "key":  "data03b-cucumber-sweet-sour-v1",
+                        "sourceId":  "DATA03B:cucumber-sweet-sour:v1",
+                        "title":  "Dưa chuột trộn chua ngọt [tự biên soạn; chưa thử bếp]",
+                        "servings":  2,
+                        "foodId":  null,
+                        "verificationStatus":  "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+                        "lines":  [
+                                      {
+                                          "ingredientKey":  "data03b-cucumber",
+                                          "quantity":  300,
+                                          "unit":  "G"
+                                      },
+                                      {
+                                          "ingredientKey":  "data03b-rice-vinegar",
+                                          "quantity":  15,
+                                          "unit":  "ML"
+                                      },
+                                      {
+                                          "ingredientKey":  "data03b-sugar",
+                                          "quantity":  8,
+                                          "unit":  "G"
+                                      },
+                                      {
+                                          "ingredientKey":  "data03b-salt",
+                                          "quantity":  1,
+                                          "unit":  "G"
+                                      }
+                                  ],
+                        "steps":  [
+                                      "Thái lát 300 g dưa chuột đã rửa sạch, bỏ hai đầu và để ráo.",
+                                      "Khuấy 15 ml giấm gạo thực phẩm với 8 g đường và 1 g muối đến khi hòa tan.",
+                                      "Trộn đều dưa chuột với toàn bộ hỗn hợp giấm, đường và muối.",
+                                      "Để khoảng 10 phút cho ngấm rồi chia thành 2 phần; không thêm thành phần ngoài danh sách."
+                                  ]
+                    },
+                    {
+                        "key":  "data03b-steamed-pumpkin-v1",
+                        "sourceId":  "DATA03B:steamed-pumpkin:v1",
+                        "title":  "Bí đỏ hấp [tự biên soạn; chưa thử bếp]",
+                        "servings":  2,
+                        "foodId":  null,
+                        "verificationStatus":  "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+                        "lines":  [
+                                      {
+                                          "ingredientKey":  "data03b-pumpkin",
+                                          "quantity":  400,
+                                          "unit":  "G"
+                                      },
+                                      {
+                                          "ingredientKey":  "data03-water",
+                                          "quantity":  500,
+                                          "unit":  "ML"
+                                      }
+                                  ],
+                        "steps":  [
+                                      "Cắt 400 g bí đỏ đã bỏ vỏ và hạt thành miếng dày khoảng 2 cm.",
+                                      "Cho 500 ml nước vào đáy nồi hấp, đặt bí lên xửng phía trên mặt nước rồi đậy nắp.",
+                                      "Đun nước sôi nhẹ và hấp khoảng 15–20 phút; kiểm tra bí mềm bằng nĩa.",
+                                      "Gắp bí ra, chia thành 2 phần. Nước đáy nồi tạo hơi, không phải lượng phải ăn hết."
+                                  ]
+                    },
+                    {
+                        "key":  "data03b-carrot-mushroom-stirfry-v1",
+                        "sourceId":  "DATA03B:carrot-mushroom-stirfry:v1",
+                        "title":  "Cà rốt xào nấm mỡ [tự biên soạn; chưa thử bếp]",
+                        "servings":  2,
+                        "foodId":  null,
+                        "verificationStatus":  "STRUCTURE_REVIEWED_NOT_KITCHEN_TESTED",
+                        "lines":  [
+                                      {
+                                          "ingredientKey":  "data03b-carrot",
+                                          "quantity":  200,
+                                          "unit":  "G"
+                                      },
+                                      {
+                                          "ingredientKey":  "data03b-button-mushroom",
+                                          "quantity":  150,
+                                          "unit":  "G"
+                                      },
+                                      {
+                                          "ingredientKey":  "data03b-cooking-oil",
+                                          "quantity":  10,
+                                          "unit":  "ML"
+                                      },
+                                      {
+                                          "ingredientKey":  "data03-water",
+                                          "quantity":  30,
+                                          "unit":  "ML"
+                                      },
+                                      {
+                                          "ingredientKey":  "data03b-salt",
+                                          "quantity":  2,
+                                          "unit":  "G"
+                                      }
+                                  ],
+                        "steps":  [
+                                      "Thái 200 g cà rốt đã sơ chế và 150 g nấm mỡ thành lát mỏng.",
+                                      "Làm nóng 10 ml dầu ở lửa vừa, cho cà rốt vào đảo khoảng 2 phút.",
+                                      "Thêm nấm, 30 ml nước và 2 g muối; nấu khoảng 5–7 phút đến khi nấm và cà rốt chín mềm.",
+                                      "Tắt bếp và chia thành 2 phần; không thêm gia vị chưa định lượng."
+                                  ]
+                    }
+                ],
+    "nutritionStatus":  "UNKNOWN",
+    "priceStatus":  "UNKNOWN"
+}

@@ -1,0 +1,1048 @@
+{
+ "data": [
+  {
+   "_id": "6877a6b660d6c84e9bd5cc95",
+   "code": "8092",
+   "name_vi": "Cá basa, tươi",
+   "name_en": null,
+   "category": "Thủy sản và sản phẩm chế biến",
+   "categoryEn": "Seafood and processed products",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 15.2,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 5.94,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 8,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.23,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Natri",
+     "name_en": "Na",
+     "value": 98,
+     "unit": "mg",
+     "key": "na"
+    },
+    {
+     "name": "Kali",
+     "name_en": "K",
+     "value": 302,
+     "unit": "mg",
+     "key": "k"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.48,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Cholesterol",
+     "name_en": "Cholesterol",
+     "value": 55,
+     "unit": "mg",
+     "key": "cholesterol"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 79.1,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Tryptophan",
+     "name_en": "Tryptophan",
+     "value": 0.18,
+     "unit": "mg",
+     "key": "tryptophan"
+    },
+    {
+     "name": "Threonine",
+     "name_en": "Threonine",
+     "value": 0.69,
+     "unit": "mg",
+     "key": "threonine"
+    },
+    {
+     "name": "Isoleucine",
+     "name_en": "Isoleucine",
+     "value": 0.68,
+     "unit": "mg",
+     "key": "isoleucine"
+    },
+    {
+     "name": "Leucine",
+     "name_en": "Leucine",
+     "value": 1.15,
+     "unit": "mg",
+     "key": "leucine"
+    },
+    {
+     "name": "Lysine",
+     "name_en": "Lysine",
+     "value": 1.39,
+     "unit": "mg",
+     "key": "lysine"
+    },
+    {
+     "name": "Methionine",
+     "name_en": "Methionine",
+     "value": 0.45,
+     "unit": "mg",
+     "key": "methionine"
+    },
+    {
+     "name": "Cystine",
+     "name_en": "Cystine",
+     "value": 0.16,
+     "unit": "mg",
+     "key": "cystine"
+    },
+    {
+     "name": "Phenylalanine",
+     "name_en": "Phenylalanine",
+     "value": 0.61,
+     "unit": "mg",
+     "key": "phenylalanine"
+    },
+    {
+     "name": "Tyrosine",
+     "name_en": "Tyrosine",
+     "value": 0.51,
+     "unit": "mg",
+     "key": "tyrosine"
+    },
+    {
+     "name": "Valine",
+     "name_en": "Valine",
+     "value": 0.74,
+     "unit": "mg",
+     "key": "valine"
+    },
+    {
+     "name": "Arginine",
+     "name_en": "Arginine",
+     "value": 0.95,
+     "unit": "mg",
+     "key": "arginine"
+    },
+    {
+     "name": "Histidine",
+     "name_en": "Histidine",
+     "value": 0.33,
+     "unit": "mg",
+     "key": "histidine"
+    },
+    {
+     "name": "Alanine",
+     "name_en": "Alanine",
+     "value": 0.86,
+     "unit": "mg",
+     "key": "alanine"
+    },
+    {
+     "name": "Axit Aspartic",
+     "name_en": "Aspartic acid",
+     "value": 1.49,
+     "unit": "mg",
+     "key": "aspartic-acid"
+    },
+    {
+     "name": "Axit Glutamic",
+     "name_en": "Glutamic acid",
+     "value": 2.16,
+     "unit": "mg",
+     "key": "glutamic-acid"
+    },
+    {
+     "name": "Glycine",
+     "name_en": "Glycine",
+     "value": 0.77,
+     "unit": "mg",
+     "key": "glycine"
+    },
+    {
+     "name": "Proline",
+     "name_en": "Proline",
+     "value": 0.57,
+     "unit": "mg",
+     "key": "proline"
+    },
+    {
+     "name": "Serine",
+     "name_en": "Serine",
+     "value": 0.58,
+     "unit": "mg",
+     "key": "serine"
+    },
+    {
+     "name": "Axit béo bão hòa tổng số",
+     "name_en": "Fatty acids, total saturated",
+     "value": 1.31,
+     "unit": "g",
+     "key": "fatty-acids-total-saturated"
+    },
+    {
+     "name": "C12:0",
+     "name_en": "C12:0",
+     "value": 0,
+     "unit": "g",
+     "key": "c12-0"
+    },
+    {
+     "name": "C14:0",
+     "name_en": "C14:0",
+     "value": 0.06,
+     "unit": "g",
+     "key": "c14-0"
+    },
+    {
+     "name": "C15:0",
+     "name_en": "C15:0",
+     "value": 0.01,
+     "unit": "g",
+     "key": "c15-0"
+    },
+    {
+     "name": "C16:0",
+     "name_en": "C16:0",
+     "value": 0.94,
+     "unit": "g",
+     "key": "c16-0"
+    },
+    {
+     "name": "C17:0",
+     "name_en": "C17:0",
+     "value": 0.01,
+     "unit": "g",
+     "key": "c17-0"
+    },
+    {
+     "name": "C18:0",
+     "name_en": "C18:0",
+     "value": 0.28,
+     "unit": "g",
+     "key": "c18-0"
+    },
+    {
+     "name": "C20:0",
+     "name_en": "C20:0",
+     "value": 0.01,
+     "unit": "g",
+     "key": "c20-0"
+    },
+    {
+     "name": "C22:0",
+     "name_en": "C22:0",
+     "value": 0,
+     "unit": "g",
+     "key": "c22-0"
+    },
+    {
+     "name": "C24:0",
+     "name_en": "C24:0",
+     "value": 0,
+     "unit": "g",
+     "key": "c24-0"
+    },
+    {
+     "name": "Axit béo không bão hòa đơn tổng số",
+     "name_en": "Fatty acids, total monounsaturated",
+     "value": 2.57,
+     "unit": "g",
+     "key": "fatty-acids-total-monounsaturated"
+    },
+    {
+     "name": "C14:1",
+     "name_en": "C14:1",
+     "value": 0,
+     "unit": "g",
+     "key": "c14-1"
+    },
+    {
+     "name": "C15:1",
+     "name_en": "C15:1",
+     "value": 0,
+     "unit": "g",
+     "key": "c15-1"
+    },
+    {
+     "name": "C16:1 undifferentiated",
+     "name_en": "C16:1 undifferentiated",
+     "value": 0.14,
+     "unit": "g",
+     "key": "c16-1-undifferentiated"
+    },
+    {
+     "name": "C16:1 c",
+     "name_en": "C16:1 c",
+     "value": 0.13,
+     "unit": "g",
+     "key": "c16-1-c"
+    },
+    {
+     "name": "C16:1 t",
+     "name_en": "C16:1 t",
+     "value": 0.01,
+     "unit": "g",
+     "key": "c16-1-t"
+    },
+    {
+     "name": "C17:1",
+     "name_en": "C17:1",
+     "value": 0.03,
+     "unit": "g",
+     "key": "c17-1"
+    },
+    {
+     "name": "C18:1 undifferentiated",
+     "name_en": "C18:1 undifferentiated",
+     "value": 2.33,
+     "unit": "g",
+     "key": "c18-1-undifferentiated"
+    },
+    {
+     "name": "C18:1 c",
+     "name_en": "C18:1 c",
+     "value": 2.31,
+     "unit": "g",
+     "key": "c18-1-c"
+    },
+    {
+     "name": "C18:1 t",
+     "name_en": "C18:1 t",
+     "value": 0.02,
+     "unit": "g",
+     "key": "c18-1-t"
+    },
+    {
+     "name": "C20:1",
+     "name_en": "C20:1",
+     "value": 0.07,
+     "unit": "g",
+     "key": "c20-1"
+    },
+    {
+     "name": "C22:1 undifferentiated",
+     "name_en": "C22:1 undifferentiated",
+     "value": 0,
+     "unit": "g",
+     "key": "c22-1-undifferentiated"
+    },
+    {
+     "name": "C22:1 c",
+     "name_en": "C22:1 c",
+     "value": 0,
+     "unit": "g",
+     "key": "c22-1-c"
+    },
+    {
+     "name": "C24:1 c",
+     "name_en": "C24:1 c",
+     "value": 0,
+     "unit": "g",
+     "key": "c24-1-c"
+    },
+    {
+     "name": "Axit béo không bão hòa đa tổng số",
+     "name_en": "Fatty acids, total polyunsaturated",
+     "value": 1.12,
+     "unit": "g",
+     "key": "fatty-acids-total-polyunsaturated"
+    },
+    {
+     "name": "C18:2 undifferentiated",
+     "name_en": "C18:2 undifferentiated",
+     "value": 0.8,
+     "unit": "g",
+     "key": "c18-2-undifferentiated"
+    },
+    {
+     "name": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "name_en": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "value": 0.76,
+     "unit": "g",
+     "key": "c-18-2-cis-n-6-linoleic-acid"
+    },
+    {
+     "name": "C18:2 CLAs",
+     "name_en": "C18:2 CLAs",
+     "value": 0.02,
+     "unit": "g",
+     "key": "c18-2-clas"
+    },
+    {
+     "name": "C18:3 undifferentiated",
+     "name_en": "C18:3 undifferentiated",
+     "value": 0.07,
+     "unit": "g",
+     "key": "c18-3-undifferentiated"
+    },
+    {
+     "name": "C 18:3, cis, n-3 (Alpha-Linolenic Acid)",
+     "name_en": "C 18:3, cis, n-3 (Alpha-Linolenic Acid)",
+     "value": 0.05,
+     "unit": "g",
+     "key": "c-18-3-cis-n-3-alpha-linolenic-acid"
+    },
+    {
+     "name": "C18:3 n-6 c,c,c",
+     "name_en": "C18:3 n-6 c,c,c",
+     "value": 0.02,
+     "unit": "g",
+     "key": "c18-3-n-6-c-c-c"
+    },
+    {
+     "name": "C18:4",
+     "name_en": "C18:4",
+     "value": 0,
+     "unit": "g",
+     "key": "c18-4"
+    },
+    {
+     "name": "C20:2 n-6 c,c",
+     "name_en": "C20:2 n-6 c,c",
+     "value": 0.04,
+     "unit": "g",
+     "key": "c20-2-n-6-c-c"
+    },
+    {
+     "name": "C20:3 undifferentiated",
+     "name_en": "C20:3 undifferentiated",
+     "value": 0.06,
+     "unit": "g",
+     "key": "c20-3-undifferentiated"
+    },
+    {
+     "name": "C20:3 n-3",
+     "name_en": "C20:3 n-3",
+     "value": 0,
+     "unit": "g",
+     "key": "c20-3-n-3"
+    },
+    {
+     "name": "C20:3 n-6",
+     "name_en": "C20:3 n-6",
+     "value": 0.06,
+     "unit": "g",
+     "key": "c20-3-n-6"
+    },
+    {
+     "name": "C20:4 undifferentiated",
+     "name_en": "C20:4 undifferentiated",
+     "value": 0.04,
+     "unit": "g",
+     "key": "c20-4-undifferentiated"
+    },
+    {
+     "name": "C20:5 n-3 (EPA)",
+     "name_en": "C20:5 n-3 (EPA)",
+     "value": 0.02,
+     "unit": "g",
+     "key": "c20-5-n-3-epa"
+    },
+    {
+     "name": "C22:4",
+     "name_en": "C22:4",
+     "value": 0.01,
+     "unit": "g",
+     "key": "c22-4"
+    },
+    {
+     "name": "C22:5 n-3 (DPA)",
+     "name_en": "C22:5 n-3 (DPA)",
+     "value": 0.02,
+     "unit": "g",
+     "key": "c22-5-n-3-dpa"
+    },
+    {
+     "name": "C22:6 n-3 (DHA)",
+     "name_en": "C22:6 n-3 (DHA)",
+     "value": 0.06,
+     "unit": "g",
+     "key": "c22-6-n-3-dha"
+    },
+    {
+     "name": "Fatty acids, total trans",
+     "name_en": "Fatty acids, total trans",
+     "value": 0.05,
+     "unit": "g",
+     "key": "fatty-acids-total-trans"
+    },
+    {
+     "name": "Fatty acids, total trans-monoenoic",
+     "name_en": "Fatty acids, total trans-monoenoic",
+     "value": 0.03,
+     "unit": "g",
+     "key": "fatty-acids-total-trans-monoenoic"
+    },
+    {
+     "name": "Fatty acids, total trans-polyenoic",
+     "name_en": "Fatty acids, total trans-polyenoic",
+     "value": 0.02,
+     "unit": "g",
+     "key": "fatty-acids-total-trans-polyenoic"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 1.05,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Magie",
+     "name_en": "Mg",
+     "value": 19,
+     "unit": "mg",
+     "key": "mg"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 204,
+     "unit": "mg",
+     "key": "p"
+    },
+    {
+     "name": "Đồng",
+     "name_en": "Cu",
+     "value": 0.03,
+     "unit": "mg",
+     "key": "cu"
+    },
+    {
+     "name": "Mangan",
+     "name_en": "Mn",
+     "value": 0.02,
+     "unit": "mg",
+     "key": "mn"
+    },
+    {
+     "name": "Selen",
+     "name_en": "Se",
+     "value": 8.2,
+     "unit": "mcg",
+     "key": "se"
+    },
+    {
+     "name": "Vit D (D2 +D3)",
+     "name_en": "Vit D (D2 +D3)",
+     "value": 0.2,
+     "unit": "mcg",
+     "key": "vit-d-d2-d3"
+    },
+    {
+     "name": "Vit D3 (cholecalciferol)",
+     "name_en": "Vit D3 (cholecalciferol)",
+     "value": 0.2,
+     "unit": "mcg",
+     "key": "vit-d3-cholecalciferol"
+    },
+    {
+     "name": "Tocopherol, alpha",
+     "name_en": "Tocopherol, alpha",
+     "value": 0.81,
+     "unit": "mg",
+     "key": "tocopherol-alpha"
+    },
+    {
+     "name": "Tocopherol, gamma",
+     "name_en": "Tocopherol, gamma",
+     "value": 0.22,
+     "unit": "mg",
+     "key": "tocopherol-gamma"
+    },
+    {
+     "name": "Tocotrienol, alpha",
+     "name_en": "Tocotrienol, alpha",
+     "value": 0.04,
+     "unit": "mg",
+     "key": "tocotrienol-alpha"
+    },
+    {
+     "name": "Tocotrienol, gamma",
+     "name_en": "Tocotrienol, gamma",
+     "value": 0.02,
+     "unit": "mg",
+     "key": "tocotrienol-gamma"
+    },
+    {
+     "name": "Vitamin B1 (Thiamin)",
+     "name_en": "Thiamin",
+     "value": 0.02,
+     "unit": "mg",
+     "key": "thiamin"
+    },
+    {
+     "name": "Vitamin B2 (Riboflavin)",
+     "name_en": "Riboflavin",
+     "value": 0.08,
+     "unit": "mg",
+     "key": "riboflavin"
+    },
+    {
+     "name": "Vitamin B3 (Niacin)",
+     "name_en": "Niacin",
+     "value": 2.1,
+     "unit": "mg",
+     "key": "niacin"
+    },
+    {
+     "name": "Vitamin B5 (axit pantothenic)",
+     "name_en": "Pantothenic acid",
+     "value": 0.67,
+     "unit": "mg",
+     "key": "pantothenic-acid"
+    },
+    {
+     "name": "Vit B6",
+     "name_en": "Vit B6",
+     "value": 0.15,
+     "unit": "mg",
+     "key": "vit-b6"
+    },
+    {
+     "name": "Folate tổng số",
+     "name_en": "Folate, total",
+     "value": 10,
+     "unit": "mcg",
+     "key": "folate-total"
+    },
+    {
+     "name": "Folate, food",
+     "name_en": "Folate, food",
+     "value": 10,
+     "unit": "mcg",
+     "key": "folate-food"
+    },
+    {
+     "name": "Folate, DFE",
+     "name_en": "Folate, DFE",
+     "value": 10,
+     "unit": "mcg",
+     "key": "folate-dfe"
+    },
+    {
+     "name": "Choline, total",
+     "name_en": "Choline, total",
+     "value": 65,
+     "unit": "mg",
+     "key": "choline-total"
+    },
+    {
+     "name": "Vit B12",
+     "name_en": "Vit B12",
+     "value": 2.88,
+     "unit": "mcg",
+     "key": "vit-b12"
+    },
+    {
+     "name": "Vit K (phylloquinone)",
+     "name_en": "Vit K (phylloquinone)",
+     "value": 2.1,
+     "unit": "mcg",
+     "key": "vit-k-phylloquinone"
+    }
+   ],
+   "energy": 119
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cc96",
+   "code": "8093",
+   "name_vi": "Tôm tít (bề bề)",
+   "name_en": null,
+   "category": "Thủy sản và sản phẩm chế biến",
+   "categoryEn": "Seafood and processed products",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 17.6,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 0.9,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 0.9,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Retinol",
+     "name_en": "Retinol",
+     "value": 20,
+     "unit": "mcg",
+     "key": "retinol"
+    },
+    {
+     "name": "Vit A-RAE",
+     "name_en": "Vit A-RAE",
+     "value": 20.42,
+     "unit": "mcg",
+     "key": "vit-a-rae"
+    },
+    {
+     "name": "ß-carotene",
+     "name_en": "ß-carotene",
+     "value": 5,
+     "unit": "mcg",
+     "key": "carotene"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 79,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 1.6,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Natri",
+     "name_en": "Na",
+     "value": 148,
+     "unit": "mg",
+     "key": "na"
+    },
+    {
+     "name": "Kali",
+     "name_en": "K",
+     "value": 185,
+     "unit": "mg",
+     "key": "k"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 1.11,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 79.2,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Axit béo bão hòa tổng số",
+     "name_en": "Fatty acids, total saturated",
+     "value": 0.12,
+     "unit": "g",
+     "key": "fatty-acids-total-saturated"
+    },
+    {
+     "name": "C16:0",
+     "name_en": "C16:0",
+     "value": 0.06,
+     "unit": "g",
+     "key": "c16-0"
+    },
+    {
+     "name": "C17:0",
+     "name_en": "C17:0",
+     "value": 0.01,
+     "unit": "g",
+     "key": "c17-0"
+    },
+    {
+     "name": "C18:0",
+     "name_en": "C18:0",
+     "value": 0.04,
+     "unit": "g",
+     "key": "c18-0"
+    },
+    {
+     "name": "C20:0",
+     "name_en": "C20:0",
+     "value": 0,
+     "unit": "g",
+     "key": "c20-0"
+    },
+    {
+     "name": "C24:0",
+     "name_en": "C24:0",
+     "value": 0,
+     "unit": "g",
+     "key": "c24-0"
+    },
+    {
+     "name": "Axit béo không bão hòa đơn tổng số",
+     "name_en": "Fatty acids, total monounsaturated",
+     "value": 0.08,
+     "unit": "g",
+     "key": "fatty-acids-total-monounsaturated"
+    },
+    {
+     "name": "C16:1 c",
+     "name_en": "C16:1 c",
+     "value": 0.01,
+     "unit": "g",
+     "key": "c16-1-c"
+    },
+    {
+     "name": "C18:1 c",
+     "name_en": "C18:1 c",
+     "value": 0.05,
+     "unit": "g",
+     "key": "c18-1-c"
+    },
+    {
+     "name": "Axit béo không bão hòa đa tổng số",
+     "name_en": "Fatty acids, total polyunsaturated",
+     "value": 0.13,
+     "unit": "g",
+     "key": "fatty-acids-total-polyunsaturated"
+    },
+    {
+     "name": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "name_en": "C 18:2, cis, n-6 (Linoleic Acid)",
+     "value": 0.04,
+     "unit": "g",
+     "key": "c-18-2-cis-n-6-linoleic-acid"
+    },
+    {
+     "name": "C 18:3, cis, n-3 (Alpha-Linolenic Acid)",
+     "name_en": "C 18:3, cis, n-3 (Alpha-Linolenic Acid)",
+     "value": 0,
+     "unit": "g",
+     "key": "c-18-3-cis-n-3-alpha-linolenic-acid"
+    },
+    {
+     "name": "C20:4 n-6",
+     "name_en": "C20:4 n-6",
+     "value": 0.02,
+     "unit": "g",
+     "key": "c20-4-n-6"
+    },
+    {
+     "name": "C20:5 n-3 (EPA)",
+     "name_en": "C20:5 n-3 (EPA)",
+     "value": 0.03,
+     "unit": "g",
+     "key": "c20-5-n-3-epa"
+    },
+    {
+     "name": "C22:6 n-3 (DHA)",
+     "name_en": "C22:6 n-3 (DHA)",
+     "value": 0.03,
+     "unit": "g",
+     "key": "c22-6-n-3-dha"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 1.4,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Magie",
+     "name_en": "Mg",
+     "value": 37,
+     "unit": "mg",
+     "key": "mg"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 184,
+     "unit": "mg",
+     "key": "p"
+    },
+    {
+     "name": "Đồng",
+     "name_en": "Cu",
+     "value": 0.26,
+     "unit": "mg",
+     "key": "cu"
+    },
+    {
+     "name": "Mangan",
+     "name_en": "Mn",
+     "value": 0.05,
+     "unit": "mg",
+     "key": "mn"
+    },
+    {
+     "name": "Selen",
+     "name_en": "Se",
+     "value": 38,
+     "unit": "mcg",
+     "key": "se"
+    },
+    {
+     "name": "Vit D (D2 +D3)",
+     "name_en": "Vit D (D2 +D3)",
+     "value": 0.05,
+     "unit": "mcg",
+     "key": "vit-d-d2-d3"
+    },
+    {
+     "name": "Vit E",
+     "name_en": "Vit E",
+     "value": 1.1,
+     "unit": "mg",
+     "key": "vit-e"
+    },
+    {
+     "name": "Vitamin B1 (Thiamin)",
+     "name_en": "Thiamin",
+     "value": 0.04,
+     "unit": "mg",
+     "key": "thiamin"
+    },
+    {
+     "name": "Vitamin B2 (Riboflavin)",
+     "name_en": "Riboflavin",
+     "value": 0.08,
+     "unit": "mg",
+     "key": "riboflavin"
+    },
+    {
+     "name": "Vitamin B3 (Niacin)",
+     "name_en": "Niacin",
+     "value": 2.3,
+     "unit": "mg",
+     "key": "niacin"
+    },
+    {
+     "name": "Vitamin B5 (axit pantothenic)",
+     "name_en": "Pantothenic acid",
+     "value": 0.28,
+     "unit": "mg",
+     "key": "pantothenic-acid"
+    },
+    {
+     "name": "Vit B6",
+     "name_en": "Vit B6",
+     "value": 0.1,
+     "unit": "mg",
+     "key": "vit-b6"
+    },
+    {
+     "name": "Folate tổng số",
+     "name_en": "Folate, total",
+     "value": 3,
+     "unit": "mcg",
+     "key": "folate-total"
+    },
+    {
+     "name": "Folate, food",
+     "name_en": "Folate, food",
+     "value": 3,
+     "unit": "mcg",
+     "key": "folate-food"
+    }
+   ],
+   "energy": 82
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cc97",
+   "code": "8094",
+   "name_vi": "Tu hài",
+   "name_en": null,
+   "category": "Thủy sản và sản phẩm chế biến",
+   "categoryEn": "Seafood and processed products",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 5.37,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 0.44,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 4.03,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 116.97,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 87.52,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 2.64,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Folate tổng số",
+     "name_en": "Folate, total",
+     "value": 12.8,
+     "unit": "mcg",
+     "key": "folate-total"
+    },
+    {
+     "name": "Folate, food",
+     "name_en": "Folate, food",
+     "value": 12.8,
+     "unit": "mcg",
+     "key": "folate-food"
+    }
+   ],
+   "energy": 42
+  }
+ ],
+ "current_page": 2,
+ "per_page": 100,
+ "total": 103
+}

@@ -1,0 +1,49 @@
+# Production Cloud VM Overlay with Automatic HTTPS (Caddy + Let's Encrypt)
+# Usage: docker compose -f compose.yaml -f compose.prod.yaml up -d --build
+services:
+  mysql:
+    deploy:
+      resources:
+        limits:
+          memory: 900M
+
+  ai-service:
+    deploy:
+      resources:
+        limits:
+          memory: 1400M
+
+  backend:
+    environment:
+      SPRING_JPA_SHOW_SQL: "false"
+      FOODAI_CORS_ALLOWED_ORIGINS: https://${FOODAI_PUBLIC_DOMAIN:-localhost}
+    deploy:
+      resources:
+        limits:
+          memory: 900M
+
+  frontend:
+    ports: !reset []
+
+  caddy:
+    image: caddy:2.8-alpine
+    restart: unless-stopped
+    depends_on:
+      frontend:
+        condition: service_healthy
+    environment:
+      FOODAI_PUBLIC_DOMAIN: ${FOODAI_PUBLIC_DOMAIN:?Set FOODAI_PUBLIC_DOMAIN in .env for HTTPS deployment}
+      TZ: Asia/Ho_Chi_Minh
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./infra/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - foodai_caddy_data:/data
+      - foodai_caddy_config:/config
+    networks:
+      - foodai_internal
+
+volumes:
+  foodai_caddy_data:
+  foodai_caddy_config:

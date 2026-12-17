@@ -1,0 +1,44 @@
+{
+  "task": "PRODUCT-READINESS-01",
+  "updatedAt": "2026-11-30T19:47:00+07:00",
+  "sources": [
+    {
+      "id": "vdd-vn",
+      "name": "Viện Dinh dưỡng Quốc gia Việt Nam",
+      "scope": "20 Vietnamese dishes nutrition reference",
+      "status": "APPROVED_POLICY_BY_OWNER_Q2",
+      "recordsApproved": 0
+    },
+    {
+      "id": "usda-fdc",
+      "name": "USDA FoodData Central",
+      "scope": "Base ingredients nutrition reference",
+      "license": "CC0 / Public Domain",
+      "status": "APPROVED_POLICY_BY_OWNER_Q2"
+    },
+    {
+      "id": "geoapify-places",
+      "name": "Geoapify Places API",
+      "scope": "Eat Out restaurant discovery",
+      "status": "APPROVED_QUOTA_BY_OWNER_Q3"
+    },
+    {
+      "id": "osm-odbl",
+      "name": "OpenStreetMap",
+      "scope": "Da Nang food stores",
+      "license": "ODbL",
+      "attributionRequired": true,
+      "status": "APPROVED_ODBL_BY_OWNER_Q3",
+      "recordsApproved": 0
+    },
+    {
+      "id": "open-prices-odbl",
+      "name": "Open Prices / Open Food Facts",
+      "scope": "DATA-08 ingredient prices",
+      "license": "ODbL",
+      "attributionRequired": true,
+      "status": "APPROVED_ODBL_BY_OWNER_Q3",
+      "recordsApproved": 0
+    }
+  ]
+}

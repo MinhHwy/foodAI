@@ -1,0 +1,6213 @@
+{
+ "data": [
+  {
+   "_id": "6877a6b660d6c84e9bd5cd3c",
+   "code": "15001",
+   "name_vi": "Bánh bao chiên có nhân",
+   "name_en": "Filled steamed bread, fried",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 2.3,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 10.1,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 19.31,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 1.7,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 108.3,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 1.55,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.4,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 66.9,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 1.39,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 61.9,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 177
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd3d",
+   "code": "15002",
+   "name_vi": "Bánh bèo",
+   "name_en": "Bloating Fern-shaped cake",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 1.8,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 4.2,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 18.15,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.6,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 84.8,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 2.45,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.52,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 75.3,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.55,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 25.8,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 118
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd3e",
+   "code": "15003",
+   "name_vi": "Bánh bột lọc",
+   "name_en": "Rice dumpling cake",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 6.8,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 4.3,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 17.74,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.6,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 104.9,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 1.88,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.45,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 69.9,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 1.26,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 13,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 137
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd3f",
+   "code": "15004",
+   "name_vi": "Bánh chay",
+   "name_en": "Stuffed sticky rice balls, large",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 3.3,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 3.1,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 28.71,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.4,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 12.2,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.78,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.32,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 64.7,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.19,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 26.4,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 156
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd40",
+   "code": "15005",
+   "name_vi": "Bánh chín tầng mây",
+   "name_en": null,
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 0.2,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 0.6,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 40.77,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.1,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 58.4,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.94,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.89,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 58.2,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.23,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 7.6,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 169
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd41",
+   "code": "15006",
+   "name_vi": "Bánh chưng",
+   "name_en": "Stuffed sticky rice cake",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 4.3,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 4.2,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 31.6,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.6,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 25.6,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.94,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 1.4,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 59.1,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.8,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 49.5,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 181
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd42",
+   "code": "15007",
+   "name_vi": "Bánh chuối",
+   "name_en": "Banana cake",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 2,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 14.2,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 40.34,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.1,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 123.7,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 1.1,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.45,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 42.9,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.56,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 13,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 297
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd43",
+   "code": "15008",
+   "name_vi": "Bánh cốm",
+   "name_en": "Young rice cake",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 3.4,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 0.3,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 58.5,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 1.1,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 27.9,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.6,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.77,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 37.1,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.7,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 104.7,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 250
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd44",
+   "code": "15009",
+   "name_vi": "Bánh cuốn",
+   "name_en": "Stuffed pancake",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 3,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 5.3,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 17.4,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.6,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 73.4,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.5,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.19,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 73.2,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 1.1,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 29.9,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 129
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd45",
+   "code": "15010",
+   "name_vi": "Bánh cuốn nóng nhân thịt",
+   "name_en": "Stuffed pancake, with pork",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 2.1,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 2.6,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 17.65,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.3,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 70,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.92,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.44,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 76.6,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 1.05,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 17.8,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 102
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd46",
+   "code": "15011",
+   "name_vi": "Bánh dẻo nhân thập cẩm",
+   "name_en": "Sticky rice cake (filled with preserved fruit and meat)",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 5,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 9.8,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 60.3,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.9,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 28.7,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 1.2,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.55,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 24.6,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.3,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 57.8,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 349
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd47",
+   "code": "15012",
+   "name_vi": "Bánh dẻo nhân trứng",
+   "name_en": "Sticky rice cake (filled with egg)",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 7.4,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 8.2,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 58.6,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 1.1,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 31.5,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 1.5,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.8,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 25.4,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.4,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 133.1,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 338
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd48",
+   "code": "15013",
+   "name_vi": "Bánh đúc nguội",
+   "name_en": "Plain rice flan; rice cake made of rice flour, and lime water",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 2,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 2.1,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 15.36,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.7,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 55.7,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.61,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.2,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 79,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 1.54,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 18.2,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 88
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd49",
+   "code": "15014",
+   "name_vi": "Bánh đúc nóng",
+   "name_en": "Plain rice flan; rice cake made of rice flour, and lime water, hot",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 3.9,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 6.3,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 8.95,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.1,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 61.3,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 1.48,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.33,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 79.8,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 1.05,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 9.4,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 108
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd4a",
+   "code": "15015",
+   "name_vi": "Bánh gai",
+   "name_en": "Stuffed sticky rice cake with ramie leaves",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 4.7,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 2.5,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 52.3,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.4,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 239.5,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 11.8,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.56,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 39.3,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 1.2,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 44.3,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 251
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd4b",
+   "code": "15016",
+   "name_vi": "Bánh gio",
+   "name_en": "Sticky rice cake with ash water",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 2,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 0.4,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 40.44,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.4,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 173.4,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 1.18,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.58,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 56.6,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.56,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 16.9,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 173
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd4c",
+   "code": "15017",
+   "name_vi": "Bánh giò",
+   "name_en": "Pyramidal rice dumpling (filled with meat, onion, mushroom), meat pie",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 2.8,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 17.5,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 16.3,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.6,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 33.5,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.37,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 1.21,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 62.3,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 1.1,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 20.1,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 234
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd4d",
+   "code": "15018",
+   "name_vi": "Bánh khoai",
+   "name_en": "Cake made of sweet potato meal (mixed with rice flour",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 4.1,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 1.6,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 27.64,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.5,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 4.7,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 1.05,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.57,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 65.5,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 1.16,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 69.5,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 141
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd4e",
+   "code": "15019",
+   "name_vi": "Bánh khoái",
+   "name_en": "Plain rice flan",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 0.6,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 10.2,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 16.26,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 3,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 82.3,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 1.48,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.22,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 72.1,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.84,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 38.6,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 159
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd4f",
+   "code": "15020",
+   "name_vi": "Bánh khoai sọ chiên",
+   "name_en": "Taro cake, fried",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 5.6,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 8.3,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 24.9,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.2,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 93.9,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 1.08,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 1.12,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 60,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 1.2,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 41.3,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 197
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd50",
+   "code": "15021",
+   "name_vi": "Bánh khúc",
+   "name_en": "Cake made of glutinous rice mixed with everlasting gnaphalium leaves (filled with green bean paste and sprinkled with grains of cooked glutinous rice)",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 4.1,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 3.8,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 49.7,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.6,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 27.5,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 1.13,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 1.57,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 41.6,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.8,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 44.8,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 249
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd51",
+   "code": "15022",
+   "name_vi": "Bánh mè",
+   "name_en": "Bread with egg and sesame seed, fried",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 5.5,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 26.5,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 55.42,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 1.1,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 94.4,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 2.44,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.79,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 12,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.58,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 93.3,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 482
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd52",
+   "code": "15023",
+   "name_vi": "Bánh mì xíu mại",
+   "name_en": "Bread with egg and beef",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 11.3,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 7.5,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 19,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 1.2,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 56.6,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 1.52,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 3.4,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 60.5,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 1.7,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 57.9,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 189
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd53",
+   "code": "15024",
+   "name_vi": "Bánh mỳ patê",
+   "name_en": "Bread with pate",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 9.8,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 11,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 31.9,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.6,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 40.3,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 3.45,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.74,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 45.9,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 1.4,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 76.2,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 266
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd54",
+   "code": "15025",
+   "name_vi": "Bánh nếp",
+   "name_en": "Sticky rice cake",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 5,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 3.2,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 41.77,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.6,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 16.8,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 1.29,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.5,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 49.2,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.83,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 39.2,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 216
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd55",
+   "code": "15026",
+   "name_vi": "Bánh nướng nhân thập cẩm",
+   "name_en": "Pie filled with various fruit and meat",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 5.2,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 14.8,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 58.1,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 1.8,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 42.9,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 2.1,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.84,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 21.4,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.5,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 51.9,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 386
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd56",
+   "code": "15027",
+   "name_vi": "Bánh nướng nhân trứng đỗ xanh",
+   "name_en": "Pie filled with egg and mungbean",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 9.6,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 13.9,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 51.9,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 2.7,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 55.1,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 2.6,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 1.31,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 23.7,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.9,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 392.9,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 371
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd57",
+   "code": "15028",
+   "name_vi": "Bánh phu thê (su sê, xu xuê)",
+   "name_en": "Yellow-coloured wedding pastry",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 2.1,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 1.3,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 41.1,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 1,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 12.8,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 1.21,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.2,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 54.8,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.7,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 20.4,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 185
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd58",
+   "code": "15029",
+   "name_vi": "Bánh rán bọc đường",
+   "name_en": "Rice cake, fried with sugar",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 3.7,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 9.1,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 55.42,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.2,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 35.4,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.67,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.42,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 31.6,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.18,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 18,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 318
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd59",
+   "code": "15030",
+   "name_vi": "Bánh tẻ",
+   "name_en": "Rice cake,, filled with meat",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 1.5,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 3.2,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 17.23,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 1.1,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 59.4,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.71,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.34,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 77.7,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.37,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 13.2,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 104
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd5a",
+   "code": "15031",
+   "name_vi": "Bánh tôm",
+   "name_en": "Crisp shrimp pastry",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 4,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 10.8,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 22.64,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.4,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 232.4,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 2.54,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.43,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 61.1,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 1.46,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 24.1,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 204
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd5b",
+   "code": "15032",
+   "name_vi": "Bánh trôi",
+   "name_en": "Stuffed sticky rice balls",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 2.8,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 0.6,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 46.37,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.2,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 16.1,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 1.86,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.45,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 50.1,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.13,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 13.9,
+     "unit": "mg",
+     "key": "p"
+    },
+    {
+     "name": "Vitamin B2 (Riboflavin)",
+     "name_en": "Riboflavin",
+     "value": 81,
+     "unit": "mg",
+     "key": "riboflavin"
+    }
+   ],
+   "energy": 202
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd5c",
+   "code": "15033",
+   "name_vi": "Bún bò Nam bộ",
+   "name_en": "Vermicelli noodles with beef, southern style",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 3.2,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 0.6,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 15.73,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.4,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 87.3,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.55,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.13,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 79.7,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.77,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 25.4,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 81
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd5d",
+   "code": "15034",
+   "name_vi": "Bún chả",
+   "name_en": "Vermicelli noodles with grilled pork",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 6.1,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 4.4,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 17.9,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.6,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 91.1,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.99,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.77,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 70.6,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 1,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 33.3,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 136
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd5e",
+   "code": "15035",
+   "name_vi": "Bún cua",
+   "name_en": "Vermicelli noodles with fresh water crab",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 2.1,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 0.9,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 9.1,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 97.9,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 2.07,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.4,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 86.6,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 1.3,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 23.2,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 53
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd5f",
+   "code": "15036",
+   "name_vi": "Bún đậu",
+   "name_en": "Vermicelli noodles with tofu, dried",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 3,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 6.4,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 20.3,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.7,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 226.8,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 1.75,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.37,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 68.6,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 1.7,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 61.4,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 151
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd60",
+   "code": "15037",
+   "name_vi": "Bún dọc mùng",
+   "name_en": "Vermicelli noodles with giant elephant ear stem",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 3,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 2.6,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 8.3,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 57.7,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.79,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.39,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 84.8,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 1.3,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 26.7,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 408
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd61",
+   "code": "15038",
+   "name_vi": "Bún nem",
+   "name_en": "Vermicelli noodles with pork rolls",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 3.3,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 3.9,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 17.8,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.6,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 139.2,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 1.08,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.15,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 74.1,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.9,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 27.8,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 120
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd62",
+   "code": "15039",
+   "name_vi": "Bún ốc",
+   "name_en": "Vermicelli noodles with snail",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 3.1,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 0.7,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 10.9,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 181.1,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 1.78,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.29,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 83.9,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 1.4,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 22,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 62
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd63",
+   "code": "15040",
+   "name_vi": "Caramen",
+   "name_en": "Caramel cake",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 5.2,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 4.1,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 12.81,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 83.2,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.94,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.47,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 77.3,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.59,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 75,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 109
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd64",
+   "code": "15041",
+   "name_vi": "Chả quế",
+   "name_en": "Roasted cinnamon pork",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 18.3,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 29,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 1.1,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.4,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 24.1,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 8.96,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 2.19,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 49.1,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 2.5,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 301.7,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 339
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd65",
+   "code": "15042",
+   "name_vi": "Cháo lòng",
+   "name_en": " Pig's tripes soup",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 1.4,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 4.4,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 6,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.1,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 26.3,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 2.42,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 1.15,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 87.3,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.9,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 25.5,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 69
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd66",
+   "code": "15043",
+   "name_vi": "Cháo sườn",
+   "name_en": "Rice soup with pork rips",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 1.5,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 0.2,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 8,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.1,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 20.9,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.53,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.34,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 89.7,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.6,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 7.1,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 40
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd67",
+   "code": "15044",
+   "name_vi": "Cháo trai",
+   "name_en": "Rice soup with clams",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 2.2,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 0.7,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 8.4,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.3,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 37.2,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 1.66,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.92,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 87.7,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 1,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 39.1,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 49
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd68",
+   "code": "15045",
+   "name_vi": "Chè bưởi",
+   "name_en": "Sweets gruel with pomelo flavor",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 0.8,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 0.41,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 16.64,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.2,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 29.9,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.33,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.24,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 82,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.15,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 7.2,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 73
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd69",
+   "code": "15046",
+   "name_vi": "Chè chuối",
+   "name_en": "Sweets gruel with banana",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 1.37,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 0.87,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 17.08,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 84.6,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.88,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.44,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 80.4,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.28,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 17.8,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 82
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd6a",
+   "code": "15047",
+   "name_vi": "Chè cốm",
+   "name_en": "Sweets gruel with young rice",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 0.23,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 0.32,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 19.04,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 54.2,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.34,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.13,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 80.4,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.01,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 6.1,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 80
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd6b",
+   "code": "15048",
+   "name_vi": "Chè đỗ đen",
+   "name_en": "Sweets gruel with black bean",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 1.21,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 0.26,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 18.02,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.1,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 29.2,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 1.25,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.36,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 80.3,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.21,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 5.1,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 79
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd6c",
+   "code": "15049",
+   "name_vi": "Chè đỗ đỏ",
+   "name_en": "Sweets gruel with red bean",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 1.85,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 0.39,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 16.51,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.2,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 57.6,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 1.92,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.43,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 80.7,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.55,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 15.1,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 77
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd6d",
+   "code": "15050",
+   "name_vi": "Chè đỗ xanh",
+   "name_en": "Sweets gruel with mungbean",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 1.35,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 0.39,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 17.54,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.1,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 52.2,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.46,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.23,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 80.6,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.12,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 17.1,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 79
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd6e",
+   "code": "15051",
+   "name_vi": "Chè hạt sen",
+   "name_en": "Sweets gruel with lotus seed",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 1.25,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 0.13,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 17.12,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.1,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 81.5,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.68,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.45,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 81.3,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.2,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 13.3,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 75
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd6f",
+   "code": "15052",
+   "name_vi": "Chè khoai sọ",
+   "name_en": "Sweets gruel with taro",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 0.78,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 0.42,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 19.05,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.1,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 63.8,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.76,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.39,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 79.3,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.45,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 13.8,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 83
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd70",
+   "code": "15053",
+   "name_vi": "Chè ngô cốm",
+   "name_en": "Sweets gruel with corn and young rice seeds",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 0.35,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 0.6,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 16.42,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 109,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.5,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.16,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 82.5,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.13,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 14.1,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 72
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd71",
+   "code": "15054",
+   "name_vi": "Chè sắn",
+   "name_en": "Sweets gruel with Kudzu root",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 0.57,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 0.73,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 19.24,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.1,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 32.3,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 1.41,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.24,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 79.2,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.26,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 6.7,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 86
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd72",
+   "code": "15055",
+   "name_vi": "Chè Thái",
+   "name_en": "Sweets gruel, Thailand style",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 0.72,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 0.51,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 18.53,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 23.2,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 2.08,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.24,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 80.1,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.14,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 10.8,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 82
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd73",
+   "code": "15056",
+   "name_vi": "Cơm rang",
+   "name_en": "Fried rice with egg and pork",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 6,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 9.65,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 21.85,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 1,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 25,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 1.62,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.7,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 56.2,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 6.3,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 52.7,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 198
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd74",
+   "code": "15057",
+   "name_vi": "Gà tần",
+   "name_en": "Stewed chicken with medicinal herbs",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 6.7,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 7.4,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 9.4,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 1,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 57.4,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.69,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 1.1,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 75,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 1.5,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 44.4,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 131
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd75",
+   "code": "15058",
+   "name_vi": "Miến lươn",
+   "name_en": "Vermicelli made of cassava, with eels",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 2.4,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 2.6,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 9.92,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.2,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 30.3,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 2.97,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.44,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 83.9,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 1.18,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 35.4,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 73
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd76",
+   "code": "15059",
+   "name_vi": "Miến ngan",
+   "name_en": "Vermicelli made of cassava, with goose meat",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 2,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 2.4,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 8.96,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.6,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 22.1,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 1.26,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.32,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 85.4,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 1.24,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 22.1,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 65
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd77",
+   "code": "15060",
+   "name_vi": "Mỳ vằn thắn",
+   "name_en": "Wonton soup",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 2.6,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 3.1,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 10.58,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.2,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 29.9,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 1.94,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.37,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 82.5,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 1.22,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 31.4,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 81
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd78",
+   "code": "15061",
+   "name_vi": "Mỳ xào",
+   "name_en": "Instant noodle, fried with vegetable and meat",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 5.7,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 7,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 13.41,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.9,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 58.7,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 3.72,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.53,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 72.7,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 1.19,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 36,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 139
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd79",
+   "code": "15062",
+   "name_vi": "Nem lụi",
+   "name_en": "Roll pork meat, grilled",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 6.7,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 13.3,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 9.07,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.9,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 91.2,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 1.81,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.77,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 69.5,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 1.43,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 58,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 183
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd7a",
+   "code": "15063",
+   "name_vi": "Nem rán",
+   "name_en": "Spring roll, fried",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 4.5,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 7.7,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 14.42,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 1.3,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 67.6,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 1.99,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.57,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 71.5,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 1.88,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 28.7,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 145
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd7b",
+   "code": "15064",
+   "name_vi": "Nộm tai lợn",
+   "name_en": "Pork ear salad",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 6.6,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 6.3,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 8.85,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 1.3,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 57.1,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 1.02,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.57,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 76.7,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 1.55,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 11.9,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 119
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd7c",
+   "code": "15065",
+   "name_vi": "Phở bò chín",
+   "name_en": "Rice noodle with beef, cooked",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 5.2,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 0.9,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 11.1,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.3,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 98.8,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.92,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 1.28,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 81.7,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 1.1,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 33.4,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 73
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd7d",
+   "code": "15066",
+   "name_vi": "Phở bò tái",
+   "name_en": "Rice noodle with beef, rare",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 4.3,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 0.3,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 11.8,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.2,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 81.5,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.56,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.64,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 82.7,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.9,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 27.5,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 67
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd7e",
+   "code": "15067",
+   "name_vi": "Phở gà",
+   "name_en": "Rice noodle with chicken",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 3.8,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 1,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 12.3,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.6,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 95.7,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.65,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.38,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 81.9,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 1,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 25.2,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 73
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd7f",
+   "code": "15068",
+   "name_vi": "Thịt xiên nướng",
+   "name_en": "Pork meat, grilled",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 26.5,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 23.8,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 0.54,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.5,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 140.3,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 7.88,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 2.66,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 46.7,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 2.46,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 62.1,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 322
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd80",
+   "code": "15069",
+   "name_vi": "Xôi đỗ xanh",
+   "name_en": "Sticky rice with mungbean, cooked",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 5.5,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 0.4,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 51,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 1.3,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 54.3,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.51,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.98,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 42.4,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.7,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 109.9,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 230
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd81",
+   "code": "15070",
+   "name_vi": "Xôi gấc",
+   "name_en": "Sticky rice with Gac fruit, cooked",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 3.1,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 0.8,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 52.9,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.1,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 23.6,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.28,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 1.18,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 42.8,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.4,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 23,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 231
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd82",
+   "code": "15071",
+   "name_vi": "Xôi lạc",
+   "name_en": "Sticky rice with peanut, cooked",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 4.2,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 4.3,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 47.5,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 1.1,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 33.3,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.32,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 1.04,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 43.6,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.4,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 96.9,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 246
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd83",
+   "code": "15072",
+   "name_vi": "Xôi ngô",
+   "name_en": "Sticky rice with corn, cooked",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 4.4,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 4,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 36,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 1.2,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 31.2,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.21,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 1.2,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 54.6,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 1,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 177.6,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 198
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd84",
+   "code": "15073",
+   "name_vi": "Xôi xéo",
+   "name_en": "Sticky rice with mungbean paste, cooked",
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 4.3,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 3.7,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 50.9,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.4,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 27.5,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.4,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.88,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 40.3,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.8,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 67.6,
+     "unit": "mg",
+     "key": "p"
+    }
+   ],
+   "energy": 254
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd85",
+   "code": "15074",
+   "name_vi": "Muối vừng",
+   "name_en": null,
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 18.11,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 32.65,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 13.77,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 2.05,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 534.56,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 4.59,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Natri",
+     "name_en": "Na",
+     "value": 13785.2,
+     "unit": "mg",
+     "key": "na"
+    },
+    {
+     "name": "Kali",
+     "name_en": "K",
+     "value": 326.77,
+     "unit": "mg",
+     "key": "k"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 2.79,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 4.61,
+     "unit": "g",
+     "key": "water"
+    }
+   ],
+   "energy": 1
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd86",
+   "code": "15075",
+   "name_vi": "Cháo dinh dưỡng thịt bò",
+   "name_en": null,
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 1.84,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 1.5,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 6.63,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 13.71,
+     "unit": "mg",
+     "key": "ca"
+    }
+   ],
+   "energy": 47
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd87",
+   "code": "15076",
+   "name_vi": "Cháo dinh dưỡng tôm",
+   "name_en": null,
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 1.84,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 1.5,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 6.63,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 13.71,
+     "unit": "mg",
+     "key": "ca"
+    }
+   ],
+   "energy": 47
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd88",
+   "code": "15077",
+   "name_vi": "Bánh dày",
+   "name_en": null,
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 3.3,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 3.1,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 28.71,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.38,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 12.2,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Sắt",
+     "name_en": "Fe",
+     "value": 0.78,
+     "unit": "mg",
+     "key": "fe"
+    },
+    {
+     "name": "Kẽm",
+     "name_en": "Zn",
+     "value": 0.32,
+     "unit": "mg",
+     "key": "zn"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 64.7,
+     "unit": "g",
+     "key": "water"
+    }
+   ],
+   "energy": 156
+  },
+  {
+   "_id": "6877a6b660d6c84e9bd5cd89",
+   "code": "15078",
+   "name_vi": "Xôi đỗ đen",
+   "name_en": null,
+   "category": "Thức ăn truyền thống",
+   "categoryEn": "Traditional food",
+   "nutrition": [
+    {
+     "name": "Chất đạm",
+     "name_en": "Protein",
+     "value": 5.5,
+     "unit": "g",
+     "key": "protein"
+    },
+    {
+     "name": "Chất béo (Fat)",
+     "name_en": "Total lipid (Fat)",
+     "value": 0.4,
+     "unit": "g",
+     "key": "total-lipid-fat"
+    },
+    {
+     "name": "Chất bột đường",
+     "name_en": "Carbohydrate by difference",
+     "value": 51,
+     "unit": "g",
+     "key": "carbohydrate-by-difference"
+    },
+    {
+     "name": "Chất xơ",
+     "name_en": "Fibre, total dietary",
+     "value": 0.7,
+     "unit": "g",
+     "key": "fibre-total-dietary"
+    },
+    {
+     "name": "Canxi",
+     "name_en": "Ca",
+     "value": 109.9,
+     "unit": "mg",
+     "key": "ca"
+    },
+    {
+     "name": "Nước",
+     "name_en": "Water",
+     "value": 42.4,
+     "unit": "g",
+     "key": "water"
+    },
+    {
+     "name": "Sugars, total",
+     "name_en": "Sugars, total",
+     "value": 54.3,
+     "unit": "g",
+     "key": "sugars-total"
+    },
+    {
+     "name": "Ash",
+     "name_en": "Ash",
+     "value": 0.7,
+     "unit": "g",
+     "key": "ash"
+    },
+    {
+     "name": "Photpho",
+     "name_en": "P",
+     "value": 0.51,
+     "unit": "mg",
+     "key": "p"
+    },
+    {
+     "name": "Mangan",
+     "name_en": "Mn",
+     "value": 0.98,
+     "unit": "mg",
+     "key": "mn"
+    }
+   ],
+   "energy": 230
+  }
+ ],
+ "current_page": 1,
+ "per_page": 100,
+ "total": 78
+}

@@ -1,0 +1,7 @@
+target/
+.mvn/
+*.log
+.env
+.env.*
+data/
+config/*.local.*

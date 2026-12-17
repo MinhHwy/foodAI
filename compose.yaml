@@ -1,0 +1,108 @@
+name: foodai
+
+services:
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    command:
+      - "--character-set-server=utf8mb4"
+      - "--collation-server=utf8mb4_0900_ai_ci"
+      - "--default-time-zone=+07:00"
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-foodai_app}
+      MYSQL_USER: ${DB_USERNAME:-foodai_app_user}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is required in .env}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?DB_ROOT_PASSWORD is required in .env}
+      TZ: Asia/Ho_Chi_Minh
+    volumes:
+      - foodai_mysql_data:/var/lib/mysql
+      - ./database/init:/docker-entrypoint-initdb.d:ro
+    networks:
+      - foodai_internal
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >
+          MYSQL_PWD="$$MYSQL_PASSWORD" mysql --protocol=TCP -h 127.0.0.1 -u"$$MYSQL_USER" -D"$$MYSQL_DATABASE" -Nse "SELECT COUNT(*) FROM food_portions" 2>/dev/null | grep -qx "444"
+      interval: 8s
+      timeout: 5s
+      retries: 25
+      start_period: 25s
+
+  ai-service:
+    build:
+      context: ./ai-service
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      FOODAI_MODEL_PATH: /app/models/foodai-yolov8-seg-v1.pt
+      FOODAI_EXPECTED_MODEL_SHA256: 4FE690E1116E20E9F3B29F83209C9C775F16DBACEC1A9BF85733EA2FFA5ED46D
+      FOODAI_MODEL_VERSION: foodai-yolov8-v1
+      FOODAI_AI_API_KEY: ${FOODAI_AI_API_KEY:-}
+      FOODAI_CONF_THRESHOLD: "0.25"
+      TZ: Asia/Ho_Chi_Minh
+    networks:
+      - foodai_internal
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+      ai-service:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:mysql://mysql:3306/${DB_NAME:-foodai_app}?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Ho_Chi_Minh&allowPublicKeyRetrieval=true&useSSL=false
+      DB_USERNAME: ${DB_USERNAME:-foodai_app_user}
+      DB_PASSWORD: ${DB_PASSWORD}
+      FOODAI_JWT_SECRET: ${FOODAI_JWT_SECRET:?FOODAI_JWT_SECRET is required in .env}
+      FOODAI_CORS_ALLOWED_ORIGINS: ${FOODAI_CORS_ALLOWED_ORIGINS:-http://localhost:8088,http://localhost:3000}
+      FOODAI_AI_BASE_URL: http://ai-service:8000/predict
+      FOODAI_AI_API_KEY: ${FOODAI_AI_API_KEY:-}
+      FOODAI_AI_MOCK: "false"
+      FOODAI_AI_FALLBACK_ENABLED: "false"
+      FOODAI_LOCAL_STORAGE_FALLBACK: ${FOODAI_LOCAL_STORAGE_FALLBACK:-true}
+      FOODAI_LOCAL_UPLOAD_DIR: /app/data/uploads
+      FOODAI_ADMIN_ALLOWED_DATABASES: ${DB_NAME:-foodai_app}
+      CLOUDINARY_CLOUD_NAME: ${CLOUDINARY_CLOUD_NAME:-}
+      CLOUDINARY_API_KEY: ${CLOUDINARY_API_KEY:-}
+      CLOUDINARY_API_SECRET: ${CLOUDINARY_API_SECRET:-}
+      GEOAPIFY_API_KEY: ${GEOAPIFY_API_KEY:-}
+      FOODAI_OSM_USER_AGENT: ${FOODAI_OSM_USER_AGENT:-FoodAI-Nutrition-App/1.0 (+https://github.com/MinhHwy/foodAI)}
+      FOODAI_OSM_PHOTON_URL: ${FOODAI_OSM_PHOTON_URL:-https://photon.komoot.io/api/}
+      FOODAI_OSM_NOMINATIM_URL: ${FOODAI_OSM_NOMINATIM_URL:-https://nominatim.openstreetmap.org/search}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      SPRING_JPA_SHOW_SQL: "false"
+      TZ: Asia/Ho_Chi_Minh
+    volumes:
+      - foodai_uploads_data:/app/data/uploads
+    networks:
+      - foodai_internal
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      TZ: Asia/Ho_Chi_Minh
+    ports:
+      - "${FOODAI_HTTP_PORT:-8088}:80"
+    volumes:
+      - ./infra/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - foodai_internal
+
+networks:
+  foodai_internal:
+    driver: bridge
+
+volumes:
+  foodai_mysql_data:
+  foodai_uploads_data:
