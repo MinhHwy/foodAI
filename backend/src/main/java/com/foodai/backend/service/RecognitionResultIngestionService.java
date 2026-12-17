@@ -13,6 +13,7 @@ import java.math.RoundingMode;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.util.List;
+import java.util.Set;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -22,6 +23,14 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Service
 public class RecognitionResultIngestionService {
+    private static final String SCANNER = "foodai-scanner-v3.1";
+    private static final Set<String> TOOLS = Set.of("plate", "chopstick", "spoon");
+    private static final Set<String> DEMO_LABELS = Set.of(
+            "banh_bao", "banh_can", "banh_cuon", "banh_khot", "banh_mi", "banh_xeo",
+            "bun_bo", "bun_cha", "ca_chien", "chao_long", "com_ga", "com_tam",
+            "ga_nuong", "ga_ran", "goi_cuon", "mi_quang", "nem_nuong", "pho_bo",
+            "thit_kho_trung", "xoi_man", "banh_mi_thit", "banh_mi_khong");
+
     public record Prediction(String label, BigDecimal confidence, BigDecimal estimatedGrams,
                              BigDecimal bboxX, BigDecimal bboxY,
                              BigDecimal bboxWidth, BigDecimal bboxHeight) {}
@@ -61,9 +70,19 @@ public class RecognitionResultIngestionService {
                 throw new FoodApiException(HttpStatus.BAD_REQUEST, "Invalid AI prediction.");
             }
             checkBox(p);
-            Food food = classes.findByModelVersionAndClassLabel(modelVersion, p.label())
-                    .map(ModelFoodClass::getFood)
-                    .filter(f -> f.getCatalogStatus() == Food.CatalogStatus.PUBLISHED).orElse(null);
+            boolean v2 = "foodai-yolov8-v2".equals(modelVersion);
+            boolean scanner = SCANNER.equals(modelVersion);
+            if ((v2 || scanner) && (p.bboxX() == null ||
+                    (p.estimatedGrams() != null && p.estimatedGrams().stripTrailingZeros().scale() > 2))) {
+                throw new FoodApiException(HttpStatus.BAD_REQUEST, "Invalid detection box or gram precision.");
+            }
+            if (v2 && !DEMO_LABELS.contains(p.label())) {
+                throw new FoodApiException(HttpStatus.BAD_REQUEST, "Invalid v2 detection.");
+            }
+            if (scanner && (TOOLS.contains(p.label()) || "human".equals(p.label()))) {
+                throw new FoodApiException(HttpStatus.BAD_REQUEST, "Invalid scanner detection.");
+            }
+            Food food = publishedFood(modelVersion, p.label());
             RecognitionItem item = new RecognitionItem();
             item.setSession(session);
             item.setPredictedLabel(p.label());
@@ -93,6 +112,22 @@ public class RecognitionResultIngestionService {
         session.setFinishedAt(session.getCreatedAt() != null && now.isBefore(session.getCreatedAt())
                 ? session.getCreatedAt() : now);
         sessions.save(session);
+    }
+
+    private Food publishedFood(String version, String label) {
+        boolean scanner = SCANNER.equals(version);
+        if (scanner && ("banh_mi".equals(label) || "chua_ro_mon".equals(label))) return null;
+
+        var mapping = classes.findByModelVersionAndClassLabel(version, label);
+        if (scanner && DEMO_LABELS.contains(label)) {
+            mapping = mapping.or(() -> classes.findByModelVersionAndClassLabel("foodai-yolov8-v2", label));
+            if (!label.startsWith("banh_mi_")) {
+                mapping = mapping.or(() -> classes.findByModelVersionAndClassLabel("foodai-yolov8-v1", label));
+            }
+        }
+        // A withdrawn mapping must block fallback to an older catalog entry.
+        return mapping.map(ModelFoodClass::getFood)
+                .filter(f -> f.getCatalogStatus() == Food.CatalogStatus.PUBLISHED).orElse(null);
     }
 
     private static BigDecimal normalizedBbox(BigDecimal value) {

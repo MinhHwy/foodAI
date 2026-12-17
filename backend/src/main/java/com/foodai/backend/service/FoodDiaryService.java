@@ -202,7 +202,7 @@ public class FoodDiaryService {
             if (grams == null) grams = item.getConsumedGrams();
             if (grams != null) grams = grams.setScale(2, RoundingMode.HALF_UP);
             if (reference != null && grams != null)
-                portion = grams.divide(reference, 3, RoundingMode.HALF_UP);
+                portion = calculator.servingRatio(grams, reference);
             validateStorageAmounts(grams, portion);
             DiaryResponse.Nutrition nutrition = DiaryNutritionSnapshot.calculate(basis, grams);
             item.setNutritionSnapshot(basis);

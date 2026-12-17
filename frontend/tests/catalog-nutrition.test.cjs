@@ -43,13 +43,25 @@ test('diary renders unknown nutrition without zero calories', () => {
     const html = vm.runInContext('diaryView()', c);
     assert.ok(html.includes('Pending dish')); assert.ok(!html.includes('0 kcal'));
 });
+test('dashboard and diary agree on fractional grams without nutrition totals', () => {
+    const c = browser();
+    c.state.dashboardSummary = c.state.diarySummary = { status: 'UNKNOWN', total: null, missingItemCount: 2 };
+    c.state.dashboardMeals = c.state.diaryMeals = [{ mealType: 'BREAKFAST', nutritionSummary: c.state.diarySummary,
+        items: [{ foodName: 'A', consumedGrams: 0.01 }, { foodName: 'B', consumedGrams: 137.25 }] }];
+    for (const view of ['diaryView()', 'dashboardView()']) {
+        const html = vm.runInContext(view, c);
+        assert.ok(html.includes('0,01 g') && html.includes('137,25 g'), view);
+    }
+});
 test('save dialog identifies each detection, including repeated food names', () => {
     const c = browser(); c.state.recognitionSession = { items: [
         { id: 17, predictedLabel: 'pho_bo', status: 'PREDICTED' },
-        { id: 18, predictedLabel: 'pho_bo', status: 'PREDICTED' }] };
+        { id: 18, predictedLabel: 'pho_bo', status: 'PREDICTED', nutrition: { caloriesKcal: 168.82 } }] };
     const html = vm.runInContext('saveDialog()', c);
     assert.ok(html.includes('data-log-item="17"')); assert.ok(html.includes('data-log-item="18"'));
     assert.ok(html.includes('data-item-grams="17"')); assert.ok(!html.includes('420 kcal'));
+    assert.ok(html.includes('data-save-kcal="17">Chưa có dữ liệu calo'));
+    assert.ok(html.includes('data-save-kcal="18">168,82 kcal'));
 });
 test('catalog requests server pagination and does not fall back to demo foods', async () => {
     const c = browser(); c.foods = []; c.render = () => {};

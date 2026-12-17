@@ -4,3 +4,4 @@ ultralytics
 python-multipart
 pillow
 httpx
+onnxruntime==1.27.0

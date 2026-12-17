@@ -1,0 +1,716 @@
+{
+  "project": "FoodAI",
+  "functions": [
+    {
+      "code": "SCAN31",
+      "name": "Quét ảnh và tách từng phần",
+      "sheet": "AI Scan V31",
+      "description": "Quét ảnh và tách từng phần",
+      "created_by": "dyuuanq05",
+      "created_date": "2026-12-17",
+      "priority": "High",
+      "remarks": "Đối chiếu mã ca và log trong báo cáo ai-demo-20.",
+      "ep": [
+        {
+          "field": "Ảnh đầu vào",
+          "valid": [
+            "Một phần",
+            "Nhiều phần",
+            "Không có món"
+          ],
+          "invalid": [
+            "URL ngoài danh sách tin cậy"
+          ]
+        }
+      ],
+      "decision_tables": [],
+      "cases": [
+        {
+          "id": "TC-SCAN31-01",
+          "description": "Nhận diện phở qua Cloudinary",
+          "precondition": "Đã xác minh staging theo E2E.md. Chạy START_FOODAI.bat, đăng nhập tài khoản QA ở 5500. Ảnh mẫu mặc định ở frontend/tests/fixtures.",
+          "steps": [
+            "Bấm tải ảnh, chọn tệp nêu trong dữ liệu.",
+            "Chờ quét xong, xem GET /api/v1/recognitions/{sessionId} và đếm khung trên ảnh."
+          ],
+          "data": "pho.png",
+          "expected": "HTTPS, COMPLETED, foodai-scanner-v3.1, isMocked=false, một pho_bo.",
+          "actual": "Phiên 111 đúng một pho_bo, qua đủ kiểm tra phiên bản và HTTPS.",
+          "status": "Pass",
+          "comments": "AC1 · EP (1) · I4 · evidence/test-e2e-2.log"
+        },
+        {
+          "id": "TC-SCAN31-02",
+          "description": "Tách hai phần cùng loại",
+          "precondition": "Đã xác minh staging theo E2E.md. Chạy START_FOODAI.bat, đăng nhập tài khoản QA ở 5500. Ảnh mẫu mặc định ở frontend/tests/fixtures.",
+          "steps": [
+            "Bấm tải ảnh, chọn tệp nêu trong dữ liệu.",
+            "Chờ quét xong, xem GET /api/v1/recognitions/{sessionId} và đếm khung trên ảnh."
+          ],
+          "data": "same-class.png",
+          "expected": "Hai mã phần khác nhau và hai nhãn pho_bo.",
+          "actual": "Phiên 113 có hai phần 180 và 181.",
+          "status": "Pass",
+          "comments": "AC3 · EP (2) · I4 · evidence/test-e2e-2.log"
+        },
+        {
+          "id": "TC-SCAN31-03",
+          "description": "Giữ khung theo kích thước ảnh",
+          "precondition": "Đã xác minh staging theo E2E.md. Chạy START_FOODAI.bat, đăng nhập tài khoản QA ở 5500. Ảnh mẫu mặc định ở frontend/tests/fixtures.",
+          "steps": [
+            "Bấm tải ảnh, chọn tệp nêu trong dữ liệu.",
+            "Chờ quét xong, xem GET /api/v1/recognitions/{sessionId} và đếm khung trên ảnh.",
+            "Đổi chiều rộng. So tâm, rộng và cao từng khung với bbox nhân kích thước ảnh."
+          ],
+          "data": "mixed.png, màn hình rộng 390 và 1440 px",
+          "expected": "Hai món, sai lệch từng chiều dưới 2 px.",
+          "actual": "Phiên 112 có banh_xeo và pho_bo. Cả hai kích thước đạt.",
+          "status": "Pass",
+          "comments": "AC3, AC6 · EP (2) · checkBoxes · evidence/test-e2e-2.log"
+        },
+        {
+          "id": "TC-SCAN31-04",
+          "description": "Từ chối suy diễn khi ảnh trắng",
+          "precondition": "Đã xác minh staging theo E2E.md. Chạy START_FOODAI.bat, đăng nhập tài khoản QA ở 5500. Ảnh mẫu mặc định ở frontend/tests/fixtures.",
+          "steps": [
+            "Bấm tải ảnh, chọn tệp nêu trong dữ liệu.",
+            "Chờ quét xong, xem GET /api/v1/recognitions/{sessionId} và đếm khung trên ảnh."
+          ],
+          "data": "blank.png",
+          "expected": "Phiên hoàn tất, danh sách rỗng.",
+          "actual": "Phiên 114 có 0 phần.",
+          "status": "Pass",
+          "comments": "AC6 · EP (3) · I4 · evidence/test-e2e-2.log"
+        },
+        {
+          "id": "TC-SCAN31-05",
+          "description": "Tách mâm thật có nhãn ngoài bộ 20",
+          "precondition": "Đã xác minh staging theo E2E.md. Chạy START_FOODAI.bat, đăng nhập tài khoản QA ở 5500. Ảnh mẫu mặc định ở frontend/tests/fixtures.",
+          "steps": [
+            "Bấm tải ảnh, chọn tệp nêu trong dữ liệu.",
+            "Chờ quét xong, xem GET /api/v1/recognitions/{sessionId} và đếm khung trên ảnh."
+          ],
+          "data": "Mẫu tray, mâm có canh, rau, cá và thịt kho trứng",
+          "expected": "Bốn phần độc lập, không gộp cả mâm.",
+          "actual": "Phiên 116 có canh, rau, ca, thit_kho_trung. Chỉ tính cho demo.",
+          "status": "Pass",
+          "comments": "AC3 · EP (2) · I4 · evidence/test-e2e-2.log"
+        },
+        {
+          "id": "TC-SCAN31-06",
+          "description": "Tách bốn món vẽ 2D",
+          "precondition": "Đã xác minh staging theo E2E.md. Chạy START_FOODAI.bat, đăng nhập tài khoản QA ở 5500. Ảnh mẫu mặc định ở frontend/tests/fixtures.",
+          "steps": [
+            "Bấm tải ảnh, chọn tệp nêu trong dữ liệu.",
+            "Chờ quét xong, xem GET /api/v1/recognitions/{sessionId} và đếm khung trên ảnh."
+          ],
+          "data": "Mẫu drawing có cuốn, taco, sandwich và mì nước",
+          "expected": "Bốn nhãn riêng trên bản demo.",
+          "actual": "Phiên 117 có cuon, taco, sandwich, mi_nuoc. Không tính nghiệm thu.",
+          "status": "Pass",
+          "comments": "AC3 · EP (2) · I4 · evidence/test-e2e-2.log"
+        },
+        {
+          "id": "TC-SCAN31-07",
+          "description": "Chặn URL ngoài Cloudinary",
+          "precondition": "Đã xác minh staging theo E2E.md. Chạy START_FOODAI.bat, đăng nhập tài khoản QA ở 5500. Ảnh mẫu mặc định ở frontend/tests/fixtures.",
+          "steps": [
+            "Trong venv AI chạy python -m unittest discover -v -s tests.",
+            "Kiểm test_untrusted_url_rejected_before_download và bộ đếm tải."
+          ],
+          "data": "POST /predict, sessionId 12, http://127.0.0.1/private",
+          "expected": "URL bị từ chối trước khi tải.",
+          "actual": "HTTP 400, bộ tải không được gọi.",
+          "status": "Pass",
+          "comments": "AC6 · EP (4) · test_untrusted_url_rejected_before_download · evidence/test-ai.log"
+        },
+        {
+          "id": "TC-SCAN31-08",
+          "description": "Khởi động lại cấu hình v1 độc lập",
+          "precondition": "Đã xác minh staging theo E2E.md. Chạy START_FOODAI.bat, đăng nhập tài khoản QA ở 5500. Ảnh mẫu mặc định ở frontend/tests/fixtures.",
+          "steps": [
+            "Khởi động FastAPI bằng cấu hình v1.",
+            "GET /health rồi POST /api/v1/recognize với file ảnh PNG."
+          ],
+          "data": "FOODAI_MODEL_VERSION=foodai-yolov8-v1, pho.png",
+          "expected": "Bản v1 đã tải, HTTP 200, class_id 17.",
+          "actual": "HTTP 200, một pho_bo, class_id 17.",
+          "status": "Pass",
+          "comments": "AC1, AC6 · Hồi quy · TestClient · evidence/test-v1.log"
+        },
+        {
+          "id": "TC-SCAN31-09",
+          "description": "Kiểm tra cổng và tiến trình cũ",
+          "precondition": "Đã xác minh staging theo E2E.md. Chạy START_FOODAI.bat, đăng nhập tài khoản QA ở 5500. Ảnh mẫu mặc định ở frontend/tests/fixtures.",
+          "steps": [
+            "Chạy tools/launcher/Test-Launcher.ps1.",
+            "Đối chiếu lựa chọn cổng, phiên bản và PID."
+          ],
+          "data": "8080 bận, 8081 trống hoặc bận, PID cũ",
+          "expected": "Chọn cổng trống. Từ chối khi hết cổng. Không dừng nhầm PID.",
+          "actual": "PASS backend auto-selection, both ports busy, V3.1 health, stale PID",
+          "status": "Pass",
+          "comments": "AC6 · Hồi quy · Test-Launcher · evidence/test-launcher.log"
+        },
+        {
+          "id": "TC-SCAN31-10",
+          "description": "Đối chiếu toàn bộ 20 nhóm độc lập",
+          "precondition": "Đã xác minh staging theo E2E.md. Chạy START_FOODAI.bat, đăng nhập tài khoản QA ở 5500. Ảnh mẫu mặc định ở frontend/tests/fixtures.",
+          "steps": [
+            "Chuẩn bị manifest acceptance và ảnh có nhãn độc lập.",
+            "Chạy npm run test:e2e với cấu hình demo20 và model v2.",
+            "So số khung thừa, thiếu theo nhóm với bản gốc."
+          ],
+          "data": "100 ảnh đơn, 5 ảnh mỗi nhóm, IoU ≥ 0,5",
+          "expected": "Mỗi nhóm ít nhất 4/5 ảnh đúng duy nhất, đúng khung.",
+          "actual": "",
+          "status": "Pending",
+          "comments": "AC1 · EP (1) · I1 · manual"
+        },
+        {
+          "id": "TC-SCAN31-11",
+          "description": "Đo khả năng phân biệt nhân bánh mì",
+          "precondition": "Đã xác minh staging theo E2E.md. Chạy START_FOODAI.bat, đăng nhập tài khoản QA ở 5500. Ảnh mẫu mặc định ở frontend/tests/fixtures.",
+          "steps": [
+            "Bấm tải ảnh, chọn tệp nêu trong dữ liệu.",
+            "Chờ quét xong, xem GET /api/v1/recognitions/{sessionId} và đếm khung trên ảnh.",
+            "Chạy I1 với manifest đã khóa và kiểm yêu cầu chọn món."
+          ],
+          "data": "5 ảnh bánh mì thịt, 5 ảnh không nhân, thêm ổ che nhân",
+          "expected": "Mỗi loại đạt ≥4/5, che nhân không tự gán loại.",
+          "actual": "",
+          "status": "Pending",
+          "comments": "AC2 · EP (1) · I1 · manual"
+        },
+        {
+          "id": "TC-SCAN31-12",
+          "description": "Chấm mâm độc lập theo ghép một đối một",
+          "precondition": "Đã xác minh staging theo E2E.md. Chạy START_FOODAI.bat, đăng nhập tài khoản QA ở 5500. Ảnh mẫu mặc định ở frontend/tests/fixtures.",
+          "steps": [
+            "Bấm tải ảnh, chọn tệp nêu trong dữ liệu.",
+            "Chờ quét xong, xem GET /api/v1/recognitions/{sessionId} và đếm khung trên ảnh.",
+            "Chạy I1, đối chiếu đồ ăn với nhãn thật và khung ở ảnh dọc, ngang."
+          ],
+          "data": "10 mâm, mỗi mâm 3–5 phần, có lặp món và hai biến thể bánh mì",
+          "expected": "Ít nhất 8/10 mâm đúng trọn vẹn theo kế hoạch. Ghi riêng mức 9/10 mong muốn.",
+          "actual": "",
+          "status": "Pending",
+          "comments": "AC3 · EP (2) · I1 · manual"
+        },
+        {
+          "id": "TC-SCAN31-13",
+          "description": "Kiểm ảnh chỉ có dụng cụ thật",
+          "precondition": "Đã xác minh staging theo E2E.md. Chạy START_FOODAI.bat, đăng nhập tài khoản QA ở 5500. Ảnh mẫu mặc định ở frontend/tests/fixtures.",
+          "steps": [
+            "Bấm tải ảnh, chọn tệp nêu trong dữ liệu.",
+            "Chờ quét xong, xem GET /api/v1/recognitions/{sessionId} và đếm khung trên ảnh."
+          ],
+          "data": "Đĩa, đũa và muỗng, không thức ăn",
+          "expected": "Không sinh phần ăn trên ảnh thật.",
+          "actual": "",
+          "status": "Pending",
+          "comments": "AC6 · EP (3) · I1 · manual"
+        },
+        {
+          "id": "TC-SCAN31-14",
+          "description": "Từ chối danh sách thiếu hoặc sai trước khi gửi ảnh",
+          "precondition": "Đã cài công cụ theo E2E.md và xác minh staging trước ca thật.",
+          "steps": [
+            "node frontend/tests/phase11-real-services.cjs --scorer-fixture"
+          ],
+          "data": "node frontend/tests/phase11-real-services.cjs --scorer-fixture",
+          "expected": "Danh sách thiếu hoặc sai thuộc tính bị chặn và số lần quét bằng 0. Demo V3.1 từ chối cấu hình thiếu hoặc sai đường dẫn ảnh trước khi đăng ký.",
+          "actual": "Đạt ca thiếu quota, trùng mã/ảnh, nhãn, khung, thư mục và thiếu vật chuẩn. Bộ ảnh demo đủ qua kiểm tra. Thiếu hoặc sai đường dẫn ở từng ảnh combo, mâm và tranh đều bị chặn.",
+          "status": "Pass",
+          "comments": "AC1–AC4, AC6 · evidence/test-h5-p1.log",
+          "evidence": "evidence/test-h5-p1.log"
+        },
+        {
+          "id": "TC-SCAN31-15",
+          "description": "Chấm riêng nhầm nhãn, thiếu, dư và lượng sai",
+          "precondition": "Đã cài công cụ theo E2E.md và xác minh staging trước ca thật.",
+          "steps": [
+            "Chạy --scorer-fixture với 122 ảnh giả lập và các khung/gam biên."
+          ],
+          "data": "Chạy --scorer-fixture với 122 ảnh giả lập và các khung/gam biên.",
+          "expected": "IoU ≥ 0,5 và sai lệch gam ≤25%, tính đúng nhãn cho AC4 dù AC1 ghép nhóm. Tối đa số cặp rồi tổng IoU, giữ kết quả khi đảo thứ tự dự đoán.",
+          "actual": "122 mẫu, hai chiều nhầm bánh mì, khung nhỏ, biên IoU và biên gam đều phân loại đúng. Hai phần cùng nhãn chồng khung giữ đúng ghép khi đảo thứ tự, giữ đủ cặp khi lựa chọn tham lam làm mất một cặp, không dùng gam để ghép.",
+          "status": "Pass",
+          "comments": "AC1–AC4 · evidence/test-h5-p1.log",
+          "evidence": "evidence/test-h5-p1.log"
+        },
+        {
+          "id": "TC-SCAN31-16",
+          "description": "Hiển thị kết quả v1 thiếu tọa độ",
+          "precondition": "Đã cài công cụ theo E2E.md và xác minh staging trước ca thật.",
+          "steps": [
+            "Chạy E2E demo20, xem ca P1 legacy v1 result without coordinates."
+          ],
+          "data": "Chạy E2E demo20, xem ca P1 legacy v1 result without coordinates.",
+          "expected": "Hiện Phở bò, chấp nhận 100 g và có 0 khung.",
+          "actual": "Playwright hiển thị tên, giữ lượng 100 và không tạo khung.",
+          "status": "Pass",
+          "comments": "AC6 · evidence/test-h5-e2e.log",
+          "evidence": "evidence/test-h5-e2e.log"
+        }
+      ]
+    },
+    {
+      "code": "GRAM31",
+      "name": "Hiệu chỉnh và nhập số gam",
+      "sheet": "AI Grams V31",
+      "description": "Hiệu chỉnh và nhập số gam",
+      "created_by": "dyuuanq05",
+      "created_date": "2026-12-17",
+      "priority": "High",
+      "remarks": "Đối chiếu mã ca và log trong báo cáo ai-demo-20.",
+      "ep": [
+        {
+          "field": "Gam",
+          "valid": [
+            "0,01 đến 9999999,99",
+            "Trống khi thiếu ước lượng"
+          ],
+          "invalid": [
+            "Ngoài miền",
+            "Quá hai chữ số lẻ"
+          ]
+        }
+      ],
+      "decision_tables": [],
+      "cases": [
+        {
+          "id": "TC-GRAM31-01",
+          "description": "Kiểm tra mức 0 g",
+          "precondition": "Đã đăng nhập QA. Dùng ảnh mixed.png và mở hộp thoại lưu. Với test hình học dùng venv AI trong foodai-ai-service.",
+          "steps": [
+            "Nhập giá trị vào một phần và giữ phần còn lại hợp lệ.",
+            "Nhấn lưu và kiểm tra Network."
+          ],
+          "data": "0 g",
+          "expected": "Chặn toàn bữa trước lần ghi đầu tiên.",
+          "actual": "Không gửi PATCH hay POST.",
+          "status": "Pass",
+          "comments": "AC5 · BVA (min-1) · EP (3) · saveScan · evidence/test-e2e-2.log"
+        },
+        {
+          "id": "TC-GRAM31-02",
+          "description": "Kiểm tra mức 0.01 g",
+          "precondition": "Đã đăng nhập QA. Dùng ảnh mixed.png và mở hộp thoại lưu. Với test hình học dùng venv AI trong foodai-ai-service.",
+          "steps": [
+            "Nhập giá trị vào một phần và giữ phần còn lại hợp lệ.",
+            "Mở hộp thoại lưu và kiểm tra giá trị."
+          ],
+          "data": "0.01 g",
+          "expected": "Giao diện giữ nguyên giá trị, không tự làm tròn.",
+          "actual": "Dòng 148 trong bữa 132 lưu 0,01 g.",
+          "status": "Pass",
+          "comments": "AC5 · BVA (min) · EP (1) · saveScan · evidence/test-e2e-2.log"
+        },
+        {
+          "id": "TC-GRAM31-03",
+          "description": "Kiểm tra mức 9999999.99 g",
+          "precondition": "Trong thư mục frontend của nhánh thử, nạp js/core/catalog.js và js/core/recognition-flow.js.",
+          "steps": [
+            "Gọi prepareRecognitionMeal([{id:1,predictedFoodId:27,userGrams:'9999999.99'}]).",
+            "Đọc grams ở phần đầu tiên, không gửi dữ liệu này lên máy chủ."
+          ],
+          "data": "9999999.99 g",
+          "expected": "Trả 9999999.99, không làm tròn hoặc thay bằng null.",
+          "actual": "Đạt tại bước kiểm tra đầu vào của giao diện.",
+          "status": "Pass",
+          "comments": "AC5 · BVA (max) · EP (1) · prepareRecognitionMeal · evidence/test-grams.log"
+        },
+        {
+          "id": "TC-GRAM31-04",
+          "description": "Kiểm tra mức 10000000 g",
+          "precondition": "Đã đăng nhập QA. Dùng ảnh mixed.png và mở hộp thoại lưu. Với test hình học dùng venv AI trong foodai-ai-service.",
+          "steps": [
+            "Nhập giá trị vào một phần và giữ phần còn lại hợp lệ.",
+            "Nhấn lưu và kiểm tra Network."
+          ],
+          "data": "10000000 g",
+          "expected": "Chặn toàn bữa trước lần ghi đầu tiên.",
+          "actual": "Không gửi PATCH hay POST.",
+          "status": "Pass",
+          "comments": "AC5 · BVA (max+1) · EP (3) · saveScan · evidence/test-e2e-2.log"
+        },
+        {
+          "id": "TC-GRAM31-05",
+          "description": "Kiểm tra mức 0.001 g",
+          "precondition": "Đã đăng nhập QA. Dùng ảnh mixed.png và mở hộp thoại lưu. Với test hình học dùng venv AI trong foodai-ai-service.",
+          "steps": [
+            "Nhập giá trị vào một phần và giữ phần còn lại hợp lệ.",
+            "Nhấn lưu và kiểm tra Network."
+          ],
+          "data": "0.001 g",
+          "expected": "Chặn toàn bữa trước lần ghi đầu tiên.",
+          "actual": "Không gửi PATCH hay POST.",
+          "status": "Pass",
+          "comments": "AC5 · BVA (dưới min) · EP (4) · saveScan · evidence/test-e2e-2.log"
+        },
+        {
+          "id": "TC-GRAM31-06",
+          "description": "Kiểm tra mức 145.678 g",
+          "precondition": "Đã đăng nhập QA. Dùng ảnh mixed.png và mở hộp thoại lưu. Với test hình học dùng venv AI trong foodai-ai-service.",
+          "steps": [
+            "Nhập giá trị vào một phần và giữ phần còn lại hợp lệ.",
+            "Nhấn lưu và kiểm tra Network."
+          ],
+          "data": "145.678 g",
+          "expected": "Chặn toàn bữa trước lần ghi đầu tiên.",
+          "actual": "Không gửi PATCH hay POST.",
+          "status": "Pass",
+          "comments": "AC5 · BVA (thừa số lẻ) · EP (4) · saveScan · evidence/test-e2e-2.log"
+        },
+        {
+          "id": "TC-GRAM31-07",
+          "description": "Để trống lượng khi không có ước lượng",
+          "precondition": "Đã đăng nhập QA. Dùng ảnh mixed.png và mở hộp thoại lưu. Với test hình học dùng venv AI trong foodai-ai-service.",
+          "steps": [
+            "Quét mẫu combo.",
+            "Xóa lượng của Cháo lòng rồi lưu.",
+            "Xem lại nhật ký và MySQL."
+          ],
+          "data": "Cháo lòng, (blank)",
+          "expected": "Lưu NULL cho lượng và không tự gán suất.",
+          "actual": "Dòng 154 và phần 184 vẫn NULL.",
+          "status": "Pass",
+          "comments": "AC5 · EP (2) · I5 · evidence/test-sql-2.log"
+        },
+        {
+          "id": "TC-GRAM31-08",
+          "description": "So tỷ lệ theo dụng cụ và độ phân giải",
+          "precondition": "Đã đăng nhập QA. Dùng ảnh mixed.png và mở hộp thoại lưu. Với test hình học dùng venv AI trong foodai-ai-service.",
+          "steps": [
+            "Chạy python -m unittest discover -v -s tests.",
+            "Kiểm test_reference_geometry ở hai độ phân giải và khi cắt mất vật chuẩn."
+          ],
+          "data": "Đĩa, đũa, muỗng, 2 px/cm và 4 px/cm",
+          "expected": "Mặt nạ mẫu thu được 50 g ở hai tỷ lệ, thiếu chuẩn trả null.",
+          "actual": "Đạt trên mặt nạ thử nghiệm.",
+          "status": "Pass",
+          "comments": "AC4, AC5 · EP (1,2) · test_reference_geometry · evidence/test-ai.log"
+        },
+        {
+          "id": "TC-GRAM31-09",
+          "description": "Đo sai số bằng cân sau trừ bì",
+          "precondition": "Đã đăng nhập QA. Dùng ảnh mixed.png và mở hộp thoại lưu. Với test hình học dùng venv AI trong foodai-ai-service.",
+          "steps": [
+            "Đo dụng cụ và cân các phần riêng ngoài tập hiệu chỉnh.",
+            "Chạy I1 weighedPortions với nhãn, khung, gam và loại dụng cụ.",
+            "Tính cả phần sai tên, thiếu và null là trượt."
+          ],
+          "data": "≥60 phần, ≥3 phần độc lập mỗi nhóm, cả 3 dụng cụ và mâm",
+          "expected": "≥80% đúng món và sai số ≤25%. Báo theo dụng cụ và món.",
+          "actual": "",
+          "status": "Pending",
+          "comments": "AC4 · EP (1) · I1 · manual"
+        }
+      ]
+    },
+    {
+      "code": "DIARY31",
+      "name": "Xác nhận, phân quyền và nhật ký",
+      "sheet": "AI Diary V31",
+      "description": "Xác nhận, phân quyền và nhật ký",
+      "created_by": "dyuuanq05",
+      "created_date": "2026-12-17",
+      "priority": "High",
+      "remarks": "Đối chiếu mã ca và log trong báo cáo ai-demo-20.",
+      "ep": [
+        {
+          "field": "Phiên",
+          "valid": [
+            "Chủ phiên và phần đang chờ"
+          ],
+          "invalid": [
+            "Không có JWT",
+            "Khác chủ hoặc khác phiên",
+            "Đã xác nhận"
+          ]
+        }
+      ],
+      "decision_tables": [
+        {
+          "title": "Đọc chi tiết bữa",
+          "conditions": [
+            {
+              "name": "Chủ sở hữu?",
+              "values": [
+                "Yes",
+                "No",
+                "Yes",
+                "No"
+              ]
+            },
+            {
+              "name": "Ghi audit được?",
+              "values": [
+                "Yes",
+                "Yes",
+                "No",
+                "No"
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "name": "200 và ghi cho phép",
+              "rules": [
+                1
+              ]
+            },
+            {
+              "name": "404 và ghi từ chối",
+              "rules": [
+                2
+              ]
+            },
+            {
+              "name": "503 không trả dữ liệu",
+              "rules": [
+                3,
+                4
+              ]
+            }
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "id": "TC-DIARY31-01",
+          "description": "Đọc bữa bằng tài khoản A khi audit hoạt động",
+          "precondition": "Staging đã đối chiếu UUID, owner và host. Có hai người QA riêng A, B. Dùng RecognitionDemoIntegrationTest hoặc trang 5500 theo ca.",
+          "steps": [
+            "Trong backend chạy .\\\\mvnw.cmd -o -Dtest=RecognitionDemoIntegrationTest test với staging đã xác minh.",
+            "Gọi GET /api/v1/diary/meals/{id}. Đối chiếu audit_logs."
+          ],
+          "data": "Bữa của A, JWT A",
+          "expected": "200 và HEALTH_ACCESS_ALLOWED",
+          "actual": "HTTP 200 đúng, kiểm tra bảo vệ dữ liệu đạt.",
+          "status": "Pass",
+          "comments": "AC5 · Decision Table (R1) · sessionIsolationAndPersistence · evidence/test-integration.log"
+        },
+        {
+          "id": "TC-DIARY31-02",
+          "description": "Đọc bữa bằng tài khoản B khi audit hoạt động",
+          "precondition": "Staging đã đối chiếu UUID, owner và host. Có hai người QA riêng A, B. Dùng RecognitionDemoIntegrationTest hoặc trang 5500 theo ca.",
+          "steps": [
+            "Trong backend chạy .\\\\mvnw.cmd -o -Dtest=RecognitionDemoIntegrationTest test với staging đã xác minh.",
+            "Gọi GET /api/v1/diary/meals/{id}. Đối chiếu audit_logs."
+          ],
+          "data": "Bữa của A, JWT B",
+          "expected": "404 và HEALTH_ACCESS_DENIED",
+          "actual": "HTTP 404 đúng, kiểm tra bảo vệ dữ liệu đạt.",
+          "status": "Pass",
+          "comments": "AC5 · Decision Table (R2) · sessionIsolationAndPersistence · evidence/test-integration.log"
+        },
+        {
+          "id": "TC-DIARY31-03",
+          "description": "Đọc bữa bằng tài khoản A khi lỗi ghi audit",
+          "precondition": "Staging đã đối chiếu UUID, owner và host. Có hai người QA riêng A, B. Dùng RecognitionDemoIntegrationTest hoặc trang 5500 theo ca.",
+          "steps": [
+            "Trong backend chạy .\\\\mvnw.cmd -o -Dtest=RecognitionDemoIntegrationTest test với staging đã xác minh.",
+            "Gọi GET /api/v1/diary/meals/{id}. Giả lập lỗi adapter audit riêng trong test."
+          ],
+          "data": "Bữa của A, JWT A",
+          "expected": "503 và không có dữ liệu cá nhân",
+          "actual": "HTTP 503 đúng, kiểm tra bảo vệ dữ liệu đạt.",
+          "status": "Pass",
+          "comments": "AC5 · Decision Table (R3) · sessionIsolationAndPersistence · evidence/test-integration.log"
+        },
+        {
+          "id": "TC-DIARY31-04",
+          "description": "Đọc bữa bằng tài khoản B khi lỗi ghi audit",
+          "precondition": "Staging đã đối chiếu UUID, owner và host. Có hai người QA riêng A, B. Dùng RecognitionDemoIntegrationTest hoặc trang 5500 theo ca.",
+          "steps": [
+            "Trong backend chạy .\\\\mvnw.cmd -o -Dtest=RecognitionDemoIntegrationTest test với staging đã xác minh.",
+            "Gọi GET /api/v1/diary/meals/{id}. Giả lập lỗi adapter audit riêng trong test."
+          ],
+          "data": "Bữa của A, JWT B",
+          "expected": "503 và không có dữ liệu cá nhân",
+          "actual": "HTTP 503 đúng, kiểm tra bảo vệ dữ liệu đạt.",
+          "status": "Pass",
+          "comments": "AC5 · Decision Table (R4) · sessionIsolationAndPersistence · evidence/test-integration.log"
+        },
+        {
+          "id": "TC-DIARY31-05",
+          "description": "Chặn phiên không có JWT",
+          "precondition": "Staging đã đối chiếu UUID, owner và host. Có hai người QA riêng A, B. Dùng RecognitionDemoIntegrationTest hoặc trang 5500 theo ca.",
+          "steps": [
+            "Trong backend chạy .\\\\mvnw.cmd -o -Dtest=RecognitionDemoIntegrationTest test với staging đã xác minh.",
+            "Gửi GET phiên A không kèm token."
+          ],
+          "data": "GET /api/v1/recognitions/{id}, Authorization (blank)",
+          "expected": "401.",
+          "actual": "HTTP 401.",
+          "status": "Pass",
+          "comments": "AC6 · EP (2) · sessionIsolationAndPersistence · evidence/test-integration.log"
+        },
+        {
+          "id": "TC-DIARY31-06",
+          "description": "Chặn sai chủ và sai phiên",
+          "precondition": "Staging đã đối chiếu UUID, owner và host. Có hai người QA riêng A, B. Dùng RecognitionDemoIntegrationTest hoặc trang 5500 theo ca.",
+          "steps": [
+            "Trong backend chạy .\\\\mvnw.cmd -o -Dtest=RecognitionDemoIntegrationTest test với staging đã xác minh.",
+            "GET và PATCH phần của A với JWT B.",
+            "Dùng JWT A sửa item đúng qua ID phiên khác."
+          ],
+          "data": "JWT B, item của phiên A, thêm phiên rỗng của A",
+          "expected": "404, không lộ URL hay khung.",
+          "actual": "GET và hai lần PATCH đều 404.",
+          "status": "Pass",
+          "comments": "AC5, AC6 · EP (3) · sessionIsolationAndPersistence · evidence/test-integration.log"
+        },
+        {
+          "id": "TC-DIARY31-07",
+          "description": "Chặn ngay sau khi khóa người dùng",
+          "precondition": "Staging đã đối chiếu UUID, owner và host. Có hai người QA riêng A, B. Dùng RecognitionDemoIntegrationTest hoặc trang 5500 theo ca.",
+          "steps": [
+            "Trong backend chạy .\\\\mvnw.cmd -o -Dtest=RecognitionDemoIntegrationTest test với staging đã xác minh.",
+            "Lưu trạng thái SUSPENDED rồi gọi lại GET phiên bằng JWT cũ.",
+            "Kiểm CurrentFoodUser với principal đã xác định."
+          ],
+          "data": "ACTIVE → SUSPENDED",
+          "expected": "JWT bị loại 401, kiểm trạng thái nội bộ trả 403.",
+          "actual": "Đạt cả 401 và 403 ở hai lớp.",
+          "status": "Pass",
+          "comments": "AC5 · Chuyển trạng thái · sessionIsolationAndPersistence · evidence/test-integration.log"
+        },
+        {
+          "id": "TC-DIARY31-08",
+          "description": "Xác nhận đồng thời hai mức gam",
+          "precondition": "Staging đã đối chiếu UUID, owner và host. Có hai người QA riêng A, B. Dùng RecognitionDemoIntegrationTest hoặc trang 5500 theo ca.",
+          "steps": [
+            "Trong backend chạy .\\\\mvnw.cmd -o -Dtest=RecognitionDemoIntegrationTest test với staging đã xác minh.",
+            "Cho hai PATCH /review xuất phát qua cùng barrier.",
+            "Đối chiếu số gam ở recognition_items."
+          ],
+          "data": "Một phần, 120 và 240 g",
+          "expected": "Một 200 và một 409, lưu đúng giá trị thắng.",
+          "actual": "Đúng một lần xác nhận, gam khớp.",
+          "status": "Pass",
+          "comments": "AC5 · EP (1,4) · simultaneousReviewHasOneWinner · evidence/test-integration.log"
+        },
+        {
+          "id": "TC-DIARY31-09",
+          "description": "Chặn gửi lặp sau xác nhận",
+          "precondition": "Staging đã đối chiếu UUID, owner và host. Có hai người QA riêng A, B. Dùng RecognitionDemoIntegrationTest hoặc trang 5500 theo ca.",
+          "steps": [
+            "Trong backend chạy .\\\\mvnw.cmd -o -Dtest=RecognitionDemoIntegrationTest test với staging đã xác minh.",
+            "PATCH hai lần rồi POST cùng payload bữa hai lần.",
+            "Đếm dòng diary_items."
+          ],
+          "data": "Một phần 0,01 g, gửi lại 150 g",
+          "expected": "PATCH lặp và POST lặp trả 409, chỉ một dòng.",
+          "actual": "Đúng 409 và không trùng dòng.",
+          "status": "Pass",
+          "comments": "AC5 · EP (4) · sessionIsolationAndPersistence · evidence/test-integration.log"
+        },
+        {
+          "id": "TC-DIARY31-10",
+          "description": "Kiểm bánh mì chung và phiên cũ",
+          "precondition": "Staging đã đối chiếu UUID, owner và host. Có hai người QA riêng A, B. Dùng RecognitionDemoIntegrationTest hoặc trang 5500 theo ca.",
+          "steps": [
+            "Trong backend chạy .\\\\mvnw.cmd -o -Dtest=RecognitionDemoIntegrationTest test với staging đã xác minh.",
+            "GET từng phiên.",
+            "Xác nhận bánh mì không kèm foodId."
+          ],
+          "data": "banh_mi v2, pho_bo v1 thiếu khung",
+          "expected": "Nhãn chung không có foodId, PATCH 400. Phiên cũ trả 200 và khung null.",
+          "actual": "Đạt cả hai tình huống.",
+          "status": "Pass",
+          "comments": "AC2, AC6 · EP (1) · genericBreadAndLegacyBox · evidence/test-integration.log"
+        },
+        {
+          "id": "TC-DIARY31-11",
+          "description": "Đổi tên một phần và từ chối phần kia",
+          "precondition": "Staging đã đối chiếu UUID, owner và host. Có hai người QA riêng A, B. Dùng RecognitionDemoIntegrationTest hoặc trang 5500 theo ca.",
+          "steps": [
+            "Trong backend chạy .\\\\mvnw.cmd -o -Dtest=RecognitionDemoIntegrationTest test với staging đã xác minh.",
+            "PATCH CONFIRMED với foodId mới và REJECTED cho phần còn lại.",
+            "POST bữa rồi đọc SQL."
+          ],
+          "data": "Phở bò → Bánh xèo, gam (blank)",
+          "expected": "Chỉ lưu phần chọn, gam và kcal NULL.",
+          "actual": "Đúng ID mới, không thêm phần bỏ, cả hai giá trị NULL.",
+          "status": "Pass",
+          "comments": "AC5 · EP (1) · unknownGramsAndUnselectedRowsStayNull · evidence/test-integration.log"
+        },
+        {
+          "id": "TC-DIARY31-12",
+          "description": "Đóng, mở lại và nhấp lưu hai lần",
+          "precondition": "Staging đã đối chiếu UUID, owner và host. Có hai người QA riêng A, B. Dùng RecognitionDemoIntegrationTest hoặc trang 5500 theo ca.",
+          "steps": [
+            "Sửa lượng thứ hai, nhấn Esc rồi mở lại.",
+            "Kiểm giá trị và sửa thành 183,5.",
+            "Nhấp lưu hai lần, theo dõi Network và tải lại."
+          ],
+          "data": "mixed.png, 325,5 g trước khi đóng, 183,5 g sau khi mở lại",
+          "expected": "Giữ giá trị khi đóng, chưa ghi trước xác nhận. Một POST sau khi lưu.",
+          "actual": "Bữa 132, hai ID riêng, một POST.",
+          "status": "Pass",
+          "comments": "AC3, AC5 · Chuyển trạng thái · saveScan · evidence/test-e2e-2.log"
+        },
+        {
+          "id": "TC-DIARY31-13",
+          "description": "Đối chiếu lại hai ngày sau khi đổi món",
+          "precondition": "Staging đã đối chiếu UUID, owner và host. Có hai người QA riêng A, B. Dùng RecognitionDemoIntegrationTest hoặc trang 5500 theo ca.",
+          "steps": [
+            "Lưu ảnh ghép, bỏ món cuối, đổi món thứ hai tại nhật ký.",
+            "Đăng nhập lại, so API ngày và lịch sử với diary_items theo ID."
+          ],
+          "data": "15–16/12/2026, Gỏi cuốn thay Bánh bao 183,5 g",
+          "expected": "Không đổi gam khi đổi tên. Mỗi phần xuất hiện một lần.",
+          "actual": "Bữa 132–134 khớp 7/7 dòng. Mã 153 là Gỏi cuốn, 183,5 g.",
+          "status": "Pass",
+          "comments": "AC3, AC5 · EP (1) · I5 · evidence/test-sql-2.log"
+        },
+        {
+          "id": "TC-DIARY31-14",
+          "description": "Khôi phục khi mất phản hồi",
+          "precondition": "Staging đã đối chiếu UUID, owner và host. Có hai người QA riêng A, B. Dùng RecognitionDemoIntegrationTest hoặc trang 5500 theo ca.",
+          "steps": [
+            "Trong frontend chạy npm test.",
+            "Kiểm các ca lost POST, lost confirm và a blank weight."
+          ],
+          "data": "PATCH hoặc POST đã thành công, phản hồi mất",
+          "expected": "Chỉ khôi phục nếu ID và số gam khớp, không nhân đôi bữa.",
+          "actual": "Cả ba bài kiểm tra đạt.",
+          "status": "Pass",
+          "comments": "AC5 · Chuyển trạng thái · npm test · evidence/test-frontend.log"
+        },
+        {
+          "id": "TC-DIARY31-15",
+          "description": "Chạy thử ánh xạ 22 nhãn v2",
+          "precondition": "Staging đã đối chiếu UUID, owner và host. Có hai người QA riêng A, B. Dùng RecognitionDemoIntegrationTest hoặc trang 5500 theo ca.",
+          "steps": [
+            "Trong backend chạy .\\\\mvnw.cmd -o -Dtest=RecognitionDemoIntegrationTest test với staging đã xác minh.",
+            "Đọc stagingMapDryRunLeavesCatalogIntact và kiểm lại model_food_classes."
+          ],
+          "data": "Staging _phase1_scope chỉ có owner, @apply_demo=0",
+          "expected": "Script hoàn tất kiểm tra danh tính và rollback trên môi trường tương thích. Nếu thiếu điều kiện cần báo rõ trước giao dịch.",
+          "actual": "5/5 RecognitionDemo, giao dịch ROLLBACK, danh sách mapping giữ nguyên.",
+          "status": "Pass",
+          "comments": "AC1, AC2 · stagingMapDryRunLeavesCatalogIntact · evidence/test-r1-integration.log",
+          "evidence": "evidence/test-r1-integration.log"
+        },
+        {
+          "id": "TC-DIARY31-16",
+          "description": "Kiểm định danh và tính lặp của mapping trên MySQL riêng",
+          "precondition": "Đã cài công cụ theo E2E.md và xác minh staging trước ca thật.",
+          "steps": [
+            "python work/ai-demo-20/scratch/p8_isolated.py"
+          ],
+          "data": "python work/ai-demo-20/scratch/p8_isolated.py",
+          "expected": "Hai cấu trúc hợp lệ được nhận, sai định danh và xung đột rollback, lặp không nhân dòng.",
+          "actual": "15 ca đạt, giữ mapping v1.",
+          "status": "Pass",
+          "comments": "AC1, AC2, AC6 · evidence/test-r1-p8-isolated.log",
+          "evidence": "evidence/test-r1-p8-isolated.log"
+        }
+      ]
+    }
+  ]
+}
