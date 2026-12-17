@@ -35,6 +35,14 @@ class AiPrediction(BaseModel):
     bboxY: float | None = None
     bboxWidth: float | None = None
     bboxHeight: float | None = None
+    estimationMethod: str | None = None
+    scaleSource: str | None = None
+    variant: str | None = None
+    variantSource: str | None = None
+    variantOptions: List[str] | None = None
+    needsConfirmation: bool | None = None
+    kcalEstimate: float | None = None
+    explanation: str | None = None
 
 
 class PredictResponse(BaseModel):
