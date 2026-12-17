@@ -1,4 +1,5 @@
 import os
+from threading import Lock
 from urllib.parse import urlparse
 from io import BytesIO
 
@@ -16,23 +17,28 @@ from fastapi import FastAPI, UploadFile, File, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.model_loader import MODEL_PATH, load_model
-from app.demo_v2 import VERSION, load_demo, predict_demo
+from app.demo_v2 import SCANNER_VERSION, VERSION, load_demo, load_scanner, predict_demo, scanner_predictions
 from app.predictor import predict_food
 from app.bbox import normalized_bbox
+from starlette.concurrency import run_in_threadpool
 
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    app.state.version = os.getenv("FOODAI_MODEL_VERSION", "foodai-yolov8-v1")
+    version = os.getenv("FOODAI_MODEL_VERSION", "foodai-yolov8-v1")
+    if version not in ("foodai-yolov8-v1", VERSION, SCANNER_VERSION):
+        raise ValueError("Unsupported FOODAI_MODEL_VERSION")
+    app.state.version = version
     app.state.demo = load_demo(MODEL_PATH.parent) if app.state.version == VERSION else None
-    # Load model khi khởi động API
-    app.state.model = load_model()
+    app.state.scanner = load_scanner() if app.state.version == SCANNER_VERSION else None
+    app.state.model = app.state.scanner.old if app.state.scanner is not None else load_model()
 
     try:
         yield
     finally:
         app.state.model = None
+        app.state.scanner = None
         app.state.demo = None
         del app.state.version
 
@@ -43,6 +49,24 @@ app = FastAPI(
     version="1.0.0",
     lifespan=lifespan
 )
+
+
+# The scanner and the legacy upload endpoint use the same stateful YOLO instance.
+_inference_lock = Lock()
+
+
+def _upload_predictions(model, image_bytes):
+    with _inference_lock:
+        return predict_food(model=model, image_bytes=image_bytes, confidence=0.25)
+
+
+def _scan(scanner, image_bytes):
+    try:
+        image = scanner.decode(image_bytes)
+    except ValueError:
+        raise HTTPException(status_code=400, detail="Invalid image or unsupported size") from None
+    with _inference_lock:
+        return scanner_predictions(scanner(image, "auto"))
 
 
 # CORS: cho phép Frontend truy cập API
@@ -68,7 +92,8 @@ def health(request: Request):
     return {
         "success": True,
         "message": "FoodAI AI Service is healthy",
-        "model_loaded": request.app.state.model is not None
+        "model_loaded": request.app.state.model is not None,
+        "model_version": getattr(request.app.state, "version", "foodai-yolov8-v1")
     }
 
 
@@ -106,11 +131,7 @@ async def recognize_food(
             )
 
         # Gọi model YOLO để nhận diện
-        predictions = predict_food(
-            model=request.app.state.model,
-            image_bytes=image_bytes,
-            confidence=0.25
-        )
+        predictions = await run_in_threadpool(_upload_predictions, request.app.state.model, image_bytes)
 
         return {
             "success": True,
@@ -181,6 +202,10 @@ async def predict_from_url(
                 detail="Image size must not exceed 10 MB"
             )
 
+        if version == SCANNER_VERSION:
+            rows = await run_in_threadpool(_scan, request.app.state.scanner, image_bytes)
+            return {"modelVersion": version, "predictions": rows}
+
         if version == VERSION:
             image = ImageOps.exif_transpose(Image.open(BytesIO(image_bytes))).convert("RGB")
             return {"modelVersion": version,
@@ -191,11 +216,7 @@ async def predict_from_url(
         image_width, image_height = image.size
 
         # Chạy YOLO
-        predictions = predict_food(
-            model=request.app.state.model,
-            image_bytes=image_bytes,
-            confidence=0.25
-        )
+        predictions = await run_in_threadpool(_upload_predictions, request.app.state.model, image_bytes)
 
         results = []
 

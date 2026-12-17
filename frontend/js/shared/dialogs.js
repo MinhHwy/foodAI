@@ -1,3 +1,9 @@
+function saveItemCalories(item) {
+	return item.nutrition?.caloriesKcal != null
+		? nutritionText(item.nutrition.caloriesKcal, " kcal")
+		: "Chưa có dữ liệu calo";
+}
+
 function saveDialog() {
 	const ic = typeof icon === "function" ? icon : () => "";
 	const items = (state.recognitionSession?.items || []).filter((i) => i.status !== "REJECTED");
@@ -6,9 +12,6 @@ function saveDialog() {
 		const name = item.selectedFoodName || item.predictedFoodName || item.predictedLabel || "Món ăn";
 		const thumb = fallbackThumb || (typeof foodImageSrc === "function" ? foodImageSrc(name) : "images/food-placeholder.svg");
 		const gramsVal = recognitionQuantity(item);
-		const nutrLabel = item.nutrition?.caloriesKcal != null
-			? nutritionText(item.nutrition.caloriesKcal, " kcal")
-			: "Chưa có dữ liệu calo";
 		return `<div class="save-item-card">
 			<div class="save-item-top">
 				<img src="${esc(thumb)}" alt="${esc(name)}" class="save-item-thumb">
@@ -17,7 +20,7 @@ function saveDialog() {
 						<input type="checkbox" data-log-item="${item.id}" ${item.includeInDiary === false ? "" : "checked"}>
 						<span>${esc(name)}</span>
 					</label>
-					<small class="metric-note">${nutrLabel}</small>
+					<small class="metric-note" data-save-kcal="${item.id}">${saveItemCalories(item)}</small>
 				</div>
 			</div>
 			<div class="field">

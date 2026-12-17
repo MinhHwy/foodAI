@@ -251,5 +251,3 @@ const downloads = path.join(require('node:os').homedir(), 'Downloads')
  console.log('PASS upload, mask, tools, regions, raw results, review, grams, remove, repeat, mobile, tray, split, merge, undo, ROI, PNG/CSV/JSON, corrupt file')
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})
-
-

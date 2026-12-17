@@ -19,6 +19,75 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 class RecognitionResultIngestionServiceTest {
+    private static final String SCANNER = "foodai-scanner-v3.1";
+
+    private static RecognitionResultIngestionService.Prediction region(String label) {
+        var half = new BigDecimal("0.5");
+        return new RecognitionResultIngestionService.Prediction(
+                label, BigDecimal.ZERO, null, half, half, half, half);
+    }
+
+    @Test
+    void scannerRequiresABoxAndRejectsUtensils() {
+        var sessions = mock(RecognitionSessionRepository.class);
+        var items = mock(RecognitionItemRepository.class);
+        var service = new RecognitionResultIngestionService(sessions, items, mock(ModelFoodClassRepository.class));
+        when(sessions.findLockedById(9L)).thenAnswer(call -> Optional.of(uploadedSession()));
+        var missing = new RecognitionResultIngestionService.Prediction(
+                "nem_nuong", BigDecimal.ONE, null, null, null, null, null);
+        var half = new BigDecimal("0.5");
+        var excessPrecision = new RecognitionResultIngestionService.Prediction(
+                "pho_bo", BigDecimal.ONE, new BigDecimal("145.678"), half, half, half, half);
+        for (var invalid : List.of(missing, region("plate"), region("chopstick"), region("spoon"),
+                region("human"), excessPrecision)) {
+            assertThrows(FoodApiException.class, () -> service.saveAiResults(9L, SCANNER, List.of(invalid)));
+        }
+        verify(items, never()).save(any());
+    }
+
+    @Test
+    void scannerUsesOnlyPublishedExactMappingsAndPreservesUnresolvedRegions() {
+        var sessions = mock(RecognitionSessionRepository.class);
+        var items = mock(RecognitionItemRepository.class);
+        var classes = mock(ModelFoodClassRepository.class);
+        var session = uploadedSession();
+        when(sessions.findLockedById(9L)).thenReturn(Optional.of(session));
+        var food = new Food();
+        food.setCatalogStatus(Food.CatalogStatus.PUBLISHED);
+        var published = mock(ModelFoodClass.class);
+        when(published.getFood()).thenReturn(food);
+        var archived = new Food();
+        archived.setCatalogStatus(Food.CatalogStatus.ARCHIVED);
+        var withdrawn = mock(ModelFoodClass.class);
+        when(withdrawn.getFood()).thenReturn(archived);
+        String v1 = "foodai-yolov8-v1", v2 = "foodai-yolov8-v2";
+        when(classes.findByModelVersionAndClassLabel(SCANNER, "taco")).thenReturn(Optional.of(published));
+        when(classes.findByModelVersionAndClassLabel(SCANNER, "com_ga")).thenReturn(Optional.of(withdrawn));
+        when(classes.findByModelVersionAndClassLabel(v2, "com_tam")).thenReturn(Optional.of(withdrawn));
+        when(classes.findByModelVersionAndClassLabel(v2, "banh_mi_thit")).thenReturn(Optional.of(published));
+        when(classes.findByModelVersionAndClassLabel(v1, "pho_bo")).thenReturn(Optional.of(published));
+        var labels = List.of("taco", "banh_mi_thit", "pho_bo", "banh_mi_khong", "banh_mi",
+                "chua_ro_mon", "ca", "com_ga", "com_tam");
+        new RecognitionResultIngestionService(sessions, items, classes).saveAiResults(
+                9L, SCANNER, labels.stream().map(RecognitionResultIngestionServiceTest::region).toList());
+        var captured = ArgumentCaptor.forClass(RecognitionItem.class);
+        verify(items, times(labels.size())).save(captured.capture());
+        for (var item : captured.getAllValues()) {
+            String label = item.getPredictedLabel();
+            assertSame(List.of("taco", "banh_mi_thit", "pho_bo").contains(label) ? food : null,
+                    item.getPredictedFood(), label);
+            assertNull(item.getEstimatedGrams());
+            assertEquals(RecognitionItem.ItemStatus.PREDICTED, item.getItemStatus());
+        }
+        assertEquals(SCANNER, session.getModelVersion());
+        verify(classes, never()).findByModelVersionAndClassLabel(any(), eq("banh_mi"));
+        verify(classes, never()).findByModelVersionAndClassLabel(any(), eq("chua_ro_mon"));
+        verify(classes, never()).findByModelVersionAndClassLabel(v1, "banh_mi_khong");
+        verify(classes, never()).findByModelVersionAndClassLabel(v2, "ca");
+        verify(classes, never()).findByModelVersionAndClassLabel(v2, "com_ga");
+        verify(classes, never()).findByModelVersionAndClassLabel(v1, "com_tam");
+    }
+
     @Test
     void validatesV2Detections() {
         var sessions = mock(RecognitionSessionRepository.class);

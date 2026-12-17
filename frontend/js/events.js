@@ -223,6 +223,16 @@ function localOffsetDateTime(dateValue) {
 	throw new Error('Ngày đã chọn không khả dụng trong múi giờ hồ sơ.');
 }
 
+function closeMealDialog() {
+	const overlay = document.querySelector(".modal-overlay");
+	if (!overlay || overlay.querySelector('[data-action="save-meal"]:disabled')) return;
+	if (state.view === "recognition-save" && state.recognitionSession?.items?.length) {
+		navigate(state.recognitionSession.items.length > 1 ? "recognition-multi" : "recognition-single");
+	} else {
+		overlay.remove();
+	}
+}
+
 function selectedMealType() {
 	return {
 		"Bữa sáng": "BREAKFAST",
@@ -592,6 +602,10 @@ app.addEventListener("click", async (event) => {
 		showToast("Đã đăng xuất khỏi FoodAI."); navigate("auth-login", false); return;
 	}
 	if (action === "browse") { fileInput.click(); return; }
+	if (action === "recognition-save") {
+		const incomplete = [...document.querySelectorAll("[data-item-grams]")].find(field => field.validity.badInput);
+		if (incomplete) { incomplete.reportValidity(); return; }
+	}
 	if (action === "recognition-processing") {
 		if (state.selectedFile) await uploadAndCreateRecognitionSession(state.selectedFile);
 		else navigate(action);
@@ -627,14 +641,15 @@ app.addEventListener("click", async (event) => {
 	if (action === "close-modal") {
 		const isOverlay = target.classList.contains("modal-overlay");
 		if (!isOverlay || event.target === target) {
-			document.querySelector(".modal-overlay")?.remove();
+			closeMealDialog();
 		}
 		return;
 	}
 	if (action === "save-meal") {
 		const saveButton = target;
 		if (saveButton.disabled) return;
-		saveButton.disabled = true;
+		const controls = saveButton.closest(".recognition-save-dialog").querySelectorAll("input:enabled, button:enabled");
+		controls.forEach(control => { control.disabled = true; });
 		try {
 			const session = state.recognitionSession;
 			const items = Array.isArray(session?.items) ? session.items : [];
@@ -647,18 +662,8 @@ app.addEventListener("click", async (event) => {
 			if (!mealType) throw new Error("Hãy chọn loại bữa ăn hợp lệ.");
 			const eatenAt = localOffsetDateTime(date);
 
-            for (const item of items.filter(i => i.status !== "REJECTED" && i.includeInDiary !== false)) {
-                const raw = Object.hasOwn(item, "userGrams") ? item.userGrams : item.estimatedGrams;
-                if (raw != null && raw !== "" && (nullableNumber(raw) == null || Number(raw) <= 0 || Number(raw) > 9999999.99))
-                    throw new Error("Invalid grams; enter a positive weight or leave it blank.");
-            }
 			const diaryItems = [];
-			for (const item of items) {
-				if (item.status === "REJECTED" || item.includeInDiary === false) continue;
-				if (!item.id) throw new Error("Thiếu mã món nhận diện; không thể xác nhận món này.");
-				const foodId = item.selectedFoodId || item.predictedFoodId;
-				if (!foodId) throw new Error(`Chưa ánh xạ món "${item.predictedLabel || "không xác định"}" sang món ăn trong danh mục.`);
-				const grams = recognitionQuantity(item);
+			for (const { item, foodId, grams } of prepareRecognitionMeal(items)) {
 				const review = item.status === "CONFIRMED"
 					? null
 					: await confirmRecognitionItem(session.sessionId, item.id, {
@@ -692,11 +697,11 @@ app.addEventListener("click", async (event) => {
 		} catch (error) {
 			showToast(error.message || "Không thể lưu bữa ăn vào nhật ký.");
 		} finally {
-			saveButton.disabled = false;
+			controls.forEach(control => { control.disabled = false; });
 		}
 		return;
 	}
-	if (action === "save-meal-dismiss") { document.querySelector(".modal-overlay")?.remove(); return; }
+	if (action === "save-meal-dismiss") { closeMealDialog(); return; }
 	if (action === "select-choice") {
 		const cards = [...target.parentElement.querySelectorAll(".choice-card")];
 		cards.forEach((item) => item.classList.remove("is-selected"));
@@ -909,6 +914,7 @@ app.addEventListener("input", (event) => {
         const item = state.recognitionSession?.items?.find(i => i.id === itemId);
         if (item) {
             item.userGrams = event.target.value;
+            item.gramsBadInput = event.target.validity?.badInput === true;
             const foodId = item.selectedFoodId || item.predictedFoodId;
             const rawVal = event.target.value.trim();
             const grams = rawVal === "" ? NaN : Number(rawVal);
@@ -917,6 +923,8 @@ app.addEventListener("input", (event) => {
             if (prevTimer) clearTimeout(prevTimer);
 
             const updateNutritionDom = () => {
+                const preview = document.querySelector(`[data-save-kcal="${itemId}"]`);
+                if (preview) preview.textContent = saveItemCalories(item);
                 const nutEl = document.querySelector(`[data-recog-item-nutr="${itemId}"]`);
                 if (nutEl) {
                     const n = item.nutrition;
@@ -932,16 +940,22 @@ app.addEventListener("input", (event) => {
                 }
             };
 
-            if (foodId && Number.isFinite(grams) && grams > 0 && typeof nutritionApi?.calculate === "function") {
+            item.nutrition = null;
+            item.nutritionError = null;
+            updateNutritionDom();
+            if (foodId && Number.isFinite(grams) && grams > 0 && event.target.validity?.valid !== false && typeof nutritionApi?.calculate === "function") {
+                const stillCurrent = () => Number(item.userGrams) === grams &&
+                    (item.selectedFoodId || item.predictedFoodId) === foodId && state.recognitionSession?.items?.includes(item);
                 const timer = setTimeout(() => {
+                    if (!stillCurrent()) return;
                     nutritionApi.calculate(foodId, grams).then((nut) => {
-                        if (Number(item.userGrams) === grams) {
+                        if (stillCurrent()) {
                             item.nutrition = nut;
                             item.nutritionError = null;
                             updateNutritionDom();
                         }
                     }).catch((err) => {
-                        if (Number(item.userGrams) === grams) {
+                        if (stillCurrent()) {
                             item.nutrition = null;
                             item.nutritionError = err?.message || null;
                             updateNutritionDom();
@@ -949,10 +963,6 @@ app.addEventListener("input", (event) => {
                     });
                 }, 400);
                 window.__recogGramsTimers.set(itemId, timer);
-            } else {
-                item.nutrition = null;
-                item.nutritionError = null;
-                updateNutritionDom();
             }
         }
         return;
@@ -1043,7 +1053,7 @@ window.addEventListener('pagehide',()=>window.FoodAICookHome?.clear());
 if (typeof document?.addEventListener === "function") {
 	document.addEventListener("keydown", (event) => {
 		if (event.key === "Escape") {
-			document.querySelector(".modal-overlay")?.remove();
+			closeMealDialog();
 		}
 	});
 }

@@ -35,4 +35,3 @@ foodai-ai-service/venv/Scripts/python.exe work/ai-demo-20/scanner-v3/preflight.p
 - API nội bộ nhận thân ảnh JPEG, PNG, WebP tối đa 10 MiB, tối đa 32 triệu điểm ảnh, cạnh ngắn tối thiểu 48 px. Tọa độ sau xoay EXIF và thu nhỏ cạnh dài tối đa 1440 px. Trường `roi` dùng tọa độ đó. Cache RAM 32 kết quả theo ảnh, chế độ và vùng trong một phiên. Mô hình xử lý lần lượt để tránh lẫn trạng thái giữa các yêu cầu.
 - Khi chưa có số đo dụng cụ, cân trừ bì và ảnh mẫu để tạo `demo-v2.json`, mọi gam tự động đều trống. Quét mâm và quét từng vùng luôn yêu cầu xác nhận. Không suy ra gam từ kích thước viền đĩa hay suy từ điểm mô hình.
 - [Kế hoạch](PLAN.md), [ma trận 50 tình huống và lệnh chạy](QA.md), [nguồn mâm thử và cách chấm](TRAYS.md). Dùng mâm mới cho buổi nghiệm thu sau khi đã tinh chỉnh trên tập hiện tại.
-

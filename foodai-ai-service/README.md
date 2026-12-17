@@ -2,6 +2,28 @@
 
 FastAPI Vietnamese food recognition service using YOLOv8 (`models/best.pt`).
 
+## Bản tích hợp Scanner 3.1 cho ứng dụng hiện tại
+
+Chạy [START_FOODAI.bat](../START_FOODAI.bat) ở gốc dự án. Mở [FoodAI tại 127.0.0.1:5500](http://127.0.0.1:5500/). Launcher chạy Scanner V3.1 trong FastAPI tại cổng 8000, Spring qua `backend/config/Start-Local.ps1` tại 8080 hoặc 8081 khi 8080 bận. Giao diện nhận đúng cổng Spring mỗi lần mở. Xem phiên bản và cổng thực tế bằng [STATUS_FOODAI.bat](../STATUS_FOODAI.bat). Dừng các tiến trình do launcher quản lý bằng [STOP_FOODAI.bat](../STOP_FOODAI.bat).
+
+Giữ nguyên luồng chọn ảnh hoặc chụp, tự quét, xem kết quả và xác nhận lưu. Khung và số thứ tự khớp từng phần. Chọn tên trong danh mục ngay tại thẻ nếu có gợi ý hoặc dùng **Đổi món**. Khi món chưa gắn ID, phần đó mặc định được bỏ qua. Gam tham khảo chỉ vào ô nhập khi người dùng bấm, có thể sửa hoặc xóa. Tranh 2D không dùng khối lượng mẫu.
+
+- Launcher tự đặt `FOODAI_MODEL_VERSION=foodai-scanner-v3.1`, `FOODAI_EXPERT=1` và `FOODAI_AI_BASE_URL=http://127.0.0.1:8000/predict`, tắt mock và fallback. Khi chạy riêng FastAPI bằng tay, đặt biến phiên bản trước khi khởi động để dùng V3.1. Không đặt biến thì mặc định thủ công vẫn là v1. Đường tải tệp trực tiếp giữ nguyên v1. Kiểm tra `model_version` qua [GET /health](http://127.0.0.1:8000/health).
+- Mã nhận diện nằm trong [app/scanner_v31](app/scanner_v31/). FastAPI nạp hai tệp `models/best.pt`, `models/demo-v2.pt` và dùng mô hình phụ trong `models/scanner-v31/`. Không cần máy chủ thử, mã trong thư mục work hoặc lệnh khởi động thứ hai. Tệp ONNX và bảng vector cục bộ được loại khỏi Git.
+- Spring ưu tiên ánh xạ đúng phiên bản. Với nhãn tương thích, khi thiếu bản ghi riêng có thể dùng lại ánh xạ trùng nhãn v2, sau đó v1 cho 19 món gốc cụ thể. Giữ nguyên phiên bản thật, không tự gán món cho bánh mì chung hay phần chưa rõ. Tranh và vùng chưa rõ dùng 0 cho trường điểm bắt buộc, giao diện 3.1 ẩn điểm đó. Không dùng điểm tương đồng CLIP làm xác suất.
+- Chưa có dữ liệu cân mẫu cho toàn bộ món và chưa hoàn thành nghiệm thu P9. [Báo cáo kiểm thử](../work/ai-demo-20/04-impl-notes.md).
+
+### Chuẩn bị mô hình trên máy mới
+
+Sau khi tạo venv, cài requirements và chạy Git LFS như hướng dẫn bên dưới, làm theo [thiết lập FoodDetector](../work/ai-demo-20/scanner-v3/EXPERT.md) để có `models/scanner-v31/fooddetector.onnx`. Chạy các lệnh sau trong thư mục `foodai-ai-service` để tải và kiểm tra tệp CLIP, tạo vector mô tả tranh trong `models/scanner-v31/clip31`. Máy đã có đủ tệp không cần chạy lại.
+
+```powershell
+.\venv\Scripts\python.exe -m pip install tokenizers==0.22.2
+.\venv\Scripts\python.exe -m app.scanner_v31.prepare_labels --download
+```
+
+Khi thiếu mô hình bổ sung, launcher cảnh báo. Khả năng nhận diện mâm và tranh có thể bị hạn chế. Không có quá trình tự tải trọng số khi quét.
+
 ## Model & Git LFS
 
 - **Model artifact:** `models/best.pt` (~22.5 MB, tracked via Git LFS `*.pt` in `.gitattributes`).

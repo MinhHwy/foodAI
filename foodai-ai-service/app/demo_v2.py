@@ -2,6 +2,7 @@
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 from statistics import median
 
@@ -12,6 +13,7 @@ from ultralytics import YOLO
 from app.bbox import normalized_bbox
 
 VERSION = "foodai-yolov8-v2"
+SCANNER_VERSION = "foodai-scanner-v3.1"
 BREAD = ("banh_mi", "banh_mi_thit", "banh_mi_khong")
 TOOLS = ("plate", "chopstick", "spoon")
 FOODS = ("banh_bao", "banh_can", "banh_cuon", "banh_khot", "banh_mi", "banh_xeo",
@@ -19,6 +21,37 @@ FOODS = ("banh_bao", "banh_can", "banh_cuon", "banh_khot", "banh_mi", "banh_xeo"
          "ga_nuong", "ga_ran", "goi_cuon", "mi_quang", "nem_nuong", "pho_bo",
          "thit_kho_trung", "xoi_man", *BREAD[1:])
 CLASSES = FOODS + TOOLS
+
+
+def load_scanner():
+    """Load the integrated scanner only for the V3.1 profile."""
+    from app.scanner_v31.scanner import Scanner
+
+    return Scanner(expert=os.getenv("FOODAI_EXPERT", "1") == "1")
+
+
+def scanner_predictions(result):
+    """Translate pixel boxes once, preserving distinct portions with the same label."""
+    rows = []
+    for food in result["foods"]:
+        label = food.get("label")
+        if food.get("kind") == "sauce" or label in TOOLS or label == "human":
+            continue
+        if not label and food.get("kind") != "vessel":
+            continue
+        box = dict(zip(("x1", "y1", "x2", "y2"), food["box"], strict=True))
+        measured = (result.get("calibrated") and not result.get("drawing")
+                    and food.get("kind") == "food" and not food.get("review") and label)
+        rows.append({
+            "label": label or "chua_ro_mon",
+            # Required numeric transport field. CLIP similarities are not probabilities.
+            "confidence": food.get("score") or 0.0,
+            "estimatedGrams": food.get("grams") if measured else None,
+            **normalized_bbox(box, result["width"], result["height"]),
+        })
+        if len(rows) == 50:
+            break
+    return rows
 
 
 def positive(value):

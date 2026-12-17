@@ -11,6 +11,34 @@ function browser() {
   vm.runInContext(fs.readFileSync(path.join(__dirname,'../js',file),'utf8'),c);
  return {c,store,calls,run:s=>vm.runInContext(s,c)};
 }
+test('preflight checks the entire meal before review and preserves optional and decimal grams',()=>{
+ const {c,run}=browser();
+ vm.runInContext(fs.readFileSync(path.join(__dirname,'../js/core/catalog.js'),'utf8'),c);
+ const first={id:1,predictedFoodId:30,userGrams:'137.25'};
+ const second={id:2,selectedFoodId:40,userGrams:'0.01'};
+ c.rows=[first,second,{id:3,userGrams:'-1',includeInDiary:false}];
+ const prepare=()=>run('prepareRecognitionMeal(rows)');
+ assert.equal(prepare()[0].grams,137.25);
+ assert.equal(prepare()[1].grams,0.01);
+ assert.equal(prepare().length,2);
+ for(const raw of ['0','-2','0.001','145.678','10000000','abc']){
+  second.userGrams=raw;
+  assert.throws(prepare,/gam/);
+ }
+ second.userGrams='';
+ assert.equal(prepare()[1].grams,null);
+ second.status='CONFIRMED';
+ second.estimatedGrams=137;
+ assert.throws(prepare,/137/);
+ second.userGrams='100';
+ assert.equal(prepare()[1].grams,100);
+ second.estimatedGrams=null;
+ second.gramsBadInput=true;
+ assert.throws(prepare,/gam/);
+ second.gramsBadInput=false;
+ delete second.selectedFoodId;
+ assert.throws(prepare,/danh mục/);
+});
 test('tray keeps boxes, user quantities and unmapped labels tied to each item',()=>{
  const {c,run}=browser();
  Object.assign(c,{esc:s=>String(s).replaceAll('<','&lt;'),icon:()=>'',button:()=>'',
@@ -34,6 +62,60 @@ test('tray keeps boxes, user quantities and unmapped labels tied to each item',(
  items[1].bboxWidth=2;
  assert.doesNotMatch(render(),/data-box-item/);
  assert.match(render(),/recog-item-42/);
+});
+test('integrated scanner reuses old results, shortcuts and one save action',()=>{
+ const {c,run}=browser();
+ Object.assign(c,{esc:String,icon:()=>'',button:(title,action)=>`<button data-action="${action}">${title}</button>`,pageHeading:()=>''});
+ vm.runInContext(fs.readFileSync(path.join(__dirname,'../js/core/catalog.js'),'utf8'),c);
+ const items=[
+  {id:1,predictedLabel:'thit_kho_trung',predictedFoodId:42,status:'PREDICTED',confidenceScore:.82},
+  {id:2,predictedLabel:'ca',status:'PREDICTED',confidenceScore:.74},
+  {id:3,predictedLabel:'cuon',status:'PREDICTED',confidenceScore:0},
+  {id:4,predictedLabel:'chua_ro_mon',status:'PREDICTED',confidenceScore:0}];
+ c.state.recognitionSession={modelVersion:'foodai-scanner-v3.1',status:'COMPLETED',imageUrl:'plate.png',items};
+ const result=run('recognitionView("recognition-multi")');
+ assert.match(result,/Thịt kho trứng/);
+ assert.match(result,/Bánh cuộn/);
+ assert.match(result,/Chưa rõ món/);
+ assert.doesNotMatch(result,/Độ tin cậy AI: 0\.0%/);
+ assert.match(result,/data-portion-grams="140"/);
+ assert.doesNotMatch(result,/data-item-grams="2" value="140"/);
+ assert.equal((result.match(/data-action="recognition-save"/g)||[]).length,1);
+ assert.doesNotMatch(result,/8003|Chọn chế độ|Đối chiếu từng lượt/);
+ run('recognitionView("recognition-save")');
+ assert.equal(items[1].includeInDiary,false);
+ assert.notEqual(items[0].includeInDiary,false);
+ items[1].selectedFoodId=17;
+ items[1].selectedFoodName='Cá kho';
+ run('recognitionView("recognition-multi")');
+ assert.notEqual(items[1].includeInDiary,false);
+ items[1].includeInDiary=false;
+ run('recognitionView("recognition-save")');
+ assert.equal(items[1].includeInDiary,false);
+});
+test('quick choices reuse a search for duplicate labels, require a click and ignore stale sessions',async()=>{
+ const {c,run}=browser();
+ const items=[1,2].map(id=>({id,predictedLabel:'ca',status:'PREDICTED',awaitingCatalog:true}));
+ const session={modelVersion:'foodai-scanner-v3.1',items};
+ c.state.recognitionSession=session;
+ const buttons=[];
+ let count=0;
+ c.document={
+  querySelector:()=>({isConnected:true,append:b=>buttons.push(b)}),
+  createElement:()=>({}), getElementById:()=>null
+ };
+ c.apiFetch=async()=>{count++;return {data:{items:[
+  {id:123,nameVi:'Cá kho'}, {id:456,nameVi:'Cà chua'}, {id:789,nameVi:'Cá chiên'}
+ ]}}};
+ await run('Promise.all(state.recognitionSession.items.map(item=>showScannerChoices(state.recognitionSession,item)))');
+ assert.equal(count,1);
+ assert.deepEqual(buttons.map(b=>b.textContent),['Cá kho','Cá chiên','Cá kho','Cá chiên']);
+ assert.ok(items.every(item=>!item.selectedFoodId));
+ buttons[3].onclick();
+ assert.equal(items[1].selectedFoodId,789);
+ c.state.recognitionSession=null;
+ buttons[0].onclick();
+ assert.equal(items[0].selectedFoodId,undefined);
 });
 test('poll completes sequentially and stops at terminal status',async()=>{
  const {c,run}=browser();let calls=0;c.request=async()=>({sessionId:1,status:++calls===3?'COMPLETED':'PROCESSING',items:[]});c.pause=async()=>{};
@@ -81,6 +163,20 @@ test('lost confirm response reconciles exact food/grams, mismatches fail',async(
  run('recognitionApi.reviewItem=review; recognitionApi.getSession=session');
  assert.equal((await run('confirmRecognitionItem(1,34,{foodId:39,consumedGrams:100})')).items[0].id,34);
  await assert.rejects(run('confirmRecognitionItem(1,34,{foodId:40})'),/already reviewed/);
+ await assert.rejects(run('confirmRecognitionItem(1,34,{foodId:39})'),/already reviewed/);
+});
+test('a blank weight never reconciles with grams saved by another attempt',async()=>{
+ const {c,run}=browser();
+ c.payload=payload;
+ c.history=async()=>({meals:[{...meal,items:[{recognitionItemId:34,consumedGrams:100}]}]});
+ run('diaryApi.getHistory=history');
+ await assert.rejects(run('findSavedRecognitionMeal(payload)'),/thông tin khác/);
+});
+test('clearing a predicted quantity must not silently restore the prediction on save',()=>{
+ const {c,run}=browser();
+ vm.runInContext(fs.readFileSync(path.join(__dirname,'../js/core/catalog.js'),'utf8'),c);
+ c.rows=[{id:34,status:'PREDICTED',predictedFoodId:39,estimatedGrams:155,userGrams:''}];
+ assert.throws(()=>run('prepareRecognitionMeal(rows)'),/155/);
 });
 test('confidence warning is advisory and never presents model score as accuracy',()=>{
  const {run}=browser();assert.match(run('recognitionConfidence({confidenceScore:.3})'),/thấp/);

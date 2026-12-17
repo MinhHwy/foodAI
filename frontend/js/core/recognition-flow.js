@@ -52,6 +52,27 @@ async function beginRecognitionPolling(id) {
     }
 }
 
+// Validate and snapshot every selected row before sending the first review.
+function prepareRecognitionMeal(items) {
+    return items.filter(i => i.status !== "REJECTED" && i.includeInDiary !== false).map(item => {
+        if (!item.id) throw new Error("Thiếu mã món nhận diện; không thể xác nhận món này.");
+        const foodId = item.selectedFoodId || item.predictedFoodId;
+        if (!foodId) throw new Error(`Chưa ánh xạ món "${item.predictedLabel || "không xác định"}" sang món ăn trong danh mục.`);
+        const raw = Object.hasOwn(item, "userGrams") ? item.userGrams : item.estimatedGrams;
+        const grams = nullableNumber(raw);
+        const name = item.selectedFoodName || item.predictedFoodName || item.predictedLabel || "Món ăn";
+        if (item.gramsBadInput || (raw != null && raw !== "" &&
+            (grams == null || grams < 0.01 || grams > 9999999.99 || Number(grams.toFixed(2)) !== grams))) {
+            throw new Error(`${name} cần số gam từ 0,01 đến 9.999.999,99 với tối đa 2 chữ số thập phân. Có thể để trống.`);
+        }
+        // Omitting consumedGrams would reuse an existing estimate on the server.
+        if (grams == null && item.estimatedGrams != null) {
+            throw new Error(`${name} đang có khối lượng ${item.estimatedGrams} g. Hãy nhập khối lượng hoặc bỏ chọn món này.`);
+        }
+        return { item, foodId, grams };
+    });
+}
+
 async function confirmRecognitionItem(sessionId, itemId, payload) {
     try { return await recognitionApi.reviewItem(sessionId, itemId, payload); }
     catch (error) {
@@ -60,7 +81,7 @@ async function confirmRecognitionItem(sessionId, itemId, payload) {
         const session = await recognitionApi.getSession(sessionId);
         const item = session.items?.find(i => i.id === itemId);
         if (item?.status === 'CONFIRMED' && item.selectedFoodId === payload.foodId &&
-            (payload.consumedGrams == null || Number(item.estimatedGrams) === Number(payload.consumedGrams))) return session;
+            nullableNumber(item.estimatedGrams) === nullableNumber(payload.consumedGrams)) return session;
         throw error;
     }
 }
@@ -78,8 +99,8 @@ async function findSavedRecognitionMeal(payload) {
     const stamp = /Z$|[+-]\d\d:\d\d$/.test(existing.eatenAtUtc) ? existing.eatenAtUtc : existing.eatenAtUtc + 'Z';
     const same = storedIds.length === ids.length && ids.every(id => storedIds.includes(id)) &&
         existing.mealType === payload.mealType && new Date(stamp).getTime() === date.getTime() &&
-        payload.items.every(i => i.consumedGrams == null ||
-            Number(existing.items.find(s => s.recognitionItemId === i.recognitionItemId)?.consumedGrams) === Number(i.consumedGrams));
+        payload.items.every(i => nullableNumber(i.consumedGrams) === nullableNumber(
+            existing.items.find(s => s.recognitionItemId === i.recognitionItemId)?.consumedGrams));
     if (!same) throw new Error('Món này đã được lưu với thông tin khác. Hãy kiểm tra nhật ký trước khi sửa.');
     return existing;
 }

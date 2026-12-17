@@ -27,6 +27,15 @@ class NutritionCalculatorTest {
     }
 
     @Test
+    void preservesSmallGramAmountsWhenServingFractionCannotBeRepresented() {
+        Food food = mock(Food.class);
+        when(food.getStandardServingGrams()).thenReturn(new BigDecimal("220.00"));
+        assertNull(calculator.multiplier(new BigDecimal("0.01"), food, BigDecimal.ONE));
+        assertEquals(new BigDecimal("0.001"), calculator.multiplier(new BigDecimal("0.11"), food, null));
+        assertThrows(FoodApiException.class, () -> calculator.multiplier(BigDecimal.ZERO, food, null));
+    }
+
+    @Test
     void rejectsZeroOrMissingPortion() {
         Food food = mock(Food.class);
         assertThrows(FoodApiException.class, () -> calculator.forGrams(food, BigDecimal.ZERO));

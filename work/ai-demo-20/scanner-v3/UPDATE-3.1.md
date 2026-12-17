@@ -58,4 +58,3 @@ ruff check "$d"
 ```
 
 [39 ca kiểm tra cục bộ](../evidence/implement-v31-final-unit.log), [11 ca HTTP chạy riêng](../evidence/implement-v31-final-api.log), [Chrome desktop và di động mô phỏng](../evidence/implement-v31-v311-ui.log), [kiểm tra trước báo cáo](../evidence/implement-v31-v311-preflight.log), [Ruff](../evidence/implement-v31-ruff.log).
-

@@ -1,5 +1,139 @@
+const scannerFoodNames = {
+    banh_bao:'Bánh bao', banh_can:'Bánh căn', banh_cuon:'Bánh cuốn', banh_khot:'Bánh khọt', banh_mi:'Bánh mì',
+    banh_xeo:'Bánh xèo', bun_bo:'Bún bò', bun_cha:'Bún chả', ca_chien:'Cá chiên', chao_long:'Cháo lòng',
+    com_ga:'Cơm gà', com_tam:'Cơm tấm', ga_nuong:'Gà nướng', ga_ran:'Gà rán', goi_cuon:'Gỏi cuốn',
+    mi_quang:'Mì Quảng', nem_nuong:'Nem nướng', pho_bo:'Phở bò', thit_kho_trung:'Thịt kho trứng', xoi_man:'Xôi mặn',
+    banh_mi_thit:'Bánh mì thịt', banh_mi_khong:'Bánh mì không', banh_canh:'Bánh canh', banh_chung:'Bánh chưng',
+    banh_trang:'Bánh tráng', banh_trang_tron:'Bánh tráng trộn', bo_kho:'Bò kho', bo_la_lot:'Bò lá lốt', bong_cai:'Bông cải',
+    bun:'Bún', bun_bo_hue:'Bún bò Huế', bun_dau:'Bún đậu', bun_mam:'Bún mắm', bun_rieu:'Bún riêu', ca:'Cá', ca_chua:'Cà chua',
+    ca_phao:'Cà pháo', ca_rot:'Cà rốt', canh:'Canh', cha:'Chả', cha_gio:'Chả giò', chanh:'Chanh', com:'Cơm', cu_kieu:'Củ kiệu',
+    cua:'Cua', dau_hu:'Đậu hũ', dua_chua:'Dưa chua', dua_leo:'Dưa leo', hamburger:'Hamburger', heo_quay:'Heo quay', hu_tieu:'Hủ tiếu',
+    kho_qua_thit:'Khổ qua thịt', khoai_tay_chien:'Khoai tây chiên', lau:'Lẩu', long_heo:'Lòng heo', mi:'Mì', muc:'Mực', nam:'Nấm',
+    oc:'Ốc', ot_chuong:'Ớt chuông', pho:'Phở', pho_mai:'Phô mai', rau:'Rau', salad:'Salad', thit_bo:'Thịt bò', thit_ga:'Thịt gà',
+    thit_heo:'Thịt heo', thit_kho:'Thịt kho', thit_nuong:'Thịt nướng', tom:'Tôm', trung:'Trứng', xoi:'Xôi', cuon:'Bánh cuộn',
+    wrap:'Bánh cuộn tortilla', burrito:'Burrito', taco:'Taco', sandwich:'Bánh mì kẹp', mi_nuoc:'Mì nước', ramen:'Mì ramen',
+    to_nuoc:'Tô món nước', sushi:'Sushi', pizza:'Pizza', omelette:'Trứng cuộn', hotdog:'Hot dog', dumpling:'Há cảo',
+    pasta:'Mì Ý', donut:'Bánh donut', cake:'Bánh kem', kem:'Kem', drink:'Đồ uống', apple:'Táo', banana:'Chuối', fruit:'Trái cây',
+    dessert:'Bánh ngọt', chua_ro_mon:'Chưa rõ món'
+};
+
+function scannerItemName(item) {
+    const label = item.predictedLabel;
+    return item.selectedFoodName || item.predictedFoodName ||
+        (Object.hasOwn(scannerFoodNames, label) ? scannerFoodNames[label] : label);
+}
+
+// A reference portion is a user shortcut, never a weight inferred from a photo.
+function recognitionPortion(item) {
+    if (item.status !== "PREDICTED" || item.confidenceScore === 0 || item.estimatedGrams != null ||
+        (item.selectedFoodId && item.selectedFoodId !== item.predictedFoodId)) return "";
+    const label = item.predictedLabel;
+    let sample;
+    if (["thit_heo","thit_bo","thit_ga","thit_nuong","ga_nuong","thit_kho"].includes(label)) sample = ["Thịt chín cỡ bộ bài",75];
+    else if (["ca","ca_chien"].includes(label)) sample = ["Một phần cá trắng bỏ xương",140];
+    else if (["com","bun","mi"].includes(label)) sample = ["Nửa cốc đã nấu",97.5];
+    else if (["rau","salad"].includes(label)) sample = ["Một phần rau",75];
+    else sample = new Map([
+        ["trung",["Một quả lớn",60]], ["canh",["Một cốc canh rau",252]],
+        ["dau_hu",["Một phần đậu hũ",170]], ["banh_mi_khong",["Một ổ vừa",80]],
+        ["banh_mi_thit",["Một ổ kèm thịt",155]], ["thit_kho_trung",["Một phần thịt và một trứng",135]]
+    ]).get(label);
+    if (!sample) return "";
+    const [unit, grams] = sample;
+    return `<button type="button" class="text-button recog-portion" data-portion-grams="${grams}" aria-controls="recog-grams-${item.id}">Tham khảo · ${unit} ≈ ${grams.toLocaleString("vi-VN")} g</button>`;
+}
+
+function prepareScannerItems(items) {
+    for (const item of items) {
+        if (!item.selectedFoodId && !item.predictedFoodId) {
+            // The existing diary dialog uses the item's display name and includeInDiary flag.
+            item.predictedFoodName ||= scannerItemName(item);
+            item.includeInDiary = false;
+            item.awaitingCatalog = true;
+        } else if (item.awaitingCatalog) {
+            item.includeInDiary = true;
+            delete item.awaitingCatalog;
+        }
+    }
+}
+
+// Search once per distinct label in this session. Only a user's click binds a food ID.
+const scannerCatalog = new WeakMap();
+async function showScannerChoices(session, item) {
+    const slot = document.querySelector(`#recog-item-${item.id} .recog-unmapped`);
+    if (!slot || session !== state.recognitionSession || !item.awaitingCatalog) return;
+    const name = scannerItemName(item);
+    if (!name || item.predictedLabel === "chua_ro_mon") return;
+    if (!scannerCatalog.has(session)) scannerCatalog.set(session, new Map());
+    const requests = scannerCatalog.get(session);
+    if (!requests.has(name)) {
+        if (requests.size >= 6) return;
+        requests.set(name, apiFetch(`/api/v1/foods?q=${encodeURIComponent(name)}&page=0&size=6`).then(apiResponseData));
+    }
+    let catalog;
+    try {
+        catalog = await requests.get(name);
+    } catch {
+        // Keep the original "Đổi món" action available if quick search is offline.
+        requests.delete(name);
+        return;
+    }
+    if (!slot.isConnected || session !== state.recognitionSession || !item.awaitingCatalog) return;
+    const choices = (catalog?.items || []).filter(food => Number.isSafeInteger(food.id) && food.id > 0 &&
+        typeof food.nameVi === "string" && food.nameVi.toLocaleLowerCase("vi").includes(name.toLocaleLowerCase("vi"))).slice(0,2);
+    if (!choices.length) return;
+    slot.textContent = "Chọn để lưu";
+    for (const food of choices) {
+        const choice = document.createElement("button");
+        choice.type = "button";
+        choice.className = "text-button recog-choice";
+        choice.textContent = food.nameVi;
+        choice.onclick = () => {
+            if (session !== state.recognitionSession || item.status !== "PREDICTED" || !item.awaitingCatalog) return;
+            item.selectedFoodId = food.id;
+            item.selectedFoodName = food.nameVi;
+            item.nutrition = null;
+            item.nutritionError = null;
+            if (state.view === "recognition-save") {
+                navigate(session.items.length > 1 ? "recognition-multi" : "recognition-single");
+            } else {
+                render();
+            }
+            const grams = document.getElementById(`recog-grams-${item.id}`);
+            if (grams?.value) grams.dispatchEvent(new Event("input", {bubbles:true}));
+        };
+        slot.append(choice);
+    }
+}
+
+if (typeof document !== "undefined" && document.addEventListener) {
+    document.addEventListener("click", event => {
+        const swap = event.target.closest?.('[data-action="edit-recognition-food"]');
+        if (swap && state.recognitionSession?.modelVersion === "foodai-scanner-v3.1") {
+            const item = state.recognitionSession.items.find(row => row.id === Number(swap.dataset.itemId));
+            if (item) state.search = item.awaitingCatalog && item.predictedLabel !== "chua_ro_mon"
+                ? scannerItemName(item) : "";
+        }
+        const sample = event.target.closest?.("[data-portion-grams]");
+        if (sample) {
+            const field = document.getElementById(sample.getAttribute("aria-controls"));
+            if (!field) return;
+            field.value = sample.dataset.portionGrams;
+            field.dispatchEvent(new Event("input", {bubbles:true}));
+            field.focus();
+        }
+        const checkbox = event.target.closest?.("[data-log-item]");
+        if (checkbox && checkbox.checked && state.recognitionSession?.items?.some(
+            item => item.id === Number(checkbox.dataset.logItem) && item.awaitingCatalog)) {
+            event.preventDefault();
+            showToast("Hãy chọn Đổi món để ghép phần này với danh mục trước khi lưu.");
+        }
+    }, true);
+}
+
 function recognitionConfidence(item) {
     const score = nullableNumber(item.confidenceScore);
+    if (state.recognitionSession?.modelVersion === "foodai-scanner-v3.1" && score === 0) return "";
     if (score == null) return '<div class="recog-item-conf"><span class="tag">Chưa có điểm tin cậy</span></div>';
     const ic = typeof icon === "function" ? icon : () => "";
     const pctText = typeof formatConfidencePct === "function" ? formatConfidencePct(score) : `${(score * 100).toFixed(1)}%`;
@@ -68,34 +202,50 @@ function recognitionView(view) {
         const statusLabels = { PREDICTED: "AI dự đoán", CONFIRMED: "Đã xác nhận", REPLACED: "Đã đổi món", REJECTED: "Đã bỏ qua" };
         const previewImg = state.selectedImage || session?.imageUrl;
         const boxes = previewImg ? items.map(recognitionBox).join("") : "";
-        const breads = {banh_mi: "Bánh mì", banh_mi_thit: "Bánh mì thịt", banh_mi_khong: "Bánh mì không"};
+        const scanner = session?.modelVersion === "foodai-scanner-v3.1";
+        if (scanner) {
+            prepareScannerItems(items);
+            if (typeof requestAnimationFrame === "function") {
+                requestAnimationFrame(() => {
+                    for (const item of items) {
+                        if (item.status === "PREDICTED" && item.awaitingCatalog) void showScannerChoices(session, item);
+                    }
+                });
+            }
+        }
         const rows = items.map((item, index) => {
             const n = item.nutrition;
             const hasNutr = n && n.caloriesKcal != null;
             const macroLine = hasNutr
                 ? `${nutritionText(n.caloriesKcal, " kcal")} · Đạm ${nutritionText(n.proteinG, "g")} · Tinh bột ${nutritionText(n.carbsG, "g")} · Béo ${nutritionText(n.fatG, "g")}`
                 : (item.nutritionError ? esc(item.nutritionError) : "Chưa có dữ liệu dinh dưỡng xác minh cho món này.");
-            const label = Object.hasOwn(breads, item.predictedLabel) ? breads[item.predictedLabel] : item.predictedLabel;
-            const dishName = item.selectedFoodName || item.predictedFoodName || label;
-            return `<article class="recog-item-card" id="recog-item-${item.id}">
+            const dishName = scannerItemName(item);
+            const drawing = scanner && item.confidenceScore === 0 && item.predictedLabel !== "chua_ro_mon";
+            const status = drawing && item.status === "PREDICTED" ? "Tranh 2D" : statusLabels[item.status] || item.status;
+            return `<article class="recog-item-card${scanner && items.length > 1 ? " recog-compact" : ""}" id="recog-item-${item.id}">
                 <div class="recog-item-header">
                     <div class="recog-item-title">
                         <h3>${boxes ? (index + 1) + ". " : ""}${esc(dishName)}</h3>
-                        <span class="tag">${esc(statusLabels[item.status] || item.status)}</span>
+                        <span class="tag">${esc(status)}</span>
                     </div>
                     <button type="button" class="secondary-button recog-swap-btn" data-action="edit-recognition-food" data-item-id="${item.id}" ${item.status !== "PREDICTED" ? "disabled" : ""}>${icon("repeat-2", 14)}<span>Đổi món</span></button>
                 </div>
                 ${recognitionConfidence(item)}
-                ${item.status === "PREDICTED" && !item.selectedFoodId && !item.predictedFoodId ? '<p class="notice notice-warn">Chọn “Đổi món” để tìm đúng món trong danh mục trước khi lưu.</p>' : ""}
-                <div class="recog-item-nutr ${hasNutr ? "has-data" : ""}" data-recog-item-nutr="${item.id}">${macroLine}</div>
-                <div class="field recog-grams-field">
+                ${item.awaitingCatalog ? '<p class="recog-unmapped">Chọn “Đổi món” để thêm phần này vào nhật ký.</p>'
+                    : `${item.status === "PREDICTED" && !item.selectedFoodId && !item.predictedFoodId ? '<p class="notice notice-warn">Chọn “Đổi món” để tìm đúng món trong danh mục trước khi lưu.</p>' : ""}
+                <div class="recog-item-nutr ${hasNutr ? "has-data" : ""}" data-recog-item-nutr="${item.id}">${macroLine}</div>`}
+                ${drawing && item.awaitingCatalog ? "" : `<div class="field recog-grams-field">
                     <label for="recog-grams-${item.id}">Khối lượng ước tính (gram, tùy chọn)</label>
                     <input id="recog-grams-${item.id}" type="number" inputmode="decimal" min="0.01" max="9999999.99" step="0.01" data-item-grams="${item.id}" value="${recognitionQuantity(item) ?? ""}" placeholder="Chưa nhập (ví dụ: 250)">
-                </div>
+                    ${scanner ? recognitionPortion(item) : ""}
+                </div>`}
             </article>`;
         }).join("");
         const photoBlock = previewImg ? `<div class="result-photo"><img src="${esc(previewImg)}" alt="Ảnh món ăn đã tải lên">${boxes}</div>` : "";
-        main = `<section class="surface surface-pad card-enter">${session?.isMocked ? '<p class="notice notice-warn" role="alert">Đang hiển thị kết quả mô phỏng</p>' : ""}<div class="${previewImg ? "result-layout" : ""}">${photoBlock}<div class="result-items">${rows || '<p class="metric-note">Chưa có kết quả nhận diện. Hãy tải ảnh để bắt đầu.</p>'}<div class="recog-result-footer"><p class="result-total" data-recog-total>${summaryText(summarizeNutrition(items.filter(i => i.status !== "REJECTED")))}</p>${session?.status === "COMPLETED" && items.length ? `<div class="hero-actions">${button("Xác nhận và lưu vào Nhật ký", "recognition-save", "primary", "check")}</div>` : ""}</div></div></div></section>`;
+        const canSave = session?.status === "COMPLETED" && items.some(i => i.status !== "REJECTED" && (!scanner || !i.awaitingCatalog));
+        const footer = canSave ? `<div class="hero-actions">${button("Xác nhận và lưu vào Nhật ký", "recognition-save", "primary", "check")}</div>`
+            : scanner && items.some(i => i.awaitingCatalog) ? '<p class="metric-note">Chọn ít nhất một món trong danh mục để lưu vào nhật ký.</p>' : "";
+        main = `<section class="surface surface-pad card-enter">${session?.isMocked ? '<p class="notice notice-warn" role="alert">Đang hiển thị kết quả mô phỏng</p>' : ""}<div class="${previewImg ? "result-layout" : ""}">${photoBlock}<div class="result-items">${rows || '<p class="metric-note">Chưa có kết quả nhận diện. Hãy tải ảnh để bắt đầu.</p>'}<div class="recog-result-footer"><p class="result-total" data-recog-total>${summaryText(summarizeNutrition(items.filter(i => i.status !== "REJECTED")))}</p>${footer}</div></div></div></section>`;
     }
     const showTips = ["recognition-upload", "recognition-selected", "recognition-camera"].includes(view);
     return `${pageHeading(title, description)}${showTips ? `<div class="workspace-grid">${main}${recognitionTips()}</div>` : main}`;

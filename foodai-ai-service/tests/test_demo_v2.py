@@ -20,6 +20,51 @@ def rectangle(x, y, w, h):
 
 
 class DemoTest(unittest.TestCase):
+    def test_scanner_checks_conflicts_per_region_with_one_expert_pass(self):
+        from app.scanner_v31.scanner import Scanner
+
+        boxes = [[0, 0, 45, 45], [55, 0, 100, 45]]
+        detections = [SimpleNamespace(cls=np.array(0), conf=np.array(.81),
+                                      xyxy=np.array([box])) for box in boxes]
+        scanner = Scanner.__new__(Scanner)
+        scanner.config = None
+        scanner.old, scanner.new, scanner.expert = Mock(), Mock(), Mock()
+        for model, label in [(scanner.old, "pho_bo"), (scanner.new, "bun_bo")]:
+            model.names = [label]
+            model.predict.return_value = [SimpleNamespace(boxes=detections, masks=None)]
+        image = Image.fromarray(np.random.default_rng(1).integers(0, 256, (50, 100, 3), dtype=np.uint8))
+        with patch("app.scanner_v31.scanner.scan_drawing", return_value=None), \
+                patch("app.scanner_v31.scanner.auto_regions", return_value=False):
+            for count in (2, 1, 0):
+                scanner.expert.predict.reset_mock()
+                scanner.expert.predict.return_value = [
+                    dict(label="pho", box=box, score=.97) for box in boxes[:count]]
+                items = scanner(image, "auto")["foods"]
+                self.assertEqual([row["label"] for row in items], ["pho_bo"]*count + ["bun_bo"]*(2-count))
+                self.assertEqual([row["box"] for row in items], boxes)
+                self.assertTrue(all(row["review"] and row["grams"] is None for row in items))
+                scanner.expert.predict.assert_called_once()
+            # An expert that only knows one side of a conflict cannot arbitrate it.
+            scanner.old.names, scanner.new.names = ["banh_khot"], ["banh_can"]
+            scanner.expert.predict.reset_mock()
+            scanner.expert.predict.return_value = [
+                dict(label="banh_khot", box=box, score=.99) for box in boxes]
+            items = scanner(image, "auto")["foods"]
+            self.assertEqual([row["label"] for row in items], ["banh_can", "banh_can"])
+            scanner.expert.predict.assert_not_called()
+
+    def test_scanner_uses_service_package_and_local_model_directory(self):
+        from app.model_loader import BASE_DIR
+        from app.scanner_v31 import expert, prepare_labels
+
+        models = BASE_DIR / "models" / "scanner-v31"
+        self.assertEqual(expert.MODEL, models / "fooddetector.onnx")
+        self.assertEqual(prepare_labels.root, models / "clip31")
+        with patch("app.scanner_v31.scanner.Scanner") as scanner, \
+                patch.dict("os.environ", FOODAI_EXPERT="1"):
+            self.assertIs(demo.load_scanner(), scanner.return_value)
+            scanner.assert_called_once_with(expert=True)
+
     def setUp(self):
         self.config = dict(version=demo.VERSION, cm=dict(plate=20, chopstick=20, spoon=10),
                            confidence=.3, iou=.5, spread=.15, breadConfidence=.8,

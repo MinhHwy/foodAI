@@ -67,6 +67,7 @@
 .recog-box span { display: inline-grid; place-items: center; min-width: 1.6rem; height: 1.6rem; border-radius: 3px; color: white; background: #114332; font-weight: 700; }
 
 .result-items { display: grid; gap: 14px; min-width: 0; }
+.recog-grams-field .recog-portion { justify-self: start; width: fit-content; max-width: 100%; padding: 3px 0; font-size: 12px; text-align: left; white-space: normal; }
 
 .recog-item-card {
 	display: grid;
@@ -126,6 +127,24 @@
 }
 
 .recog-grams-field { max-width: 280px; }
+.recog-unmapped { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; margin: 0; color: var(--color-muted-foreground); font-size: 13px; }
+.recog-unmapped .recog-choice { min-height: 28px; padding: 3px 8px; background: var(--color-primary-soft); border-radius: var(--radius-sm); white-space: normal; text-align: left; }
+.recog-item-card.recog-compact { gap: 6px; padding: 12px 14px; }
+.recog-compact .recog-grams-field { max-width: none; }
+.recog-compact .recog-grams-field label { font-size: 12px; }
+.recog-compact .recog-grams-field input { max-width: 280px; min-width: 0; }
+@media (min-width: 861px) {
+    .result-layout:has(.recog-compact) .result-photo { position: sticky; top: 84px; }
+    .recog-compact .recog-grams-field { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+    .recog-compact .recog-grams-field label { flex-basis: 100%; }
+    .recog-compact .recog-grams-field input { flex: 1 1 140px; }
+    .recog-compact .recog-portion { flex: 1 1 185px; }
+}
+@media (max-width: 480px) {
+    .recog-compact .recog-item-header { flex-wrap: nowrap; gap: 6px; }
+    .recog-compact .recog-item-title h3 { font-size: 16px; overflow-wrap: anywhere; }
+    .recog-compact .recog-swap-btn { padding: 6px 8px; }
+}
 
 .recog-result-footer {
 	display: grid;

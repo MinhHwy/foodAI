@@ -21,10 +21,16 @@ started_at: 2026-12-15 19:45
 | P7 | Xong phần code | npm ci --ignore-scripts rồi npm test 254/254 | evidence/implement-final-frontend.log |
 | P8 | Đã viết SQL, chưa chạy MySQL | Đối chiếu tĩnh SHA, 20/25 lớp và 22 nhãn Spring/SQL đạt | evidence/implement-P8.log |
 | P9 | Chờ dữ liệu và giai đoạn test | Thiếu ảnh nghiệm thu, kích thước chuẩn và số cân | — |
+| P10 | Xong phần code | Nhánh tách từ main, tách đăng nhập, kiểm chọn cổng, PID và phiên bản. Cần chạy lại cả bộ dịch vụ trên bản tách ở I4 | evidence/implement-pr-snapshot.log, implement-pr-launcher.log |
+| P11 | Xong phần code | Đối chiếu xung đột từng vùng, ảnh ghép, không gán phiên bản lạ cho v1 | evidence/implement-pr-ai-final.log, implement-pr-model-final.log |
+| P12 | Xong phần code demo | Kiểm mapping, bỏ qua dụng cụ và người, chặn số gam quá hai chữ số lẻ. Giới hạn phát hành theo Q2 | evidence/implement-pr-java-focused.log |
+| P13 | Xong phần code | Giữ 0,01 g khi tỷ lệ rất nhỏ. Cần kiểm lại cập nhật bằng I5 | evidence/implement-pr-java-focused.log |
+| P14 | Xong phần code | Đối chiếu cả giá trị trống sau mất phản hồi, kiểm sửa và lưu, khóa thao tác khi gửi | evidence/implement-pr-frontend-final.log |
+| P15 | Chờ test | Chuyển kịch bản cục bộ sang bộ tích hợp và workbook sau khi được phép vào test | — |
 
 ## 2. File đã thay đổi
 
-Nhánh feat/ai-demo-20. Tổng cộng 16 file sản phẩm, tài liệu và test trong phạm vi.
+Nhánh làm việc feat/ai-demo-20. Nhánh dự kiến gửi PR là fix/ai-demo-20, tạo từ origin/main tại 4605b88. Có 42 tệp trong bảng kế hoạch và một tài liệu contract đã duyệt, chưa tính artifact trong work. Bảng dưới ghi phần ban đầu.
 
 | Thư mục | File |
 |---|---|
@@ -33,9 +39,27 @@ Nhánh feat/ai-demo-20. Tổng cộng 16 file sản phẩm, tài liệu và test
 | frontend | js/pages/recognition.js, css/pages/recognition.css, tests/mvp-integration.test.cjs |
 | Database | catalog/ai-demo-20.sql |
 
-python .agents/scripts/scope.py ai-demo-20 --stage implement đạt (evidence/implement-scope.log). Hai file model và workbook còn thiếu như dự kiến. git diff --check trên các đường dẫn đã sửa đạt (evidence/implement-diff.log).
+Phần bổ sung gồm nhóm scanner_v31, requirements và tệp loại trọng số phụ khỏi Git, ba tệp khởi động và ba công cụ launcher, README gốc, hai service Java cùng test tỷ lệ khẩu phần, xử lý hộp lưu, trạng thái nhật ký và test giao diện. [Các tệp chuyển](evidence/implement-pr-isolate-clean.log). Theo [kiểm tra phạm vi](evidence/implement-pr-scope-source.log), chưa có cấu hình hiệu chỉnh demo-v2.json. Ba tệp RecognitionDemoIntegrationTest.java, phase11-real-services.cjs và Test_Cases.xlsx dành cho giai đoạn test.
 
 ## 3. Kết quả test cuối
+
+### Bản tách từ main ngày 17/12/2026
+
+Các lệnh chạy trong bản tách với JDK 21, dùng lại venv và tài sản ONNX cục bộ. Kết quả không có lần ghi staging mới. Nhật ký 19 dòng ở phần sau là bằng chứng thử trước khi tách, cần chạy I4–I5 trên đúng mã chuẩn bị gửi PR.
+
+| Phần | Lệnh và kết quả | Bằng chứng trong evidence |
+|---|---|---|
+| Frontend | npm ci --ignore-scripts --no-audit --no-fund, npm test đạt 260/260. Ba ca hồi quy từng trượt trước sửa | [Trước](evidence/implement-pr-red-ui.log), [sau](evidence/implement-pr-frontend-final.log) |
+| AI | python -m unittest discover -s tests đạt 17/17. Cấu hình phiên bản không hỗ trợ phải dừng khởi động | [Trước](evidence/implement-pr-red-ai.log), [sau](evidence/implement-pr-ai-final.log) |
+| Scanner | unittest discover ở scanner-v3, nhập mô-đun từ nhánh sạch, 39 đạt và 11 HTTP trang thử cũ bỏ qua. Chạy live31_model.py với trọng số thật, hai phần phở vẫn riêng | [Kiểm offline](evidence/implement-pr-offline-final.log), [suy luận](evidence/implement-pr-model-final.log) |
+| Launcher | tools/launcher/Test-Launcher.ps1 đạt, gồm cổng bận, phiên bản khác và PID cũ | [Kết quả](evidence/implement-pr-launcher.log) |
+| Spring | mvnw.cmd -o với 11 lớp liệt kê ở bộ ban đầu bên dưới đạt 65/65, gồm kiểm quyền và audit nhật ký | [Trước](evidence/implement-pr-red-java.log), [sau](evidence/implement-pr-java-focused.log) |
+| Spring mở rộng | mvnw.cmd -o test với danh sách lớp offline, đạt 609/614. Bốn assertion sai và một lỗi tệp nguồn | [Danh sách](evidence/implement-pr-java-selection.log), [kết quả](evidence/implement-pr-java-final.log), [main](evidence/implement-pr-baseline.log) |
+| Database | python -m unittest discover -s Database/tests đạt 81/83, thiếu nguồn DATA-06. check_labels.py khớp SHA-256 v1, thứ tự 20/25 lớp và 22 nhãn SQL, chưa chạy script ghi DB | [Kết quả](evidence/implement-pr-db.log), [main](evidence/implement-pr-db-baseline.log), [đối chiếu](evidence/implement-pr-labels.log) |
+
+Đối chiếu năm lớp Java lỗi và test_data06_catalog.py từ git archive origin/main. [Bảy tên ca trượt khớp](evidence/implement-pr-compare.log). Các lỗi ngoài phạm vi vẫn cần xử lý riêng. Không cộng kết quả bộ Spring tập trung lần nữa vào bộ mở rộng.
+
+### Lần kiểm ban đầu trước khi tách
 
 | Phần | Lệnh và kết quả | Log trong evidence/ |
 |---|---|---|
@@ -58,11 +82,14 @@ Không đổi schema. Chỉ kiểm tĩnh script MySQL cho 22 nhãn, chưa kết 
 
 ## 5. Ghi chú cho người review
 
-Theo 01, 02 và 03 đã duyệt, giữ v1 làm mặc định. AC1–3 và AC6 có test nhãn, ID, khung và luồng HTTPS. AC4–5 có test tính gam, thiếu chuẩn, quyền chủ phiên và giữ phần còn lại. Các ca giả lập không chứng minh độ chính xác thực tế. Không thay đổi cơ chế ghi nhật ký.
+FastAPI thủ công mặc định v1, launcher Windows dùng V3.1 cho demo. AC1–3 và AC6 có kiểm thử nhãn, ID, khung và HTTPS. AC4–5 có kiểm tính gam, thiếu chuẩn, quyền chủ phiên và giữ phần còn lại. Chưa đủ bằng chứng nghiệm thu AC1–4. Giữ API ghi nhật ký cũ. Khi bỏ trống một lượng mà máy chủ sẽ tự dùng lại, giao diện yêu cầu nhập số gam hoặc bỏ chọn món. Khi nhận lại trạng thái sau mất phản hồi, lượng trống phải khớp lượng trống.
 
 Đã thử best.pt thật với ảnh PNG trắng 640×480 qua TestClient /predict, giả lập tải HTTP, nhận banh_bao 0,4184. Chạy predict_food ở 0,25 trên ảnh trắng, xám, đen cho ba kích thước 640×480, 480×640, 640×640 thì 8/9 ảnh bị nhận nhầm banh_bao. Xem evidence/implement-P2-v1.log và implement-P2-blank.log. Bổ sung ảnh âm tính vào hướng dẫn, không thay ngưỡng v1 theo mẫu nhỏ này.
 
 ## 6. Phát sinh
+
+- 17/12/2026 sau khi duyệt lại plan. Chuyển các commit của task từ sau d0d67e8, giữ riêng bảy tài liệu dossier. Không chuyển ba đoạn submit đăng nhập trong events.js, 82 tệp kỹ năng hoặc cấu hình cá nhân. Mốc workflow được tạo ở checkout gốc. Kiểm scope.py tại đó và kiểm độc lập toàn bộ thay đổi của nhánh sạch với danh sách kế hoạch cùng contract bằng [đối chiếu đường dẫn](evidence/implement-pr-snapshot.log). [Kiểm khoảng trắng](evidence/implement-pr-diff.log). Các ghi chú cũ bên dưới về 108 tệp là lịch sử trước khi tách.
+- Q2 giữ phạm vi nghiệm thu 20 nhóm theo yêu cầu đã duyệt. Các nhãn bổ sung và 2D thuộc demo V3.1. Cần xử lý phạm vi khác contract trước phát hành. Không suy ra đạt điều kiện mở PR từ các test cục bộ. Chưa có kích thước cho 3 dụng cụ và chưa điền số cân nào trong 338 dòng mẫu.
 
 - 17/12/2026. [Kiểm tra phạm vi](evidence/implement-live31-scope.log) báo 108 tệp ngoài kế hoạch, trong đó 100 tệp từ trước. Lần này có thêm FoodDiaryService.java, NutritionCalculator.java, NutritionCalculatorTest.java, recognition-flow.js, events.js, dashboard.js, dialogs.js và catalog-nutrition.test.cjs cho lỗi tái hiện khi kiểm bằng tài khoản thật. Giữ nguyên chỉnh sửa có sẵn ở events.js. Chưa commit, chưa push. Cần cập nhật phạm vi trước khi commit theo quy trình.
 
@@ -158,6 +185,8 @@ P1 và phần integration-test của P8, P9 dành cho giai đoạn test theo wf-
 - Lệnh kiểm thử cục bộ gồm `node work/ai-demo-20/scratch/live31.cjs` với từng ca và cờ staging, `java` chạy LiveRead.java, `python work/ai-demo-20/scratch/live31_match.py`. [npm test](evidence/implement-live31-frontend.log) đạt 258/258, [mvnw.cmd -o test với 9 lớp mock](evidence/implement-live31-maven-green.log) đạt 52/52, [python -m unittest discover -s tests](evidence/implement-live31-ai-final.log) đạt 16/16. [Bộ scanner ngoại tuyến](evidence/implement-live31-scanner-final.log) đạt 39 bài và bỏ qua 11 ca HTTP của giao diện thử cũ. [git diff --check](evidence/implement-live31-diff.log).
 
 ## Bước tiếp theo
+
+Đọc và duyệt phần triển khai bằng `python .agents/scripts/gate.py approve ai-demo-20 implement` tại checkout gốc. Đồng bộ bản duyệt sang nhánh sạch trước khi làm test. Chạy P1, P8, P15 và các phần đủ dữ liệu của P9 theo wf-test. Chỉ review độc lập sau khi 05 được duyệt. Giữ trạng thái chưa nghiệm thu cho các mục thiếu dữ liệu.
 
 Dùng [ứng dụng chính](http://127.0.0.1:5500/) để thử. Cần bổ sung món canh và rau cụ thể từ nguồn danh mục đã duyệt để có thể lưu đúng các phần đó. Ưu tiên kiểm tra mâm góc nghiêng, bát rỗng và biến thể bánh mì trên bộ độc lập.
 

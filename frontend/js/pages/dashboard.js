@@ -144,7 +144,7 @@ function dashboardView() {
 			? emptyState("utensils", "Hôm nay bạn chưa ghi nhận bữa ăn nào", "Quét ảnh món ăn hoặc thêm nhanh trong Nhật ký để theo dõi năng lượng và macro.", button("Ghi nhận bữa đầu tiên", "recognition-upload", "primary", "plus"))
 			: `<p>${esc(summaryText(summary))}</p>`;
 	} else if (hasLoggedMeals && !hasNutritionTotals) {
-		const dishList = loggedItems.slice(0, 4).map((it) => `<li><strong>${esc(it.foodName || "Món ăn")}</strong>${it.consumedGrams != null ? ` · ${esc(fmtNumber(it.consumedGrams))} g` : " · Chưa nhập khối lượng"}</li>`).join("");
+		const dishList = loggedItems.slice(0, 4).map((it) => `<li><strong>${esc(it.foodName || "Món ăn")}</strong>${it.consumedGrams != null ? ` · ${esc(nutritionText(it.consumedGrams, " g"))}` : " · Chưa nhập khối lượng"}</li>`).join("");
 		nutritionBody = `<div class="dashboard-partial-diary">
 			<p class="metric-note" style="margin:0 0 8px">Đã ghi nhận <strong>${loggedItems.length || mealsToday.length} món</strong> hôm nay, nhưng hiện chưa có đủ dữ liệu dinh dưỡng để tính tổng calo/macro.</p>
 			${dishList ? `<ul class="dashboard-logged-list">${dishList}</ul>` : ""}
