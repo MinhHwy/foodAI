@@ -222,8 +222,8 @@
           "expected": "Danh sách thiếu hoặc sai thuộc tính bị chặn và số lần quét bằng 0.",
           "actual": "Đạt ca thiếu quota, trùng mã/ảnh, nhãn, khung, thư mục và thiếu vật chuẩn.",
           "status": "Pass",
-          "comments": "AC1–AC4, AC6 · evidence/test-split-p1.log",
-          "evidence": "evidence/test-split-p1.log"
+          "comments": "AC1–AC4, AC6 · evidence/test-r1-p1.log",
+          "evidence": "evidence/test-r1-p1.log"
         },
         {
           "id": "TC-SCAN31-15",
@@ -233,11 +233,11 @@
             "Chạy --scorer-fixture với 122 ảnh giả lập và các khung/gam biên."
           ],
           "data": "Chạy --scorer-fixture với 122 ảnh giả lập và các khung/gam biên.",
-          "expected": "Ghép một lần mỗi phần và báo riêng từng lỗi.",
-          "actual": "Đi qua 122 mẫu, đúng biên IoU, gam, hai phần cùng tên, sai nhãn và lượng NULL.",
+          "expected": "IoU ≥ 0,5 và sai lệch gam ≤25%, tính đúng nhãn cho AC4 dù AC1 ghép nhóm.",
+          "actual": "122 mẫu, hai chiều nhầm bánh mì, khung nhỏ, biên IoU và biên gam đều phân loại đúng.",
           "status": "Pass",
-          "comments": "AC1–AC4 · evidence/test-split-p1.log",
-          "evidence": "evidence/test-split-p1.log"
+          "comments": "AC1–AC4 · evidence/test-r1-p1.log",
+          "evidence": "evidence/test-r1-p1.log"
         },
         {
           "id": "TC-SCAN31-16",
@@ -250,8 +250,8 @@
           "expected": "Hiện Phở bò, chấp nhận 100 g và có 0 khung.",
           "actual": "Playwright hiển thị tên, giữ lượng 100 và không tạo khung.",
           "status": "Pass",
-          "comments": "AC6 · evidence/test-split-e2e.log",
-          "evidence": "evidence/test-split-e2e.log"
+          "comments": "AC6 · evidence/test-r1-e2e.log",
+          "evidence": "evidence/test-r1-e2e.log"
         }
       ]
     },
@@ -693,8 +693,8 @@
           "expected": "Script hoàn tất kiểm tra danh tính và rollback trên môi trường tương thích. Nếu thiếu điều kiện cần báo rõ trước giao dịch.",
           "actual": "5/5 RecognitionDemo, giao dịch ROLLBACK, danh sách mapping giữ nguyên.",
           "status": "Pass",
-          "comments": "AC1, AC2 · stagingMapDryRunLeavesCatalogIntact · evidence/test-split-integration.log",
-          "evidence": "evidence/test-split-integration.log"
+          "comments": "AC1, AC2 · stagingMapDryRunLeavesCatalogIntact · evidence/test-r1-integration.log",
+          "evidence": "evidence/test-r1-integration.log"
         },
         {
           "id": "TC-DIARY31-16",
@@ -707,8 +707,8 @@
           "expected": "Hai cấu trúc hợp lệ được nhận, sai định danh và xung đột rollback, lặp không nhân dòng.",
           "actual": "15 ca đạt, giữ mapping v1.",
           "status": "Pass",
-          "comments": "AC1, AC2, AC6 · evidence/test-split-p8-isolated.log",
-          "evidence": "evidence/test-split-p8-isolated.log"
+          "comments": "AC1, AC2, AC6 · evidence/test-r1-p8-isolated.log",
+          "evidence": "evidence/test-r1-p8-isolated.log"
         }
       ]
     }

@@ -301,10 +301,16 @@ function group(label) {
     return ['banh_mi_thit','banh_mi_khong'].includes(label) ? 'banh_mi' : label;
 }
 
-function overlap([x,y,w,h], {bboxX:u,bboxY:v,bboxWidth:a,bboxHeight:b}) {
+function hasMinimumIou([x,y,w,h], {bboxX:u,bboxY:v,bboxWidth:a,bboxHeight:b}) {
     const dx = Math.max(0, Math.min(x+w/2,u+a/2)-Math.max(x-w/2,u-a/2));
     const dy = Math.max(0, Math.min(y+h/2,v+b/2)-Math.max(y-h/2,v-b/2));
-    return dx*dy/(w*h+a*b-dx*dy);
+    if (!(dx > 0 && dy > 0)) return false;
+    // IoU >= 0.5 is equivalent to 3 * intersection >= the sum of both areas.
+    // Absolute errors in the normalized edges scale with the overlap lengths in area units.
+    const areaSum = w*h+a*b;
+    const edgeError = 8*Number.EPSILON;
+    const rounding = 3*edgeError*(dx+dy+edgeError) + edgeError*areaSum;
+    return 3*dx*dy + rounding >= areaSum;
 }
 
 // Augmenting paths prevent an ambiguous first match from stealing the only box of another portion.
@@ -313,7 +319,7 @@ function match(parts, predictions, broad, checkLabel = true) {
     function assign(index, seen) {
         const part = parts[index];
         for (const p of predictions) {
-            if (seen.has(p) || overlap(part.box,p)<0.5) continue;
+            if (seen.has(p) || !hasMinimumIou(part.box,p)) continue;
             if (checkLabel && (broad ? group(part.label)!==group(p.predictedLabel) : part.label!==p.predictedLabel)) continue;
             seen.add(p);
             if (!owner.has(p) || assign(owner.get(p),seen)) {
@@ -372,17 +378,21 @@ function validateManifest(manifest) {
 
 function scoreSample(s, items) {
     const pairs = match(s.items,items,s.kind==='single');
-    const remaining = s.items.map((part,index)=>({part,index})).filter(({index})=>!pairs.has(index));
-    const used = new Set(pairs.values());
+    // AC1 accepts a bread group match for a single image. AC4 requires the original label.
+    const exactPairs = s.kind==='single' ? match(s.items,items,false) : pairs;
+    const remaining = s.items.map((part,index)=>({part,index})).filter(({index})=>!exactPairs.has(index));
+    const used = new Set(exactPairs.values());
     const others = items.filter(p=>!used.has(p));
     const wrong = match(remaining.map(r=>r.part),others,false,false);
     const wrongByPart = new Map([...wrong].map(([index,p])=>[remaining[index].index,p]));
     const weights = s.items.flatMap((p,index)=>{
         if (p.grams==null) return [];
-        const estimate = pairs.get(index)?.estimatedGrams ?? null;
+        const estimate = (exactPairs.get(index) ?? wrongByPart.get(index))?.estimatedGrams ?? null;
         const error = estimate==null ? null : Math.abs(estimate-p.grams);
-        const status = wrongByPart.has(index) ? 'wrong label' : !pairs.has(index) ? 'missing' :
-            estimate==null ? 'null' : error>0.25*p.grams ? 'weight outside tolerance' : 'pass';
+        // The subtraction can round at either edge of the 25% interval.
+        const rounding = estimate==null ? 0 : 4*Number.EPSILON*Math.max(Math.abs(estimate),p.grams);
+        const status = wrongByPart.has(index) ? 'wrong label' : !exactPairs.has(index) ? 'missing' :
+            estimate==null ? 'null' : error>0.25*p.grams + rounding ? 'weight outside tolerance' : 'pass';
         return [{index,label:p.label,expected:p.grams,estimate,error,status}];
     });
     return {pairs, wrongLabels:[...wrongByPart].map(([index,p])=>({index,expected:s.items[index].label,actual:p.predictedLabel})),
@@ -479,6 +489,28 @@ async function checkScorerFixture() {
         assert.deepEqual(failures.wrongLabels,[{index:2,expected:'pho_bo',actual:'banh_xeo'}]);
         assert.deepEqual([failures.missing,failures.extra],[1,1]);
         assert.deepEqual(failures.weights.map(w=>w.status),['weight outside tolerance','null','wrong label','missing']);
+        for (const [truth,prediction] of [variants,[...variants].reverse()]) {
+            const bread = {kind:'single',items:[{label:truth,box:[0.375,0.5,0.125,0.25],grams:100}]};
+            const attempt = scoreSample(bread,[row(prediction,0.375,100)]);
+            assert.equal(attempt.pairs.size,1,'AC1 group must match');
+            assert.equal(attempt.weights[0].status,'wrong label','AC4 requires the exact label');
+            assert.deepEqual(attempt.wrongLabels,[{index:0,expected:truth,actual:prediction}]);
+        }
+        const decimal = {kind:'tray',items:[{label:'pho_bo',box:[0.18,0.5,0.3,0.3],grams:100.16}]};
+        const prediction = (x,grams)=>({...row('pho_bo',x,grams),bboxWidth:0.3,bboxHeight:0.3});
+        for (const [x,expected] of [[0.28,1],[0.279999999999,1],[0.280000000001,0]]) {
+            assert.equal(scoreSample(decimal,[prediction(x,100.16)]).pairs.size,expected,'IoU at x='+x);
+        }
+        const small = {kind:'tray',items:[{label:'pho_bo',box:[0.493,0.5,0.015,0.015]}]};
+        for (const [x,expected] of [[0.498,1],[0.497999999999,1],[0.498000000001,0]]) {
+            const smallPrediction = {...row('pho_bo',x,null),bboxWidth:0.015,bboxHeight:0.015};
+            assert.equal(scoreSample(small,[smallPrediction]).pairs.size,expected,'Small frame IoU at x='+x);
+        }
+        for (const [grams,expected] of [[125.20,'pass'],[75.12,'pass'],[125.199999999999,'pass'],[75.120000000001,'pass'],
+            [125.200000000001,'weight outside tolerance'],[75.119999999999,'weight outside tolerance']]) {
+            assert.equal(scoreSample(decimal,[prediction(0.18,grams)]).weights[0].status,expected,'grams='+grams);
+        }
+        console.log('PASS P1 exact bread label for AC4 and floating-point boundary regressions');
         console.log('PASS P1 score matching, IoU, repeated labels and weight boundaries');
     } finally {
         for (const {file} of samples) fs.unlinkSync(path.join(root,file));

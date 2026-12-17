@@ -33,6 +33,8 @@ I1 được thêm vào phase11-real-services.cjs. Khi đủ dữ liệu, đặt 
 
 P1 ở Plan §4a đã chạy qua chế độ `--scorer-fixture`. Danh sách sai dừng trước khi gọi scan. Bộ giả lập 122 mẫu chạy qua bộ chấm. Kiểm khung, nhãn sai, dư, thiếu, hai phần cùng nhãn và các biên IoU 0,5, gam sai lệch 25%, giá trị NULL. Fixture Playwright dùng phản hồi v1 thiếu cả bốn tọa độ, hiện Phở bò, giữ 100 g và 0 lớp phủ. [Log bộ chấm](evidence/test-split-p1.log) · [Log Playwright](evidence/test-split-e2e.log).
 
+Vòng sửa sau review kiểm chính xác nhãn bánh mì cho AC4 và giữ quy tắc nhóm của AC1. Cả hai chiều nhầm bánh mì thịt và bánh mì không nhân vẫn đạt điểm nhóm AC1 nhưng trượt AC4. IoU dùng dung sai theo diện tích để xử lý sai số máy, gồm khung cạnh 0,015 và biên 0,5. Sai lệch 25% đạt ở cả hai phía, kể cả 100,16 → 125,20 và 75,12 g. Các ca ngay ngoài biên trượt. [Tái hiện trước sửa](evidence/test-r1-p1-red.log) · [Hồi quy sau sửa](evidence/test-r1-p1.log).
+
 ## 3. Kịch bản chất lượng đã phủ
 
 | Kịch bản | Test | Kết quả |
@@ -45,14 +47,17 @@ P1 ở Plan §4a đã chạy qua chế độ `--scorer-fixture`. Danh sách sai 
 
 [MySQL lượt 1](evidence/test-sql-1.log), [lượt 2](evidence/test-sql-2.log) và [so tự động](evidence/test-compare.log) khớp 14/14 dòng của 6 bữa, 12 lượng cụ thể và 2 NULL. Đã so ID dòng, bữa, phần nhận diện, món, tên, gam và kiểm phần chưa xác nhận không sinh dòng. Lượt 2 có hai phần phở 215,75 và 183,5 g trong bữa 133. Dòng 153 đổi Bánh bao thành Gỏi cuốn giữ 183,5 g, dòng 154 Cháo lòng vẫn NULL. Dòng 148 kiểm sửa 0,01 → 111,11 → 0,01 g. Tranh và nhãn ngoài 20 chỉ là demo theo Q2.
 
-Lượt V3.1 cuối trên nhánh PR đạt 9/9 ca gồm 7 ảnh, đăng nhập lại và một ca UI v1. So tự động Playwright với truy vấn JDBC xác nhận 7/7 dòng của 3 bữa, 6 giá trị gam và 1 NULL. [Đối chiếu tự động](evidence/test-split-compare.log). Có một lượt chạy trễ sau khi dừng launcher báo mất kết nối và không được tính là đạt. Log lượt đó được lưu riêng. [Playwright](evidence/test-split-e2e.log) · [MySQL chỉ đọc](evidence/test-split-sql-rerun.log) · [Lượt trễ](evidence/test-split-e2e-deferred.log).
+Lượt trước trên nhánh PR đạt 9/9 ca gồm 7 ảnh, đăng nhập lại và một ca UI v1. So tự động Playwright với truy vấn JDBC xác nhận 7/7 dòng của 3 bữa, 6 giá trị gam và 1 NULL. [Đối chiếu tự động](evidence/test-split-compare.log). Có một lượt chạy trễ sau khi dừng launcher báo mất kết nối và không được tính là đạt. Log lượt đó được lưu riêng. [Playwright](evidence/test-split-e2e.log) · [MySQL chỉ đọc](evidence/test-split-sql-rerun.log) · [Lượt trễ](evidence/test-split-e2e-deferred.log).
+
+Vòng sửa sau review chạy trên 6f589db và bộ test P1 cập nhật. E2E 9/9. Đọc lại MySQL khớp 7/7 dòng của 3 bữa, 6 lượng cụ thể và 1 NULL. [Playwright](evidence/test-r1-e2e.log) · [MySQL chỉ đọc](evidence/test-r1-sql.log) · [Đối chiếu](evidence/test-r1-compare.log).
 
 ## 4. Toàn bộ bộ test tích hợp
 
 - `mvnw.cmd -o -Dtest=RecognitionDemoIntegrationTest test` lần đầu [3 đạt, 1 lỗi](evidence/test-new.log). Sau khi thêm ca đổi món và NULL, bộ đầy đủ có 4/5 ca mới đạt, 1 lỗi P8.
 - Lần trước trong backend chạy `mvnw.cmd -o "-Dtest=*IntegrationTest" "-Dhikaricp.configurationFile=<scratch>/hikari-qa.properties" test`. [Log đã lọc](evidence/test-integration.log). 78 giây, **60 ca, 35 đạt, 13 thất bại, 11 lỗi, 1 bỏ qua**. Auth 9/9, Nutrition 18/18, Profile 4/17, Phase1 0/10, RecognitionDemo 4/5, DATA02 0/1 chưa opt-in DB riêng. Không bật kết nối DATA02 yêu cầu URL múi giờ UTC khác với URL đã xác minh.
-- Lượt hiện tại chạy cùng lệnh trên nhánh PR. **60 ca, 36 đạt, 13 thất bại, 10 lỗi, 1 bỏ qua**. Auth 9/9, Nutrition 18/18, Profile 4/17, Phase1 0/10, RecognitionDemo 5/5, DATA02 0/1 chưa opt-in. Nhóm lỗi toàn suite vẫn giống lượt trước ngoài P8 đã đạt. [Log lọc](evidence/test-split-integration.log).
+- Lượt trước chạy cùng lệnh trên nhánh PR. **60 ca, 36 đạt, 13 thất bại, 10 lỗi, 1 bỏ qua**. Auth 9/9, Nutrition 18/18, Profile 4/17, Phase1 0/10, RecognitionDemo 5/5, DATA02 0/1 chưa opt-in. Nhóm lỗi toàn suite vẫn giống lượt trước ngoài P8 đã đạt. [Log lọc](evidence/test-split-integration.log).
 - P8 có cả 15 ca MySQL cô lập đạt, gồm hai cấu trúc bảng, định danh sai, dry run, chạy lặp và xung đột. Spring staging chạy thêm dry run nguyên bản, rollback và giữ nguyên mapping. Harness dùng cổng loopback riêng, thay đúng giá trị điều kiện cổng khi chạy trên instance tạm. [Log cô lập](evidence/test-split-p8-isolated.log).
+- Vòng sửa sau review chạy cùng suite Spring. **60 ca, 36 đạt, 13 thất bại Profile, 10 lỗi fixture Phase1, 1 DATA02 bỏ qua**. RecognitionDemo 5/5 và hồi quy MySQL cô lập 15/15. Đây là kết quả vòng hiện tại. [Spring](evidence/test-r1-integration.log) · [MySQL cô lập](evidence/test-r1-p8-isolated.log).
 - Giới hạn chờ khóa cho riêng kết nối test bằng `connectionInitSql=SET SESSION innodb_lock_wait_timeout=3`. Hai lần ở cấu hình mặc định bị dừng sau khi tái hiện chờ khóa 50 giây. Cách đặt qua Spring Hikari bị từ chối do pool đã khởi tạo, không tính lượt lỗi cấu hình đó. Không thay đổi timeout toàn MySQL hay nới điều kiện kiểm tra. Bản gốc cục bộ test-integration-fast.log có thông tin do MockMvc in khi lỗi, không chia sẻ. [Khóa](evidence/test-lock.log) trên users.PRIMARY.
 - Lượt trước có [Frontend](evidence/test-frontend.log) `npm test` 260/260, [AI](evidence/test-ai.log) `python -m unittest discover -v -s tests` 17/17. [Biên nhập gam](evidence/test-grams.log) đạt cả bốn điểm, biên trên chỉ kiểm preflight.
 - Lượt trước có [Backend ngoài tích hợp](evidence/test-java.log) `mvnw.cmd -o "-Dtest=*Test,!*IntegrationTest,!*E2E*Test,!*Staging*Test" test` 609/614. [Database](evidence/test-database.log) `python -m unittest discover -s tests` 81/83. Cùng tên 7 ca trong [đối chiếu main của 04](evidence/implement-pr-compare.log). Chưa chạy lại baseline trong 05. Không quy 24 ca tích hợp lỗi cho main.
@@ -60,7 +65,7 @@ Lượt V3.1 cuối trên nhánh PR đạt 9/9 ca gồm 7 ảnh, đăng nhập l
 
 ## 5. Bộ test case Excel
 
-[Spec](testcases.json) · [Bộ riêng](testcases.xlsx) · [Sổ tổng](../../docs/QA/Test_Cases.xlsx) · [validate, build, merge](evidence/test-split-xlsx.log) · [Đọc lại](evidence/test-split-workbook.log)
+[Spec](testcases.json) · [Bộ riêng](testcases.xlsx) · [Sổ tổng](../../docs/QA/Test_Cases.xlsx) · [validate, build, merge](evidence/test-r1-xlsx.log) · [Đọc lại](evidence/test-r1-workbook.log)
 
 | Chức năng | Tổng | Pass | Fail | Pending |
 |---|---:|---:|---:|---:|
@@ -73,7 +78,7 @@ Chờ TC-SCAN31-10 đến 13 lần lượt cho 20 nhóm, biến thể bánh mì,
 
 ## 5b. Lỗi sản phẩm tìm thấy
 
-Không có lỗi sản phẩm mới được xác nhận trong các ca V3.1, P1 và P8 của lượt này. Phần §6 ghi các lỗi chưa xử lý ở bộ tích hợp.
+Không có lỗi sản phẩm mới được xác nhận trong các ca V3.1, P1 và P8 của lượt này. H1, H2 và H3 là lỗi bộ chấm đã sửa và kiểm hồi quy trong §2. Phần §6 ghi các lỗi chưa xử lý ở bộ tích hợp.
 
 BUG-DIARY31-15 (High, P8) của lượt trước đã được kiểm lại. Lỗi `Unknown column 'server_uuid' in 'where clause'` và ca lỗi MySQL 1137 với bảng tạm đã được xử lý trong 8f0bd40. Dry run đạt với bảng chỉ có owner. Fixture cô lập xác nhận các nhánh từ chối định danh sai và rollback. [Log Spring](evidence/test-split-integration.log) · [Log MySQL cô lập](evidence/test-split-p8-isolated.log).
 
