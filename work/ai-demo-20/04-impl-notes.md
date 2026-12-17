@@ -64,6 +64,20 @@ Theo 01, 02 và 03 đã duyệt, giữ v1 làm mặc định. AC1–3 và AC6 c�
 
 ## 6. Phát sinh
 
+- 17/12/2026. [Kiểm tra phạm vi](evidence/implement-live31-scope.log) báo 108 tệp ngoài kế hoạch, trong đó 100 tệp từ trước. Lần này có thêm FoodDiaryService.java, NutritionCalculator.java, NutritionCalculatorTest.java, recognition-flow.js, events.js, dashboard.js, dialogs.js và catalog-nutrition.test.cjs cho lỗi tái hiện khi kiểm bằng tài khoản thật. Giữ nguyên chỉnh sửa có sẵn ở events.js. Chưa commit, chưa push. Cần cập nhật phạm vi trước khi commit theo quy trình.
+
+- 17/12/2026. Theo yêu cầu kiểm thử thực tế và sửa lỗi lưu từng món, đã tái hiện HTTP 400 khi xác nhận 0,01 g (phiên 90) và lỗi làm tròn ở danh sách trang chủ khi thiếu dinh dưỡng. Phạm vi sửa bổ sung liên quan tới cách tính hệ số khẩu phần khi tạo và sửa nhật ký, kiểm tra khối lượng trước khi xác nhận và hiển thị số gam trên trang chủ, kèm kiểm thử hồi quy. Không sửa schema, quyền truy cập, cấu hình kết nối hoặc nội dung kế hoạch đã duyệt.
+
+- 17/12/2026, chuyển bản chính sang V3.1 theo yêu cầu chạy duy nhất START_FOODAI.bat tại 5500. Phần mới của yêu cầu bao gồm trình khởi động, cấu hình, tài liệu và gói Python chính. [scope.py](evidence/implement-main31-scope.log) báo 100 tệp ngoài danh sách cũ, gồm 82 tệp kỹ năng trước đó và 18 tệp triển khai này. Cần cập nhật phạm vi trước khi commit theo quy trình. Giữ nguyên nhánh và thay đổi chưa commit, không đổi mốc hoặc nội dung đã duyệt.
+
+- 17/12/2026. Người dùng yêu cầu tích hợp V3.1, giữ màn hình và giảm số thao tác. Dùng cấu hình cục bộ riêng cho phiên bản `foodai-scanner-v3.1` với cùng frontend, Spring, FastAPI. Không ghi đè bản cũ hoặc tự bật v2. Đề xuất cập nhật phạm vi cho bộ nhận diện, trình khởi động dùng trong bản demo và phần cài Superpowers ở lần duyệt kế tiếp. [Kiểm phạm vi](evidence/implement-integrate-scope.log) vẫn chặn 82 tệp kỹ năng. Không sửa tài liệu đã duyệt, không commit.
+
+- 16/12/2026, V3.1. Thêm phân tích hình 2D, rà soát bánh mì, tách đĩa và quy đổi khẩu phần trong công cụ cục bộ theo yêu cầu mới. `python .agents/scripts/scope.py ai-demo-20 --stage implement` vẫn báo 82 tệp Superpowers ngoài phạm vi. Xem [log](evidence/implement-v31-scope.log). Giữ nguyên thay đổi chưa commit, không sửa phê duyệt hay mốc đối chiếu. Đề xuất xử lý phần cài kỹ năng trong phạm vi riêng.
+
+- 16/12/2026, Gói 2. Bổ sung bản thử và tài liệu trong `work/ai-demo-20/scanner-v3/` theo yêu cầu mới. Kiểm phạm vi vẫn báo 82 tệp Superpowers ngoài danh sách đã duyệt, xem `evidence/implement-v3-scope.log`. Không sửa tài liệu đã duyệt, không dời mốc kiểm, không đưa thay đổi giao diện đăng nhập hoặc cài kỹ năng vào bản thử. Giữ trạng thái nháp.
+
+- 2026-12-16. Lệnh kiểm phạm vi sau khi chạy Smart Scanner báo 82 file ngoài plan, tất cả trong .agents/skills/ do cài Superpowers theo yêu cầu trước đó (evidence/implement-scanner-scope.log). Đề xuất quản lý riêng phần cài skill của dự án và cập nhật phạm vi theo wf-plan nếu cần. Giữ nguyên các skill, chưa commit bản thử nghiệm, không thay baseline hay approval.
+
 Đã huấn luyện thử trên ảnh công khai, chưa nghiệm thu trên ảnh thật của nhóm. Công cụ cần ít nhất ba lần bày hiệu chỉnh độc lập cho mỗi nhãn muốn ước lượng, tách riêng tập nghiệm thu. Các tỷ lệ hình học chưa đủ loại trừ mọi trường hợp dụng cụ bị che hoặc khác kích thước. V2 dùng 400 cho ảnh quá lớn theo contract, giữ 413 ở v1.
 
 P1 và phần integration-test của P8, P9 dành cho giai đoạn test theo wf-implement. Không đưa script scratch hoặc bản đối chứng vào commit. Lệnh dọn thư mục đối chứng bị chặn bởi chính sách thực thi, bản sao còn ở scratch/baseline.
@@ -92,8 +106,61 @@ P1 và phần integration-test của P8, P9 dành cho giai đoạn test theo wf-
 - Chạy mix_train.py ngoài Git, thêm 120 ảnh ghép từ train và dùng 120 ảnh đơn, so trên 80 ảnh đơn và 24 ảnh ghép từ val. CPU 384 px, seed 42, AdamW 0,00015, freeze 20, batch 4, 3 epoch. Mask mAP50 trên 104 ảnh từ 59,68% lên 61,05%. Chạy candidate_mixed.py trên cùng bộ xem thử cho 69/97 và 1/10, hai mâm trả 0 và 1 khung. Giữ bản Colab. Báo cáo cục bộ ở E:/FoodAI-data/evaluation-v2/report.html.
 - python -m unittest discover -s tests đạt 12/12, python -m app.demo_v2 chạy hai ảnh. Log trong evidence/implement-v2-{unit,health,cli,val,bread2,preview,mix,mixed,comparison,scope,diff}.log. Phạm vi đạt và git diff --check chỉ cảnh báo xuống dòng.
 
+### 2026-12-16 · Smart Scanner 2.5, thử nghiệm cho buổi báo cáo
+
+- Theo yêu cầu mới, bổ sung công cụ đánh giá cục bộ tại work/ai-demo-20/scanner. Quyết định giữ cổng 8002 riêng để có thể xem khung, mặt nạ và các lượt kiểm tra mà không thay hợp đồng Spring, không mở v2 khi chưa có hiệu chỉnh. Không gửi ảnh ra ngoài. Không đổi trọng số.
+- So V1 với V2 ở 640 và 416 px. Thử crop khi V1 có vùng mạnh chưa khớp. Nếu V1 đạt 0,90 và cả hai lượt V2 toàn ảnh dưới 0,60, cho ưu tiên gợi ý V1 và đánh dấu bất đồng. Chế độ mâm thử phát hiện đường tròn hoặc chia vùng chồng lấn, loại khung bao mâm trước ghép. Đây là heuristic phát triển trên mẫu có sẵn, chưa nghiệm thu AC1–AC6.
+- Kết quả kiểm tra kỹ thuật trong evidence/implement-scanner-*.log. Bộ test mới từng thất bại ở red, red2, red3 và ui-red. Sau sửa, unittest discover -s work/ai-demo-20/scanner 8/8 (green), unittest AI-service 12/12 (service), ruff check (lint), node work/ai-demo-20/scanner/test_ui.cjs qua Chrome desktop và mobile (ui). Ảnh gốc nem và phở gợi ý đúng tên, cần xác nhận. Ảnh mâm chỉ gợi ý gà rán, chưa tách đủ. Không suy số gam khi thiếu căn cứ. Có thể khoanh tay, sửa hoặc bỏ từng phần, không lưu nhật ký.
+- check_live.py (compare) khớp tên nhóm đơn 80/97, 76 ảnh yêu cầu xem lại, 4 ảnh không có kết quả. 24/24 ảnh nền không trả món. Không chấm IoU. Trung vị 882 ms và p95 2.154 ms trên 121 lượt của lần chạy cuối. Ba ảnh lặp 100 lần mỗi ảnh trả danh sách giống nhau từ cache, trung bình 7,8–14,9 ms. Không suy rộng thành độ chính xác, độ trễ toàn website hoặc kết quả khi đổi máy. Kiểm phạm vi bằng python .agents/scripts/scope.py ai-demo-20 --stage implement (scope).
+
+### 16/12/2026 · Gói 2 cho báo cáo
+
+- [Kế hoạch và phân công](scanner-v3/PLAN.md), [cách chạy](scanner-v3/README.md), [kiểm thử](scanner-v3/QA.md), [nguồn mô hình](scanner-v3/EXPERT.md), [tập mâm](scanner-v3/TRAYS.md). Bổ sung máy chủ cục bộ ở 8003, trang HTML và script kiểm tra trong scanner-v3. Giữ 8002, dịch vụ Spring, cơ sở dữ liệu và trọng số đang chạy. Tệp ONNX đối chiếu SHA-256 ở scratch, không đưa vào Git.
+- Rà soát độc lập đã phát hiện mất thẻ chưa rõ tên, thiếu lượt tìm vật chuẩn trên mâm, mất ngữ cảnh khi quét vùng và sai loại khi tách chén nhỏ. Đã xử lý trong bản cục bộ. 22 ca unit V3, 11 ca HTTP chạy riêng, 12 ca dịch vụ AI và Chrome ở hai kích thước đạt. Xem `evidence/implement-v3-release-*.log`.
+- So với 2.5, đúng nhóm từ 80 lên 86/97, đúng tên chi tiết 82/97, 24/24 ảnh nền không sinh phần ăn. Độ trễ 121 lượt mới trung vị 972,8 ms và p95 3.037,8 ms. Không có cơ sở công bố tăng tốc. Mâm của nhóm có bốn phần chính và hai vùng phụ tùy chọn. Trên mười mâm khác, mỗi chế độ định vị trọn vẹn 3/10. Tập đã dùng tinh chỉnh nên cần thêm mâm độc lập.
+
+### 16/12/2026 · Gói 2, lượt 3.1 và tranh 2D
+
+- [Tài liệu 3.1, lệnh chạy và log](scanner-v3/UPDATE-3.1.md). Thực hiện các phần độc lập về hình học mâm, bánh mì và gam. Điều phối tiếp quản khi các tác vụ phụ bị ngắt, kiểm tra kết quả tích hợp trên máy chủ 8003. Thêm mô hình CLIP cục bộ và tách viền màu cho tranh, không gửi ảnh ra ngoài. Không đổi hợp đồng /predict.
+- Đạt 9/10 mâm ghép đúng vùng ở hai chế độ sau tối ưu trên bộ phát triển. 33/36 tâm, còn sai tên một số món. 87/97 ảnh đơn đúng nhóm, 84/97 đúng nhãn cụ thể, 24/24 nền. Chưa xác nhận tốc độ toàn luồng tăng. Khối lượng dùng khẩu phần hoặc mẫu do người dùng cung cấp. Tranh 2D không dùng chức năng tính gam.
+- Ảnh 2D người dùng gửi trả bốn nhóm ổn định [100/100 lượt mới](evidence/implement-v31-2d-final-repeat.log), giữ tên khi quét lại từng vùng và sáu biến thể nén. Chưa có tập tranh độc lập. 39 kiểm tra cục bộ và 11 kiểm tra HTTP chạy riêng, Chrome và preflight đạt. Ruff đạt. Các tệp mô hình bổ sung giữ ở scratch.
+
+### 17/12/2026 · Ghép Scanner 3.1 vào giao diện dự án
+
+- [Chạy ứng dụng](../../foodai-ai-service/README.md). Cổng 8080 đang có ứng dụng khác, phiên cũ ở 5500 dùng 8081 và 8000. Chính sách chạy lệnh chặn thao tác thay tiến trình AI 8000. Giữ nguyên phiên cũ và khởi động thêm cấu hình ứng dụng ở 5501 → 8082 → 8010. Kiểm tra [địa chỉ, CORS và chặn truy cập khi chưa đăng nhập](evidence/implement-integrate-ports.log), [mở lại](evidence/implement-integrate-reopen.log). Không sửa cấu hình riêng, không tạo bảng hoặc chạy migration.
+- P4–P5, AC2/3/5/6. app/main.py, app/demo_v2.py dùng chung model với đường tải ảnh cũ, khóa khi suy luận, nạp một lần, gọi thẳng bộ quét trong scanner-v3 sau kiểm URL và dung lượng. Dùng khung chuẩn hóa, không đưa nước chấm, dụng cụ hoặc người vào danh sách. Điểm 0 chưa có xác suất không hiển thị. Giữ null khi chưa thể tính gam. Chạy `python -m unittest discover -s tests` trong venv AI [14/14](evidence/implement-integrate-ai.log). Bộ scanner [39 ca, 11 HTTP gốc bỏ qua](evidence/implement-integrate-scanner-unit.log), [Ruff](evidence/implement-integrate-scanner-lint.log).
+- P6, AC2/3/5/6. RecognitionResultIngestionService yêu cầu khung và dùng ánh xạ đã công bố cho đúng nhãn. Không suy mã món từ tên hiển thị. Chạy nhóm mock theo AGENTS.md bằng Maven offline [51/51](evidence/implement-integrate-backend.log), [8/8 ca ingestion](evidence/implement-integrate-spring-green.log).
+- P7, AC2/3/5. recognition.js và recognition.css giữ trang cũ, gợi ý nhanh từ danh mục, bỏ qua phần chưa gắn mã, cho nhập lượng tham khảo bằng một lần bấm. `npm test` [256/256](evidence/implement-integrate-front.log). [Chrome trên giao diện dự án](evidence/implement-integrate-ui-live.log) dùng JSON từ suy luận thật, mô phỏng upload, phiên, danh mục và lưu, kiểm chọn từng phần, không tự lưu, màn hình 390 px. [Ảnh mâm](scratch/integrated-tray.png), [tranh 2D](scratch/integrated-drawing.png). Giữ nguyên các chỉnh sửa riêng ở auth, events và router.
+- `scratch/integrate_live.py` thử /predict với trọng số thật và mô phỏng phần tải Cloudinary. Mâm ra canh, rau, cá, thịt kho trứng. Nem nướng, phở bò và bốn nhóm tranh khớp kỳ vọng. [Lần máy tải cao](evidence/implement-integrate-live.log) mâm 31,4 giây vượt giới hạn đọc 30 giây của Spring. [Lần đo lại](evidence/implement-integrate-live-recheck.log) mâm 2,214 giây, nem 538 ms, phở 673 ms, tranh 916 ms. Không phải thời gian toàn trang.
+
+### 17/12/2026 · Chuyển V3.1 thành bản chính ở 5500
+
+- [START_FOODAI.bat](../../START_FOODAI.bat) dùng FastAPI 8000 với `foodai-scanner-v3.1`, Spring ở 8080 hoặc 8081 khi bận và frontend ở 5500. Trang tự nhận cổng Spring. Giữ nguyên Apache và MySQL. Đã dừng các tiến trình cũ sau khi kiểm tra đường dẫn, PID và cổng. [Bộ cũ](evidence/implement-main31-replace-old.log), [bộ thử](evidence/implement-main31-retire-demos.log). Lệnh V31 cũ gọi lại bản chính. Không cần mở 5501 hoặc 8003.
+- Mã suy luận đặt ở `foodai-ai-service/app/scanner_v31/`. Đối chiếu [SHA-256](evidence/implement-main31-assets.log) sau khi sao chép tệp phụ vào models/scanner-v31. Trọng số phụ ngoài Git. [Cài trên máy mới](../../foodai-ai-service/README.md). Các helper trong work dùng lại gói chính, không duy trì hai bản suy luận.
+- [Test-Launcher.ps1](evidence/implement-main31-tests.log) kiểm chọn cổng, phiên bản, PID cũ. Dùng `FOODAI_NONINTERACTIVE=1` khi chạy thử các tệp .bat để bỏ bước mở cửa sổ trình duyệt và chờ phím. Đã kiểm [dừng](evidence/implement-main31-stop.log), [khởi động lại](evidence/implement-main31-final-start.log), [mở lặp](evidence/implement-main31-restart.log), [trạng thái](evidence/implement-main31-status.log), [cổng và CORS](evidence/implement-main31-endpoints.log). Không còn listener ở 5501, 8001–8003, 8010 hoặc 8082.
+- [15 kiểm tra AI](evidence/implement-main31-package-service.log) và [39 kiểm tra scanner ngoại tuyến](evidence/implement-main31-package-qa.log) đạt. 11 kiểm tra HTTP giao diện cũ được bỏ qua. [Ruff](evidence/implement-main31-lint.log), [git diff --check](evidence/implement-main31-diff.log). [Thử /predict](evidence/implement-main31-predict.log) nạp trọng số thật, mô phỏng tải ảnh từ Cloudinary. Ảnh mâm 2.141 ms, nem 548 ms, phở 634 ms, tranh 811 ms. [Chrome 5500](evidence/implement-main31-ui-live.log) dùng kết quả suy luận đã ghi, mô phỏng API phiên, danh mục và lưu. Không ghi DB.
+
+### 17/12/2026 · Kiểm tra thực tế từ ảnh đến nhật ký
+
+Đã chạy Chrome qua Playwright ở cổng 5500, dùng giao diện đăng ký và đăng nhập bằng tài khoản QA riêng trên staging. Các yêu cầu đi qua Spring 8081, Cloudinary HTTPS và FastAPI 8000. Tất cả các phiên kiểm tra đều trả về `foodai-scanner-v3.1`, `isMocked=false`. Đã kiểm [định danh DB](evidence/implement-live31-identity.log) và [trạng thái sau khi khởi động lại](evidence/implement-live31-status-final.log). Dùng JDBC chỉ đọc, mọi thay đổi món đều thực hiện qua giao diện. Lần đăng ký đầu tiên tạo được một tài khoản thử phụ, bước lưu thông tin đăng nhập cho trình kiểm thử gặp lỗi nên tài khoản này chưa đăng nhập hoặc ghi bữa nào.
+
+[Đăng nhập lại](evidence/implement-live31-e2e-final.log) và đối chiếu [MySQL](evidence/implement-live31-db-final.log) theo mã bữa, mã dòng nhật ký, mã phần nhận diện. [Kết quả](evidence/implement-live31-comparison.log) khớp 19/19 dòng thuộc 9 bữa của hai ngày 16–17/12, đúng 18 số gam và một giá trị NULL. Không có dòng trùng, 13 phần chưa xác nhận ở các phiên thử không có bản ghi nhật ký. Các bản ghi QA được giữ trên staging. Số gam do người thử nhập, chưa đo sai số ước lượng khối lượng bằng ảnh.
+
+| Ảnh sau sửa | Phiên / bữa | Kiểm tra chính | Tải ảnh đến có kết quả |
+|---|---|---|---|
+| [Hai phần phở](evidence/implement-live31-e2e-same-class-final.log) | 94 / 123 | Hai dòng cùng mã món, 215,75 g và 325,5 g | 5,85 giây |
+| [Bánh xèo và phở](evidence/implement-live31-e2e-mixed-final.log) | 95 / 124 | 0,01 g và 183,5 g, chặn số gam sai trước khi xác nhận bất kỳ dòng nào | 4,93 giây |
+| [Bốn món ghép](evidence/implement-live31-e2e-combo-final.log) | 96 / 125 | Gỏi cuốn 137,25 g, bánh bao 183,5 g, cháo lòng để trống, bỏ chọn bánh xèo | 3,77 giây |
+| [Ảnh mâm](evidence/implement-live31-e2e-tray-final.log) | 98 / 126 | Chọn Cá chiên cho nhãn Cá, lưu 137,25 g và thịt kho trứng 142,35 g. Canh và rau thiếu mã danh mục, bỏ chọn | 4,53 giây |
+
+- Ba phần phở bị gán nhãn bún bò khi ghép ảnh do chỉ đối chiếu nếu tìm thấy một món. Đã mở rộng bước kiểm chứng theo vùng, dùng tối đa một lượt FoodDetector toàn ảnh, kiểm tra độ chồng lấp và phạm vi nhãn của mô hình phụ trên ảnh nhiều món. [Trước](evidence/implement-live31-model-before.log) và [sau](evidence/implement-live31-model-final.log) nhận đúng ba phần phở sau sửa, 10 ảnh ghép đối chứng giữ danh sách nhãn cũ. Không suy rộng ra độ chính xác của mọi ảnh. [Sửa ba dòng cũ qua giao diện](evidence/implement-live31-e2e-correct-verified.log) giữ nguyên số gam.
+- [Trước khi sửa](evidence/implement-live31-e2e-mixed-before.log), 0,01 g dẫn tới HTTP 400 vì tỷ lệ khẩu phần làm tròn về 0. Giờ để trống tỷ lệ dẫn xuất nếu quá nhỏ, giữ nguyên số gam. Đã thử sửa 111,11 g rồi trả lại 0,01 g. Hộp lưu kiểm tất cả món trước lượt xác nhận đầu, khóa khi đang gửi, đồng bộ khối lượng khi đóng và hiển thị lại calo khi sửa. [Tái hiện lỗi đóng hộp](evidence/implement-live31-e2e-tray-close-before.log). Sửa cách hiển thị số gam lẻ trên trang chủ khi thiếu dữ liệu dinh dưỡng.
+- Lệnh kiểm thử cục bộ gồm `node work/ai-demo-20/scratch/live31.cjs` với từng ca và cờ staging, `java` chạy LiveRead.java, `python work/ai-demo-20/scratch/live31_match.py`. [npm test](evidence/implement-live31-frontend.log) đạt 258/258, [mvnw.cmd -o test với 9 lớp mock](evidence/implement-live31-maven-green.log) đạt 52/52, [python -m unittest discover -s tests](evidence/implement-live31-ai-final.log) đạt 16/16. [Bộ scanner ngoại tuyến](evidence/implement-live31-scanner-final.log) đạt 39 bài và bỏ qua 11 ca HTTP của giao diện thử cũ. [git diff --check](evidence/implement-live31-diff.log).
+
 ## Bước tiếp theo
+
+Dùng [ứng dụng chính](http://127.0.0.1:5500/) để thử. Cần bổ sung món canh và rau cụ thể từ nguồn danh mục đã duyệt để có thể lưu đúng các phần đó. Ưu tiên kiểm tra mâm góc nghiêng, bát rỗng và biến thể bánh mì trên bộ độc lập.
 
 P2–P3 cần ảnh thật có nhãn riêng từng phần, ưu tiên mâm, hai loại bánh mì, đĩa và đũa. Thư mục demo20/images rỗng, references.csv và weights.csv chưa có số đo. Chưa tạo demo-v2.json. Cần hiệu chỉnh từ cân mẫu và kiểm tập độc lập trước khi bật v2 theo P9.
 
-Cập nhật 2026-12-16, Codex.
+Cập nhật 2026-12-17, Codex.

@@ -1,20 +1,22 @@
 ---
 task: ai-demo-20
 stage: plan
-status: approved
-approved_by: dyuuanq05
-approved_at: 2026-12-15 19:44 +0700
-content_hash: sha256:7537a6ede4cd00c9
-inputs:
-  01-requirement.md: sha256:83483853da8ad928
-  02-contract.md: sha256:234f16d06b11bc2c
+status: draft
 ---
 
 # ai-demo-20 · Kế hoạch triển khai
 
 ## 1. Giải pháp
 
-Giữ nguyên luồng frontend → Spring → Cloudinary HTTPS → FastAPI → Spring → người dùng xác nhận. Giữ mặc định v1, giữ nguyên best.pt và đường upload trực tiếp. Mở v2 cho POST /predict bằng FOODAI_MODEL_VERSION sau khi có mô hình, hiệu chỉnh và ánh xạ đã kiểm. Dùng lại Ultralytics, Pillow, NumPy đi kèm môi trường YOLO, FastAPI, JPA và Playwright. Không thêm dịch vụ, API hoặc dependency mới.
+Giữ luồng frontend → Spring → Cloudinary HTTPS → FastAPI → Spring → người dùng xác nhận. Dùng chung POST /predict, DTO, kiểm chủ phiên, đường upload cũ, JPA và Playwright. FastAPI khởi động thủ công mặc định v1. Trình khởi động Windows chọn `foodai-scanner-v3.1` cho demo trên 5500 theo yêu cầu mới. Giữ nguyên best.pt. Chỉ bật cấu hình `foodai-yolov8-v2` đã hiệu chỉnh khi đủ P2–P9.
+
+### Phần bổ sung sau khi mở lại kế hoạch ngày 17/12/2026
+
+1. Một lần chạy START_FOODAI.bat mở frontend 5500, Spring 8080 hoặc 8081, FastAPI 8000. Không chạy thêm máy chủ thử. Kiểm tra cổng, chủ tiến trình, phiên bản mô hình, trọng số và cấu hình trước khi báo sẵn sàng. Không thay cấu hình riêng của người dùng.
+2. V3.1 chạy trong tiến trình FastAPI hiện có. Dùng v1 và trọng số phân đoạn ứng viên. Chỉ đối chiếu bổ sung khi có căn cứ. Mỗi vùng tranh chấp phải có bằng chứng tại chính vùng đó, giữ riêng hai phần cùng tên. Tái sử dụng một kết quả FoodDetector toàn ảnh kể cả khi rỗng. Không để mô hình thiếu một trong hai nhãn phân xử tranh chấp trên ảnh nhiều món. ONNX Runtime phục vụ mô hình phụ và CLIP cục bộ, không thêm dịch vụ bên ngoài. Công cụ tạo vector mô tả chạy khi chuẩn bị máy, không tải trọng số trong yêu cầu quét.
+3. Dùng nhãn và khung chuẩn hóa theo từng ID. Tách vật chuẩn, nước chấm và vùng chưa biết. Điểm tương đồng tranh vẽ không được trình bày là xác suất. Không dùng khẩu phần tham khảo làm khối lượng đo. Thiếu hiệu chỉnh thì giữ null. Chỉ ghi sau khi người dùng xác nhận đúng món trong danh mục. Không tự biến Cá thành Cá chiên hoặc bánh mì chung thành một biến thể.
+4. Kiểm tra toàn bộ dòng được chọn trước PATCH đầu tiên. Lưu theo ID, khóa thao tác trong khi gửi, đối chiếu khi mất phản hồi và giữ gam sau khi đóng hộp thoại. Khối lượng 0,01 g có thể có tỷ lệ khẩu phần nhỏ hơn độ phân giải DECIMAL(9,3). Khi đó chỉ để tỷ lệ dẫn xuất là NULL. Không đổi schema hay quyền ghi nhật ký.
+5. Phần bổ sung giữ nguyên AC1–AC6 của 01 và quy tắc v1/v2 của 02. Ảnh 2D và nhãn ngoài bộ 20 chỉ là ca kiểm tra bổ sung của bản demo. Không cộng chúng vào tập nghiệm thu. Xử lý chênh lệch với phạm vi gốc theo Q2 trước khi phát hành.
 
 ### Dữ liệu và mô hình
 
@@ -44,12 +46,14 @@ Làm trước kiểm thử, DTO, hiển thị khung, công cụ đo và xử lý
 | Database/README.md, Database/FoodAI_Consolidated_Database.sql:214–222, fixtures/staging-e2e.fixture.sql:21–32, catalog/catalog-input.pending.json, data/product-readiness-01/foods-vietnamese-catalog.sql:3–14, tools/data06_catalog.py:47–105 | Có khóa duy nhất phiên bản + nhãn. Fixture QA chỉ có v1, công cụ DATA-06 quản lý nguyên liệu. Bánh mì trong catalog sản phẩm mô tả có nhân |
 | backend/.../service/RecognitionService.java:146–193,260–359, RecognitionResultIngestionService.java:42–160, dto/response/RecognitionResponse.java:8–24 | get và confirm dùng chung response, create trả danh sách rỗng. saveAiResults dùng ở processSession và AiRecognitionResultsController. Có sẵn kiểm khung, lưu gam và tra mapping. Thiếu khung trong DTO và chưa bắt buộc khung v2 |
 | backend/.../service/CurrentFoodUser.java, auth/SecurityConfig.java:88–113, security/HealthDataAccessConfiguration.java, HealthDataAccessGuard.java | Chủ phiên qua Principal và findByIdAndUserId. Guard sức khỏe hiện bảo vệ nhật ký, không liệt kê RecognitionController |
-| frontend/js/router.js:21, js/pages/recognition.js:59–86, js/core/catalog.js:61–63, js/core/recognition-flow.js:44–63, js/events.js:640–684, css/pages/recognition.css:61–65, css/responsive.css:65,107 | Có sửa gam và lưu theo ID. Khối ảnh có giới hạn chiều cao, cần khung bám đúng vùng ảnh. Không cần sửa events.js hay responsive.css đang có thay đổi riêng |
+| frontend/js/router.js:21, js/pages/recognition.js:59–86, js/core/catalog.js:61–63, js/core/recognition-flow.js:44–63, js/events.js:640–684, css/pages/recognition.css:61–65, css/responsive.css:65,107 | Có sửa gam và lưu theo ID. Khung cần bám đúng vùng ảnh. Giữ riêng thay đổi đăng nhập và responsive.css |
 | frontend/package.json, tests/mvp-integration.test.cjs:10–57, tests/phase11-real-services.cjs:75–99, docs/mvp/E2E.md:7–32, backend/.../service/RecognitionResultIngestionServiceTest.java:32–145 | Có kiểm tra mất phản hồi, E2E hiện giả định một món, test khung cũ và danh sách rỗng. Giữ các ca này |
 
 Đã tra callers và tests bằng codegraph.py cho lifespan, predict_from_url, RecognitionService.response, RecognitionResultIngestionService.saveAiResults và recognitionView (evidence/plan-*-callers.log và plan-*-tests.log). Đối chiếu thêm bằng rg cho router, handler FastAPI và các lời gọi gián tiếp.
 
 ### Quyết định nghiệp vụ áp dụng
+
+Đối chiếu lại 01 §2, §7 và 02 §2–5 với docs/mvp/AI-CONTRACT.md dòng 3–11 và mục Demo 20 món. Không có nguồn quyết định nghiệp vụ riêng trong AGENTS.md. Phiên bản và ánh xạ mở rộng cho V3.1 là điểm cần làm rõ trước khi duyệt phát hành.
 
 | Nguồn và trạng thái | Quy tắc | AC | Bước | Test |
 |---|---|---|---|---|
@@ -57,6 +61,19 @@ Làm trước kiểm thử, DTO, hiển thị khung, công cụ đo và xử lý
 | MVP dòng 7 và v2 §1 đã duyệt | Không tự gán công thức, chỉ dùng mapping đã công bố, không trùng khung cha | AC2 | P2, P4, P8 | U1, U4, I1, I2 |
 | v2 §1–3 đã duyệt | Gam riêng, thiếu căn cứ trả null, dụng cụ không phải món | AC3, AC4, AC5 | P3–P7 | U2, U3, U5, I1, I2 |
 | MVP dòng 9, v2 §3–4 đã duyệt | Chỉ chủ phiên, xác nhận trước khi lưu, giữ NULL, xử lý gửi lại | AC5, AC6 | P6–P9 | U4, U5, I2, I3 |
+| 01 §7, 02 §3, §5 giữ nguyên | Tách từng phần, không dùng 0 thay khối lượng trống, tránh ghi nhầm khi sửa món | AC3–AC6 | P11–P15 | U6–U9, I4–I5 |
+| Yêu cầu bổ sung demo 5500, chờ đối chiếu Q2 | Một bản local, kiểm chứng từng vùng, tách riêng điểm ảnh 2D và nhãn chưa ánh xạ | AC1–AC3, AC6 | P10–P12, P15 | U6–U7, I4 |
+
+### Khảo sát bổ sung
+
+| File đã đọc | Vai trò và điểm cần giữ |
+|---|---|
+| tools/launcher/FoodAI-Launcher.psm1:5,263–269, Test-Launcher.ps1:4–10, serve_frontend.py:9–31 | Trình khởi động đặt phiên bản và cổng. Máy chủ tĩnh truyền đúng cổng Spring vào cấu hình frontend |
+| foodai-ai-service/app/main.py:29–66,152–202 và demo_v2.py:26–53, scanner_v31/scanner.py:270–295,420–575, expert.py:13–76 | Nạp một lần, chuyển kết quả sang DTO, danh sách nhãn ONNX khác mô hình chính. Cần kiểm nhánh không có mô hình phụ |
+| backend/.../service/RecognitionResultIngestionService.java:110–128, NutritionCalculator.java:39–53, FoodDiaryService.java:111–112,180–205, security/HealthDataAccessConfiguration.java:46–50,64–86 | Chỉ tái sử dụng nhãn đã kiểm cùng nghĩa. Dùng chung xử lý tỷ lệ cho tạo và sửa. Giữ guard theo từng yêu cầu nhật ký |
+| frontend/js/core/recognition-flow.js:55–80, events.js:226–235,631–704,920–970, shared/dialogs.js:1–55, pages/dashboard.js:147, pages/recognition.js:61–131 | Đồng bộ thẻ, hộp xác nhận và nhật ký theo ID. Có thay đổi đăng nhập riêng trong events.js |
+
+Tra cứu bằng codegraph.py callers và tests trong evidence/plan-reopen-*.log. Đối chiếu handler, liên kết từ router và test Node chạy qua VM bằng rg trong [log tra cứu](evidence/plan-reopen-dispatch.log) vì chỉ mục không thấy hết lời gọi động.
 
 ## 3. File sẽ thay đổi (ranh giới phạm vi)
 
@@ -82,6 +99,32 @@ Làm trước kiểm thử, DTO, hiển thị khung, công cụ đo và xử lý
 | frontend/tests/mvp-integration.test.cjs | Sửa | Kiểm render, giữ giá trị null và sửa riêng từng phần |
 | frontend/tests/phase11-real-services.cjs | Sửa | Chạy bộ ảnh thật tùy chọn, đo chỉ số, kiểm UI và nhật ký |
 | docs/QA/Test_Cases.xlsx | Sửa | Bổ sung ca demo và kết quả theo wf-testcase ở giai đoạn test |
+| README.md | Sửa | Hướng dẫn chạy bản chính và cổng Spring thực tế |
+| START_FOODAI.bat | Sửa | Khởi động duy nhất bộ dịch vụ V3.1 |
+| STATUS_FOODAI.bat | Sửa | Hiển thị trạng thái cổng và phiên bản thật |
+| STOP_FOODAI.bat | Sửa | Dừng đúng tiến trình do launcher quản lý |
+| tools/launcher/FoodAI-Launcher.psm1 | Sửa | Chọn cổng, kiểm PID và đối chiếu health với V3.1 |
+| tools/launcher/Test-Launcher.ps1 | Thêm | Kiểm cổng bận và PID cũ trong môi trường giả lập, tránh dừng dịch vụ thật khi test |
+| tools/launcher/serve_frontend.py | Thêm | Máy chủ tĩnh mặc định không truyền được cổng Spring vừa chọn, dùng thư viện chuẩn và chỉ bind loopback |
+| foodai-ai-service/.gitignore | Sửa | Giữ ONNX và vector tạo cục bộ ngoài Git |
+| foodai-ai-service/requirements.txt | Sửa | Ghim onnxruntime cho suy luận ONNX trên CPU, kiểm cài đặt sạch |
+| foodai-ai-service/app/scanner_v31/__init__.py | Thêm | Định vị trọng số trong gói chính, bỏ phụ thuộc thư mục thử |
+| foodai-ai-service/app/scanner_v31/scanner.py | Thêm | Đưa logic hợp nhất vùng của bản thử vào dịch vụ, tách khỏi HTTP |
+| foodai-ai-service/app/scanner_v31/bread.py | Thêm | Tái dùng bước kiểm nhân và ruột bánh riêng, giữ nhãn chung khi thiếu căn cứ |
+| foodai-ai-service/app/scanner_v31/containers.py | Thêm | Phát hiện vùng bát, đĩa khi khung món bao cả mâm |
+| foodai-ai-service/app/scanner_v31/inclined.py | Thêm | Nhận dạng viền đĩa nghiêng ngoài trường hợp ảnh thẳng đứng |
+| foodai-ai-service/app/scanner_v31/layout.py | Thêm | Đánh giá bố cục mâm và tách bát nhỏ khỏi vùng món |
+| foodai-ai-service/app/scanner_v31/expert.py | Thêm | Nạp và kiểm hash bộ phát hiện ONNX có từ vựng riêng |
+| foodai-ai-service/app/scanner_v31/illustrations.py | Thêm | Xử lý tranh 2D cục bộ, tách khỏi suy luận khối lượng ảnh thật |
+| foodai-ai-service/app/scanner_v31/prepare_labels.py | Thêm | Chuẩn bị vector CLIP trước khi chạy, kiểm tài sản cục bộ |
+| backend/src/main/java/com/foodai/backend/service/NutritionCalculator.java | Sửa | Tính tỷ lệ khẩu phần, giữ gam dương khi tỷ lệ làm tròn về 0 |
+| backend/src/main/java/com/foodai/backend/service/FoodDiaryService.java | Sửa | Sửa gam dựa trên khẩu phần lịch sử với cùng quy tắc làm tròn |
+| backend/src/test/java/com/foodai/backend/service/NutritionCalculatorTest.java | Sửa | Hồi quy số gam cực nhỏ, tỷ lệ đủ biểu diễn và giá trị 0 |
+| frontend/js/core/recognition-flow.js | Sửa | Kiểm trước toàn bữa và giữ dữ liệu từng ID trước PATCH |
+| frontend/js/events.js | Sửa | Chỉ các đoạn xử lý nhận diện, gam, kcal, đóng hộp và lưu. Loại phần đăng nhập riêng |
+| frontend/js/pages/dashboard.js | Sửa | Hiển thị số gam lẻ của món còn thiếu dinh dưỡng |
+| frontend/js/shared/dialogs.js | Sửa | Liên kết preview kcal với từng ID và giữ đúng khối lượng |
+| frontend/tests/catalog-nutrition.test.cjs | Sửa | Hồi quy hiển thị khối lượng và kcal của các phần trùng tên |
 
 ## 4. Checklist
 
@@ -95,7 +138,14 @@ Làm trước kiểm thử, DTO, hiển thị khung, công cụ đo và xử lý
 - [ ] P8 [Database] Kiểm staging theo §6, chạy thử giao dịch ánh xạ và kiểm quyền trên hai tài khoản — file: Database/catalog/ai-demo-20.sql, RecognitionDemoIntegrationTest.java — AC: AC1, AC2, AC5, AC6 — xong khi: mapping đúng, chạy lại an toàn, xung đột không ghi một phần, v1 giữ nguyên, kiểm nhật ký và audit đạt.
 - [ ] P9 [toàn luồng] Bật v2 sau khi P2–P8 đạt, chạy lại tập cố định và ghi bằng chứng — file: phase11-real-services.cjs, docs/QA/Test_Cases.xlsx — AC: AC1–AC6 — xong khi: đủ ngưỡng §5, không mock, có báo cáo từng ca và kiểm lại v1 sau chuyển phiên bản.
 
-P1 có thể chuẩn bị trước, chạy với DB chỉ sau kiểm tra §6. P3–P7 có thể phát triển bằng fixture độc lập trong lúc thiếu dữ liệu P2. Không đánh dấu đạt P2, P3 hoặc P9 bằng fixture.
+- [ ] P10 [phạm vi] Tách phần ứng dụng khỏi thay đổi sẵn có theo §7. Kiểm máy mới có thể cài theo README và chạy một bộ dịch vụ — file: README.md, ba tệp .bat, tools/launcher ở §3 — AC: AC1, AC3, AC6 — xong khi: chỉ frontend 5500, đúng Spring, AI 8000 và đúng phiên bản. Dừng và mở lại không ảnh hưởng tiến trình khác.
+- [ ] P11 [AI] Tái hiện lỗi ảnh phở đơn đúng nhưng ảnh ghép sai, kiểm bất đồng tại từng vùng. Kiểm hai phần trùng nhãn và hai món khác nhau, giữ bánh căn khi bộ phụ chỉ biết bánh khọt — file: nhóm scanner_v31 ở §3, main.py, demo_v2.py, requirements.txt, .gitignore, test_demo_v2.py, test_predict_contract.py — AC: AC1–AC4, AC6 — xong khi: không dùng bằng chứng từ vùng kề, nhiều nhất một lần gọi bổ sung toàn ảnh, không cấp gam cho tranh.
+- [ ] P12 [Spring] Đối chiếu mapping V3.1, kiểm tính tương thích với 02 theo Q2 và giữ trạng thái chưa chọn khi không có mã chính xác — file: RecognitionResultIngestionService.java và test tương ứng — AC: AC1–AC3, AC5–AC6 — xong khi: không gán biến thể cho nhãn chung, không lưu nhãn chưa xác nhận hoặc món chưa công bố.
+- [ ] P13 [nhật ký] Tái hiện lỗi tỷ lệ 0,000 trên 0,01 g, kiểm cả tạo và sửa — file: NutritionCalculator.java, FoodDiaryService.java, NutritionCalculatorTest.java — AC: AC4–AC5 — xong khi: giữ 0,01 g, từ chối 0 g, tỷ lệ quá nhỏ là null, xem lại sau chỉnh sửa vẫn đúng.
+- [ ] P14 [frontend] Tái hiện lỗi sửa rồi đóng, preview cũ, làm tròn và xác nhận dở khi món sau sai. Kiểm đồng bộ, chặn nhập sai trước PATCH, giữ món trùng tên khi đổi hoặc bỏ một dòng — file: recognition-flow.js, events.js, dashboard.js, dialogs.js, recognition.js và hai test Node ở §3 — AC: AC2–AC3, AC5 — xong khi: hai ID độc lập, đóng bằng Hủy hoặc Escape giữ cùng giá trị, lưu lặp không nhân bữa.
+- [ ] P15 [tích hợp] Chuyển các ca thực tế có thể lặp lại từ thử nghiệm cục bộ sang bộ E2E. Kiểm I4–I5, đủ testcases.json, sổ Excel và log đã lọc — file: phase11-real-services.cjs, RecognitionDemoIntegrationTest.java, docs/QA/Test_Cases.xlsx — AC: AC1–AC6 — xong khi: có bằng chứng theo từng AC, các mục chưa có dữ liệu được ghi chưa kiểm, chưa đề nghị merge khi còn thiếu.
+
+P1 có thể chuẩn bị trước, chạy với DB chỉ sau kiểm tra §6. P3–P7 có thể phát triển bằng fixture độc lập trong lúc thiếu dữ liệu P2. Không đánh dấu đạt P2, P3 hoặc P9 bằng fixture. P10–P15 là các bước bổ sung cho bản demo hiện có và kiểm lại sau khi tách thay đổi. Việc đã chạy trên máy phát triển chưa thay thế nghiệm thu độc lập.
 
 ## 5. Test
 
@@ -108,6 +158,10 @@ P1 có thể chuẩn bị trước, chạy với DB chỉ sau kiểm tra §6. P3
 | U3 test_predict_versions | AC1–6. Mock tải ảnh và mô hình, đúng phiên bản, sai hash/lớp, URL sai, ảnh rỗng/quá lớn, lỗi tải, khung sát mép, v1 thiếu gam | tests/test_predict_contract.py |
 | U4 validatesV2Detections, reviewKeepsOwnerAndBoxes | AC1–3, AC5–6. Đủ/thiếu bộ, thừa số lẻ, vượt biên, nhãn dụng cụ, nhãn chưa map, giữ v1, sai chủ, item sai phiên, review hai lần | RecognitionResultIngestionServiceTest.java, OwnershipTest.java |
 | U5 rendersIndependentItems | AC2–3, AC5–6. Không khung, tên chứa HTML, thứ tự ID thay đổi, null, sửa gam, từ chối hoặc bỏ chọn, gửi lại 409 | frontend/tests/mvp-integration.test.cjs |
+| U6 scannerConflicts | AC1–3, AC6. Một, hai hoặc không vùng được xác nhận, nhãn ngoài từ vựng, thiếu mô hình phụ, ảnh trống và tranh 2D | foodai-ai-service/tests/test_demo_v2.py, test_predict_contract.py |
+| U7 launcherAndMappings | AC1–3, AC5–6. Cổng rảnh, 8080 bận, cả hai bận, PID đổi, sai phiên bản, mapping riêng và thiếu mapping | tools/launcher/Test-Launcher.ps1, RecognitionResultIngestionServiceTest.java |
+| U8 servingRatio | AC4–AC5. 0,01 g, điểm làm tròn 0,11 g trên 220 g, lượng 0, thiếu chuẩn, sửa dựa trên dữ liệu lịch sử | NutritionCalculatorTest.java, kiểm thêm đường cập nhật ở I5 |
+| U9 mealPreflight | AC3, AC5. Hai phần trùng tên, kcal riêng, 0,001 và 145,678 g bị chặn, nhập dở, bỏ chọn, null hợp lệ, thử lại sau xác nhận | frontend/tests/mvp-integration.test.cjs, frontend/tests/catalog-nutrition.test.cjs |
 
 Chạy python -m unittest discover -s tests trong venv AI, npm test trong frontend, node --check frontend/tests/phase11-real-services.cjs từ gốc. Trong backend chạy bộ Maven mock theo AGENTS.md gồm OwnershipTest, SecurityConfigTest, JwtTokenServiceTest, AiCallbackTest, RecognitionResultIngestionServiceTest, CatalogNutritionDecouplingTest và MvpHttpContractTest, thêm HealthDataAccessGuardTest và HealthDataAccessRegistrationTest.
 
@@ -119,6 +173,8 @@ Chạy python -m unittest discover -s tests trong venv AI, npm test trong fronte
 | I1 weighedPortions | AC4 | Cùng file. ≥3 phần cân độc lập mỗi nhóm, có cả ba dụng cụ và mâm nhiều món. Từng phần phải đúng món và abs(dự đoán − gam thật)/gam thật ≤ 0,25. Thiếu, null, sai nhãn đều trượt. Tổng đạt ≥80%, báo theo dụng cụ, món và tỷ lệ có ước lượng |
 | I2 reviewTray | AC2–3, AC5–6 | Cùng file. Kiểm thủ công ảnh dọc/ngang và mobile/desktop. Sửa tên, gam, bỏ một phần, không chuẩn cho nhập tay, phiên cũ thiếu khung. GET trước và sau PATCH giữ khung, chưa lưu thì không có meal, sau lưu chỉ còn đúng ID đã chọn, dinh dưỡng thiếu vẫn NULL |
 | I3 sessionIsolationAndPersistence | AC1, AC3, AC5–6 | backend/src/test/java/com/foodai/backend/RecognitionDemoIntegrationTest.java. Kiểm mapping §6 và DB sau giao dịch, owner thành công, thiếu token 401, tài khoản không hoạt động ở CurrentFoodUser 403, khác chủ/khác phiên 404, sai dữ liệu 400, lặp 409. Kiểm tách quyền từng request, không rò ảnh/khung. Nhật ký qua guard có audit cho phép/từ chối, lỗi ghi audit chặn trả dữ liệu. Chạy Maven -Dtest=RecognitionDemoIntegrationTest test trên staging đã xác minh |
+| I4 scannerThroughLauncher | AC1–3, AC5–6 | frontend/tests/phase11-real-services.cjs. Khởi động bằng START_FOODAI.bat, đăng nhập QA, ảnh phở đơn, ghép đôi và ghép bánh xèo, mâm thật, ảnh không món, tranh. Kiểm Cloudinary HTTPS, isMocked=false, V3.1, số khung, tên và ID. Thử khởi động v1 độc lập. Đo thời gian tải, quét riêng. |
+| I5 savedRowsAndOwnership | AC3–6 | frontend/tests/phase11-real-services.cjs và RecognitionDemoIntegrationTest.java. Kiểm trước lưu không ghi, nhấp lặp, đóng rồi mở lại, sai món thứ hai không gửi PATCH, đổi món giữ gam, bỏ chọn, hai ngày, null, 0,01 g, chỉnh lượng sau lưu. Đăng nhập lại, so từng ID và tên giữa UI, API ngày, lịch sử và SQL chỉ đọc. Kiểm tài khoản thứ hai bị từ chối, consent và audit ở từng request, mất khả năng ghi audit phải chặn trả dữ liệu. |
 
 ### Thao tác nghiệm thu
 
@@ -142,6 +198,10 @@ Không đổi schema MySQL, kiểu, khóa, index, enum, grant hay ERD. Không s�
 |---|---|
 | foodAI, không có submodule mã nguồn | feat/ai-demo-20 từ sungduyanh, giữ nguyên mọi thay đổi riêng |
 
+Đích PR dự kiến là main. Trước khi commit code, so sánh cả phần đã commit từ merge-base với origin/main và phần chưa commit. Nhánh có commit d0d67e8 thêm bảy tệp docs/dossier từ trước task. Nếu vẫn có trong diff, dùng nhánh PR sạch từ main và chuyển riêng thay đổi của task qua checkout tách biệt theo wf-git, không viết lại lịch sử hoặc xóa thay đổi gốc. Kiểm tên nhánh phù hợp với gate trước khi dùng commit.py. Tách từng đoạn nhận diện khỏi phần đăng nhập ở frontend/js/events.js trong bản sạch vì commit.py chọn cả tệp. So sánh diff cuối, chạy lại test trên bản tách và giữ PR nháp cho đến khi review đạt. Không đưa .agents/skills, cấu hình máy, ảnh riêng hoặc tài khoản QA vào PR.
+
+Các tệp thử trong work/ai-demo-20/scanner và scanner-v3 nằm trong thư mục artifact được commit.py thu tự động. Kiểm khả năng tái hiện, đường dẫn máy, quyền dùng dữ liệu và loại bí mật trước khi push. Dịch vụ bản chính không được import từ hai thư mục này.
+
 ## 8. Rủi ro
 
 - Tập nhỏ và góc chụp khác nhau dễ cho kết quả thiếu ổn định. Báo tử số/mẫu số theo nhóm, giữ bộ đánh giá riêng, không suy rộng sang dụng cụ khác.
@@ -150,16 +210,20 @@ Không đổi schema MySQL, kiểu, khóa, index, enum, grant hay ERD. Không s�
 
 ## 9. Câu hỏi mở
 
+Q2 [chặn phê duyệt mở rộng nghiệp vụ] 01 §2 loại món ngoài danh sách và 02 mô tả bộ nhãn v2. Phiên bản V3.1 trên máy demo có thể trả nhãn ngoài 20 nhóm, tranh 2D và dùng lại mapping phiên bản cũ. Giữ ngưỡng AC1–AC6 hiện hành. Đề xuất mở lại 01 và 02 nếu đưa các hành vi mở rộng này vào tiêu chí chính thức của cùng PR. Nếu giữ nguyên 01–02, giới hạn bản phát hành theo đúng phạm vi đã duyệt, tách phần mở rộng cần hợp đồng mới. Không sửa ngầm hai đầu vào bằng kế hoạch này.
+
 Q1 [chặn huấn luyện và nghiệm thu thực, không chặn code độc lập] Nhóm có sẵn thư mục ảnh, nhãn, kích thước dụng cụ và bảng cân ở đâu? Mặc định chuẩn bị mới ngoài Git theo §1. Nếu có dữ liệu cũ thì kiểm quyền, trùng mẫu và tái sử dụng.
 
 ## 10. Phát sinh
 
-- Chưa có mẫu lỗi thật để kết luận nguyên nhân. Tên catalog_key chứa v2 không chứng minh có mapping model v2. Kiểm hai khái niệm riêng tại P8.
+- Đã tái hiện lỗi phân xử nhãn trên ảnh ghép. Cần ảnh độc lập để kiểm trên mâm thực. Tên catalog_key chứa v2 không chứng minh có mapping model v2. Kiểm hai khái niệm riêng tại P8.
 - Theo hợp đồng giữ truy cập chủ phiên hiện có. Guard và audit sức khỏe áp dụng cho luồng nhật ký đang đăng ký. Không thêm chia sẻ người thân, patient_id hoặc route mới. Không tuyên bố phiên nhận diện có audit sức khỏe. Nếu mở rộng guard cho nhận diện và thêm lỗi 503 cần xem lại hợp đồng trước.
-- Không sửa các thay đổi riêng trong frontend, .gitignore hay công cụ workflow. Kiểm phạm vi bằng python .agents/scripts/scope.py ai-demo-20 --stage plan, đạt, lưu evidence/plan-scope.log. Kiểm scope.plan_entries và truy vết AC bằng Python cho kết quả 20 đường dẫn riêng biệt, 9 bước, đủ AC1–AC6 (evidence/plan-check.log).
+- Kế hoạch lần đầu có 20 đường dẫn, 9 bước. [Báo cáo phạm vi lần triển khai trước](evidence/implement-live31-scope.log) liệt kê 108 tệp phát sinh. Bổ sung đúng 26 tệp ứng dụng, không hợp thức hóa 82 tệp cài kỹ năng. Tách các thay đổi riêng theo §7. Kiểm plan chỉ xét thay đổi từ mốc mở lại. Review kiểm toàn bộ nhánh.
+- Đã có [kết quả đối chiếu cục bộ](evidence/implement-live31-comparison.log) cho 19 dòng nhật ký, gồm 18 giá trị gam nhập tay và một giá trị trống. Chưa phải bằng chứng AC4. Chưa có đủ cân mẫu, bộ nghiệm thu độc lập và demo-v2.json.
+- Kiểm bằng scope.plan_entries và commit.select cho [46 đường dẫn duy nhất, 15 bước, AC1–AC6](evidence/plan-reopen-check.log). Chưa có RecognitionDemoIntegrationTest.java trên đĩa, cần thực hiện ở giai đoạn test. Lệnh `python .agents/scripts/scope.py ai-demo-20 --stage plan` [đạt](evidence/plan-reopen-scope.log). [git diff --check](evidence/plan-reopen-diff.log) cho thư mục task chỉ cảnh báo xuống dòng.
 
 ## Bước tiếp theo
 
-- Đang chờ người duyệt kế hoạch và phạm vi. Nhóm có thể chuẩn bị dữ liệu Q1 song song.
-- Chạy `python .agents/scripts/gate.py approve ai-demo-20 plan` trước implement.
-- Cập nhật lần cuối 2026-12-15 19:39, Codex.
+- Người duyệt quyết định Q2. Nếu giữ phạm vi 01 và 02, chạy `python .agents/scripts/gate.py approve ai-demo-20 plan` để tiếp tục triển khai và tách phạm vi theo §7. Nếu giữ toàn bộ V3.1 trong một PR, mở lại requirement trước, sau đó đồng bộ contract và plan.
+- Sau triển khai cần duyệt 04, lập và duyệt 05, rồi mới tiến hành wf-review độc lập. Chỉ tạo PR sau khi đạt yêu cầu.
+- Cập nhật 17/12/2026, Codex.
