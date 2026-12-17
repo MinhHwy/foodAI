@@ -7,7 +7,10 @@ size: L
 contract_change: yes
 automation_mode: auto
 affected: [foodai-ai-service, backend, Database, frontend, docs]
-status: draft
+status: approved
+approved_by: dyuuanq05
+approved_at: 2026-12-17 15:01 +0700
+content_hash: sha256:c063fdbbd8dfe3e3
 ---
 
 # ai-demo-20 · Nhận diện từng món trong ảnh mâm cơm

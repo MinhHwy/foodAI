@@ -39,7 +39,7 @@ Làm trước kiểm thử, DTO, hiển thị khung, công cụ đo và xử lý
 
 | File đã đọc | Điều rút ra |
 |---|---|
-| work/ai-demo-20/01-requirement.md §5–9, 02-contract.md §2–8 | Đã duyệt, manual. Dùng tên nhãn mặc định của Q1, kiểm AC1–AC6 |
+| work/ai-demo-20/01-requirement.md §5–9, 02-contract.md §2–8 | Đã duyệt lại ngày 17/12 ở chế độ auto. Giữ 20 nhóm, tên nhãn đã duyệt và AC1–AC6. |
 | docs/mvp/AI-CONTRACT.md:3–9 và Demo 20 món §1–4 | Baseline MVP v1 đang dùng, v2 là hợp đồng đích đã duyệt, chưa triển khai |
 | foodai-ai-service/app/main.py:25–32,104,133–211, model_loader.py:9–26, predictor.py:6–55, bbox.py:1–20, schemas.py:25–42 | Hai đường gọi predict_food. Tách v2 tại lifespan và predict_from_url, giữ hàm v1. Có sẵn quy tắc làm tròn khung |
 | foodai-ai-service/requirements.txt, README.md:8, tests/test_predict_contract.py:20–38, .gitattributes | YOLO đã cài theo requirements, test hiện mock v1. Git LFS cho pt. Git chỉ có best.pt, chưa thấy dữ liệu train hoặc trọng số phân đoạn |
@@ -182,11 +182,41 @@ Không dùng ảnh đã train hoặc hiệu chỉnh làm bằng chứng đạt. 
 
 ## 5b. Lệnh kiểm tự động
 
-Không áp dụng, automation_mode manual.
+Chạy checkpoint từ gốc checkout chứa mã cần kiểm tra. Dùng Python hệ thống có openpyxl để gọi checkpoint.py, đặt thư mục Scripts của venv AI lên đầu PATH để lệnh python nạp đúng thư viện. Cần JDK 21, kho Maven offline đã nạp, npm ci theo README, Git LFS và origin/main. Dùng công cụ .agents của dự án tại checkout được kiểm tra. Không chép khóa, thông tin đăng nhập hoặc đường dẫn riêng vào lệnh.
+
+```automation-checks
+{
+  "implement": [
+    {"argv":["git","diff","--check","origin/main","--","Database/catalog/ai-demo-20.sql","foodai-ai-service","backend/src","frontend/tests","tools/launcher","docs/mvp/AI-CONTRACT.md","work/{task}"]},
+    {"argv":["node","--check","frontend/tests/phase11-real-services.cjs"]},
+    {"argv":["powershell.exe","-NoProfile","-NonInteractive","-File","tools/launcher/Test-Launcher.ps1"]},
+    {"argv":["python","-m","unittest","discover","-v","-s","tests"],"cwd":"foodai-ai-service"},
+    {"argv":["python","-c","from pathlib import Path; import sys,json,re,hashlib; sys.path.insert(0,'foodai-ai-service'); from app.demo_v2 import FOODS,CLASSES; names=[r['label'] for r in json.loads(Path('Database/catalog/catalog-input.pending.json').read_text(encoding='utf-8-sig'))]; sql=Path('Database/catalog/ai-demo-20.sql').read_text(encoding='utf8'); labels=re.findall(r\"^\\s*\\('([a-z_]+)',\",sql,re.M); sha=hashlib.sha256(Path('foodai-ai-service/models/best.pt').read_bytes()).hexdigest(); sys.exit(0 if sha=='5797fa2d2d35d6bab0f7d424e0c0435c0d1318a666339685d3d452506cbe1eb7' and len(names)==20 and list(CLASSES)==names+['banh_mi_thit','banh_mi_khong','plate','chopstick','spoon'] and labels==list(FOODS) and \"('banh_mi', NULL)\" in sql else 'Check best.pt, catalog order, SQL labels and generic bread')"]},
+    {"argv":["npm.cmd","test"],"cwd":"frontend"},
+    {"argv":["cmd.exe","/d","/c","mvnw.cmd","-o","-Dtest=NutritionCalculatorTest,FoodDiaryServiceTest,OwnershipTest,AiCallbackTest,CatalogNutritionDecouplingTest,RecognitionResultIngestionServiceTest,JwtTokenServiceTest,SecurityConfigTest,MvpHttpContractTest,HealthDataAccessGuardTest,HealthDataAccessRegistrationTest","test"],"cwd":"backend","timeout_seconds":900}
+  ],
+  "test": [
+    {"argv":["git","diff","--check","origin/main","--","Database/catalog/ai-demo-20.sql","foodai-ai-service","backend/src","frontend/tests","tools/launcher","docs/mvp/AI-CONTRACT.md","work/{task}"]},
+    {"argv":["node","--check","frontend/tests/phase11-real-services.cjs"]},
+    {"argv":["powershell.exe","-NoProfile","-NonInteractive","-File","tools/launcher/Test-Launcher.ps1"]},
+    {"argv":["python","-m","unittest","discover","-v","-s","tests"],"cwd":"foodai-ai-service"},
+    {"argv":["python","-c","from pathlib import Path; import sys,json,re,hashlib; sys.path.insert(0,'foodai-ai-service'); from app.demo_v2 import FOODS,CLASSES; names=[r['label'] for r in json.loads(Path('Database/catalog/catalog-input.pending.json').read_text(encoding='utf-8-sig'))]; sql=Path('Database/catalog/ai-demo-20.sql').read_text(encoding='utf8'); labels=re.findall(r\"^\\s*\\('([a-z_]+)',\",sql,re.M); sha=hashlib.sha256(Path('foodai-ai-service/models/best.pt').read_bytes()).hexdigest(); sys.exit(0 if sha=='5797fa2d2d35d6bab0f7d424e0c0435c0d1318a666339685d3d452506cbe1eb7' and len(names)==20 and list(CLASSES)==names+['banh_mi_thit','banh_mi_khong','plate','chopstick','spoon'] and labels==list(FOODS) and \"('banh_mi', NULL)\" in sql else 'Check best.pt, catalog order, SQL labels and generic bread')"]},
+    {"argv":["npm.cmd","test"],"cwd":"frontend"},
+    {"argv":["cmd.exe","/d","/c","mvnw.cmd","-o","-Dtest=NutritionCalculatorTest,FoodDiaryServiceTest,OwnershipTest,AiCallbackTest,CatalogNutritionDecouplingTest,RecognitionResultIngestionServiceTest,JwtTokenServiceTest,SecurityConfigTest,MvpHttpContractTest,HealthDataAccessGuardTest,HealthDataAccessRegistrationTest","test"],"cwd":"backend","timeout_seconds":900},
+    {"argv":["{python}",".agents/scripts/testcase_xlsx.py","validate","{task}"]}
+  ]
+}
+```
+
+Các lệnh tự kết thúc và không cho phép bỏ qua bài kiểm tra. npm test đã gồm Database/tests/bootstrap-schema.test.cjs. Kiểm tra tĩnh SQL đối chiếu nhãn với catalog và giữ bánh mì chung chưa ánh xạ. Chạy lại bộ kiểm tra sau khi bổ sung test tích hợp, Maven biên dịch cả lớp test mới. Kiểm tra Excel ở giai đoạn test chỉ xác minh spec. Kết quả lệnh không thay thế việc dựng, gộp và đọc lại sổ.
+
+I1–I5 và thử giao dịch P8 vẫn bắt buộc theo §5–6. Chỉ chạy riêng trên staging đủ điều kiện với opt-in và dữ liệu được phép, lưu log đã lọc. Không gọi dịch vụ thật hoặc tự ghi DB từ khối trên. Không coi ca chưa đo là đạt. checkpoint.py kiểm bảng tiến độ 04 trước khi chạy lệnh. Không ghi Xong cho các bước thiếu dữ liệu hoặc bằng chứng. Khi có lỗi sản phẩm trong 05, quay lại implement theo wf-auto.
 
 ## 6. Migration
 
 Không đổi schema MySQL, kiểu, khóa, index, enum, grant hay ERD. Không sửa migration cũ, không reset staging. Chỉ thêm script dữ liệu chạy chủ động. Tra cứu hiện tại dùng uq_model_class_version_label và FK foods. Không thêm truy vấn theo từng khung ở response.
+
+Vòng sửa P8 theo BUG-DIARY31-15 trong [báo cáo lần trước](05-test-report.md). Trước khi tham chiếu cột của _phase1_scope, kiểm tra cấu trúc thực tế. Với bảng chỉ chứa owner, vẫn bắt buộc đối chiếu độc lập DATABASE(), @@port, @@hostname và @@server_uuid với cấu hình đã xác minh, kiểm đúng một dòng owner. Với fixture đủ cột, kiểm thêm hostname và server_uuid đã lưu. Không hạ điều kiện khi có cột nhưng giá trị sai. Nếu thiếu thông tin, cấu trúc lạ hoặc định danh không khớp, dừng trước khi ghi và báo rõ nguyên nhân. Không tự thêm cột hay cài thủ tục. I3 cần thử cả hai cấu trúc, sai từng trường định danh và đối chiếu dữ liệu trước/sau trên môi trường cô lập. Không bỏ qua lỗi SQL, đổi kết quả mong đợi hay cấp quyền ghi cho checkpoint.
 
 1. Trước mọi ghi hoặc E2E, đối chiếu Database/README.md và docs/mvp/E2E.md. Kiểm URL đúng 127.0.0.1:3306/foodai_staging, DATABASE(), @@hostname, @@port, @@server_uuid, owner từ _phase1_scope và cấu hình opt-in. Không khớp thì dừng ghi. Chỉ staging mới được cấp riêng mới dùng baseline FoodAI_Consolidated_Database.sql theo quy trình dự án.
 2. Đối chiếu đủ 22 nhãn đầu ra với catalog_key và nghĩa thực tế. Lập danh sách ánh xạ rõ ràng, không sao chép v1 theo ID. Không dùng fixture QA làm định nghĩa món thật. Hai biến thể cần hai món PUBLISHED riêng. Nếu thiếu, ghi danh sách thiếu, giữ chưa map và cho chọn thủ công. Không tự xuất bản hoặc tạo số dinh dưỡng. Kiểm khả năng chọn đúng từng biến thể trước demo.
@@ -220,10 +250,13 @@ Q1 [chặn huấn luyện và nghiệm thu thực, không chặn code độc l�
 - Theo hợp đồng giữ truy cập chủ phiên hiện có. Guard và audit sức khỏe áp dụng cho luồng nhật ký đang đăng ký. Không thêm chia sẻ người thân, patient_id hoặc route mới. Không tuyên bố phiên nhận diện có audit sức khỏe. Nếu mở rộng guard cho nhận diện và thêm lỗi 503 cần xem lại hợp đồng trước.
 - Kế hoạch lần đầu có 20 đường dẫn, 9 bước. [Báo cáo phạm vi lần triển khai trước](evidence/implement-live31-scope.log) liệt kê 108 tệp phát sinh. Bổ sung đúng 26 tệp ứng dụng, không hợp thức hóa 82 tệp cài kỹ năng. Tách các thay đổi riêng theo §7. Kiểm plan chỉ xét thay đổi từ mốc mở lại. Review kiểm toàn bộ nhánh.
 - Đã có [kết quả đối chiếu cục bộ](evidence/implement-live31-comparison.log) cho 19 dòng nhật ký, gồm 18 giá trị gam nhập tay và một giá trị trống. Chưa phải bằng chứng AC4. Chưa có đủ cân mẫu, bộ nghiệm thu độc lập và demo-v2.json.
-- Kiểm bằng scope.plan_entries và commit.select cho [46 đường dẫn duy nhất, 15 bước, AC1–AC6](evidence/plan-reopen-check.log). Chưa có RecognitionDemoIntegrationTest.java trên đĩa, cần thực hiện ở giai đoạn test. Lệnh `python .agents/scripts/scope.py ai-demo-20 --stage plan` [đạt](evidence/plan-reopen-scope.log). [git diff --check](evidence/plan-reopen-diff.log) cho thư mục task chỉ cảnh báo xuống dòng.
+- Giữ [46 đường dẫn duy nhất, 15 bước, AC1–AC6](evidence/plan-reopen-check.log). RecognitionDemoIntegrationTest.java đã có trên nhánh fix/ai-demo-20 tại c93b9c7. Giữ các ca đã có và bổ sung hồi quy P8 trong đúng file này tại giai đoạn test. Các lỗi fixture Phase1 và chờ khóa ở Profile vẫn phải báo riêng. Không sửa ngoài bảng phạm vi.
+- Đã thử 8 lệnh khác nhau của §5b trên nhánh tách, mỗi lệnh chung chỉ thử một lần. [Diff](evidence/plan-auto-1.log), [cú pháp Node](evidence/plan-auto-2.log), [launcher](evidence/plan-auto-3.log), [AI 17/17](evidence/plan-auto-4.log), [hash và nhãn SQL](evidence/plan-auto-5.log), [frontend 260/260](evidence/plan-auto-6.log), [Spring 65/65](evidence/plan-auto-7.log), [spec Excel](evidence/plan-auto-8.log). Lần đầu gọi trực tiếp Maven gặp [WinError 2](evidence/plan-auto-maven-initial.log), đã chạy lại qua cmd.exe trong backend. Spec hiện có 31 đạt, 1 lỗi, 5 chờ. Các kết quả này chỉ xác minh lệnh chạy được trước khi duyệt. Chưa chạy checkpoint verify hoặc ghi DB trong vòng plan này.
+- [Kiểm cấu hình](evidence/plan-auto-config.log) bằng checkpoint.check_definitions và [kiểm phạm vi](evidence/plan-auto-scope.log) bằng `python .agents/scripts/scope.py ai-demo-20 --stage plan`.
 
 ## Bước tiếp theo
 
-- Người duyệt quyết định Q2. Nếu giữ phạm vi 01 và 02, chạy `python .agents/scripts/gate.py approve ai-demo-20 plan` để tiếp tục triển khai và tách phạm vi theo §7. Nếu giữ toàn bộ V3.1 trong một PR, mở lại requirement trước, sau đó đồng bộ contract và plan.
-- Sau triển khai cần duyệt 04, lập và duyệt 05, rồi mới tiến hành wf-review độc lập. Chỉ tạo PR sau khi đạt yêu cầu.
+- Người duyệt đọc §5b và §6 rồi chạy `python .agents/scripts/gate.py approve ai-demo-20 plan` tại checkout gốc. Giữ phạm vi 01–02, tách phần mở rộng theo Q2 trước khi phát hành.
+- Coordinator đồng bộ thiết kế đã duyệt, đối chiếu phạm vi giữa hai checkout và chạy `python .agents/scripts/checkpoint.py next ai-demo-20`. Khi nhận DISPATCH, giao wf_coder sửa P8 trước. Không tự sửa mốc phạm vi, không dùng kết quả thử lệnh thay cho checkpoint. Nếu thiếu dữ liệu để hoàn thành P2, P3 hoặc P9 thì ghi rõ phần còn thiếu, dừng theo wf-auto và giữ các mục này chưa đạt.
+- Khi đủ điều kiện, giao wf_tester chạy lại bộ test, coordinator kiểm kết quả từng bước và tự review theo wf-auto. Thực hiện thêm review độc lập theo yêu cầu trước PR. Tối đa hai vòng sửa tự động. Chỉ mở PR sau khi kiểm tra đạt và người duyệt xác nhận 04, 05, 06.
 - Cập nhật 17/12/2026, Codex.

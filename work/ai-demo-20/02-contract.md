@@ -3,10 +3,10 @@ task: ai-demo-20
 stage: contract
 status: approved
 approved_by: dyuuanq05
-approved_at: 2026-12-15 19:35 +0700
+approved_at: 2026-12-17 15:02 +0700
 content_hash: sha256:234f16d06b11bc2c
 inputs:
-  01-requirement.md: sha256:83483853da8ad928
+  01-requirement.md: sha256:c063fdbbd8dfe3e3
 ---
 
 # ai-demo-20 · API contract
