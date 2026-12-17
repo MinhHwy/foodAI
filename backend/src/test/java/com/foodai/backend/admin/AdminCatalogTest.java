@@ -15,6 +15,31 @@ class AdminCatalogTest {
     final ObjectMapper mapper = new ObjectMapper();
     final AdminCatalogService catalog = new AdminCatalogService(jdbc, new AdminReadService(jdbc, mapper, "+00:00"));
 
+    @Test void renameLegacyFoodWithoutTouchingVerifiedNutritionOrMetadata() {
+        var before = Map.<String,Object>of("nameVi", "Old", "nutritionStatus", "AVAILABLE",
+                "caloriesKcal", 155, "sourceMetadata", List.of());
+        catalog.patch(Resource.foods, 1, mapper.readTree("{\"nameVi\":\"  New  \"}"), before, 7L, Instant.EPOCH);
+        verify(jdbc).update("UPDATE foods SET name_vi=?,updated_by=? WHERE id=?", "New", 7L, 1L);
+        verifyNoMoreInteractions(jdbc);
+    }
+
+    @Test void editRegionAndClearOptionalNameOnly() {
+        catalog.patch(Resource.foods, 1, mapper.readTree("{\"nameEn\":null,\"regionVi\":\"Hue\"}"),
+                Map.of(), 7L, Instant.EPOCH);
+        verify(jdbc).update("UPDATE foods SET name_en=?,region_vi=?,updated_by=? WHERE id=?", null, "Hue", 7L, 1L);
+        verifyNoMoreInteractions(jdbc);
+    }
+
+    @Test void descriptivePatchCannotBypassNutritionChecksOrAllowBlankNames() {
+        for (String json : List.of("{\"nameVi\":\" \"}", "{\"nameVi\":null}", "{\"nameVi\":\"New\",\"caloriesKcal\":111}",
+                "{\"nameVi\":\"New\",\"sourceMetadata\":[]}", "{\"nameVi\":\"New\",\"updated_by\":99}",
+                "{\"regionVi\":\"" + "a".repeat(121) + "\"}")) {
+            assertEquals(400, assertThrows(AdminFailure.class, () ->
+                    catalog.patch(Resource.foods, 1, mapper.readTree(json), Map.of(), 7L, Instant.EPOCH)).status());
+        }
+        verifyNoInteractions(jdbc);
+    }
+
     @Test void agreedAdminAuditProjectionNeverReturnsLegacyPayloadOrUnvalidatedRequestId() {
         var raw=new java.util.LinkedHashMap<String,Object>();
         raw.put("id",12L);raw.put("actorId",7L);raw.put("action","free text TEST_HEALTH");
