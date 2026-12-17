@@ -233,11 +233,11 @@
             "Chạy --scorer-fixture với 122 ảnh giả lập và các khung/gam biên."
           ],
           "data": "Chạy --scorer-fixture với 122 ảnh giả lập và các khung/gam biên.",
-          "expected": "IoU ≥ 0,5 và sai lệch gam ≤25%, tính đúng nhãn cho AC4 dù AC1 ghép nhóm.",
-          "actual": "122 mẫu, hai chiều nhầm bánh mì, khung nhỏ, biên IoU và biên gam đều phân loại đúng.",
+          "expected": "IoU ≥ 0,5 và sai lệch gam ≤25%, tính đúng nhãn cho AC4 dù AC1 ghép nhóm. Tối đa số cặp rồi tổng IoU, giữ kết quả khi đảo thứ tự dự đoán.",
+          "actual": "122 mẫu, hai chiều nhầm bánh mì, khung nhỏ, biên IoU và biên gam đều phân loại đúng. Hai phần cùng nhãn chồng khung giữ đúng ghép khi đảo thứ tự, giữ đủ cặp khi lựa chọn tham lam làm mất một cặp, không dùng gam để ghép.",
           "status": "Pass",
-          "comments": "AC1–AC4 · evidence/test-r1-p1.log",
-          "evidence": "evidence/test-r1-p1.log"
+          "comments": "AC1–AC4 · evidence/test-h4-p1.log",
+          "evidence": "evidence/test-h4-p1.log"
         },
         {
           "id": "TC-SCAN31-16",

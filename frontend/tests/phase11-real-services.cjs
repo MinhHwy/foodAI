@@ -301,36 +301,52 @@ function group(label) {
     return ['banh_mi_thit','banh_mi_khong'].includes(label) ? 'banh_mi' : label;
 }
 
-function hasMinimumIou([x,y,w,h], {bboxX:u,bboxY:v,bboxWidth:a,bboxHeight:b}) {
+function eligibleIou([x,y,w,h], {bboxX:u,bboxY:v,bboxWidth:a,bboxHeight:b}) {
     const dx = Math.max(0, Math.min(x+w/2,u+a/2)-Math.max(x-w/2,u-a/2));
     const dy = Math.max(0, Math.min(y+h/2,v+b/2)-Math.max(y-h/2,v-b/2));
-    if (!(dx > 0 && dy > 0)) return false;
+    if (!(dx > 0 && dy > 0)) return null;
     // IoU >= 0.5 is equivalent to 3 * intersection >= the sum of both areas.
     // Absolute errors in the normalized edges scale with the overlap lengths in area units.
     const areaSum = w*h+a*b;
     const edgeError = 8*Number.EPSILON;
     const rounding = 3*edgeError*(dx+dy+edgeError) + edgeError*areaSum;
-    return 3*dx*dy + rounding >= areaSum;
+    const intersection = dx*dy;
+    return 3*intersection + rounding >= areaSum ? intersection/(areaSum-intersection) : null;
 }
 
-// Augmenting paths prevent an ambiguous first match from stealing the only box of another portion.
+// Each mask represents the matched truth parts. A manifest has at most five parts per image.
 function match(parts, predictions, broad, checkLabel = true) {
-    const owner = new Map();
-    function assign(index, seen) {
-        const part = parts[index];
-        for (const p of predictions) {
-            if (seen.has(p) || !hasMinimumIou(part.box,p)) continue;
-            if (checkLabel && (broad ? group(part.label)!==group(p.predictedLabel) : part.label!==p.predictedLabel)) continue;
-            seen.add(p);
-            if (!owner.has(p) || assign(owner.get(p),seen)) {
-                owner.set(p,index);
-                return true;
-            }
+    const ordered = [...predictions].sort((a,b)=>{
+        for (const field of ['bboxX','bboxY','bboxWidth','bboxHeight']) {
+            if (a[field] !== b[field]) return a[field] - b[field];
         }
-        return false;
+        return (a.predictedLabel ?? '').localeCompare(b.predictedLabel ?? '') || (a.id ?? 0) - (b.id ?? 0);
+    });
+    let states = new Map([[0,{iou:0,pairs:[]}]]);
+    for (const prediction of ordered) {
+        const eligible = parts.map(part=>{
+            const expected = broad ? group(part.label) : part.label;
+            const actual = broad ? group(prediction.predictedLabel) : prediction.predictedLabel;
+            return checkLabel && expected!==actual ? null : eligibleIou(part.box,prediction);
+        });
+        const next = new Map(states);
+        for (const [mask,state] of states) {
+            eligible.forEach((iou,index)=>{
+                const partBit = 1 << index;
+                if (iou===null || (mask & partBit)) return;
+                const newMask = mask | partBit;
+                const total = state.iou + iou;
+                if (next.has(newMask) && total<=next.get(newMask).iou) return;
+                next.set(newMask,{iou:total,pairs:[...state.pairs,[index,prediction]]});
+            });
+        }
+        states = next;
     }
-    parts.forEach((_,i)=>assign(i,new Set()));
-    return new Map([...owner].map(([p,i])=>[i,p]));
+    let best = states.get(0);
+    for (const state of states.values()) {
+        if (state.pairs.length>best.pairs.length || (state.pairs.length===best.pairs.length && state.iou>best.iou)) best = state;
+    }
+    return new Map(best.pairs);
 }
 
 function validateManifest(manifest) {
@@ -511,6 +527,31 @@ async function checkScorerFixture() {
             assert.equal(scoreSample(decimal,[prediction(0.18,grams)]).weights[0].status,expected,'grams='+grams);
         }
         console.log('PASS P1 exact bread label for AC4 and floating-point boundary regressions');
+        const overlapping = {kind:'tray',items:[0.45,0.55].map((x,i)=>({label:'pho_bo',box:[x,0.5,0.4,0.4],grams:100*(i+1)}))};
+        const trayPrediction = (x,grams,id)=>({...row('pho_bo',x,grams),bboxWidth:0.4,bboxHeight:0.4,id});
+        const correct = [trayPrediction(0.45,100,1),trayPrediction(0.55,200,2)];
+        for (const order of [correct,[...correct].reverse()]) {
+            assert.deepEqual(scoreSample(overlapping,order).weights.map(w=>w.status),['pass','pass'],
+                'Overlapping same-class portions must match their best IoU in either order');
+        }
+        const limited = [trayPrediction(0.35,100,3),trayPrediction(0.45,200,4)];
+        for (const order of [limited,[...limited].reverse()]) {
+            const pairs = scoreSample(overlapping,order).pairs;
+            assert.equal(pairs.size,2,'A higher-IoU single match must not block the second match');
+            assert.deepEqual([pairs.get(0).id,pairs.get(1).id],[3,4]);
+        }
+        const swappedGrams = [trayPrediction(0.45,200,1),trayPrediction(0.55,100,2)];
+        for (const order of [swappedGrams,[...swappedGrams].reverse()]) {
+            const result = scoreSample(overlapping,order);
+            assert.deepEqual([result.pairs.get(0).id,result.pairs.get(1).id],[1,2]);
+            assert.deepEqual(result.weights.map(w=>w.status),['weight outside tolerance','weight outside tolerance']);
+        }
+        const tied = [trayPrediction(0.5,200,8),trayPrediction(0.5,100,7)];
+        for (const order of [tied,[...tied].reverse()]) {
+            const pairs = scoreSample(overlapping,order).pairs;
+            assert.deepEqual([pairs.get(0).id,pairs.get(1).id],[7,8],'Equal-IoU tie uses stable IDs');
+        }
+        console.log('PASS H4 maximum-cardinality maximum-IoU matching does not depend on prediction order or grams');
         console.log('PASS P1 score matching, IoU, repeated labels and weight boundaries');
     } finally {
         for (const {file} of samples) fs.unlinkSync(path.join(root,file));

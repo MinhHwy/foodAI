@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "round": 0,
+  "round": 1,
   "stages": {
     "implement": {
       "round": 0,
@@ -67,14 +67,14 @@
       ]
     },
     "test": {
-      "round": 0,
-      "at": "2026-12-17T16:20:31+07:00",
+      "round": 1,
+      "at": "2026-12-17T16:25:38+07:00",
       "artifacts": {
         "01-requirement.md": "sha256:c063fdbbd8dfe3e3",
         "02-contract.md": "sha256:234f16d06b11bc2c",
         "03-plan.md": "sha256:eedf898ec451cf53",
         "04-impl-notes.md": "sha256:976678b2fb11fbb9",
-        "05-test-report.md": "sha256:7258851ad219b9d0"
+        "05-test-report.md": "sha256:bb1b12d166a513b0"
       },
       "files": {
         "Database/catalog/ai-demo-20.sql": "sha256:0eef750ac401a70d",
@@ -118,23 +118,32 @@
         "frontend/js/shared/dialogs.js": "sha256:19e3f695a3b9509a",
         "frontend/tests/catalog-nutrition.test.cjs": "sha256:43a59afa0f223d44",
         "frontend/tests/mvp-integration.test.cjs": "sha256:5890611e0610caaa",
-        "frontend/tests/phase11-real-services.cjs": "sha256:984744baa415b15e",
+        "frontend/tests/phase11-real-services.cjs": "sha256:f8494f21266ff83f",
         "tools/launcher/FoodAI-Launcher.psm1": "sha256:66a10369d9ebc39f",
         "tools/launcher/Test-Launcher.ps1": "sha256:0222a9c577de542a",
         "tools/launcher/serve_frontend.py": "sha256:be7e157576403290"
       },
       "logs": [
-        "evidence/checkpoint-test-r0-1.log",
-        "evidence/checkpoint-test-r0-2.log",
-        "evidence/checkpoint-test-r0-3.log",
-        "evidence/checkpoint-test-r0-4.log",
-        "evidence/checkpoint-test-r0-5.log",
-        "evidence/checkpoint-test-r0-6.log",
-        "evidence/checkpoint-test-r0-7.log",
-        "evidence/checkpoint-test-r0-8.log"
+        "evidence/checkpoint-test-r1-1.log",
+        "evidence/checkpoint-test-r1-2.log",
+        "evidence/checkpoint-test-r1-3.log",
+        "evidence/checkpoint-test-r1-4.log",
+        "evidence/checkpoint-test-r1-5.log",
+        "evidence/checkpoint-test-r1-6.log",
+        "evidence/checkpoint-test-r1-7.log",
+        "evidence/checkpoint-test-r1-8.log"
       ]
     }
   },
   "last_failure": null,
-  "history": []
+  "history": [
+    {
+      "stage": "review",
+      "kind": "review",
+      "reason": "06-review.md kết luận 'Chưa đạt', chưa phải 'Đạt'. Người dùng reopen giai đoạn cần làm lại (thường là implement). 06-review.md còn 1 phát hiện Critical/High trong bảng 'Phát hiện'.",
+      "round": 0,
+      "at": "2026-12-17T16:23:02+07:00",
+      "retry_from": "test"
+    }
+  ]
 }

@@ -35,6 +35,8 @@ P1 ở Plan §4a đã chạy qua chế độ `--scorer-fixture`. Danh sách sai 
 
 Vòng sửa sau review kiểm chính xác nhãn bánh mì cho AC4 và giữ quy tắc nhóm của AC1. Cả hai chiều nhầm bánh mì thịt và bánh mì không nhân vẫn đạt điểm nhóm AC1 nhưng trượt AC4. IoU dùng dung sai theo diện tích để xử lý sai số máy, gồm khung cạnh 0,015 và biên 0,5. Sai lệch 25% đạt ở cả hai phía, kể cả 100,16 → 125,20 và 75,12 g. Các ca ngay ngoài biên trượt. [Tái hiện trước sửa](evidence/test-r1-p1-red.log) · [Hồi quy sau sửa](evidence/test-r1-p1.log).
 
+H4 được sửa trong lượt kiểm bộ chấm tiếp theo. Khi hai khung cùng nhãn chồng nhau, bộ chấm tìm số cặp tối đa rồi chọn tổng IoU cao nhất. Ca hai phần phở 100 g và 200 g cho cùng kết quả khi đảo thứ tự. Ca chỉ có một dự đoán phù hợp phần thứ hai vẫn ghép đủ hai phần. Khi đảo gam, ghép theo hình học vẫn giữ nguyên và cả hai phần bị tính sai gam. Cặp hòa IoU chọn ổn định theo tọa độ, nhãn, ID. Đã chạy lại toàn bộ fixture offline gồm các biên H2 và H3. Lần chạy Playwright, P8 và Spring ở §3–4 thuộc 6f589db. Thay đổi H4 chỉ tác động bộ chấm offline. [Tái hiện](evidence/test-h4-red.log) · [Hồi quy](evidence/test-h4-p1.log).
+
 ## 3. Kịch bản chất lượng đã phủ
 
 | Kịch bản | Test | Kết quả |
@@ -65,7 +67,7 @@ Vòng sửa sau review chạy trên 6f589db và bộ test P1 cập nhật. E2E 9
 
 ## 5. Bộ test case Excel
 
-[Spec](testcases.json) · [Bộ riêng](testcases.xlsx) · [Sổ tổng](../../docs/QA/Test_Cases.xlsx) · [validate, build, merge](evidence/test-r1-xlsx.log) · [Đọc lại](evidence/test-r1-workbook.log)
+[Spec](testcases.json) · [Bộ riêng](testcases.xlsx) · [Sổ tổng](../../docs/QA/Test_Cases.xlsx) · [validate, build, merge](evidence/test-h4-xlsx.log) · [Đọc lại](evidence/test-h4-workbook.log)
 
 | Chức năng | Tổng | Pass | Fail | Pending |
 |---|---:|---:|---:|---:|
@@ -78,7 +80,7 @@ Chờ TC-SCAN31-10 đến 13 lần lượt cho 20 nhóm, biến thể bánh mì,
 
 ## 5b. Lỗi sản phẩm tìm thấy
 
-Không có lỗi sản phẩm mới được xác nhận trong các ca V3.1, P1 và P8 của lượt này. H1, H2 và H3 là lỗi bộ chấm đã sửa và kiểm hồi quy trong §2. Phần §6 ghi các lỗi chưa xử lý ở bộ tích hợp.
+Không có lỗi sản phẩm mới được xác nhận trong các ca V3.1, P1 và P8 của lượt này. H1–H4 là lỗi bộ chấm đã sửa và kiểm hồi quy trong §2. Phần §6 ghi các lỗi chưa xử lý ở bộ tích hợp.
 
 BUG-DIARY31-15 (High, P8) của lượt trước đã được kiểm lại. Lỗi `Unknown column 'server_uuid' in 'where clause'` và ca lỗi MySQL 1137 với bảng tạm đã được xử lý trong 8f0bd40. Dry run đạt với bảng chỉ có owner. Fixture cô lập xác nhận các nhánh từ chối định danh sai và rollback. [Log Spring](evidence/test-split-integration.log) · [Log MySQL cô lập](evidence/test-split-p8-isolated.log).
 

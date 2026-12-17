@@ -15,7 +15,7 @@
     "backend/src/test/java/com/foodai/backend/service/NutritionCalculatorTest.java": "sha256:372148026c6a81da",
     "backend/src/test/java/com/foodai/backend/service/OwnershipTest.java": "sha256:1fb77d0b57aa0fb2",
     "backend/src/test/java/com/foodai/backend/service/RecognitionResultIngestionServiceTest.java": "sha256:dfbfab01d5df57d0",
-    "docs/QA/Test_Cases.xlsx": "sha256:79e845af0aef59aa",
+    "docs/QA/Test_Cases.xlsx": "sha256:af3f830310f1e53f",
     "docs/mvp/AI-CONTRACT.md": "sha256:022dba2377f9d108",
     "foodai-ai-service/.gitignore": "sha256:187ecc5ee70ea5b8",
     "foodai-ai-service/README.md": "sha256:f0dfc65f76710bc7",
@@ -43,7 +43,7 @@
     "frontend/js/shared/dialogs.js": "sha256:19e3f695a3b9509a",
     "frontend/tests/catalog-nutrition.test.cjs": "sha256:43a59afa0f223d44",
     "frontend/tests/mvp-integration.test.cjs": "sha256:5890611e0610caaa",
-    "frontend/tests/phase11-real-services.cjs": "sha256:984744baa415b15e",
+    "frontend/tests/phase11-real-services.cjs": "sha256:f8494f21266ff83f",
     "tools/launcher/FoodAI-Launcher.psm1": "sha256:66a10369d9ebc39f",
     "tools/launcher/Test-Launcher.ps1": "sha256:0222a9c577de542a",
     "tools/launcher/serve_frontend.py": "sha256:be7e157576403290"
