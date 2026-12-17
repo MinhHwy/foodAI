@@ -1,7 +1,16 @@
 ---
 task: ai-demo-20
 stage: review
-status: draft
+status: approved
+approved_by: dyuuanq05
+approved_at: 2026-12-17 17:01 +0700
+content_hash: sha256:d63ee928b68f62a3
+inputs:
+  01-requirement.md: sha256:c063fdbbd8dfe3e3
+  02-contract.md: sha256:234f16d06b11bc2c
+  03-plan.md: sha256:eedf898ec451cf53
+  04-impl-notes.md: sha256:4f8338f63d686f84
+  05-test-report.md: sha256:abec10a2389bbc96
 ---
 
 # ai-demo-20 · Review tích hợp V3.1 trên cổng 5500
