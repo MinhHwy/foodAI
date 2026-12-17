@@ -3,8 +3,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
-const cfg = JSON.parse(fs.readFileSync(process.env.FOODAI_E2E_CONFIG, 'utf8'));
-if (cfg.database !== 'foodai_staging' || !cfg.backend.startsWith('http://127.0.0.1:')) throw Error('Unsafe E2E config');
+const scorerFixture = process.argv.includes('--scorer-fixture');
+const cfg = scorerFixture ? {} : JSON.parse(fs.readFileSync(process.env.FOODAI_E2E_CONFIG, 'utf8'));
+if (!scorerFixture && (cfg.database !== 'foodai_staging' || !cfg.backend.startsWith('http://127.0.0.1:'))) throw Error('Unsafe E2E config');
 const cases = [], diagnostics = { console: [], failedRequests: [], apiErrors: [], expectedNegative: [] };
 const out = { runId: cfg.runId, database: cfg.database, aiMode: cfg.aiMode, cases, diagnostics };
 let browser, context, page;
@@ -241,6 +242,20 @@ async function demo20() {
         await step('I1 demo20RealImages',()=>demo20RealImages(cfg.acceptance));
         return;
     }
+    await step('P1 legacy v1 result without coordinates',async()=>{
+        await page.evaluate(()=>{
+            state.selectedImage = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+            state.recognitionSession = {sessionId:42,status:'COMPLETED',modelVersion:'foodai-yolov8-v1',
+                items:[{id:42,status:'PREDICTED',predictedLabel:'pho_bo',predictedFoodName:'Phở bò',
+                    predictedFoodId:42,confidenceScore:0.91,bboxX:null,bboxY:null,bboxWidth:null,bboxHeight:null}]};
+            navigate('recognition-single');
+        });
+        await page.getByText('Phở bò',{exact:true}).first().waitFor();
+        const grams = page.locator('#recog-grams-42');
+        await grams.fill('100');
+        assert.equal(await grams.inputValue(),'100');
+        assert.equal(await page.locator('.recog-box').count(),0);
+    });
     const saved = [];
     const samples = [
         ['pho','pho.png',['pho_bo']],
@@ -293,13 +308,13 @@ function overlap([x,y,w,h], {bboxX:u,bboxY:v,bboxWidth:a,bboxHeight:b}) {
 }
 
 // Augmenting paths prevent an ambiguous first match from stealing the only box of another portion.
-function match(parts, predictions, broad) {
+function match(parts, predictions, broad, checkLabel = true) {
     const owner = new Map();
     function assign(index, seen) {
         const part = parts[index];
         for (const p of predictions) {
             if (seen.has(p) || overlap(part.box,p)<0.5) continue;
-            if (broad ? group(part.label)!==group(p.predictedLabel) : part.label!==p.predictedLabel) continue;
+            if (checkLabel && (broad ? group(part.label)!==group(p.predictedLabel) : part.label!==p.predictedLabel)) continue;
             seen.add(p);
             if (!owner.has(p) || assign(owner.get(p),seen)) {
                 owner.set(p,index);
@@ -312,30 +327,31 @@ function match(parts, predictions, broad) {
     return new Map([...owner].map(([p,i])=>[i,p]));
 }
 
-async function demo20RealImages(manifest) {
+function validateManifest(manifest) {
     const samples = JSON.parse(fs.readFileSync(manifest,'utf8'));
+    assert.ok(Array.isArray(samples), 'Acceptance manifest must be an array');
     const labels = 'banh_bao banh_can banh_cuon banh_khot banh_mi banh_xeo bun_bo bun_cha ca_chien chao_long com_ga com_tam ga_nuong ga_ran goi_cuon mi_quang nem_nuong pho_bo thit_kho_trung xoi_man'.split(' ');
     const variants = ['banh_mi_thit','banh_mi_khong'];
     const references = ['plate','chopstick','spoon'];
     const root = path.dirname(manifest);
     const hashes = new Set(), setups = new Set();
     for (const s of samples) {
-        assert.ok(s.setup && !setups.has(s.setup));
+        assert.ok(typeof s.setup==='string' && s.setup.trim() && !setups.has(s.setup), 'Missing or duplicate setup');
         setups.add(s.setup);
         assert.ok(['single','variant','hidden','tray','tools'].includes(s.kind));
         const file = fs.realpathSync(path.resolve(root,s.file));
-        assert.ok(file.startsWith(fs.realpathSync(root)+path.sep) && /\.(jpg|jpeg|webp|png)$/i.test(file));
+        assert.ok(file.startsWith(fs.realpathSync(root)+path.sep) && /\.(jpg|jpeg|webp|png)$/i.test(file), 'Image outside manifest directory or unsupported extension');
         const hash = require('node:crypto').createHash('sha256').update(fs.readFileSync(file)).digest('hex');
-        assert.ok(!hashes.has(hash));
+        assert.ok(!hashes.has(hash), 'Duplicate image content');
         hashes.add(hash);
         assert.ok(s.kind==='tray' ? s.items.length>=3 && s.items.length<=5 : s.items.length===(s.kind==='tools'?0:1));
         for (const p of s.items) {
-            assert.ok(labels.includes(group(p.label)));
+            assert.ok(labels.includes(group(p.label)), 'Unknown label');
             if (s.kind==='hidden') assert.equal(p.label,'banh_mi');
             if (s.kind==='variant') assert.ok(variants.includes(p.label));
             assert.equal(p.box.length,4);
-            assert.ok(p.box.every(Number.isFinite) && p.box[2]>0 && p.box[3]>0);
-            for (const n of [0,1]) assert.ok(p.box[n]-p.box[n+2]/2>=0 && p.box[n]+p.box[n+2]/2<=1);
+            assert.ok(p.box.every(Number.isFinite) && p.box[2]>0 && p.box[3]>0, 'Invalid bounding box');
+            for (const n of [0,1]) assert.ok(p.box[n]-p.box[n+2]/2>=0 && p.box[n]+p.box[n+2]/2<=1, 'Bounding box outside image');
             if (p.grams!=null) assert.ok(Number.isFinite(p.grams) && p.grams>0 && references.includes(s.reference));
         }
     }
@@ -345,26 +361,54 @@ async function demo20RealImages(manifest) {
     assert.ok(trays.some(s=>variants.every(v=>s.items.some(p=>p.label===v))));
     assert.ok(trays.some(s=>s.items.some(p=>p.grams!=null)));
     for (const k of ['hidden','tools']) assert.ok(samples.some(s=>s.kind===k));
+    for (const label of labels) {
+        assert.equal(samples.filter(s=>s.kind==='single' && group(s.items[0].label)===label).length,5,'Single quota '+label);
+        assert.ok(samples.filter(s=>s.items.some(p=>p.grams!=null && group(p.label)===label)).length>=3,'Weight quota '+label);
+    }
+    for (const label of variants) assert.equal(samples.filter(s=>s.kind==='variant' && s.items[0].label===label).length,5,'Variant quota '+label);
+    for (const ref of references) assert.ok(samples.some(s=>s.reference===ref && s.items.some(p=>p.grams!=null)),'Reference quota '+ref);
+    return {samples,labels,variants,root};
+}
+
+function scoreSample(s, items) {
+    const pairs = match(s.items,items,s.kind==='single');
+    const remaining = s.items.map((part,index)=>({part,index})).filter(({index})=>!pairs.has(index));
+    const used = new Set(pairs.values());
+    const others = items.filter(p=>!used.has(p));
+    const wrong = match(remaining.map(r=>r.part),others,false,false);
+    const wrongByPart = new Map([...wrong].map(([index,p])=>[remaining[index].index,p]));
+    const weights = s.items.flatMap((p,index)=>{
+        if (p.grams==null) return [];
+        const estimate = pairs.get(index)?.estimatedGrams ?? null;
+        const error = estimate==null ? null : Math.abs(estimate-p.grams);
+        const status = wrongByPart.has(index) ? 'wrong label' : !pairs.has(index) ? 'missing' :
+            estimate==null ? 'null' : error>0.25*p.grams ? 'weight outside tolerance' : 'pass';
+        return [{index,label:p.label,expected:p.grams,estimate,error,status}];
+    });
+    return {pairs, wrongLabels:[...wrongByPart].map(([index,p])=>({index,expected:s.items[index].label,actual:p.predictedLabel})),
+        missing:remaining.length-wrong.size, extra:others.length-wrong.size, weights};
+}
+
+async function demo20RealImages(manifest, recognize = scan) {
+    const {samples,labels,variants,root} = validateManifest(manifest);
     const scores = {}, weight = {};
     for (const s of samples) {
-        const {items} = await scan(path.resolve(root,s.file),'foodai-yolov8-v2');
-        const pairs = match(s.items,items,s.kind==='single');
+        const {items} = await recognize(path.resolve(root,s.file),'foodai-yolov8-v2');
+        const {pairs,wrongLabels,missing,extra,weights} = scoreSample(s,items);
         const key = s.kind==='single' ? group(s.items[0].label) : s.kind==='variant' ? s.items[0].label : s.kind;
         const correct = pairs.size===s.items.length && pairs.size===items.length &&
             (s.kind!=='hidden' || items[0].predictedFoodId==null);
         (scores[key] ??= []).push(correct);
-        console.log('I1',s.setup,'missing',s.items.length-pairs.size,'extra',items.length-pairs.size);
-        s.items.forEach((p,i)=>{
-            if (p.grams==null) return;
-            const estimate = pairs.get(i)?.estimatedGrams;
-            const ok = estimate!=null && Math.abs(estimate-p.grams)<=0.25*p.grams;
-            for (const name of ['total',group(p.label),s.reference]) {
+        const weightFailures = weights.filter(w=>w.status!=='pass');
+        console.log('I1',s.setup,JSON.stringify({wrongLabels,missing,extra,weightFailures}));
+        for (const w of weights) {
+            for (const name of ['total',group(w.label),s.reference]) {
                 const row = weight[name] ??= {parts:0,estimated:0,correct:0};
                 row.parts++;
-                if (estimate!=null) row.estimated++;
-                if (ok) row.correct++;
+                if (w.estimate!=null) row.estimated++;
+                if (w.status==='pass') row.correct++;
             }
-        });
+        }
     }
     console.log('I1 by group',scores,'weighedPortions',weight);
     for (const key of [...labels,...variants]) {
@@ -372,13 +416,79 @@ async function demo20RealImages(manifest) {
         assert.ok(scores[key].filter(Boolean).length>=4,key);
     }
     assert.ok(scores.tray.filter(Boolean).length>=8 && scores.hidden.every(Boolean) && scores.tools.every(Boolean));
-    for (const key of labels) assert.ok(samples.filter(s=>s.items.some(p=>p.grams!=null && group(p.label)===key)).length>=3,key);
-    for (const ref of references) assert.ok(weight[ref]?.parts>0,ref);
     assert.ok(weight.total.correct>=0.8*weight.total.parts);
     console.log('PASS I1 demo20RealImages weighedPortions');
 }
 
-(async()=>{
+async function checkScorerFixture() {
+    const root = fs.mkdtempSync(path.join(require('node:os').tmpdir(),'foodai-scorer-'));
+    const manifest = path.join(root,'acceptance.json');
+    const labels = 'banh_bao banh_can banh_cuon banh_khot banh_mi banh_xeo bun_bo bun_cha ca_chien chao_long com_ga com_tam ga_nuong ga_ran goi_cuon mi_quang nem_nuong pho_bo thit_kho_trung xoi_man'.split(' ');
+    const references = ['plate','chopstick','spoon'];
+    const variants = ['banh_mi_thit','banh_mi_khong'];
+    const samples = [];
+    function add(kind, names) {
+        const setup = String(samples.length);
+        const file = setup+'.png';
+        fs.writeFileSync(path.join(root,file),setup);
+        samples.push({setup,file,kind,reference:references[samples.length%3],
+            items:names.map((label,i)=>({label,box:[0.125+i*0.25,0.5,0.125,0.25],grams:100}))});
+    }
+    const row = (predictedLabel,bboxX,estimatedGrams)=>({predictedLabel,bboxX,bboxY:0.5,bboxWidth:0.125,bboxHeight:0.25,estimatedGrams});
+    try {
+        for (const label of labels) for (let n=0;n<5;n++) add('single',[label]);
+        for (const label of variants) for (let n=0;n<5;n++) add('variant',[label]);
+        add('hidden',['banh_mi']);
+        add('tools',[]);
+        for (let n=0;n<10;n++) add('tray',[...variants,'pho_bo','pho_bo']);
+        fs.writeFileSync(manifest,JSON.stringify(samples.filter(s=>['tray','tools','hidden'].includes(s.kind))));
+        let requests = 0;
+        const recognize = async file=>{
+            requests++;
+            return {items:samples[Number(path.basename(file,'.png'))].items.map(p=>row(p.label,p.box[0],p.grams))};
+        };
+        await assert.rejects(demo20RealImages(manifest,recognize),/Single quota/);
+        assert.equal(requests,0);
+        console.log('PASS P1 incomplete manifest makes zero scan requests');
+        for (const [invalid,message] of [
+            [{...samples[1],setup:samples[0].setup},/duplicate setup/],
+            [{...samples[1],file:samples[0].file},/Duplicate image/],
+            [{...samples[1],items:[{...samples[1].items[0],label:'invalid'}]},/Unknown label/],
+            [{...samples[1],items:[{...samples[1].items[0],box:[0,0.5,0.125,0.125]}]},/outside image/],
+            [{...samples[1],file:__filename},/outside manifest directory/]
+        ]) {
+            fs.writeFileSync(manifest,JSON.stringify([samples[0],invalid,...samples.slice(2)]));
+            await assert.rejects(demo20RealImages(manifest,recognize),message);
+        }
+        const noReference = samples.map(s=>s.reference==='spoon' ? {...s,reference:'plate'} : s);
+        fs.writeFileSync(manifest,JSON.stringify(noReference));
+        await assert.rejects(demo20RealImages(manifest,recognize),/Reference quota spoon/);
+        assert.equal(requests,0);
+        fs.writeFileSync(manifest,JSON.stringify(samples));
+        await demo20RealImages(manifest,recognize);
+        assert.equal(requests,samples.length);
+        const edge = {kind:'tray',items:[{label:'pho_bo',box:[0.375,0.5,0.25,0.25],grams:100}]};
+        const equalIou = scoreSample(edge,[row('pho_bo',0.375,125)]);
+        assert.equal(equalIou.pairs.size,1);
+        assert.equal(equalIou.weights[0].status,'pass');
+        const lowIou = scoreSample(edge,[row('pho_bo',0.47,125)]);
+        assert.deepEqual([lowIou.missing,lowIou.extra],[1,1]);
+        const s = {kind:'tray',items:[0.125,0.375,0.625,0.875].map(x=>({label:'pho_bo',box:[x,0.5,0.125,0.25],grams:100}))};
+        const failures = scoreSample(s,[row('pho_bo',0.125,125.01),row('pho_bo',0.375,null),row('banh_xeo',0.625,100),row('pho_bo',0.5,75)]);
+        assert.equal(failures.pairs.size,2);
+        assert.deepEqual(failures.wrongLabels,[{index:2,expected:'pho_bo',actual:'banh_xeo'}]);
+        assert.deepEqual([failures.missing,failures.extra],[1,1]);
+        assert.deepEqual(failures.weights.map(w=>w.status),['weight outside tolerance','null','wrong label','missing']);
+        console.log('PASS P1 score matching, IoU, repeated labels and weight boundaries');
+    } finally {
+        for (const {file} of samples) fs.unlinkSync(path.join(root,file));
+        fs.unlinkSync(manifest);
+        fs.rmdirSync(root);
+    }
+}
+
+if (scorerFixture) checkScorerFixture().catch(error=>{console.error(error);process.exitCode=1;});
+else (async()=>{
  let meal,payload,session,diaryPosts=0;
  try {
   if (cfg.demo20) { await demo20(); return; }

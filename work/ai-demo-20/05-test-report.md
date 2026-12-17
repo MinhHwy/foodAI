@@ -8,11 +8,11 @@ started_at: 2026-12-17 11:13
 
 # ai-demo-20 · Kiểm thử tích hợp Scanner V3.1
 
-**Chưa đạt để gửi PR.** Bản demo chạy được qua 5500. Chưa thể triển khai ánh xạ v2 trên staging này, chưa có bộ nghiệm thu độc lập và còn lỗi trong bộ hồi quy. Không thay đổi mã sản phẩm, schema hoặc khóa nhận diện staging trong giai đoạn test.
+**Luồng demo V3.1 và hồi quy P8 đạt trong phạm vi đã chạy.** Hồi quy tích hợp toàn bộ còn lỗi Phase1 và Profile. Nghiệm thu độc lập chuyển sang ai-demo-20-acceptance theo Plan mới.
 
 ## 1. Môi trường
 
-- Nhánh `fix/ai-demo-20` từ `origin/main` 4605b88, bản triển khai c9d1c73. Bản được duyệt 04 đã đồng bộ từ checkout gốc. Không trộn thay đổi đăng nhập của nhánh gốc. Công cụ workflow và log cục bộ nằm ở checkout gốc.
+- Nhánh `fix/ai-demo-20` từ `origin/main` 4605b88, bản triển khai 8f0bd40 và thay đổi test P1. Checkpoint implement đã đạt. Không trộn thay đổi đăng nhập của nhánh gốc. Công cụ workflow và log cục bộ nằm ở checkout gốc.
 - Windows, JDK 21, Node 24, Chrome qua Playwright. Dùng venv AI đã có trong PATH, tệp ONNX và vector CLIP cục bộ theo README. Máy mới cần chuẩn bị các tài sản này. Đã nạp biến DB và Cloudinary từ cấu hình riêng. Không ghi bí mật vào bản test hay Git.
 - Đọc [định danh](evidence/test-identity.log) qua JDBC chỉ đọc bằng LiveRead.java cục bộ. Đúng `127.0.0.1:3306/foodai_staging`, DATABASE(), hostname, UUID máy và owner duy nhất trùng mốc đã lưu. Giữ validate, không reset, không chạy migration, không nạp fixture mới vào staging có dữ liệu. Tạo tài khoản và bữa QA riêng. Các bản ghi thử và ảnh đã upload không tự xóa.
 - [START_FOODAI.bat](evidence/test-launch.log) với FOODAI_NONINTERACTIVE=1, web 5500, Spring 8081 vì 8080 đã có tiến trình khác, FastAPI 8000. V3.1, không mock. [Kiểm launcher](evidence/test-launcher.log) và [khởi động v1 riêng trong TestClient](evidence/test-v1.log) đạt. Không chạy lại toàn bộ kịch bản trình duyệt v1 lịch sử.
@@ -22,7 +22,7 @@ started_at: 2026-12-17 11:13
 
 | AC | Bằng chứng và giới hạn | Kết quả |
 |---|---|---|
-| AC1 | I4 phở đơn và ảnh ghép qua Spring đạt. I1 cần 5 ảnh độc lập cho mỗi nhóm, 20 nhóm. P8 lỗi trước khi có thể thử v2. | Chưa nghiệm thu |
+| AC1 | I4 phở đơn và ảnh ghép qua Spring đạt. I1 cần 5 ảnh độc lập cho mỗi nhóm, 20 nhóm. P8 dry-run đạt, I1 thật chuyển sang task nghiệm thu. | Chưa nghiệm thu |
 | AC2 | I3 bánh mì chung không tự gán foodId, PATCH thiếu lựa chọn trả 400. test_bread đạt với đầu vào giả lập. Chưa có 5 ảnh từng biến thể và ảnh che nhân. | Chưa nghiệm thu |
 | AC3 | I2, I4, I5 kiểm hai phần phở, ảnh ghép 2 và 4 phần, mâm thật. Khung ảnh ngang mixed khớp sai lệch dưới 2 px ở 390 và 1440 px. Chưa có 10 mâm độc lập, cần kiểm mắt thêm ảnh dọc và ngang. | Đạt ca demo, chưa nghiệm thu |
 | AC4 | test_reference_geometry kiểm tỷ lệ mặt nạ mẫu. [Dữ liệu](evidence/test-compare.log) có 0 ảnh demo20, 0/338 dòng net_g và 0/3 kích thước. Gam nhập tay không chứng minh sai số ước lượng. | Chưa đo |
@@ -30,6 +30,8 @@ started_at: 2026-12-17 11:13
 | AC6 | I3 đọc phiên v1 thiếu khung. I4 ảnh trắng không có món. Unit chặn URL trước tải, kiểm khung biên và chỉ có dụng cụ. Thiếu ảnh dụng cụ thật. | Đạt một phần |
 
 I1 được thêm vào phase11-real-services.cjs. Khi đủ dữ liệu, đặt acceptance trong cấu hình demo20 trỏ tới tệp JSON độc lập ngoài Git, chạy với Spring nối model v2. Mỗi dòng dữ liệu trong mảng gồm setup, file tương đối, kind (single, variant, hidden, tray, tools), reference khi có cân và items gồm label, box [tâm x, tâm y, rộng, cao] chuẩn hóa, grams nếu đã cân. Chỉ đưa ảnh được phép dùng Cloudinary vào manifest. Kiểm chia tách với tập train và hiệu chỉnh trước khi chạy. [Năm kiểm tra ghép](evidence/test-scorer.log) dùng dữ liệu tổng hợp, chưa đo chất lượng model. So v1 và v2 trên cùng tập còn chờ. Ngưỡng AC3 đã duyệt 8/10, mục tiêu người dùng 9/10.
+
+P1 ở Plan §4a đã chạy qua chế độ `--scorer-fixture`. Danh sách sai dừng trước khi gọi scan. Bộ giả lập 122 mẫu chạy qua bộ chấm. Kiểm khung, nhãn sai, dư, thiếu, hai phần cùng nhãn và các biên IoU 0,5, gam sai lệch 25%, giá trị NULL. Fixture Playwright dùng phản hồi v1 thiếu cả bốn tọa độ, hiện Phở bò, giữ 100 g và 0 lớp phủ. [Log bộ chấm](evidence/test-split-p1.log) · [Log Playwright](evidence/test-split-e2e.log).
 
 ## 3. Kịch bản chất lượng đã phủ
 
@@ -43,44 +45,50 @@ I1 được thêm vào phase11-real-services.cjs. Khi đủ dữ liệu, đặt 
 
 [MySQL lượt 1](evidence/test-sql-1.log), [lượt 2](evidence/test-sql-2.log) và [so tự động](evidence/test-compare.log) khớp 14/14 dòng của 6 bữa, 12 lượng cụ thể và 2 NULL. Đã so ID dòng, bữa, phần nhận diện, món, tên, gam và kiểm phần chưa xác nhận không sinh dòng. Lượt 2 có hai phần phở 215,75 và 183,5 g trong bữa 133. Dòng 153 đổi Bánh bao thành Gỏi cuốn giữ 183,5 g, dòng 154 Cháo lòng vẫn NULL. Dòng 148 kiểm sửa 0,01 → 111,11 → 0,01 g. Tranh và nhãn ngoài 20 chỉ là demo theo Q2.
 
+Lượt V3.1 cuối trên nhánh PR đạt 9/9 ca gồm 7 ảnh, đăng nhập lại và một ca UI v1. So tự động Playwright với truy vấn JDBC xác nhận 7/7 dòng của 3 bữa, 6 giá trị gam và 1 NULL. [Đối chiếu tự động](evidence/test-split-compare.log). Có một lượt chạy trễ sau khi dừng launcher báo mất kết nối và không được tính là đạt. Log lượt đó được lưu riêng. [Playwright](evidence/test-split-e2e.log) · [MySQL chỉ đọc](evidence/test-split-sql-rerun.log) · [Lượt trễ](evidence/test-split-e2e-deferred.log).
+
 ## 4. Toàn bộ bộ test tích hợp
 
 - `mvnw.cmd -o -Dtest=RecognitionDemoIntegrationTest test` lần đầu [3 đạt, 1 lỗi](evidence/test-new.log). Sau khi thêm ca đổi món và NULL, bộ đầy đủ có 4/5 ca mới đạt, 1 lỗi P8.
-- Trong backend chạy `mvnw.cmd -o "-Dtest=*IntegrationTest" "-Dhikaricp.configurationFile=<scratch>/hikari-qa.properties" test`. [Log đã lọc](evidence/test-integration.log). 78 giây, **60 ca, 35 đạt, 13 thất bại, 11 lỗi, 1 bỏ qua**. Auth 9/9, Nutrition 18/18, Profile 4/17, Phase1 0/10, RecognitionDemo 4/5, DATA02 0/1 chưa opt-in DB riêng. Không bật kết nối DATA02 yêu cầu URL múi giờ UTC khác với URL đã xác minh.
+- Lần trước trong backend chạy `mvnw.cmd -o "-Dtest=*IntegrationTest" "-Dhikaricp.configurationFile=<scratch>/hikari-qa.properties" test`. [Log đã lọc](evidence/test-integration.log). 78 giây, **60 ca, 35 đạt, 13 thất bại, 11 lỗi, 1 bỏ qua**. Auth 9/9, Nutrition 18/18, Profile 4/17, Phase1 0/10, RecognitionDemo 4/5, DATA02 0/1 chưa opt-in DB riêng. Không bật kết nối DATA02 yêu cầu URL múi giờ UTC khác với URL đã xác minh.
+- Lượt hiện tại chạy cùng lệnh trên nhánh PR. **60 ca, 36 đạt, 13 thất bại, 10 lỗi, 1 bỏ qua**. Auth 9/9, Nutrition 18/18, Profile 4/17, Phase1 0/10, RecognitionDemo 5/5, DATA02 0/1 chưa opt-in. Nhóm lỗi toàn suite vẫn giống lượt trước ngoài P8 đã đạt. [Log lọc](evidence/test-split-integration.log).
+- P8 có cả 15 ca MySQL cô lập đạt, gồm hai cấu trúc bảng, định danh sai, dry run, chạy lặp và xung đột. Spring staging chạy thêm dry run nguyên bản, rollback và giữ nguyên mapping. Harness dùng cổng loopback riêng, thay đúng giá trị điều kiện cổng khi chạy trên instance tạm. [Log cô lập](evidence/test-split-p8-isolated.log).
 - Giới hạn chờ khóa cho riêng kết nối test bằng `connectionInitSql=SET SESSION innodb_lock_wait_timeout=3`. Hai lần ở cấu hình mặc định bị dừng sau khi tái hiện chờ khóa 50 giây. Cách đặt qua Spring Hikari bị từ chối do pool đã khởi tạo, không tính lượt lỗi cấu hình đó. Không thay đổi timeout toàn MySQL hay nới điều kiện kiểm tra. Bản gốc cục bộ test-integration-fast.log có thông tin do MockMvc in khi lỗi, không chia sẻ. [Khóa](evidence/test-lock.log) trên users.PRIMARY.
-- [Frontend](evidence/test-frontend.log) `npm test` 260/260, [AI](evidence/test-ai.log) `python -m unittest discover -v -s tests` 17/17. [Biên nhập gam](evidence/test-grams.log) đạt cả bốn điểm, biên trên chỉ kiểm preflight.
-- [Backend ngoài tích hợp](evidence/test-java.log) `mvnw.cmd -o "-Dtest=*Test,!*IntegrationTest,!*E2E*Test,!*Staging*Test" test` 609/614. [Database](evidence/test-database.log) `python -m unittest discover -s tests` 81/83. Cùng tên 7 ca trong [đối chiếu main của 04](evidence/implement-pr-compare.log). Chưa chạy lại baseline trong 05. Không quy 24 ca tích hợp lỗi cho main.
+- Lượt trước có [Frontend](evidence/test-frontend.log) `npm test` 260/260, [AI](evidence/test-ai.log) `python -m unittest discover -v -s tests` 17/17. [Biên nhập gam](evidence/test-grams.log) đạt cả bốn điểm, biên trên chỉ kiểm preflight.
+- Lượt trước có [Backend ngoài tích hợp](evidence/test-java.log) `mvnw.cmd -o "-Dtest=*Test,!*IntegrationTest,!*E2E*Test,!*Staging*Test" test` 609/614. [Database](evidence/test-database.log) `python -m unittest discover -s tests` 81/83. Cùng tên 7 ca trong [đối chiếu main của 04](evidence/implement-pr-compare.log). Chưa chạy lại baseline trong 05. Không quy 24 ca tích hợp lỗi cho main.
 - `python .agents/scripts/scope.py ai-demo-20 --stage test` [đạt ở checkout duyệt](evidence/test-scope.log). [git diff --check origin/main](evidence/test-diff.log) ở nhánh tách đạt.
 
 ## 5. Bộ test case Excel
 
-[Spec](testcases.json) · [Bộ riêng](testcases.xlsx) · [Sổ tổng](../../docs/QA/Test_Cases.xlsx) · [validate, build, merge](evidence/testcase-xlsx.log) · [Đọc lại](evidence/test-workbook.log)
+[Spec](testcases.json) · [Bộ riêng](testcases.xlsx) · [Sổ tổng](../../docs/QA/Test_Cases.xlsx) · [validate, build, merge](evidence/test-split-xlsx.log) · [Đọc lại](evidence/test-split-workbook.log)
 
 | Chức năng | Tổng | Pass | Fail | Pending |
 |---|---:|---:|---:|---:|
-| SCAN31 | 13 | 9 | 0 | 4 |
+| SCAN31 | 16 | 12 | 0 | 4 |
 | GRAM31 | 9 | 8 | 0 | 1 |
-| DIARY31 | 15 | 14 | 1 | 0 |
-| Tổng | 37 | 31 | 1 | 5 |
+| DIARY31 | 16 | 16 | 0 | 0 |
+| Tổng | 41 | 36 | 0 | 5 |
 
-Chờ TC-SCAN31-10 đến 13 lần lượt cho 20 nhóm, biến thể bánh mì, mâm, dụng cụ thật và TC-GRAM31-09 cho phần cân độc lập. Các ca này cần dữ liệu ngoài Git. Sổ chỉ thống kê phạm vi chức năng task, không cộng toàn bộ bài hồi quy ngoài phạm vi.
+Chờ TC-SCAN31-10 đến 13 lần lượt cho 20 nhóm, biến thể bánh mì, mâm, dụng cụ thật và TC-GRAM31-09 cho phần cân độc lập. Các ca này thuộc ai-demo-20-acceptance, cần dữ liệu ngoài Git. TC-DIARY31-15 chuyển từ Fail sang Pass sau hồi quy P8 theo Plan. Bản sổ trước merge trùng hash sổ bản commit c93b9c7 trên nhánh PR. Sổ chỉ thống kê phạm vi chức năng task, không cộng toàn bộ bài hồi quy ngoài phạm vi.
 
 ## 5b. Lỗi sản phẩm tìm thấy
 
-**BUG-DIARY31-15 · High · P8**. Chạy thử Database/catalog/ai-demo-20.sql với @apply_demo=0 trên staging đã xác minh. Mong đợi đánh giá điều kiện an toàn rồi ROLLBACK. Thực tế MySQL báo `Unknown column 'server_uuid' in 'where clause'`. Bảng _phase1_scope trên máy chỉ có owner. Script yêu cầu thêm server_uuid và hostname như fixture mới. Test đã thực hiện ROLLBACK ở finally. Không ghi ánh xạ v2. Đây là lỗi tương thích với staging hiện tại. Chưa có bằng chứng script lỗi trên fixture đủ cột. Cần kiểm điều kiện trước giao dịch và giữ kiểm tra độc lập danh tính, không bỏ bảo vệ để chạy tiếp.
+Không có lỗi sản phẩm mới được xác nhận trong các ca V3.1, P1 và P8 của lượt này. Phần §6 ghi các lỗi chưa xử lý ở bộ tích hợp.
+
+BUG-DIARY31-15 (High, P8) của lượt trước đã được kiểm lại. Lỗi `Unknown column 'server_uuid' in 'where clause'` và ca lỗi MySQL 1137 với bảng tạm đã được xử lý trong 8f0bd40. Dry run đạt với bảng chỉ có owner. Fixture cô lập xác nhận các nhánh từ chối định danh sai và rollback. [Log Spring](evidence/test-split-integration.log) · [Log MySQL cô lập](evidence/test-split-p8-isolated.log).
 
 ## 6. Test không ổn định hoặc bị skip
 
-- Bộ Phase1 có 10 lỗi thiết lập do không có thủ tục _phase1_assert_scope. Không cài fixture dành cho DB mới vào staging hiện hữu. Chưa kiểm idempotency và xung đột mapping trên DB cô lập đúng fixture.
+- Bộ Phase1 có 10 lỗi thiết lập do không có thủ tục _phase1_assert_scope. Không cài fixture dành cho DB mới vào staging hiện hữu. Idempotency và xung đột mapping đã chạy trên MySQL cô lập.
 - 13 ca Profile trả 503 khi test tạo người dùng trong giao dịch chưa commit và audit chạy REQUIRES_NEW cần khóa tham chiếu đến users. Đã thấy chờ S/X trên khóa chính. Đây là nghi vấn về cách chuẩn bị dữ liệu của bộ test, chưa kết luận sản phẩm ngoài luồng scanner. Cần kiểm bằng fixture đã commit riêng. DATA02 bỏ qua như mục 4.
 - I1 chưa chạy ảnh độc lập. Không tính ảnh ghép, tranh hoặc khung mô phỏng vào mốc chấp nhận. Không khẳng định toàn bộ API v2, ước lượng gam hay độ ổn định 100 lần đạt.
 
 ## 7. Phát sinh
 
-Đề xuất giữ staging hiện có nguyên trạng. Kiểm P8 trên instance riêng với fixture đầy đủ hoặc bổ sung kiểm tra tương thích có phê duyệt. Giữ hạn chế phát hành ở Q2 của 03. Không mở rộng scope để sửa Profile, Phase1 hoặc DATA02 trong giai đoạn test.
+P8 đã kiểm trên staging chế độ dry-run và trên instance MySQL cô lập. Hai bộ Profile và Phase1 cần xem xét riêng trước khi kết luận toàn bộ tích hợp đạt. Giữ hạn chế phát hành ở Q2 của 03. Không mở rộng scope để sửa Profile, Phase1 hoặc DATA02 trong giai đoạn test.
 
 ## Bước tiếp theo
 
-- Chờ người duyệt mở lại phần triển khai bằng `python .agents/scripts/gate.py reopen ai-demo-20 implement` để xử lý BUG-DIARY31-15. Không tự sửa 04 đã duyệt. Cần chạy lại bộ test và bổ sung dữ liệu còn thiếu trước khi duyệt test.
-- Khi hết lỗi và báo cáo mới đạt, người duyệt dùng `python .agents/scripts/gate.py approve ai-demo-20 test`. Sau đó mới chạy wf-review trong phiên độc lập. Chưa push và chưa mở PR.
+- Coordinator kiểm các log và chạy checkpoint test theo Plan. Đối chiếu lỗi Phase1 và Profile trong review. Người duyệt xem kết quả 04, 05, 06 trước khi gửi PR.
+- Bàn giao các ca I1 thật và hiệu chỉnh v2 sang task ai-demo-20-acceptance.
 - Cập nhật 17/12/2026, Codex.

@@ -210,6 +210,48 @@
           "actual": "",
           "status": "Pending",
           "comments": "AC6 · EP (3) · I1 · manual"
+        },
+        {
+          "id": "TC-SCAN31-14",
+          "description": "Từ chối danh sách thiếu hoặc sai trước khi gửi ảnh",
+          "precondition": "Đã cài công cụ theo E2E.md và xác minh staging trước ca thật.",
+          "steps": [
+            "node frontend/tests/phase11-real-services.cjs --scorer-fixture"
+          ],
+          "data": "node frontend/tests/phase11-real-services.cjs --scorer-fixture",
+          "expected": "Danh sách thiếu hoặc sai thuộc tính bị chặn và số lần quét bằng 0.",
+          "actual": "Đạt ca thiếu quota, trùng mã/ảnh, nhãn, khung, thư mục và thiếu vật chuẩn.",
+          "status": "Pass",
+          "comments": "AC1–AC4, AC6 · evidence/test-split-p1.log",
+          "evidence": "evidence/test-split-p1.log"
+        },
+        {
+          "id": "TC-SCAN31-15",
+          "description": "Chấm riêng nhầm nhãn, thiếu, dư và lượng sai",
+          "precondition": "Đã cài công cụ theo E2E.md và xác minh staging trước ca thật.",
+          "steps": [
+            "Chạy --scorer-fixture với 122 ảnh giả lập và các khung/gam biên."
+          ],
+          "data": "Chạy --scorer-fixture với 122 ảnh giả lập và các khung/gam biên.",
+          "expected": "Ghép một lần mỗi phần và báo riêng từng lỗi.",
+          "actual": "Đi qua 122 mẫu, đúng biên IoU, gam, hai phần cùng tên, sai nhãn và lượng NULL.",
+          "status": "Pass",
+          "comments": "AC1–AC4 · evidence/test-split-p1.log",
+          "evidence": "evidence/test-split-p1.log"
+        },
+        {
+          "id": "TC-SCAN31-16",
+          "description": "Hiển thị kết quả v1 thiếu tọa độ",
+          "precondition": "Đã cài công cụ theo E2E.md và xác minh staging trước ca thật.",
+          "steps": [
+            "Chạy E2E demo20, xem ca P1 legacy v1 result without coordinates."
+          ],
+          "data": "Chạy E2E demo20, xem ca P1 legacy v1 result without coordinates.",
+          "expected": "Hiện Phở bò, chấp nhận 100 g và có 0 khung.",
+          "actual": "Playwright hiển thị tên, giữ lượng 100 và không tạo khung.",
+          "status": "Pass",
+          "comments": "AC6 · evidence/test-split-e2e.log",
+          "evidence": "evidence/test-split-e2e.log"
         }
       ]
     },
@@ -649,12 +691,24 @@
           ],
           "data": "Staging _phase1_scope chỉ có owner, @apply_demo=0",
           "expected": "Script hoàn tất kiểm tra danh tính và rollback trên môi trường tương thích. Nếu thiếu điều kiện cần báo rõ trước giao dịch.",
-          "actual": "Unknown column 'server_uuid' in 'where clause'. Không có mapping v2 được lưu.",
-          "status": "Fail",
-          "comments": "AC1, AC2 · Kiểm tra tương thích · stagingMapDryRunLeavesCatalogIntact · evidence/test-integration.log",
-          "severity": "High",
-          "root_cause": "Script tham chiếu server_uuid và hostname trong _phase1_scope. Bảng staging cũ chỉ có owner. Fixture hiện hành khai báo đủ ba cột.",
-          "evidence": "evidence/test-integration.log"
+          "actual": "5/5 RecognitionDemo, giao dịch ROLLBACK, danh sách mapping giữ nguyên.",
+          "status": "Pass",
+          "comments": "AC1, AC2 · stagingMapDryRunLeavesCatalogIntact · evidence/test-split-integration.log",
+          "evidence": "evidence/test-split-integration.log"
+        },
+        {
+          "id": "TC-DIARY31-16",
+          "description": "Kiểm định danh và tính lặp của mapping trên MySQL riêng",
+          "precondition": "Đã cài công cụ theo E2E.md và xác minh staging trước ca thật.",
+          "steps": [
+            "python work/ai-demo-20/scratch/p8_isolated.py"
+          ],
+          "data": "python work/ai-demo-20/scratch/p8_isolated.py",
+          "expected": "Hai cấu trúc hợp lệ được nhận, sai định danh và xung đột rollback, lặp không nhân dòng.",
+          "actual": "15 ca đạt, giữ mapping v1.",
+          "status": "Pass",
+          "comments": "AC1, AC2, AC6 · evidence/test-split-p8-isolated.log",
+          "evidence": "evidence/test-split-p8-isolated.log"
         }
       ]
     }
