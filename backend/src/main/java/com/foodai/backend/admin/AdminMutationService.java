@@ -1,6 +1,8 @@
 package com.foodai.backend.admin;
 
 import com.foodai.backend.auth.CurrentUser;
+import com.foodai.backend.datafoundation.RuntimeDatabase;
+import org.springframework.jdbc.core.ConnectionCallback;
 import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
@@ -108,7 +110,13 @@ public class AdminMutationService {
         return new Result(status,result);
     }
     void requireSchema(){
-        Integer count=jdbc.queryForObject("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE() AND DATABASE()='foodai_staging' AND table_name IN ('admin_request_receipts','admin_catalog_metadata','admin_catalog_metadata_history')",Integer.class);
+        String schema;
+        try {
+            schema = jdbc.execute((ConnectionCallback<String>) RuntimeDatabase::requireSchema);
+        } catch (IllegalStateException rejected) {
+            throw new AdminFailure(503,"ADMIN_DATA_UNAVAILABLE");
+        }
+        Integer count=jdbc.queryForObject("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE() AND DATABASE()=? AND table_name IN ('admin_request_receipts','admin_catalog_metadata','admin_catalog_metadata_history')",Integer.class,schema);
         if(count==null||count!=3)throw new AdminFailure(503,"ADMIN_DATA_UNAVAILABLE");
     }
     static String idempotencyKey(String value){try{var id=UUID.fromString(value);if(id.version()!=4||!id.toString().equalsIgnoreCase(value))throw new IllegalArgumentException();return id.toString();}catch(RuntimeException invalid){throw new AdminFailure(400,"INVALID_ADMIN_REQUEST");}}

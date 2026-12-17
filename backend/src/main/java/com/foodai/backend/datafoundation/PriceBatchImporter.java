@@ -77,7 +77,7 @@ public final class PriceBatchImporter {
         verifyChainSchema(jdbc);
     }
     public static void verifyChainSchema(JdbcTemplate jdbc){
-        var columns=jdbc.queryForList("SELECT column_name,data_type,character_maximum_length,is_nullable,collation_name FROM information_schema.columns WHERE table_schema='foodai_staging' AND table_name='ingredient_reference_prices' AND column_name IN ('chain_id','chain_registry_sha256','price_channel','price_scope','source_policy_sha256')");
+        var columns=jdbc.queryForList("SELECT column_name,data_type,character_maximum_length,is_nullable,collation_name FROM information_schema.columns WHERE table_schema=DATABASE() AND table_name='ingredient_reference_prices' AND column_name IN ('chain_id','chain_registry_sha256','price_channel','price_scope','source_policy_sha256')");
         require(columns.size()==5);var seen=new HashSet<String>();
         for(var r:columns){String name=Objects.toString(r.get("column_name"));require(CHAIN_COLUMNS.contains(name)&&seen.add(name)&&"YES".equals(r.get("is_nullable")));
             if(name.equals("price_scope"))require("json".equals(r.get("data_type")));
@@ -85,9 +85,9 @@ public final class PriceBatchImporter {
                 int size=name.equals("chain_id")?80:name.equals("price_channel")?16:64;
                 require(type.equals(r.get("data_type"))&&Integer.toString(size).equals(Objects.toString(r.get("character_maximum_length"))));}
         }
-        var checks=jdbc.queryForList("SELECT cc.check_clause,tc.enforced FROM information_schema.table_constraints tc JOIN information_schema.check_constraints cc ON cc.constraint_schema=tc.constraint_schema AND cc.constraint_name=tc.constraint_name WHERE tc.constraint_schema='foodai_staging' AND tc.table_name='ingredient_reference_prices' AND tc.constraint_name='chk_fc01_chain_scope'");
+        var checks=jdbc.queryForList("SELECT cc.check_clause,tc.enforced FROM information_schema.table_constraints tc JOIN information_schema.check_constraints cc ON cc.constraint_schema=tc.constraint_schema AND cc.constraint_name=tc.constraint_name WHERE tc.constraint_schema=DATABASE() AND tc.table_name='ingredient_reference_prices' AND tc.constraint_name='chk_fc01_chain_scope'");
         require(checks.size()==1&&"YES".equals(checks.getFirst().get("enforced"))&&sqlShape(ChainPriceCatalog.CHECK).equals(sqlShape(Objects.toString(checks.getFirst().get("check_clause")))));
-        var indexes=jdbc.queryForList("SELECT index_name,GROUP_CONCAT(column_name ORDER BY seq_in_index SEPARATOR ',') AS cols,SUM(sub_part IS NOT NULL) AS prefixes,MIN(non_unique) AS non_unique FROM information_schema.statistics WHERE table_schema='foodai_staging' AND table_name='ingredient_reference_prices' AND index_name IN ('idx_fc01_chain_price_lookup','idx_fc01_chain_coverage') GROUP BY index_name");
+        var indexes=jdbc.queryForList("SELECT index_name,GROUP_CONCAT(column_name ORDER BY seq_in_index SEPARATOR ',') AS cols,SUM(sub_part IS NOT NULL) AS prefixes,MIN(non_unique) AS non_unique FROM information_schema.statistics WHERE table_schema=DATABASE() AND table_name='ingredient_reference_prices' AND index_name IN ('idx_fc01_chain_price_lookup','idx_fc01_chain_coverage') GROUP BY index_name");
         require(indexes.size()==2);var names=new HashSet<String>();
         for(var r:indexes){String name=Objects.toString(r.get("index_name"));require(names.add(name)&&"0".equals(Objects.toString(r.get("prefixes")))&&"1".equals(Objects.toString(r.get("non_unique"))));
             require((name.equals("idx_fc01_chain_price_lookup")?"ingredient_id,chain_id,region_code,price_channel,observed_at,id":name.equals("idx_fc01_chain_coverage")?"chain_id,region_code,price_channel,observed_at,id":"INVALID").equals(r.get("cols")));}

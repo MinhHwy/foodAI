@@ -18,5 +18,7 @@ public class DataFoundationConfiguration {
                 UsdaClient.EnergyMethod.ATWATER_SPECIFIC,Duration.ofHours(24));
     }
     @Bean RecipeCalculator recipeCalculator() { return new RecipeCalculator(); }
-    @Bean DataRepository dataRepository(JdbcTemplate jdbc) { return new DataRepository(jdbc); }
+    // Batch imports stay local. No HTTP service should construct the staging writer at startup.
+    @Bean @Lazy
+    DataRepository dataRepository(JdbcTemplate jdbc) { return new DataRepository(jdbc); }
 }
