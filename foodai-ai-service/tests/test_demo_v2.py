@@ -53,6 +53,39 @@ class DemoTest(unittest.TestCase):
             self.assertEqual([row["label"] for row in items], ["banh_can", "banh_can"])
             scanner.expert.predict.assert_not_called()
 
+    def test_auto_tray_keeps_strong_local_label_outside_expert_vocabulary(self):
+        from app.scanner_v31.scanner import Scanner
+
+        boxes = [[0, 0, 45, 45], [55, 0, 100, 45]]
+        image = Image.fromarray(np.random.default_rng(2).integers(0, 256, (50, 100, 3), dtype=np.uint8))
+        scanner = Scanner.__new__(Scanner)
+        scanner.config = None
+        scanner.old, scanner.new, scanner.expert = Mock(), Mock(), Mock()
+        scanner.old.predict.return_value = [SimpleNamespace(boxes=[], masks=None)]
+        scanner.new.names = ["banh_can", "banh_cuon"]
+        scanner.new.predict.side_effect = [
+            [SimpleNamespace(boxes=[], masks=None)],
+            [SimpleNamespace(boxes=[SimpleNamespace(cls=np.array(0), conf=np.array(.95),
+                                                    xyxy=np.array([[0, 0, 45, 45]]))], masks=None)],
+            [SimpleNamespace(boxes=[SimpleNamespace(cls=np.array(1), conf=np.array(.90),
+                                                    xyxy=np.array([[0, 0, 45, 45]]))], masks=None)],
+        ]
+        scanner.expert.predict.return_value = [
+            dict(label="banh_khot", box=box, score=.70) for box in boxes
+        ]
+        with patch("app.scanner_v31.scanner.scan_drawing", return_value=None), \
+                patch("app.scanner_v31.scanner.find_containers", return_value=[(box, .95) for box in boxes]):
+            result = scanner(image, "auto")
+
+        self.assertTrue(result["tray"])
+        self.assertEqual(result["regions"], boxes)
+        self.assertEqual([row["box"] for row in result["foods"]], boxes)
+        self.assertEqual([row["label"] for row in result["foods"]], ["banh_can", "banh_khot"])
+        self.assertAlmostEqual(result["foods"][0]["score"], .95)
+        self.assertEqual(result["foods"][0]["alternatives"], ["banh_khot"])
+        self.assertTrue(all(row["review"] and row["grams"] is None for row in result["foods"]))
+        scanner.expert.predict.assert_called_once_with(image)
+
     def test_scanner_uses_service_package_and_local_model_directory(self):
         from app.model_loader import BASE_DIR
         from app.scanner_v31 import expert, prepare_labels

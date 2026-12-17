@@ -202,9 +202,17 @@ P10/P11 và U7. Health FastAPI thêm `expert_loaded` khi chạy V3.1, lấy từ
 - `powershell.exe -NoProfile -NonInteractive -File tools/launcher/Test-Launcher.ps1` [đạt](evidence/implement-m1-launcher.log). Kiểm cả trạng thái suy giảm, phản hồi thiếu trường và sai phiên bản.
 - [Kiểm phạm vi implement](evidence/implement-m1-scope.log). Phiên sửa dùng nhánh riêng `fix/ai-demo-20`.
 
+### Vòng sửa 2/2 · H5
+
+P11, AC2–AC3. Khi vùng đĩa có nhãn cục bộ đạt ngưỡng đang dùng (0,70), FoodDetector chỉ được ưu tiên nhãn khác nếu có hỗ trợ nhãn cục bộ hoặc nhóm tương ứng. Bánh căn 0,95 vẫn đứng chính, bánh khọt 0,70 nằm trong gợi ý thay thế. Khi FoodDetector hỗ trợ cả hai nhãn đang xét, giữ quy tắc ưu tiên hiện tại. Vùng mâm vẫn cần xác nhận và để trống gam.
+
+- [Trước sửa](evidence/implement-h5-before.log): hồi quy đi qua `Scanner(image, "auto")` với hai đĩa, không có dự đoán toàn ảnh và chỉ một lượt FoodDetector. Cả hai đĩa nhận bánh khọt.
+- [Sau sửa](evidence/implement-h5-ai.log): `python -m unittest discover -v -s tests` đạt 19/19. Đĩa đầu giữ bánh căn, đĩa thứ hai vẫn nhận bánh khọt khi xung đột với bánh cuốn thuộc danh sách FoodDetector. Khung, cờ xác nhận và số gam được kiểm ở cả hai đĩa. Bài này giả lập hộp phát hiện và vùng đĩa.
+- [Scope implement](evidence/implement-h5-scope.log) kiểm hai tệp ứng dụng và test.
+
 ## Bước tiếp theo
 
-Coordinator chạy checkpoint implement cho 11 bước của Plan §4 và phần sửa M1. Sau khi đạt, giai đoạn test xử lý P1 theo §4a, chạy lại I2–I5 và hồi quy P8 trên môi trường phù hợp rồi cập nhật 05 và sổ Excel.
+Coordinator chạy checkpoint implement cho 11 bước của Plan §4 và phần sửa M1, H5. Sau khi đạt, giai đoạn test xử lý P1 theo §4a, chạy lại I2–I5 và hồi quy P8 trên môi trường phù hợp rồi cập nhật 05 và sổ Excel.
 
 Dùng [ứng dụng chính](http://127.0.0.1:5500/) để thử. Cần bổ sung món canh và rau cụ thể từ nguồn danh mục đã duyệt để có thể lưu đúng các phần đó. Ưu tiên kiểm tra mâm góc nghiêng, bát rỗng và biến thể bánh mì trên bộ độc lập.
 

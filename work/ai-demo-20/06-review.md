@@ -4,46 +4,60 @@ stage: review
 status: draft
 ---
 
-# ai-demo-20 · Review nhánh sạch
+# ai-demo-20 · Review tích hợp V3.1 trên cổng 5500
 
 ## 1. Kết luận
 
 Chưa đạt
 
+Phạm vi kết luận là bản demo theo 03 §4a, §4b và Q2. Đã sửa H1–H3 và M1. Phiên review độc lập phát hiện H4, đã sửa trong vòng 1/2 và kiểm lại. Chưa đủ dữ liệu để công bố độ chính xác mô hình, nghiệm thu gam, mở rộng contract hay đề nghị phát hành v2. Bộ tích hợp Spring toàn dự án còn lỗi.
+
 ## 2. Phạm vi đã review
 
-Nhánh fix/ai-demo-20 tại fd3a229. `git diff --merge-base origin/main`, `git ls-files --others --exclude-standard`, `git diff --check --merge-base origin/main`. [Scope](evidence/review-clean-scope.log) đạt cho 46 tệp ngoài hồ sơ. Chỉ scratch chưa theo dõi ngoài công cụ workflow cục bộ, không đưa vào PR.
+| Repo | Lệnh đối chiếu |
+|---|---|
+| foodAI, fix/ai-demo-20 tại 88b47de so với origin/main | `git diff --merge-base origin/main`, `git ls-files --others --exclude-standard`, `git diff --check --merge-base origin/main` |
+
+[Phạm vi](evidence/review-r1-scope.log) đạt với 46 tệp ngoài hồ sơ và không có thay đổi sau mốc test. [Kiểm khoảng trắng](evidence/review-r1-diff.log) không báo lỗi. Giữ nguyên checkout feat/ai-demo-20 và tách các đoạn đăng nhập theo §7. Khoanh riêng 9 bản sao công cụ workflow local qua scratch/workflow-local.exclude, đã [so nội dung với gốc](evidence/review-clean-inventory.log). Không đưa scratch, ảnh, tài khoản QA và log vào PR.
 
 ## 3. Kết quả theo danh sách
 
 | Mục | Kết quả |
 |---|---|
-| Đúng yêu cầu | H1, H2, H3 và M1 đã sửa. Còn H4 ở P1. |
-| Phạm vi | Chỉ nhánh sạch, không đưa thay đổi đăng nhập vào PR. |
-| Contract | Giữ giới hạn Q2 và nghiệm thu thật ở §4b. |
-| Bất biến kiến trúc | Kiểm đường Spring, ảnh HTTPS, xác nhận trước ghi, NULL. |
-| Bảo mật | MySQL kiểm định danh, thử từ chối quyền và audit trong RecognitionDemo. |
-| Xử lý lỗi | FoodDetector sai checksum báo DEGRADED. |
-| Hiệu năng | Bộ chấm chỉ có tối đa 5 phần thật một ảnh. |
-| Chất lượng test | [Hồi quy](evidence/test-r1-p1.log) và [quét biên](evidence/review-clean-sweep.log) đạt nhưng chưa phủ H4. |
-| Dễ đọc và nhất quán | Giữ một hàm ghép cho cả đúng nhãn và phân tích nhầm nhãn. |
-| Đối chiếu 04/05 | [E2E](evidence/test-r1-compare.log) 9/9, 7/7 dòng. [Spring](evidence/test-r1-integration.log) 36/60, 13 thất bại, 10 lỗi, 1 bỏ qua. [Excel](evidence/review-clean-excel.log) 36 đạt, 5 chờ. |
+| Đúng yêu cầu | AC1 và AC2 kiểm thuật toán P1 và ánh xạ bánh mì. AC3 kiểm mâm, trùng nhãn và H4. AC4 kiểm ngưỡng và giữ null. AC5 kiểm lưu từng phần qua MySQL. AC6 kiểm v1 thiếu khung và URL. Nghiệm thu 5 ca thực địa thuộc ai-demo-20-acceptance. |
+| Phạm vi | Gate trên worktree sạch. Chỉ thay ứng dụng, bộ test và hồ sơ task. |
+| Contract | V3.1 trên máy demo có tranh, nhãn mở rộng và fallback mapping theo Q2. Không công nhận các phần này là yêu cầu v2. /health báo expert_loaded cho scanner. |
+| Bất biến kiến trúc | Frontend gọi Spring, FastAPI kiểm HTTPS Cloudinary, nhật ký chỉ ghi sau xác nhận. [SQL](evidence/test-r1-sql.log) ghi hai phần phở 215,75 và 183,50 g riêng, cháo lòng giữ NULL. |
+| Bảo mật | Kiểm chủ sở hữu, audit, định danh staging trước ghi. [MySQL cô lập](evidence/test-r1-p8-isolated.log) kiểm cả trường hợp từ chối và rollback. Không chạy migration staging. |
+| Xử lý lỗi | M1 tái hiện [trước sửa](evidence/implement-m1-before.log), [sau sửa](evidence/implement-m1-launcher.log) báo DEGRADED khi FoodDetector không nạp được. |
+| Hiệu năng | Thuật toán ghép giới hạn 5 phần thật, tối đa 32 tập con. Không suy tốc độ model từ test bộ chấm. |
+| Chất lượng test | H1 tách đúng nhóm AC1 khỏi đúng nhãn AC4. H2 và H3 kiểm ngưỡng thập phân. [Kiểm bổ sung](evidence/review-h4-sweep.log) 14.184 phép so IoU và 150.000 phép so gam không lệch. Đây là dữ liệu tổng hợp. |
+| Dễ đọc và nhất quán | Một hàm ghép tối đa số cặp rồi tổng IoU, không dùng khối lượng chọn cặp. [Ca cũ](evidence/review-clean-overlap.log) đảo 100 và 200 g. [Sau sửa](evidence/review-h4-overlap.log) đúng 3/3 cả hai thứ tự. [Đối chứng vét cạn](evidence/review-oracle.log) khớp 1.000 lượt. |
+| Đối chiếu 04/05 | [Implement](evidence/implement-clean-verify.log) 7 lệnh, [test](evidence/test-clean-verify.log) 8 lệnh. AI 18, Node 260, Spring mục tiêu 65 đều đạt. [E2E và MySQL](evidence/test-r1-compare.log) 9/9 và 7/7 dòng của 3 bữa trước H4. H4 chỉ sửa bộ chấm offline, [chạy lại fixture](evidence/test-h4-p1.log). [Sổ Excel](evidence/test-h4-workbook.log) và [spec](evidence/review-r1-excel.log) 36 Pass, 5 Pending. Giữ lịch sử TC-DIARY31-15 trong 05. |
+
+[Bộ tích hợp Spring đầy đủ](evidence/test-r1-integration.log) có 36/60 đạt, gồm RecognitionDemo 5/5. Còn 13 thất bại Profile, 10 lỗi Phase1 thiếu thủ tục và 1 DATA02 bỏ qua. Không kết luận đây là lỗi có sẵn trên main. Cần xử lý riêng trước khi xác nhận toàn hệ thống.
+
+Còn H5 thuộc P11 nên cần sửa lại triển khai.
 
 ## 4. Phát hiện
 
 | Mức | Vị trí | Vấn đề | Đề xuất |
 |---|---|---|---|
-| High | frontend/tests/phase11-real-services.cjs:317–333,381–398 | H4. Hai phần phở chồng khung, tâm x 0,45 và 0,55 cùng y 0,5 cạnh 0,4. Dự đoán đúng cả hai vẫn bị đảo 100 và 200 g khi thay đổi thứ tự, vì ghép đủ cặp nhưng không ưu tiên IoU cao. [Tái hiện](evidence/review-clean-overlap.log) | Tối đa số cặp rồi tổng IoU, không dùng gam để chọn cặp. Kiểm đảo thứ tự. |
+| Medium | frontend/tests/phase11-real-services.cjs:268–275,616 | Thiếu combo, tray hoặc drawing có thể SKIP mà vẫn trả mã 0. Lượt này đủ cả 9 ca. | Kiểm cấu hình trước khi đăng ký tài khoản QA, đối chiếu cả số SKIP. |
+| Medium | work/ai-demo-20/scanner/check_live.py:31,53 và scanner-v3/benchmark.py:27,159 | Công cụ thử phụ thuộc thư mục mẫu riêng trên máy. | Cấu hình đường dẫn và kiểm quyền dùng ảnh trước khi công bố điểm. |
+| High | foodai-ai-service/app/scanner_v31/scanner.py:229–246,436–466 | H5. Ở nhánh tách mâm tự động, FoodDetector chỉ biết bánh khọt vẫn ghi đè bánh căn 0,95 bằng bánh khọt 0,70. [Tái hiện](evidence/review-r1-tray.log) | Giữ kết quả cục bộ tin cậy nếu mô hình phụ không biết nhãn đó. Kiểm nhánh mâm có hai vùng và không có full. |
+| Medium | work/ai-demo-20/scanner/check_live.py:11–21 | Công cụ thử cũ dùng proxy và chuyển hướng mặc định. | Chỉ dùng mẫu được phép và tắt proxy, chuyển hướng như benchmark.py trước khi chạy lại. |
 
 ## 5. Mô tả PR
+
 
 Chưa đề nghị mở PR.
 
 ## 6. Ghi chú cho quy trình
 
-Reviewer độc lập phát hiện H4, coordinator tái hiện. Không quy lỗi bộ chấm thành lỗi lưu nhật ký.
+Cần kiểm cả nhánh mâm và nhánh thường.
 
 ## Bước tiếp theo
 
-- Trở lại test để sửa H4 trong P1, sau đó review lại.
-- Cập nhật 2026-12-17 16:22, Codex.
+- Quay lại implement để sửa H5, kiểm lại test và review.
+- Cập nhật 2026-12-17 16:35, Codex.

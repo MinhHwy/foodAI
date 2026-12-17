@@ -242,7 +242,8 @@ def vessel_card(box, rows, experts):
     }
     if local and local["score"] >= 0.70:
         name = local["label"]
-        if not chosen or chosen["label"] in (name, family.get(name)):
+        supported_by_expert = name in EXPERT_NAMES or family.get(name) in EXPERT_NAMES
+        if not chosen or not supported_by_expert or chosen["label"] in (name, family.get(name)):
             chosen = local
     label = chosen["label"] if chosen else None
     names = dict.fromkeys(d["label"] for d in experts + ranked if d["label"] != label)

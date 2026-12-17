@@ -1,5 +1,5 @@
 {
-  "event": "checkpoint test",
+  "event": "checkpoint implement",
   "files": {
     "Database/catalog/ai-demo-20.sql": "sha256:0eef750ac401a70d",
     "README.md": "sha256:c365aa7c32f903c9",
@@ -29,10 +29,10 @@
     "foodai-ai-service/app/scanner_v31/inclined.py": "sha256:87acae856578efd8",
     "foodai-ai-service/app/scanner_v31/layout.py": "sha256:5ccd702277ea8991",
     "foodai-ai-service/app/scanner_v31/prepare_labels.py": "sha256:04d5622ede503799",
-    "foodai-ai-service/app/scanner_v31/scanner.py": "sha256:298574e48ef072cc",
+    "foodai-ai-service/app/scanner_v31/scanner.py": "sha256:98f9d188ed6dd8c8",
     "foodai-ai-service/models/demo-v2.pt": "sha256:a3c62804fc0895a1",
     "foodai-ai-service/requirements.txt": "sha256:d8fef2399b36204e",
-    "foodai-ai-service/tests/test_demo_v2.py": "sha256:5e00a6a925525ee4",
+    "foodai-ai-service/tests/test_demo_v2.py": "sha256:1424fb49637bc420",
     "foodai-ai-service/tests/test_predict_contract.py": "sha256:2017f0ef9232c488",
     "foodai-ai-service/tools/calibrate.py": "sha256:6113a28f199ab849",
     "frontend/css/pages/recognition.css": "sha256:6e2c68fdca5e2c82",
