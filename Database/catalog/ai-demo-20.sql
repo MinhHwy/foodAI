@@ -4,6 +4,43 @@
 -- Optional @meat_key and @plain_key must identify separately reviewed PUBLISHED foods.
 -- Review all catalog keys and meanings first. Default is a dry run (ROLLBACK).
 -- Only after a clean dry run, set @apply_demo=1 in a fresh verified connection.
+SET @scope_shape = (
+    SELECT CASE
+        WHEN COUNT(*) = 1 AND SUM(column_name = 'owner') = 1 THEN 'owner_only'
+        WHEN COUNT(*) = 3
+             AND SUM(column_name IN ('owner', 'server_uuid', 'hostname')) = 3 THEN 'full'
+        ELSE 'unsupported'
+    END
+    FROM information_schema.columns
+    WHERE table_schema = DATABASE() AND table_name = '_phase1_scope'
+);
+SET @target_verified = COALESCE(DATABASE() = 'foodai_staging' AND @@port = 3306
+    AND CAST(@@hostname AS BINARY) = CAST(@expected_host AS BINARY)
+    AND CAST(@@server_uuid AS BINARY) = CAST(@expected_uuid AS BINARY)
+    AND NULLIF(TRIM(@expected_owner), '') IS NOT NULL, 0);
+
+START TRANSACTION;
+-- Prepare only the statement for the detected columns. No input becomes SQL text.
+SET @scope_matches = 0;
+SET @scope_sql = CASE
+    WHEN @target_verified = 0 THEN 'DO 0'
+    WHEN @scope_shape = 'owner_only' THEN
+        'SELECT COUNT(*) = 1 AND SUM(CAST(owner AS BINARY) = CAST(@expected_owner AS BINARY)) = 1 INTO @scope_matches FROM _phase1_scope'
+    WHEN @scope_shape = 'full' THEN
+        'SELECT COUNT(*) = 1 AND SUM(CAST(owner AS BINARY) = CAST(@expected_owner AS BINARY) AND CAST(hostname AS BINARY) = CAST(@expected_host AS BINARY) AND CAST(server_uuid AS BINARY) = CAST(@expected_uuid AS BINARY)) = 1 INTO @scope_matches FROM _phase1_scope'
+    ELSE 'DO 0'
+END;
+PREPARE demo20_verify_scope FROM @scope_sql;
+EXECUTE demo20_verify_scope;
+DEALLOCATE PREPARE demo20_verify_scope;
+SET @verified = @target_verified AND COALESCE(@scope_matches, 0);
+SELECT CASE
+    WHEN @target_verified = 0 THEN 'TARGET_IDENTITY_MISSING_OR_MISMATCH'
+    WHEN @scope_shape = 'unsupported' THEN 'UNSUPPORTED_PHASE1_SCOPE'
+    WHEN @verified = 0 THEN 'SCOPE_ROW_MISSING_OR_MISMATCH'
+    ELSE 'VERIFIED'
+END AS staging_identity_status;
+
 CREATE TEMPORARY TABLE demo20_map (
     label VARCHAR(200) PRIMARY KEY,
     food_key VARCHAR(100) UNIQUE,
@@ -36,18 +73,12 @@ INSERT INTO demo20_map (label, food_key) VALUES
     ('banh_mi_khong', NULLIF(@plain_key, ''));
 
 -- Leave the generic label unmapped: the legacy catalog entry describes filled bread.
-START TRANSACTION;
-SET @verified = COALESCE(DATABASE() = 'foodai_staging' AND @@port = 3306
-    AND @@hostname = @expected_host AND @@server_uuid = @expected_uuid
-    AND (SELECT COUNT(*) FROM _phase1_scope
-         WHERE owner = @expected_owner AND server_uuid = @expected_uuid
-           AND hostname = @expected_host) = 1, 0);
-
 UPDATE demo20_map AS d
 LEFT JOIN foods AS f ON f.catalog_key = d.food_key AND f.catalog_status = 'PUBLISHED'
 LEFT JOIN model_food_classes AS m ON m.model_version = 'foodai-yolov8-v2'
                                   AND m.class_label = d.label
-SET d.food_id = f.id, d.previous_id = m.food_id;
+SET d.food_id = f.id, d.previous_id = m.food_id
+WHERE @verified = 1;
 
 SELECT d.label, d.food_key, d.food_id, f.name_vi, d.previous_id,
        CASE WHEN d.previous_id IS NOT NULL AND NOT (d.previous_id <=> d.food_id) THEN 'CONFLICT'
@@ -55,9 +86,12 @@ SELECT d.label, d.food_key, d.food_id, f.name_vi, d.previous_id,
             WHEN d.previous_id IS NULL THEN 'NEW' ELSE 'UNCHANGED' END AS mapping_status
 FROM demo20_map AS d LEFT JOIN foods AS f ON f.id = d.food_id ORDER BY d.label;
 
-SET @ready = @verified AND (SELECT COUNT(*) FROM demo20_map) = 22
-    AND NOT EXISTS (SELECT 1 FROM demo20_map WHERE previous_id IS NOT NULL
-                    AND NOT (previous_id <=> food_id));
+-- MySQL permits only one reference to this temporary table per statement.
+SELECT COUNT(*) = 22
+       AND COALESCE(SUM(previous_id IS NOT NULL AND NOT (previous_id <=> food_id)), 0) = 0
+INTO @mapping_ready
+FROM demo20_map;
+SET @ready = @verified AND @mapping_ready;
 SELECT @verified AS verified_staging, @ready AS no_conflicts;
 
 INSERT INTO model_food_classes (model_version, class_label, food_id)

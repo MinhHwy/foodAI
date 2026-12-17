@@ -12,21 +12,21 @@ status: draft
 
 | Bước | Trạng thái | Kiểm tra | Log |
 |---|---|---|---|
-| P1 | Chờ test | phase11-real-services.cjs thuộc integration-test | — |
-| P2 | Đã tích hợp ứng viên 25 lớp, chờ tập nghiệm thu | Kiểm cục bộ với 1.310 ảnh val và 2 mâm ngoài tập. Chưa bật v2 | evidence/implement-v2-val.log |
-| P3 | Đã viết công cụ, chờ cân | unittest sửa lỗi kiểu NumPy, chạy lại đạt | evidence/implement-final-ai.log |
-| P4 | Xong phần code | unittest test_demo_v2 đạt | evidence/implement-final-ai.log |
-| P5 | Xong phần code | unittest test_predict_contract đạt | evidence/implement-final-ai.log |
-| P6 | Xong phần code | Maven mock 62/62 đạt | evidence/implement-final-backend.log |
-| P7 | Xong phần code | npm ci --ignore-scripts rồi npm test 254/254 | evidence/implement-final-frontend.log |
-| P8 | Đã viết SQL, chưa chạy MySQL | Đối chiếu tĩnh SHA, 20/25 lớp và 22 nhãn Spring/SQL đạt | evidence/implement-P8.log |
-| P9 | Chờ dữ liệu và giai đoạn test | Thiếu ảnh nghiệm thu, kích thước chuẩn và số cân | — |
-| P10 | Xong phần code | Nhánh tách từ main, tách đăng nhập, kiểm chọn cổng, PID và phiên bản. Cần chạy lại cả bộ dịch vụ trên bản tách ở I4 | evidence/implement-pr-snapshot.log, implement-pr-launcher.log |
-| P11 | Xong phần code | Đối chiếu xung đột từng vùng, ảnh ghép, không gán phiên bản lạ cho v1 | evidence/implement-pr-ai-final.log, implement-pr-model-final.log |
-| P12 | Xong phần code demo | Kiểm mapping, bỏ qua dụng cụ và người, chặn số gam quá hai chữ số lẻ. Giới hạn phát hành theo Q2 | evidence/implement-pr-java-focused.log |
-| P13 | Xong phần code | Giữ 0,01 g khi tỷ lệ rất nhỏ. Cần kiểm lại cập nhật bằng I5 | evidence/implement-pr-java-focused.log |
-| P14 | Xong phần code | Đối chiếu cả giá trị trống sau mất phản hồi, kiểm sửa và lưu, khóa thao tác khi gửi | evidence/implement-pr-frontend-final.log |
-| P15 | Chờ test | Chuyển kịch bản cục bộ sang bộ tích hợp và workbook sau khi được phép vào test | — |
+| P4 | Xong | Unit test mặt nạ mẫu kiểm tỷ lệ khi đổi độ phân giải, trả NULL khi thiếu căn cứ và tách hai ổ bánh | evidence/implement-final-ai.log |
+| P5 | Xong | Unit test hợp đồng predict, khởi động sai cấu hình, đối chiếu SHA-256 best.pt và thứ tự 20/25 nhãn | evidence/implement-pr-ai-final.log, evidence/implement-auto-P8-labels.log |
+| P6 | Xong | Maven mock 62/62 đạt | evidence/implement-final-backend.log |
+| P7 | Xong | npm ci --ignore-scripts rồi npm test 254/254 | evidence/implement-final-frontend.log |
+| P8 | Xong | MySQL cô lập kiểm hai cấu trúc, định danh sai, rollback, chạy lặp và xung đột. Staging xác minh đúng định danh và đạt dry run bằng SQL nguyên bản. I3 lượt test trước đã kiểm quyền hai tài khoản và audit. | evidence/implement-auto-P8-mysql.log, evidence/implement-auto-P8-staging.log, evidence/test-integration.log |
+| P10 | Xong | Kiểm cổng, PID, phiên bản và I4 trên bản tách ở lượt test trước | evidence/implement-pr-launcher.log, evidence/test-e2e-2.log |
+| P11 | Xong | Đối chiếu xung đột từng vùng, ảnh ghép, không gán phiên bản lạ cho v1 | evidence/implement-pr-ai-final.log, evidence/implement-pr-model-final.log |
+| P12 | Xong | Kiểm mapping, bỏ qua dụng cụ và người, chặn số gam quá hai chữ số lẻ. Giới hạn phát hành theo Q2 | evidence/implement-pr-java-focused.log |
+| P13 | Xong | I5 sửa lượng về 0,01 g và đối chiếu SQL | evidence/implement-pr-java-focused.log, evidence/test-compare.log |
+| P14 | Xong | Đối chiếu cả giá trị trống sau mất phản hồi, kiểm sửa và lưu, khóa thao tác khi gửi | evidence/implement-pr-frontend-final.log |
+| P15 | Xong | Lượt test trước đã lưu bằng chứng I4–I5 và 37 ca trong sổ Excel. Mục thiếu dữ liệu và lỗi P8 ghi riêng trong 05. | evidence/test-e2e-2.log, evidence/test-workbook.log |
+
+P1 chuyển sang giai đoạn test theo Plan §4a. Bộ chấm hiện có thể bắt đầu quét khi manifest thiếu toàn bộ ảnh đơn và chưa báo riêng số ca nhầm nhãn. Giữ [bằng chứng tái hiện](evidence/implement-auto-r1-P1.log) và [bài kiểm tra bộ chấm hiện tại](evidence/test-scorer.log).
+
+P2, P3 và P9 bàn giao cho `ai-demo-20-acceptance` theo Plan §4b. P2 đã có ứng viên 25 lớp và [kết quả trên tập validation](evidence/implement-v2-val.log). P3 đã có công cụ hiệu chỉnh và các bài kiểm tra mặt nạ mẫu. P9 chờ cả ảnh nghiệm thu độc lập, kích thước chuẩn và số cân thật. Giữ các mục này ở trạng thái chưa nghiệm thu. [Kiểm kê dữ liệu](evidence/implement-auto-r1-data.log).
 
 ## 2. File đã thay đổi
 
@@ -42,6 +42,8 @@ Nhánh làm việc feat/ai-demo-20. Nhánh dự kiến gửi PR là fix/ai-demo-
 Phần bổ sung gồm nhóm scanner_v31, requirements và tệp loại trọng số phụ khỏi Git, ba tệp khởi động và ba công cụ launcher, README gốc, hai service Java cùng test tỷ lệ khẩu phần, xử lý hộp lưu, trạng thái nhật ký và test giao diện. [Các tệp chuyển](evidence/implement-pr-isolate-clean.log). Theo [kiểm tra phạm vi](evidence/implement-pr-scope-source.log), chưa có cấu hình hiệu chỉnh demo-v2.json. Ba tệp RecognitionDemoIntegrationTest.java, phase11-real-services.cjs và Test_Cases.xlsx dành cho giai đoạn test.
 
 ## 3. Kết quả test cuối
+
+Lượt cập nhật theo Plan mới đã đối chiếu đủ log cho 11 bước, chạy lại `python .agents/scripts/scope.py ai-demo-20 --stage implement` và `git diff --check` cho SQL và báo cáo. [Phạm vi](evidence/implement-split-scope.log), [kiểm diff](evidence/implement-split-diff.log). Các kết quả chức năng dưới đây thuộc những lượt đã ghi log. Coordinator chạy bộ lệnh của checkpoint trên bản chuẩn bị gửi PR.
 
 ### Bản tách từ main ngày 17/12/2026
 
@@ -78,7 +80,11 @@ Làm ở giai đoạn test.
 
 ## 4. Migration
 
-Không đổi schema. Chỉ kiểm tĩnh script MySQL cho 22 nhãn, chưa kết nối hoặc ghi staging. Script mặc định rollback, dùng khóa catalog PUBLISHED và yêu cầu định danh staging độc lập. Cần xác nhận khóa hai biến thể, không dùng món bánh mì có nhân cho nhãn chung. Kiểm xung đột, chạy lại và rollback ở P8 trên môi trường được xác minh.
+Vòng sửa P8 kiểm tên DB, cổng, hostname và UUID theo giá trị đã xác minh độc lập. Chỉ chuẩn bị truy vấn theo bộ cột hiện có và yêu cầu đúng một dòng owner. Báo riêng lỗi định danh đích, cấu trúc không hỗ trợ và dòng scope không khớp. Giữ mặc định rollback và chỉ ánh xạ khóa catalog PUBLISHED.
+
+MySQL 9.7.0 trên instance cô lập phát hiện thêm lỗi 1137 do tham chiếu bảng tạm hai lần. Đã gộp đếm nhãn và kiểm xung đột vào một phép tổng hợp. `python -u work/ai-demo-20/scratch/p8_isolated.py` đạt 15 ca trên dữ liệu tổng hợp. Ca từ chối cổng sai dùng nguyên script. Các ca khác thay duy nhất cổng của SQL trong harness để chạy trên instance loopback riêng. [Log MySQL](evidence/implement-auto-P8-mysql.log). [Kiểm hash và nhãn](evidence/implement-auto-P8-labels.log) đạt. [Bộ Database](evidence/implement-auto-db.log) chạy 83 ca, 81 đạt, hai lỗi cũ thiếu tài liệu DATA-06.
+
+Sau khi JDBC chỉ đọc xác minh tên DB, host, cổng 3306, UUID và owner theo mốc đã lưu, chạy đúng một phương thức `mvnw.cmd -o -Dtest=RecognitionDemoIntegrationTest#stagingMapDryRunLeavesCatalogIntact__AC1_AC2 test`. Đạt 1/1 trên staging có bảng chỉ chứa owner, test đối chiếu catalog trước và sau rollback. [Định danh](evidence/implement-auto-P8-identity.log) và [kết quả](evidence/implement-auto-P8-staging.log).
 
 ## 5. Ghi chú cho người review
 
@@ -87,6 +93,9 @@ FastAPI thủ công mặc định v1, launcher Windows dùng V3.1 cho demo. AC1�
 Đã thử best.pt thật với ảnh PNG trắng 640×480 qua TestClient /predict, giả lập tải HTTP, nhận banh_bao 0,4184. Chạy predict_food ở 0,25 trên ảnh trắng, xám, đen cho ba kích thước 640×480, 480×640, 640×640 thì 8/9 ảnh bị nhận nhầm banh_bao. Xem evidence/implement-P2-v1.log và implement-P2-blank.log. Bổ sung ảnh âm tính vào hướng dẫn, không thay ngưỡng v1 theo mẫu nhỏ này.
 
 ## 6. Phát sinh
+
+- Vòng 1 kiểm lại P1. Bộ chấm đếm khung thiếu và dư, tổng hợp số gam đạt theo nhóm và dụng cụ. Nhầm nhãn hiện làm tăng cả thiếu và dư. Điều kiện đủ 5 ảnh đơn mỗi nhóm, 5 ảnh mỗi biến thể và số phần cân tối thiểu được kiểm sau vòng gọi `scan`. Ca mô phỏng không gọi dịch vụ thật xác nhận manifest thiếu toàn bộ ảnh đơn và ảnh biến thể vẫn vào `scan`. Unit frontend xác nhận phần vẫn xuất hiện khi thiếu khung, I3 xác nhận dữ liệu v1 có bboxX null, nhưng ca v1 ở Playwright chưa khẳng định bố cục này. Cần sửa `frontend/tests/phase11-real-services.cjs` trong giai đoạn test để kiểm đủ ca trước upload, báo riêng nhầm nhãn và lỗi gam, kiểm giao diện v1 thiếu khung. [Bằng chứng P1](evidence/implement-auto-r1-P1.log).
+- Đã rà `demo20`, `evaluation-v2`, `pilot-v2`, `sources-v2` và metadata của các gói ZIP bên ngoài repo. Các bộ tìm thấy có ảnh ghép, đầu ra mô hình và dữ liệu train/validation. Chưa tìm thấy bộ nghiệm thu độc lập có nhãn theo từng phần kèm cân và kích thước chuẩn. Demo20 có 0 ảnh, 0/338 số cân, 0/3 kích thước và chưa có bản hiệu chỉnh model. Giữ P2, P3 và P9 chưa hoàn thành. [Bằng chứng dữ liệu](evidence/implement-auto-r1-data.log).
 
 - 17/12/2026 sau khi duyệt lại plan. Chuyển các commit của task từ sau d0d67e8, giữ riêng bảy tài liệu dossier. Không chuyển ba đoạn submit đăng nhập trong events.js, 82 tệp kỹ năng hoặc cấu hình cá nhân. Mốc workflow được tạo ở checkout gốc. Kiểm scope.py tại đó và kiểm độc lập toàn bộ thay đổi của nhánh sạch với danh sách kế hoạch cùng contract bằng [đối chiếu đường dẫn](evidence/implement-pr-snapshot.log). [Kiểm khoảng trắng](evidence/implement-pr-diff.log). Các ghi chú cũ bên dưới về 108 tệp là lịch sử trước khi tách.
 - Q2 giữ phạm vi nghiệm thu 20 nhóm theo yêu cầu đã duyệt. Các nhãn bổ sung và 2D thuộc demo V3.1. Cần xử lý phạm vi khác contract trước phát hành. Không suy ra đạt điều kiện mở PR từ các test cục bộ. Chưa có kích thước cho 3 dụng cụ và chưa điền số cân nào trong 338 dòng mẫu.
@@ -186,10 +195,10 @@ P1 và phần integration-test của P8, P9 dành cho giai đoạn test theo wf-
 
 ## Bước tiếp theo
 
-Đọc và duyệt phần triển khai bằng `python .agents/scripts/gate.py approve ai-demo-20 implement` tại checkout gốc. Đồng bộ bản duyệt sang nhánh sạch trước khi làm test. Chạy P1, P8, P15 và các phần đủ dữ liệu của P9 theo wf-test. Chỉ review độc lập sau khi 05 được duyệt. Giữ trạng thái chưa nghiệm thu cho các mục thiếu dữ liệu.
+Coordinator chạy checkpoint implement cho 11 bước của Plan §4. Sau khi đạt, giai đoạn test xử lý P1 theo §4a, chạy lại I2–I5 và hồi quy P8 trên môi trường phù hợp rồi cập nhật 05 và sổ Excel.
 
 Dùng [ứng dụng chính](http://127.0.0.1:5500/) để thử. Cần bổ sung món canh và rau cụ thể từ nguồn danh mục đã duyệt để có thể lưu đúng các phần đó. Ưu tiên kiểm tra mâm góc nghiêng, bát rỗng và biến thể bánh mì trên bộ độc lập.
 
-P2–P3 cần ảnh thật có nhãn riêng từng phần, ưu tiên mâm, hai loại bánh mì, đĩa và đũa. Thư mục demo20/images rỗng, references.csv và weights.csv chưa có số đo. Chưa tạo demo-v2.json. Cần hiệu chỉnh từ cân mẫu và kiểm tập độc lập trước khi bật v2 theo P9.
+Task `ai-demo-20-acceptance` cần ảnh có nhãn từng phần, số cân và kích thước dụng cụ. Thư mục demo20/images rỗng, references.csv và weights.csv chưa có số đo. Cần tạo demo-v2.json từ dữ liệu cân rồi kiểm tập độc lập trước khi bật v2.
 
 Cập nhật 2026-12-17, Codex.

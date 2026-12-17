@@ -1,7 +1,13 @@
 ---
 task: ai-demo-20
 stage: plan
-status: draft
+status: approved
+approved_by: dyuuanq05
+approved_at: 2026-12-17 15:37 +0700
+content_hash: sha256:eedf898ec451cf53
+inputs:
+  01-requirement.md: sha256:c063fdbbd8dfe3e3
+  02-contract.md: sha256:234f16d06b11bc2c
 ---
 
 # ai-demo-20 · Kế hoạch triển khai
