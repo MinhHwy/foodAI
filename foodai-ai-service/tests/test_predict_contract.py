@@ -53,6 +53,37 @@ class PredictHttpContractTest(unittest.TestCase):
             loader.assert_called_once()
             model.assert_called_once()
 
+    def test_scanner_health_reports_expert_availability(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from app.demo_v2 import CLASSES
+
+        module = "app.scanner_v31.scanner"
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "models").mkdir()
+            (root / "models/demo-v2.pt").touch()
+            invalid = root / "fooddetector.onnx"
+            invalid.write_bytes(b"invalid checksum")
+            with patch.dict("os.environ", FOODAI_MODEL_VERSION="foodai-scanner-v3.1",
+                            FOODAI_EXPERT="1"), \
+                    patch(module + ".BASE_DIR", root), \
+                    patch(module + ".load_model", return_value=Mock(names=dict(enumerate(CLASSES[:20])))), \
+                    patch(module + ".load_candidate"), \
+                    patch("app.scanner_v31.expert.MODEL", invalid), TestClient(app) as client:
+                health = client.get("/health").json()
+                self.assertTrue(health["model_loaded"])
+                self.assertIs(health.get("expert_loaded"), False)
+
+        with patch.dict("os.environ", FOODAI_MODEL_VERSION="foodai-scanner-v3.1"), \
+                patch("app.main.load_scanner", return_value=Mock(expert=object())), \
+                TestClient(app) as client:
+            self.assertIs(client.get("/health").json().get("expert_loaded"), True)
+
+        with patch.dict("os.environ", FOODAI_MODEL_VERSION="foodai-yolov8-v1"), \
+                patch("app.main.load_model"), TestClient(app) as client:
+            self.assertNotIn("expert_loaded", client.get("/health").json())
+
     def test_scanner_empty_or_tool_only_image(self):
         from app.demo_v2 import scanner_predictions
         self.assertEqual(scanner_predictions({"foods": [],"width":100,"height":100}), [])

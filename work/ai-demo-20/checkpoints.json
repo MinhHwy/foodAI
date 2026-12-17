@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "round": 0,
+  "stages": {
+    "implement": {
+      "round": 0,
+      "at": "2026-12-17T16:09:52+07:00",
+      "artifacts": {
+        "01-requirement.md": "sha256:c063fdbbd8dfe3e3",
+        "02-contract.md": "sha256:234f16d06b11bc2c",
+        "03-plan.md": "sha256:eedf898ec451cf53",
+        "04-impl-notes.md": "sha256:976678b2fb11fbb9"
+      },
+      "files": {
+        "Database/catalog/ai-demo-20.sql": "sha256:0eef750ac401a70d",
+        "README.md": "sha256:c365aa7c32f903c9",
+        "START_FOODAI.bat": "sha256:29fb89874d0295da",
+        "STATUS_FOODAI.bat": "sha256:90c029db1eb3810d",
+        "STOP_FOODAI.bat": "sha256:8de326ea8ab289ea",
+        "backend/src/main/java/com/foodai/backend/dto/response/RecognitionResponse.java": "sha256:ac73a0e40494417a",
+        "backend/src/main/java/com/foodai/backend/service/FoodDiaryService.java": "sha256:a001809b521fb9ea",
+        "backend/src/main/java/com/foodai/backend/service/NutritionCalculator.java": "sha256:55204ea983987a43",
+        "backend/src/main/java/com/foodai/backend/service/RecognitionResultIngestionService.java": "sha256:7299b9944f99f6ed",
+        "backend/src/main/java/com/foodai/backend/service/RecognitionService.java": "sha256:2720658d37e26392",
+        "backend/src/test/java/com/foodai/backend/service/NutritionCalculatorTest.java": "sha256:372148026c6a81da",
+        "backend/src/test/java/com/foodai/backend/service/OwnershipTest.java": "sha256:1fb77d0b57aa0fb2",
+        "backend/src/test/java/com/foodai/backend/service/RecognitionResultIngestionServiceTest.java": "sha256:dfbfab01d5df57d0",
+        "docs/mvp/AI-CONTRACT.md": "sha256:022dba2377f9d108",
+        "foodai-ai-service/.gitignore": "sha256:187ecc5ee70ea5b8",
+        "foodai-ai-service/README.md": "sha256:f0dfc65f76710bc7",
+        "foodai-ai-service/app/demo_v2.py": "sha256:1e44df458c4c6998",
+        "foodai-ai-service/app/main.py": "sha256:b1d1a82f06a7c054",
+        "foodai-ai-service/app/scanner_v31/__init__.py": "sha256:c0966b700ff496c1",
+        "foodai-ai-service/app/scanner_v31/bread.py": "sha256:c4fd6cc8de366706",
+        "foodai-ai-service/app/scanner_v31/containers.py": "sha256:9801c3d44cde54c2",
+        "foodai-ai-service/app/scanner_v31/expert.py": "sha256:909febd0887aeb8e",
+        "foodai-ai-service/app/scanner_v31/illustrations.py": "sha256:793fa0fb8fb86b48",
+        "foodai-ai-service/app/scanner_v31/inclined.py": "sha256:87acae856578efd8",
+        "foodai-ai-service/app/scanner_v31/layout.py": "sha256:5ccd702277ea8991",
+        "foodai-ai-service/app/scanner_v31/prepare_labels.py": "sha256:04d5622ede503799",
+        "foodai-ai-service/app/scanner_v31/scanner.py": "sha256:298574e48ef072cc",
+        "foodai-ai-service/models/demo-v2.pt": "sha256:a3c62804fc0895a1",
+        "foodai-ai-service/requirements.txt": "sha256:d8fef2399b36204e",
+        "foodai-ai-service/tests/test_demo_v2.py": "sha256:5e00a6a925525ee4",
+        "foodai-ai-service/tests/test_predict_contract.py": "sha256:2017f0ef9232c488",
+        "foodai-ai-service/tools/calibrate.py": "sha256:6113a28f199ab849",
+        "frontend/css/pages/recognition.css": "sha256:6e2c68fdca5e2c82",
+        "frontend/js/core/recognition-flow.js": "sha256:c425c73a8e08f1df",
+        "frontend/js/events.js": "sha256:97f8c599ea5f3606",
+        "frontend/js/pages/dashboard.js": "sha256:108c1ffa0b3b9f29",
+        "frontend/js/pages/recognition.js": "sha256:29fc044d8c68c264",
+        "frontend/js/shared/dialogs.js": "sha256:19e3f695a3b9509a",
+        "frontend/tests/catalog-nutrition.test.cjs": "sha256:43a59afa0f223d44",
+        "frontend/tests/mvp-integration.test.cjs": "sha256:5890611e0610caaa",
+        "tools/launcher/FoodAI-Launcher.psm1": "sha256:66a10369d9ebc39f",
+        "tools/launcher/Test-Launcher.ps1": "sha256:0222a9c577de542a",
+        "tools/launcher/serve_frontend.py": "sha256:be7e157576403290"
+      },
+      "logs": [
+        "evidence/checkpoint-implement-r0-1.log",
+        "evidence/checkpoint-implement-r0-2.log",
+        "evidence/checkpoint-implement-r0-3.log",
+        "evidence/checkpoint-implement-r0-4.log",
+        "evidence/checkpoint-implement-r0-5.log",
+        "evidence/checkpoint-implement-r0-6.log",
+        "evidence/checkpoint-implement-r0-7.log"
+      ]
+    }
+  },
+  "last_failure": null,
+  "history": []
+}

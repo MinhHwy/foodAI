@@ -89,12 +89,16 @@ def home():
 
 @app.get("/health")
 def health(request: Request):
-    return {
+    scanner = request.app.state.scanner
+    result = {
         "success": True,
         "message": "FoodAI AI Service is healthy",
         "model_loaded": request.app.state.model is not None,
         "model_version": getattr(request.app.state, "version", "foodai-yolov8-v1")
     }
+    if scanner is not None:
+        result["expert_loaded"] = scanner.expert is not None
+    return result
 
 
 @app.post(

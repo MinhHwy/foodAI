@@ -193,9 +193,18 @@ P1 và phần integration-test của P8, P9 dành cho giai đoạn test theo wf-
 - [Trước khi sửa](evidence/implement-live31-e2e-mixed-before.log), 0,01 g dẫn tới HTTP 400 vì tỷ lệ khẩu phần làm tròn về 0. Giờ để trống tỷ lệ dẫn xuất nếu quá nhỏ, giữ nguyên số gam. Đã thử sửa 111,11 g rồi trả lại 0,01 g. Hộp lưu kiểm tất cả món trước lượt xác nhận đầu, khóa khi đang gửi, đồng bộ khối lượng khi đóng và hiển thị lại calo khi sửa. [Tái hiện lỗi đóng hộp](evidence/implement-live31-e2e-tray-close-before.log). Sửa cách hiển thị số gam lẻ trên trang chủ khi thiếu dữ liệu dinh dưỡng.
 - Lệnh kiểm thử cục bộ gồm `node work/ai-demo-20/scratch/live31.cjs` với từng ca và cờ staging, `java` chạy LiveRead.java, `python work/ai-demo-20/scratch/live31_match.py`. [npm test](evidence/implement-live31-frontend.log) đạt 258/258, [mvnw.cmd -o test với 9 lớp mock](evidence/implement-live31-maven-green.log) đạt 52/52, [python -m unittest discover -s tests](evidence/implement-live31-ai-final.log) đạt 16/16. [Bộ scanner ngoại tuyến](evidence/implement-live31-scanner-final.log) đạt 39 bài và bỏ qua 11 ca HTTP của giao diện thử cũ. [git diff --check](evidence/implement-live31-diff.log).
 
+### Vòng sửa sau review độc lập · M1
+
+P10/P11 và U7. Health FastAPI thêm `expert_loaded` khi chạy V3.1, lấy từ trạng thái mô hình phụ đã nạp. Launcher vẫn phục vụ khi mô hình chính đúng phiên bản, đồng thời báo `DEGRADED` khi FoodDetector không có hoặc không nạp được. Trạng thái có ở lúc khởi động, mở lại và khi xem bằng STATUS_FOODAI.bat. Thông tin lỗi checksum cụ thể có trong log AI. V1 và V2 giữ định dạng health cũ. Phạm vi kiểm chỉ gồm FoodDetector. Luồng nhận diện, hợp đồng /predict và nhật ký giữ nguyên.
+
+- [Hồi quy trước sửa](evidence/implement-m1-before.log) tái hiện lỗi checksum thật bằng tệp ONNX không khớp hash trong thư mục tạm. Health báo mô hình chính đã nạp nhưng thiếu trạng thái FoodDetector.
+- `python -m unittest discover -v -s tests` trong venv AI đạt [18/18](evidence/implement-m1-ai.log). Kiểm checksum sai vẫn chạy, mô hình phụ hoạt động và định dạng V1 tương thích.
+- `powershell.exe -NoProfile -NonInteractive -File tools/launcher/Test-Launcher.ps1` [đạt](evidence/implement-m1-launcher.log). Kiểm cả trạng thái suy giảm, phản hồi thiếu trường và sai phiên bản.
+- [Kiểm phạm vi implement](evidence/implement-m1-scope.log). Phiên sửa dùng nhánh riêng `fix/ai-demo-20`.
+
 ## Bước tiếp theo
 
-Coordinator chạy checkpoint implement cho 11 bước của Plan §4. Sau khi đạt, giai đoạn test xử lý P1 theo §4a, chạy lại I2–I5 và hồi quy P8 trên môi trường phù hợp rồi cập nhật 05 và sổ Excel.
+Coordinator chạy checkpoint implement cho 11 bước của Plan §4 và phần sửa M1. Sau khi đạt, giai đoạn test xử lý P1 theo §4a, chạy lại I2–I5 và hồi quy P8 trên môi trường phù hợp rồi cập nhật 05 và sổ Excel.
 
 Dùng [ứng dụng chính](http://127.0.0.1:5500/) để thử. Cần bổ sung món canh và rau cụ thể từ nguồn danh mục đã duyệt để có thể lưu đúng các phần đó. Ưu tiên kiểm tra mâm góc nghiêng, bát rỗng và biến thể bánh mì trên bộ độc lập.
 

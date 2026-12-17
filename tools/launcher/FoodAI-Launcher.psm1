@@ -107,33 +107,39 @@ function Resolve-FoodAIBackendPort {
     throw 'Both backend ports 8080 and 8081 are in use. No services were started.'
 }
 
-function Test-AIResponse {
+function Get-AIResponseStatus {
     param([string]$Content)
     $health = $Content | ConvertFrom-Json
-    return ($health.model_loaded -eq $true -and $health.model_version -eq $script:ModelVersion)
+    if ($health.model_loaded -ne $true -or $health.model_version -ne $script:ModelVersion) {
+        return $null
+    }
+    if ($health.expert_loaded -ne $true) {
+        return "DEGRADED $script:ModelVersion (FoodDetector unavailable. Check the AI log and verify fooddetector.onnx.)"
+    }
+    return "OK $script:ModelVersion"
 }
 
-function Test-FoodAIEndpoint {
+function Get-FoodAIEndpointStatus {
     param([string]$Key, [int]$BackendPort)
     try {
         switch ($Key) {
             'ai' {
                 $r = Invoke-WebRequest -Uri 'http://127.0.0.1:8000/health' -UseBasicParsing -TimeoutSec 5
-                return (Test-AIResponse $r.Content)
+                return (Get-AIResponseStatus $r.Content)
             }
             'backend' {
                 $r = Invoke-RestMethod -Uri "http://127.0.0.1:$BackendPort/api/health" -TimeoutSec 5
-                return ($r.status -eq 'OK' -and $r.message -eq 'FoodAI Backend is running')
+                if ($r.status -eq 'OK' -and $r.message -eq 'FoodAI Backend is running') { return 'OK' }
             }
             'frontend' {
                 $r = Invoke-WebRequest -Uri 'http://127.0.0.1:5500/js/config/api-config.js' -UseBasicParsing -TimeoutSec 5
-                return $r.Content.Contains("window.FOODAI_API_BASE_URL=`"http://127.0.0.1:$BackendPort`"")
+                if ($r.Content.Contains("window.FOODAI_API_BASE_URL=`"http://127.0.0.1:$BackendPort`"")) { return 'OK' }
             }
         }
     } catch {
         Write-Verbose "Waiting for $Key. $($_.Exception.Message)"
     }
-    return $false
+    return $null
 }
 
 function Start-FoodAIComponent {
@@ -148,8 +154,13 @@ function Start-FoodAIComponent {
     $deadline = (Get-Date).AddSeconds($TimeoutSec)
     do {
         if ($process.HasExited) { throw "$Key exited. Check $log and $err" }
-        if (Test-FoodAIEndpoint $Key $Pids.backendPort) {
-            Write-Ok "$Key ready (PID $($process.Id))"
+        $status = Get-FoodAIEndpointStatus $Key $Pids.backendPort
+        if ($status) {
+            if ($status.StartsWith('DEGRADED ')) {
+                Write-Warn "$Key $status (PID $($process.Id))"
+            } else {
+                Write-Ok "$Key ready (PID $($process.Id))"
+            }
             return
         }
         Start-Sleep -Seconds 2
@@ -200,7 +211,13 @@ function Find-PythonForFrontend {
 }
 
 function Open-FoodAI {
-    Write-Ok "FoodAI $script:ModelVersion ready at http://127.0.0.1:5500/"
+    $status = Get-FoodAIEndpointStatus ai
+    if ($status -eq "OK $script:ModelVersion") {
+        Write-Ok "FoodAI $script:ModelVersion ready at http://127.0.0.1:5500/"
+    } else {
+        if (!$status) { $status = 'AI readiness could not be verified.' }
+        Write-Warn "FoodAI at http://127.0.0.1:5500/ - $status"
+    }
     if ($env:FOODAI_NONINTERACTIVE -ne '1') {
         Start-Process 'http://127.0.0.1:5500/'
     }
@@ -228,9 +245,9 @@ function Start-FoodAIServices {
     if ($saved) {
         $alive = @('ai','backend','frontend' | Where-Object { Test-TrackedProcessAlive $saved.$_ })
         if ($alive.Count -eq 3 -and $saved.backendPort -and
-            (Test-FoodAIEndpoint ai $saved.backendPort) -and
-            (Test-FoodAIEndpoint backend $saved.backendPort) -and
-            (Test-FoodAIEndpoint frontend $saved.backendPort)) {
+            (Get-FoodAIEndpointStatus ai $saved.backendPort) -and
+            (Get-FoodAIEndpointStatus backend $saved.backendPort) -and
+            (Get-FoodAIEndpointStatus frontend $saved.backendPort)) {
             Write-Ok 'Using the existing FoodAI instance.'
             Open-FoodAI
             return
@@ -373,9 +390,8 @@ function Show-FoodAIStatus {
 
         $health = '-'
         if ($listening -and $c.Key) {
-            if (Test-FoodAIEndpoint $c.Key $backendPort) {
-                $health = if ($c.Key -eq 'ai') { "OK $script:ModelVersion" } else { 'OK' }
-            } else { $health = 'FAIL (unexpected service or version)' }
+            $health = Get-FoodAIEndpointStatus $c.Key $backendPort
+            if (!$health) { $health = 'FAIL (unexpected service or version)' }
         } elseif ($listening -and $c.Name -eq 'MySQL') {
             $health = 'listening'
         }
