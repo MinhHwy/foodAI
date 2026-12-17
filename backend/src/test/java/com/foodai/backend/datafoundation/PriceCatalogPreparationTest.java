@@ -32,8 +32,11 @@ class PriceCatalogPreparationTest {
         byte[] document=M.writeValueAsBytes(f.doc);var prepared=PriceCatalogPreparation.parse(document,f.contextBytes,registry,Clock.fixed(liveNow,ZoneOffset.UTC));byte[] receipt=chainReceipt(f,prepared);
         Path doc=temp.resolve("document.json"),ctx=temp.resolve("context.json"),reg=temp.resolve("registry.json"),rec=temp.resolve("receipt.json");
         Files.write(doc,document);Files.write(ctx,f.contextBytes);Files.write(reg,registry);Files.write(rec,receipt);
+        Path javaBin=Files.exists(Path.of(System.getProperty("java.home"),"bin","java.exe"))
+            ?Path.of(System.getProperty("java.home"),"bin","java.exe")
+            :Path.of(System.getProperty("java.home"),"bin","java");
         for(String mode:List.of("--validate","--validate-receipt","--validate-recovery-receipt")){
-            var command=new ArrayList<String>(List.of(Path.of(System.getProperty("java.home"),"bin","java.exe").toString(),"--class-path",System.getProperty("java.class.path"),"../database/tools/Data08PriceImport.java",mode,doc.toString(),ctx.toString(),"--registry",reg.toString()));
+            var command=new ArrayList<String>(List.of(javaBin.toString(),"--class-path",System.getProperty("java.class.path"),"../database/tools/Data08PriceImport.java",mode,doc.toString(),ctx.toString(),"--registry",reg.toString()));
             if(!mode.equals("--validate")){command.add(rec.toString());command.add(PriceCatalogPreparation.hash(receipt));}
             var processBuilder=new ProcessBuilder(command).redirectErrorStream(true);processBuilder.environment().keySet().removeIf(k->k.startsWith("DATA08_"));
             var process=processBuilder.start();assertTrue(process.waitFor(45,java.util.concurrent.TimeUnit.SECONDS));String output=new String(process.getInputStream().readAllBytes(),java.nio.charset.StandardCharsets.UTF_8);

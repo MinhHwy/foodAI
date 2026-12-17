@@ -26,7 +26,9 @@ import tools.jackson.databind.ObjectMapper;
 class DiscoveryPlacesConsistencyTest {
     private static java.nio.file.Path repositoryRoot() {
         var root = java.nio.file.Path.of("").toAbsolutePath();
-        while (root != null && !java.nio.file.Files.isDirectory(root.resolve("Database"))) root = root.getParent();
+        while (root != null
+                && !java.nio.file.Files.isDirectory(root.resolve("database"))
+                && !java.nio.file.Files.isDirectory(root.resolve("Database"))) root = root.getParent();
         org.junit.jupiter.api.Assertions.assertNotNull(root, "Run from the repository or backend directory");
         return root;
     }
