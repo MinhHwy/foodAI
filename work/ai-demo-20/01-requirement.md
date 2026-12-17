@@ -5,12 +5,9 @@ type: feature
 stage: requirement
 size: L
 contract_change: yes
-automation_mode: manual
+automation_mode: auto
 affected: [foodai-ai-service, backend, Database, frontend, docs]
-status: approved
-approved_by: dyuuanq05
-approved_at: 2026-12-15 19:31 +0700
-content_hash: sha256:83483853da8ad928
+status: draft
 ---
 
 # ai-demo-20 · Nhận diện từng món trong ảnh mâm cơm
@@ -68,7 +65,7 @@ docs/mvp/AI-CONTRACT.md:3–9, MVP foodai-yolov8-v1 đang áp dụng, không có
 
 ## 7. Tiêu chí chấp nhận
 
-Các ngưỡng dưới đây là đề xuất để duyệt ở Q1. Chốt bộ ảnh trước khi đo và chạy cùng bộ trên bản gốc và bản mới. Báo lỗi theo món, bao gồm ảnh quét sai nhóm cung cấp.
+Giữ nguyên các ngưỡng đã duyệt. Chốt bộ ảnh trước khi đo và chạy cùng bộ trên bản gốc và bản mới. Báo lỗi theo món, bao gồm ảnh quét sai nhóm cung cấp.
 
 | ID | Given / When / Then | Mức test |
 |---|---|---|
@@ -81,14 +78,15 @@ Các ngưỡng dưới đây là đề xuất để duyệt ở Q1. Chốt bộ 
 
 ## 8. Câu hỏi mở
 
-Q1 [không chặn] Nhóm có muốn chỉnh ngưỡng AC1–AC4 trước khi duyệt không?
-- Ảnh hưởng đến tiêu chí đạt demo. Chọn giữ hoặc sửa ngưỡng. Mặc định dùng mức đề xuất khi duyệt.
+Không có câu hỏi mới về yêu cầu khi đổi chế độ chạy. Giữ phạm vi nghiệm thu của 20 nhóm món.
 
 ## 9. Giả định
 
 - Hai biến thể thuộc một trong 20 nhóm. Bộ chuẩn do nhóm xác nhận. Cần ghi kích thước thực, ảnh có nhãn vị trí và số gam từng phần trước khi đánh giá. Chưa có kết quả đo thực nghiệm.
 
 ## 10. Phát sinh
+
+- Ngày 17/12/2026, người dùng yêu cầu dùng `wf-auto` để điều phối triển khai, kiểm thử và review sau khi thiết kế được duyệt lại. Dù task liên quan đến MySQL và mô hình, tự động hóa giúp kiểm tra lại từng vòng sửa bằng cùng một bộ lệnh. Vẫn phải xác minh staging trước khi ghi, giữ nguyên dữ liệu dùng chung và báo rõ các tiêu chí thiếu ảnh hoặc cân mẫu. Người duyệt vẫn quyết định việc chấp nhận kết quả trước khi mở PR.
 
 - Người dùng yêu cầu tạo nhánh từ sungduyanh tại d0d67e8 và giữ nguyên thay đổi. Lệnh python .agents/scripts/scope.py ai-demo-20 --stage requirement báo 89 tệp ngoài phạm vi (evidence/requirement-scope.log). Đã đối chiếu với git status --porcelain -uall ngoài thư mục task (evidence/requirement-before.log, 82 tệp) và git diff --name-only main...d0d67e8 (evidence/requirement-inherited.log, 7 tài liệu). Không chỉnh các tệp này ở giai đoạn yêu cầu.
 
@@ -98,6 +96,6 @@ Q1 [không chặn] Nhóm có muốn chỉnh ngưỡng AC1–AC4 trước khi duy
 
 ## Bước tiếp theo
 
-- Đang chờ người duyệt đọc Q1 và xác nhận yêu cầu.
-- Chạy `python .agents/scripts/gate.py approve ai-demo-20 requirement` rồi chuyển sang contract.
-- Cập nhật lần cuối 2026-12-15 19:24, Codex.
+- Người duyệt chạy `python .agents/scripts/gate.py approve ai-demo-20 requirement` rồi mở lại contract bằng `python .agents/scripts/gate.py reopen ai-demo-20 contract`. Sau khi đối chiếu, duyệt lại bằng `python .agents/scripts/gate.py approve ai-demo-20 contract` vì đầu vào đã thay đổi.
+- Bổ sung khối `automation-checks` vào kế hoạch trước khi duyệt lại plan. Chỉ giao việc tự động sau khi đủ ba phê duyệt thiết kế.
+- Cập nhật lần cuối 2026-12-17 14:48, Codex.
