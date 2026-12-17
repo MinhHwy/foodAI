@@ -45,7 +45,10 @@ public class AiRecognitionResultsController {
         List<RecognitionResultIngestionService.Prediction> predictions = request.predictions()
                 .stream().map(p -> new RecognitionResultIngestionService.Prediction(
                         p.label(), p.confidence(), p.estimatedGrams(), p.bboxX(), p.bboxY(),
-                        p.bboxWidth(), p.bboxHeight())).toList();
+                        p.bboxWidth(), p.bboxHeight(),
+                        p.estimationMethod(), p.scaleSource(),
+                        p.variant(), p.variantSource(), p.variantOptions(),
+                        p.needsConfirmation(), p.kcalEstimate(), p.explanation())).toList();
         results.saveAiResults(sessionId, request.modelVersion(), predictions);
         return ApiResponse.success("Trusted AI results saved.", null);
     }

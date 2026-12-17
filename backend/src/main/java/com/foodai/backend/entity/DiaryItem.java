@@ -31,6 +31,11 @@ public class DiaryItem {
 	@JoinColumn(name = "food_id")
 	private Food food;
 
+	/** HITL: user-confirmed variant; DB FK (variant_id, food_id) guarantees it belongs to food. */
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "variant_id")
+	private FoodVariant variant;
+
 	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "recognition_item_id")
 	private RecognitionItem recognitionItem;
@@ -75,6 +80,8 @@ public class DiaryItem {
 	public void setMeal(DiaryMeal meal) { this.meal = meal; }
 	public Food getFood() { return food; }
 	public void setFood(Food food) { this.food = food; }
+	public FoodVariant getVariant() { return variant; }
+	public void setVariant(FoodVariant variant) { this.variant = variant; }
 	public RecognitionItem getRecognitionItem() { return recognitionItem; }
 	public void setRecognitionItem(RecognitionItem recognitionItem) { this.recognitionItem = recognitionItem; }
 	public String getFoodNameSnapshot() { return foodNameSnapshot; }

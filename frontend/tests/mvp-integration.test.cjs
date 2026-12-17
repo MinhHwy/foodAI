@@ -96,3 +96,10 @@ test('a cancelled poll never replaces the new session',async()=>{
  const work=run('beginRecognitionPolling(12)');run('stopRecognitionPolling()');c.state.recognitionSession={sessionId:99,status:'UPLOADED'};
  finish({sessionId:12,status:'COMPLETED',items:[]});await work;assert.equal(c.state.recognitionSession.sessionId,99);
 });
+test('uploadImage prepends API_BASE for relative local secureUrl',async()=>{
+ const {c,run}=browser();
+ c.FormData=class{constructor(){this.entries=[];} append(k,v){this.entries.push([k,v]);}};
+ c.fetch=async()=>({ok:true,status:200,json:async()=>({success:true,data:{publicId:'local/food_1.jpg',secureUrl:'/api/v1/images/local/food_1.jpg'}})});
+ const uploaded=await run('foodImageApi.upload({name:"food.jpg"})');
+ assert.equal(uploaded.secureUrl,'http://test.invalid/api/v1/images/local/food_1.jpg');
+});

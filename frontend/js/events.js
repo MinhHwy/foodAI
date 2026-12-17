@@ -42,6 +42,7 @@ async function finishSetupGoal() {
 function setRecognitionImage(file) {
 	stopRecognitionPolling();
 	state.recognitionError = null;
+	state.mealReview = null;
 	if (state.selectedImage?.startsWith("blob:")) URL.revokeObjectURL(state.selectedImage);
 	state.selectedFile = file;
 	state.selectedImage = URL.createObjectURL(file);
@@ -616,8 +617,27 @@ app.addEventListener("click", async (event) => {
 	if (action === "remove-image") {
 		stopRecognitionPolling();
 		if (state.selectedImage?.startsWith("blob:")) URL.revokeObjectURL(state.selectedImage);
-		state.selectedImage = null; state.selectedFile = null; state.recognitionSession = null;
+		state.selectedImage = null; state.selectedFile = null; state.recognitionSession = null; state.mealReview = null;
 		navigate("recognition-upload"); return;
+	}
+	if (window.FoodAIMealReview) {
+		const review = window.FoodAIMealReview;
+		if (action === "review-start-manual") {
+			if (state.recognitionSession?.status === "COMPLETED") {
+				review.ensureFromSession(state.recognitionSession);
+				review.addManualCard();
+				navigate("recognition-multi");
+			} else {
+				stopRecognitionPolling();
+				review.startManual();
+				navigate("recognition-manual");
+			}
+			return;
+		}
+		if (action === "review-add-manual") { review.addManualCard(); return; }
+		if (action === "review-remove") { review.removeCard(target.dataset.card); return; }
+		if (action === "review-restore") { review.restoreCard(target.dataset.card); return; }
+		if (action === "review-retry-catalog") { review.retryCatalog(target.dataset.foodId); return; }
 	}
 	if (action === "meal-choice") {
         state.mealChoice = target.dataset.meal;
@@ -635,6 +655,42 @@ app.addEventListener("click", async (event) => {
 		const saveButton = target;
 		if (saveButton.disabled) return;
 		saveButton.disabled = true;
+		if (state.mealReview && window.FoodAIMealReview) {
+			try {
+				const dateInput = document.querySelector(".modal-dialog input[type='date']");
+				const date = dateInput?.value || localDateInputValue();
+				const mealType = selectedMealType();
+				if (!mealType) throw new Error("Hãy chọn loại bữa ăn hợp lệ.");
+				const saved = await window.FoodAIMealReview.save(mealType, localOffsetDateTime(date));
+				if (!saved) return;
+				window.FoodAIMealReview.reset();
+				if (state.selectedImage?.startsWith("blob:")) URL.revokeObjectURL(state.selectedImage);
+				state.recognitionSession = null;
+				state.selectedImage = null;
+				state.selectedFile = null;
+				state.saveDialogDefaultDate = null;
+				if (typeof invalidateAllNutritionContexts === 'function') invalidateAllNutritionContexts();
+				else {
+					state.dashboardSummary = null;
+					state.dashboardMeals = null;
+					if (typeof invalidateDashboardContext === 'function') invalidateDashboardContext();
+					if (typeof invalidateNextMealRecommendations === 'function') invalidateNextMealRecommendations();
+					window.FoodAIEatOutWorkspace?.invalidate?.();
+				}
+				if (typeof refreshStreakDays === "function") refreshStreakDays().catch(() => {});
+				document.querySelector(".modal-overlay")?.remove();
+				state.diaryDate = date;
+				navigate("diary", false);
+				showToast("Đã lưu bữa ăn vào nhật ký.");
+			} catch (error) {
+				document.querySelector(".modal-overlay")?.remove();
+				if (state.view === "recognition-save") navigate(state.mealReview?.sessionId ? "recognition-multi" : "recognition-manual");
+				showToast(error.message || "Không thể lưu bữa ăn vào nhật ký.");
+			} finally {
+				saveButton.disabled = false;
+			}
+			return;
+		}
 		try {
 			const session = state.recognitionSession;
 			const items = Array.isArray(session?.items) ? session.items : [];
@@ -880,6 +936,14 @@ app.addEventListener("submit", async (event) => {
 });
 
 app.addEventListener("input", (event) => {
+    const reviewApiUi = window.FoodAIMealReview;
+    if (reviewApiUi && state.mealReview) {
+        const d = event.target.dataset;
+        if (d.reviewGrams) { reviewApiUi.onGramsInput(d.reviewGrams, event.target.value); return; }
+        if (d.reviewQty) { reviewApiUi.onQtyInput(d.reviewQty, event.target.value); return; }
+        if (d.reviewCustomName) { reviewApiUi.onCustomNameInput(d.reviewCustomName, event.target.value); return; }
+        if (d.reviewVariantFilter) { reviewApiUi.onVariantFilter(d.reviewVariantFilter, event.target.value); return; }
+    }
     if (event.target.closest('#cook-single-controls') && state.selectedCookDish) {
         const input = event.target;
         if (input.dataset.cookPeople !== undefined) {
@@ -978,6 +1042,12 @@ app.addEventListener("input", (event) => {
 });
 
 app.addEventListener("change", (event) => {
+	if (window.FoodAIMealReview && state.mealReview) {
+		const d = event.target.dataset;
+		if (d.reviewFood) { window.FoodAIMealReview.onFoodChange(d.reviewFood, event.target.value); return; }
+		if (d.reviewVariant) { window.FoodAIMealReview.onVariantChange(d.reviewVariant, event.target.value); return; }
+		if (d.reviewPortion) { window.FoodAIMealReview.onPortionChange(d.reviewPortion, event.target.value); return; }
+	}
 	if (event.target.dataset.cookCheckItem !== undefined) {
 		const single = state.selectedCookDish;
 		const d = single?.result;

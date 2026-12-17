@@ -21,7 +21,9 @@ import java.time.Duration;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
 import org.springframework.http.HttpStatus;
@@ -54,6 +56,16 @@ public class RecognitionService {
     private final String aiBaseUrl;
     private final boolean useMock;
     private final boolean fallbackEnabled;
+    private final boolean localStorageFallbackEnabled;
+    private final java.nio.file.Path localUploadDir;
+    private final String aiApiKey;
+    /** HITL variant/portion resolver; null in legacy unit tests. */
+    private CatalogSelectionResolver resolver;
+
+    @Autowired(required = false)
+    void setCatalogSelectionResolver(CatalogSelectionResolver resolver) {
+        this.resolver = resolver;
+    }
 
     public RecognitionService(RecognitionSessionRepository sessions,
                               RecognitionItemRepository items,
@@ -70,6 +82,22 @@ public class RecognitionService {
         this.aiBaseUrl = null;
         this.useMock = false;
         this.fallbackEnabled = false;
+        this.localStorageFallbackEnabled = false;
+        this.localUploadDir = java.nio.file.Paths.get("./data/uploads").toAbsolutePath().normalize();
+        this.aiApiKey = "";
+    }
+
+    public RecognitionService(RecognitionSessionRepository sessions,
+                              RecognitionItemRepository items,
+                              RecognitionFeedbackRepository feedback,
+                              FoodRepository foods, NutritionCalculator calculator,
+                              RecognitionResultIngestionService resultIngestion,
+                              PlatformTransactionManager transactionManager,
+                              String aiBaseUrl,
+                              boolean useMock,
+                              boolean fallbackEnabled) {
+        this(sessions, items, feedback, foods, calculator, resultIngestion, transactionManager,
+                aiBaseUrl, useMock, fallbackEnabled, false, "./data/uploads", "");
     }
 
     @Autowired
@@ -81,7 +109,10 @@ public class RecognitionService {
                               PlatformTransactionManager transactionManager,
                               @Value("${foodai.ai.base-url:http://localhost:8000/predict}") String aiBaseUrl,
                               @Value("${foodai.ai.mock:false}") boolean useMock,
-                              @Value("${foodai.ai.fallback.enabled:false}") boolean fallbackEnabled) {
+                              @Value("${foodai.ai.fallback.enabled:false}") boolean fallbackEnabled,
+                              @Value("${foodai.storage.local-fallback-enabled:true}") boolean localStorageFallbackEnabled,
+                              @Value("${foodai.storage.local-dir:./data/uploads}") String localUploadDir,
+                              @Value("${foodai.ai.api-key:}") String aiApiKey) {
         this.sessions = sessions;
         this.items = items;
         this.feedback = feedback;
@@ -93,6 +124,10 @@ public class RecognitionService {
         this.aiBaseUrl = aiBaseUrl;
         this.useMock = useMock;
         this.fallbackEnabled = fallbackEnabled;
+        this.localStorageFallbackEnabled = localStorageFallbackEnabled;
+        String dir = (localUploadDir == null || localUploadDir.isBlank()) ? "./data/uploads" : localUploadDir.trim();
+        this.localUploadDir = java.nio.file.Paths.get(dir).toAbsolutePath().normalize();
+        this.aiApiKey = aiApiKey == null ? "" : aiApiKey.trim();
     }
 
    private static RestClient buildAiClient() {
@@ -112,15 +147,18 @@ public class RecognitionService {
 }
     @Transactional
     public RecognitionResponse create(CreateRecognitionSessionRequest request, User user) {
-        try {
-            URI uri = URI.create(request.imageUrl());
-            if (!"https".equalsIgnoreCase(uri.getScheme()) ||
-                    !"res.cloudinary.com".equalsIgnoreCase(uri.getHost())) {
-                throw new IllegalArgumentException("Not a Cloudinary HTTPS image URL");
+        java.nio.file.Path localPath = resolveAllowedLocalImage(request.imageUrl());
+        if (localPath == null) {
+            try {
+                URI uri = URI.create(request.imageUrl());
+                if (!"https".equalsIgnoreCase(uri.getScheme()) ||
+                        !"res.cloudinary.com".equalsIgnoreCase(uri.getHost())) {
+                    throw new IllegalArgumentException("Not a Cloudinary HTTPS image URL");
+                }
+            } catch (IllegalArgumentException ex) {
+                throw new FoodApiException(HttpStatus.BAD_REQUEST,
+                        "imageUrl must be a valid HTTPS Cloudinary URL or local FoodAI upload URL from BE-05.");
             }
-        } catch (IllegalArgumentException ex) {
-            throw new FoodApiException(HttpStatus.BAD_REQUEST,
-                    "imageUrl must be a valid HTTPS Cloudinary URL from BE-05.");
         }
         if (request.fileSizeBytes() != null &&
                 (request.fileSizeBytes() < 1 || request.fileSizeBytes() > 10485760)) {
@@ -163,22 +201,56 @@ public class RecognitionService {
                 return;
             }
 
-           AiResult result = aiClient.post()
-        .uri(aiBaseUrl)
-        .contentType(MediaType.APPLICATION_JSON)
-        .accept(MediaType.APPLICATION_JSON)
-        .body(java.util.Map.of(
-                "sessionId", sessionId,
-                "imageUrl", imageUrl
-        ))
-        .retrieve()
-        .body(AiResult.class);
+            java.nio.file.Path localPath = resolveAllowedLocalImage(imageUrl);
+            AiResult result;
+            if (localPath != null) {
+                byte[] fileBytes = java.nio.file.Files.readAllBytes(localPath);
+                String fname = localPath.getFileName().toString();
+                String lower = fname.toLowerCase(java.util.Locale.ROOT);
+                MediaType partMedia = lower.endsWith(".png") ? MediaType.IMAGE_PNG
+                        : lower.endsWith(".webp") ? MediaType.parseMediaType("image/webp")
+                        : MediaType.IMAGE_JPEG;
+                org.springframework.core.io.ByteArrayResource resource = new org.springframework.core.io.ByteArrayResource(fileBytes) {
+                    @Override
+                    public String getFilename() {
+                        return fname;
+                    }
+                };
+                org.springframework.http.HttpHeaders partHeaders = new org.springframework.http.HttpHeaders();
+                partHeaders.setContentType(partMedia);
+                org.springframework.util.MultiValueMap<String, Object> multipart = new org.springframework.util.LinkedMultiValueMap<>();
+                multipart.add("file", new org.springframework.http.HttpEntity<>(resource, partHeaders));
+
+                var reqSpec = aiClient.post()
+                        .uri(deriveMultipartPredictUrl(aiBaseUrl))
+                        .contentType(MediaType.MULTIPART_FORM_DATA)
+                        .accept(MediaType.APPLICATION_JSON);
+                if (!aiApiKey.isEmpty()) {
+                    reqSpec = reqSpec.header("X-API-Key", aiApiKey);
+                }
+                result = reqSpec.body(multipart).retrieve().body(AiResult.class);
+            } else {
+                var reqSpec = aiClient.post()
+                        .uri(aiBaseUrl)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .accept(MediaType.APPLICATION_JSON);
+                if (!aiApiKey.isEmpty()) {
+                    reqSpec = reqSpec.header("X-API-Key", aiApiKey);
+                }
+                result = reqSpec.body(java.util.Map.of(
+                        "sessionId", sessionId,
+                        "imageUrl", imageUrl
+                )).retrieve().body(AiResult.class);
+            }
             if (result == null || result.modelVersion() == null || result.predictions() == null) {
                 throw new IllegalStateException("AI service returned an incomplete response.");
             }
             List<Prediction> predictions = result.predictions().stream()
                     .map(p -> new Prediction(p.label(), p.confidence(), p.estimatedGrams(),
-                            p.bboxX(), p.bboxY(), p.bboxWidth(), p.bboxHeight()))
+                            p.bboxX(), p.bboxY(), p.bboxWidth(), p.bboxHeight(),
+                            p.estimationMethod(), p.scaleSource(),
+                            p.variant(), p.variantSource(), p.variantOptions(),
+                            p.needsConfirmation(), p.kcalEstimate(), p.explanation()))
                     .toList();
             resultIngestion.saveAiResults(sessionId, result.modelVersion(), predictions);
         } catch (Exception ex) {
@@ -244,6 +316,53 @@ public class RecognitionService {
         }
     }
 
+    java.nio.file.Path resolveAllowedLocalImage(String imageUrl) {
+        if (!localStorageFallbackEnabled || imageUrl == null || imageUrl.isBlank()) {
+            return null;
+        }
+        try {
+            String pathPart;
+            if (imageUrl.startsWith("/")) {
+                pathPart = URI.create("http://local.invalid" + imageUrl).getPath();
+            } else {
+                URI uri = URI.create(imageUrl);
+                if (uri.getQuery() != null || uri.getFragment() != null) {
+                    return null;
+                }
+                pathPart = uri.getPath();
+            }
+            String prefix = "/api/v1/images/local/";
+            if (pathPart == null || !pathPart.startsWith(prefix)) {
+                return null;
+            }
+            String filename = pathPart.substring(prefix.length());
+            if (!com.foodai.backend.service.impl.CloudinaryServiceImpl.SAFE_LOCAL_FILENAME.matcher(filename).matches()) {
+                return null;
+            }
+            java.nio.file.Path target = localUploadDir.resolve(filename).normalize();
+            if (!target.startsWith(localUploadDir) || !java.nio.file.Files.isRegularFile(target)) {
+                return null;
+            }
+            return target;
+        } catch (IllegalArgumentException ex) {
+            return null;
+        }
+    }
+
+    static String deriveMultipartPredictUrl(String predictUrl) {
+        if (predictUrl == null || predictUrl.isBlank()) {
+            return "http://localhost:8000/predict-multipart";
+        }
+        String trimmed = predictUrl.trim();
+        if (trimmed.endsWith("/predict")) {
+            return trimmed.substring(0, trimmed.length() - "/predict".length()) + "/predict-multipart";
+        }
+        if (trimmed.endsWith("/")) {
+            return trimmed + "predict-multipart";
+        }
+        return trimmed + "/predict-multipart";
+    }
+
     private static LocalDateTime finishedAt(RecognitionSession session) {
         LocalDateTime now = LocalDateTime.now(ZoneOffset.UTC);
         return session.getCreatedAt() != null && now.isBefore(session.getCreatedAt())
@@ -254,7 +373,11 @@ public class RecognitionService {
     private record AiResult(String modelVersion, List<AiPrediction> predictions) {}
     private record AiPrediction(String label, BigDecimal confidence, BigDecimal estimatedGrams,
                                 BigDecimal bboxX, BigDecimal bboxY,
-                                BigDecimal bboxWidth, BigDecimal bboxHeight) {}
+                                BigDecimal bboxWidth, BigDecimal bboxHeight,
+                                String estimationMethod, String scaleSource,
+                                String variant, String variantSource, List<String> variantOptions,
+                                Boolean needsConfirmation, BigDecimal kcalEstimate,
+                                String explanation) {}
 
     @Transactional(readOnly = true)
     public RecognitionResponse get(Long sessionId, User user) {
@@ -302,20 +425,49 @@ public class RecognitionService {
             }
             BigDecimal requestedPortion = request.portionMultiplier() != null ?
                     request.portionMultiplier() : item.getPortionMultiplier();
-            BigDecimal grams = request.consumedGrams() != null ? request.consumedGrams() :
-                    (request.portionMultiplier() != null ? null : item.getEstimatedGrams());
-            grams = calculator.grams(selected, grams, requestedPortion);
-            portion = calculator.multiplier(grams, selected, requestedPortion);
-            if ((grams != null && (grams.signum() <= 0 || grams.compareTo(new BigDecimal("9999999.99")) > 0)) ||
-                    (portion != null && (portion.signum() <= 0 || portion.compareTo(new BigDecimal("999999.999")) > 0))) {
-                throw new FoodApiException(HttpStatus.BAD_REQUEST, "Portion exceeds supported range.");
+            BigDecimal grams;
+            if (request.hasHitlSelection()) {
+                if (resolver == null) throw new FoodApiException(HttpStatus.SERVICE_UNAVAILABLE, "Variant catalog is unavailable.");
+                CatalogSelectionResolver.Selection s = resolver.select(selected, request.variantId(),
+                        request.customVariantName(), request.portionKey(), request.quantity(), request.consumedGrams());
+                grams = s.grams();
+                portion = s.portionMultiplier();
+                Map<String, Object> metadata = item.getDetectionMetadata() == null ? new LinkedHashMap<>()
+                        : new LinkedHashMap<>(item.getDetectionMetadata());
+                Map<String, Object> selection = new LinkedHashMap<>();
+                selection.put("variantId", s.variant() == null ? null : s.variant().getId());
+                selection.put("variantKey", s.variant() == null ? null : s.variant().getVariantKey());
+                selection.put("variantName", s.variant() == null ? null : s.variant().getNameVi());
+                selection.put("customVariantName", s.customVariantName());
+                selection.put("portionKey", s.portion() == null ? null : s.portion().getPortionKey().name());
+                selection.put("quantity", s.quantity());
+                selection.put("weightSource", s.weightSource().name());
+                metadata.put("userSelection", selection);
+                item.setDetectionMetadata(metadata);
+            } else {
+                grams = request.consumedGrams() != null ? request.consumedGrams() :
+                        (request.portionMultiplier() != null ? null : item.getEstimatedGrams());
+                grams = calculator.grams(selected, grams, requestedPortion);
+                portion = calculator.multiplier(grams, selected, requestedPortion);
+            }
+            if (grams != null) {
+                if (grams.compareTo(NutritionCalculator.MIN_ITEM_GRAMS) < 0) {
+                    throw new FoodApiException(HttpStatus.BAD_REQUEST, "Khối lượng phải lớn hơn hoặc bằng 0,01 g.");
+                }
+                if (grams.compareTo(NutritionCalculator.MAX_ITEM_GRAMS) > 0) {
+                    throw new FoodApiException(HttpStatus.BAD_REQUEST, "Khối lượng không được vượt quá 5.000 g.");
+                }
+            }
+            if (portion != null && (portion.signum() <= 0 || portion.compareTo(new BigDecimal("999999.999")) > 0)) {
+                throw new FoodApiException(HttpStatus.BAD_REQUEST, "Số khẩu phần không hợp lệ.");
             }
             item.setSelectedFood(selected);
             item.setPortionMultiplier(portion);
             item.setEstimatedGrams(grams);
             item.setPortionMethod(grams == null ? RecognitionItem.PortionMethod.UNKNOWN : RecognitionItem.PortionMethod.MANUAL);
         } else {
-            if (request.foodId() != null || request.portionMultiplier() != null || request.consumedGrams() != null) {
+            if (request.foodId() != null || request.portionMultiplier() != null || request.consumedGrams() != null
+                    || request.hasHitlSelection()) {
                 throw new FoodApiException(HttpStatus.BAD_REQUEST, "REJECTED does not accept food or portion values.");
             }
             item.setSelectedFood(null);
@@ -345,18 +497,36 @@ public class RecognitionService {
 
     private RecognitionResponse response(RecognitionSession session) {
         List<RecognitionResponse.Item> result = items.findBySessionIdOrderByIdAsc(session.getId())
-                .stream().map(i -> new RecognitionResponse.Item(
-                        i.getId(), i.getPredictedLabel(), id(i.getPredictedFood()),
-                        i.getPredictedFood() == null ? null : i.getPredictedFood().getNameVi(),
-                        i.getConfidenceScore(), id(i.getSelectedFood()),
-                        i.getSelectedFood() == null ? null : i.getSelectedFood().getNameVi(),
-                        i.getPortionMultiplier(), i.getEstimatedGrams(), i.getItemStatus(),
-                        i.getSelectedFood() != null ? i.getSelectedFood().getNutritionStatus() :
-                            i.getPredictedFood() == null ? null : i.getPredictedFood().getNutritionStatus()))
+                .stream().map(RecognitionService::toItem)
                 .toList();
         return new RecognitionResponse(session.getId(), session.getStatus(),
                 session.getImageUrl(), session.getModelVersion(), result);
     }
 
     private static Long id(Food food) { return food == null ? null : food.getId(); }
+
+    /** Maps an item, exposing the bbox and the optional AI variant hint (never required). */
+    @SuppressWarnings("unchecked")
+    static RecognitionResponse.Item toItem(RecognitionItem i) {
+        Map<String, Object> meta = i.getDetectionMetadata() == null ? Map.of() : i.getDetectionMetadata();
+        Map<String, Object> selection = meta.get("userSelection") instanceof Map<?, ?> m ? (Map<String, Object>) m : Map.of();
+        Object aiVariant = meta.get("variant");
+        Object source = meta.get("variantSource");
+        // A "default" variant is a placeholder, not a model prediction; only expose model output as a hint.
+        String hint = aiVariant != null && "model".equals(String.valueOf(source)) ? aiVariant.toString() : null;
+        return new RecognitionResponse.Item(
+                i.getId(), i.getPredictedLabel(), id(i.getPredictedFood()),
+                i.getPredictedFood() == null ? null : i.getPredictedFood().getNameVi(),
+                i.getConfidenceScore(), id(i.getSelectedFood()),
+                i.getSelectedFood() == null ? null : i.getSelectedFood().getNameVi(),
+                i.getPortionMultiplier(), i.getEstimatedGrams(), i.getItemStatus(),
+                i.getSelectedFood() != null ? i.getSelectedFood().getNutritionStatus() :
+                    i.getPredictedFood() == null ? null : i.getPredictedFood().getNutritionStatus(),
+                i.getBboxX(), i.getBboxY(), i.getBboxWidth(), i.getBboxHeight(),
+                i.getPortionMethod() == null ? null : i.getPortionMethod().name(), hint,
+                FoodDiaryService.longValue(selection.get("variantId")),
+                FoodDiaryService.stringValue(selection.get("variantName")),
+                FoodDiaryService.stringValue(selection.get("customVariantName")),
+                FoodDiaryService.stringValue(selection.get("portionKey")));
+    }
 }

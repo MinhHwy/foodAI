@@ -12,7 +12,9 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -24,7 +26,18 @@ import org.springframework.transaction.annotation.Transactional;
 public class RecognitionResultIngestionService {
     public record Prediction(String label, BigDecimal confidence, BigDecimal estimatedGrams,
                              BigDecimal bboxX, BigDecimal bboxY,
-                             BigDecimal bboxWidth, BigDecimal bboxHeight) {}
+                             BigDecimal bboxWidth, BigDecimal bboxHeight,
+                             String estimationMethod, String scaleSource,
+                             String variant, String variantSource, List<String> variantOptions,
+                             Boolean needsConfirmation, BigDecimal kcalEstimate,
+                             String explanation) {
+        public Prediction(String label, BigDecimal confidence, BigDecimal estimatedGrams,
+                          BigDecimal bboxX, BigDecimal bboxY,
+                          BigDecimal bboxWidth, BigDecimal bboxHeight) {
+            this(label, confidence, estimatedGrams, bboxX, bboxY, bboxWidth, bboxHeight,
+                    null, null, null, null, null, null, null, null);
+        }
+    }
 
     private final RecognitionSessionRepository sessions;
     private final RecognitionItemRepository items;
@@ -52,14 +65,7 @@ public class RecognitionResultIngestionService {
             throw new FoodApiException(HttpStatus.CONFLICT, "AI results have already been processed.");
         }
         for (Prediction p : predictions) {
-            if (p == null || p.label() == null || p.label().isBlank() || p.label().length() > 200 ||
-                    p.confidence() == null || p.confidence().compareTo(BigDecimal.ZERO) < 0 ||
-                    p.confidence().compareTo(BigDecimal.ONE) > 0 ||
-                    (p.estimatedGrams() != null && (p.estimatedGrams().signum() <= 0 ||
-                    p.estimatedGrams().compareTo(new BigDecimal("9999999.99")) > 0 ||
-                    p.estimatedGrams().setScale(2, RoundingMode.HALF_UP).signum() <= 0))) {
-                throw new FoodApiException(HttpStatus.BAD_REQUEST, "Invalid AI prediction.");
-            }
+            validatePrediction(p);
             checkBox(p);
             Food food = classes.findByModelVersionAndClassLabel(modelVersion, p.label())
                     .map(ModelFoodClass::getFood)
@@ -75,6 +81,10 @@ public class RecognitionResultIngestionService {
             item.setBboxY(normalizedBbox(p.bboxY()));
             item.setBboxWidth(normalizedBbox(p.bboxWidth()));
             item.setBboxHeight(normalizedBbox(p.bboxHeight()));
+            item.setDetectionMetadata(buildDetectionMetadata(p));
+            item.setExplanation(p.explanation() == null ? null :
+                    p.explanation().length() > 1000
+                            ? p.explanation().substring(0, 1000) : p.explanation());
             if (food != null && p.estimatedGrams() != null &&
                     food.getStandardServingGrams() != null && food.getStandardServingGrams().signum() > 0) {
                 BigDecimal ratio = p.estimatedGrams().divide(
@@ -82,8 +92,7 @@ public class RecognitionResultIngestionService {
                 if (ratio.signum() > 0 && ratio.compareTo(new BigDecimal("999999.999")) <= 0)
                     item.setPortionMultiplier(ratio);
             }
-            item.setPortionMethod(p.estimatedGrams() == null ?
-                    RecognitionItem.PortionMethod.UNKNOWN : RecognitionItem.PortionMethod.AI_ESTIMATE);
+            item.setPortionMethod(resolvePortionMethod(p));
             item.setItemStatus(RecognitionItem.ItemStatus.PREDICTED);
             items.save(item);
         }
@@ -93,6 +102,63 @@ public class RecognitionResultIngestionService {
         session.setFinishedAt(session.getCreatedAt() != null && now.isBefore(session.getCreatedAt())
                 ? session.getCreatedAt() : now);
         sessions.save(session);
+    }
+
+    private static void validatePrediction(Prediction p) {
+        if (p == null || p.label() == null || p.label().isBlank() || p.label().length() > 200 ||
+                p.confidence() == null || p.confidence().compareTo(BigDecimal.ZERO) < 0 ||
+                p.confidence().compareTo(BigDecimal.ONE) > 0 ||
+                (p.estimatedGrams() != null && (p.estimatedGrams().signum() <= 0 ||
+                p.estimatedGrams().compareTo(new BigDecimal("9999999.99")) > 0 ||
+                p.estimatedGrams().setScale(2, RoundingMode.HALF_UP).signum() <= 0)) ||
+                (p.estimationMethod() != null &&
+                        !p.estimationMethod().matches("geometry|default_portion|bbox_approx")) ||
+                (p.scaleSource() != null &&
+                        !p.scaleSource().matches("fixed_camera|plate_override|ref_object:[a-z0-9_]+|default")) ||
+                (p.variant() != null && p.variant().length() > 200) ||
+                (p.variantSource() != null && !p.variantSource().matches("model|default|user")) ||
+                (p.variantOptions() != null && p.variantOptions().size() > 50) ||
+                (p.kcalEstimate() != null && p.kcalEstimate().compareTo(BigDecimal.ZERO) < 0) ||
+                (p.explanation() != null && p.explanation().length() > 1000)) {
+            throw new FoodApiException(HttpStatus.BAD_REQUEST, "Invalid AI prediction.");
+        }
+    }
+
+    private static Map<String, Object> buildDetectionMetadata(Prediction p) {
+        boolean legacy = p.estimationMethod() == null && p.scaleSource() == null
+                && p.variant() == null && p.variantSource() == null
+                && p.variantOptions() == null && p.needsConfirmation() == null
+                && p.kcalEstimate() == null;
+        if (legacy) {
+            return null;
+        }
+        Map<String, Object> metadata = new HashMap<>();
+        metadata.put("estimationMethod", p.estimationMethod());
+        metadata.put("scaleSource", p.scaleSource());
+        metadata.put("variant", p.variant());
+        metadata.put("variantSource", p.variantSource());
+        metadata.put("variantOptions", p.variantOptions() == null ? List.of() : p.variantOptions());
+        boolean needsConfirmation = Boolean.TRUE.equals(p.needsConfirmation()) ||
+                p.variant() == null || "default".equals(p.variantSource());
+        metadata.put("needsConfirmation", needsConfirmation);
+        metadata.put("kcalEstimate", p.kcalEstimate());
+        return metadata;
+    }
+
+    private static RecognitionItem.PortionMethod resolvePortionMethod(Prediction p) {
+        if (p.estimationMethod() == null) {
+            return p.estimatedGrams() == null
+                    ? RecognitionItem.PortionMethod.UNKNOWN : RecognitionItem.PortionMethod.AI_ESTIMATE;
+        }
+        if ("default_portion".equals(p.estimationMethod())) {
+            return RecognitionItem.PortionMethod.UNKNOWN;
+        }
+        if ("geometry".equals(p.estimationMethod()) &&
+                ("plate_override".equals(p.scaleSource()) ||
+                        (p.scaleSource() != null && p.scaleSource().startsWith("ref_object:")))) {
+            return RecognitionItem.PortionMethod.REFERENCE_OBJECT;
+        }
+        return RecognitionItem.PortionMethod.AI_ESTIMATE;
     }
 
     private static BigDecimal normalizedBbox(BigDecimal value) {

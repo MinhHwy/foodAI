@@ -52,6 +52,28 @@ public class FoodImageUploadController {
         return ResponseEntity.ok(ApiResponse.success("Xóa ảnh thành công.", result));
     }
 
+    @GetMapping("/local/{filename:.+}")
+    public ResponseEntity<byte[]> serveLocalFoodImage(@PathVariable("filename") String filename) {
+        java.nio.file.Path resolved = cloudinaryService.resolveLocalImage(filename);
+        if (resolved == null) {
+            return ResponseEntity.notFound().build();
+        }
+        try {
+            byte[] bytes = java.nio.file.Files.readAllBytes(resolved);
+            String lower = filename.toLowerCase(java.util.Locale.ROOT);
+            MediaType mediaType = lower.endsWith(".png") ? MediaType.IMAGE_PNG
+                    : lower.endsWith(".webp") ? MediaType.parseMediaType("image/webp")
+                    : MediaType.IMAGE_JPEG;
+            return ResponseEntity.ok()
+                    .contentType(mediaType)
+                    .header("X-Content-Type-Options", "nosniff")
+                    .header("Cache-Control", "public, max-age=86400")
+                    .body(bytes);
+        } catch (java.io.IOException e) {
+            return ResponseEntity.notFound().build();
+        }
+    }
+
     /**
      * Endpoint kiểm tra trạng thái hoạt động của Image Service
      * Endpoint: GET /api/v1/images/health

@@ -32,6 +32,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -45,16 +46,27 @@ public class FoodDiaryService {
     private final RecognitionItemRepository recognitionItems;
     private final UserSettingsRepository settings;
     private final NutritionCalculator calculator;
+    /** HITL variant/portion resolver; null only in legacy unit tests that predate variants. */
+    private final CatalogSelectionResolver resolver;
 
     public FoodDiaryService(DiaryMealRepository meals, DiaryItemRepository diaryItems,
                             FoodRepository foods, RecognitionItemRepository recognitionItems,
                             UserSettingsRepository settings, NutritionCalculator calculator) {
+        this(meals, diaryItems, foods, recognitionItems, settings, calculator, null);
+    }
+
+    @Autowired
+    public FoodDiaryService(DiaryMealRepository meals, DiaryItemRepository diaryItems,
+                            FoodRepository foods, RecognitionItemRepository recognitionItems,
+                            UserSettingsRepository settings, NutritionCalculator calculator,
+                            CatalogSelectionResolver resolver) {
         this.meals = meals;
         this.diaryItems = diaryItems;
         this.foods = foods;
         this.recognitionItems = recognitionItems;
         this.settings = settings;
         this.calculator = calculator;
+        this.resolver = resolver;
     }
 
     @Transactional
@@ -99,7 +111,8 @@ public class FoodDiaryService {
                     throw new FoodApiException(HttpStatus.CONFLICT, "Recognition item is already in the diary.");
                 }
                 food = recognition.getSelectedFood();
-                if (grams == null && multiplier == null) {
+                if (grams == null && multiplier == null && !requestItem.hasHitlSelection()
+                        && reviewedSelection(recognition) == null) {
                     grams = recognition.getEstimatedGrams();
                     multiplier = recognition.getPortionMultiplier();
                 }
@@ -108,6 +121,19 @@ public class FoodDiaryService {
                         .orElseThrow(() -> notFound("Food not found."));
             }
             requirePublished(food);
+            CatalogSelectionResolver.Selection hitl = hitlSelection(food, recognition, requestItem);
+            if (hitl != null) {
+                if (hitl.grams() == null) {
+                    throw bad("Vui lòng nhập khối lượng hoặc chọn khẩu phần.");
+                }
+                DiaryItem entry = new DiaryItem();
+                entry.setMeal(meal);
+                entry.setFood(food);
+                entry.setRecognitionItem(recognition);
+                writeHitlSnapshot(entry, hitl);
+                diaryItems.save(entry);
+                continue;
+            }
             grams = calculateGrams(food, grams, multiplier);
             multiplier = calculator.multiplier(grams, food, multiplier);
             validateStorageAmounts(grams, multiplier);
@@ -168,12 +194,15 @@ public class FoodDiaryService {
     public DiaryResponse.Meal updateItem(User user, Long mealId, Long itemId,
                                          UpdateDiaryItemRequest request) {
         DiaryMeal meal = ownedMealForUpdate(user, mealId);
-        if (request.foodId() == null && request.consumedGrams() == null &&
-                request.portionMultiplier() == null) {
+        if (request.empty()) {
             throw bad("Provide foodId, consumedGrams or portionMultiplier to update an item.");
         }
         DiaryItem item = diaryItems.findByIdAndMealId(itemId, mealId)
                 .orElseThrow(() -> notFound("Diary item not found."));
+        if (updateHitlItem(item, request)) {
+            diaryItems.save(item);
+            return detail(meal);
+        }
         boolean replacement = request.foodId() != null &&
                 !Objects.equals(request.foodId(), item.getFood() == null ? null : item.getFood().getId());
         if (replacement) {
@@ -182,6 +211,7 @@ public class FoodDiaryService {
             BigDecimal grams = calculateGrams(food, request.consumedGrams(), request.portionMultiplier());
             BigDecimal portion = calculator.multiplier(grams, food, request.portionMultiplier());
             validateStorageAmounts(grams, portion);
+            item.setVariant(null); // the old variant belongs to the old food (FK variant_id, food_id)
             item.setFood(food);
             writeNutritionSnapshot(item, food, grams, portion);
         } else {
@@ -201,10 +231,23 @@ public class FoodDiaryService {
             }
             if (grams == null) grams = item.getConsumedGrams();
             if (grams != null) grams = grams.setScale(2, RoundingMode.HALF_UP);
-            if (reference != null && grams != null)
-                portion = grams.divide(reference, 3, RoundingMode.HALF_UP);
+            if (reference != null && grams != null) {
+                BigDecimal ratio = grams.divide(reference, 3, RoundingMode.HALF_UP);
+                portion = ratio.signum() > 0 ? ratio : null;
+            }
             validateStorageAmounts(grams, portion);
             DiaryResponse.Nutrition nutrition = DiaryNutritionSnapshot.calculate(basis, grams);
+            if (Integer.valueOf(2).equals(basis.get("version")) && (request.consumedGrams() != null || request.portionMultiplier() != null)) {
+                // v2 (HITL) snapshot: keep provenance of the quantity honest after a legacy-style edit.
+                basis = new java.util.LinkedHashMap<>(basis);
+                basis.put("weightSource", request.consumedGrams() != null
+                        ? CatalogSelectionResolver.WeightSource.USER_ENTERED.name()
+                        : CatalogSelectionResolver.WeightSource.LEGACY_MULTIPLIER.name());
+                basis.put("portionKey", null);
+                basis.put("portionLabel", null);
+                basis.put("portionGrams", null);
+                basis.put("quantity", null);
+            }
             item.setNutritionSnapshot(basis);
             item.setConsumedGrams(grams);
             item.setPortionMultiplier(portion);
@@ -250,13 +293,22 @@ public class FoodDiaryService {
             DiaryResponse.Nutrition value = new DiaryResponse.Nutrition(
                     entry.getCaloriesKcal(), entry.getProteinG(), entry.getCarbsG(), entry.getFatG());
             if (!value.complete()) value = null;
+            Map<String, Object> snap = entry.getNutritionSnapshot() == null ? Map.of() : entry.getNutritionSnapshot();
+            RecognitionItem rec = entry.getRecognitionItem();
+            String imageUrl = (rec != null && rec.getSession() != null) ? rec.getSession().getImageUrl() : null;
             responseItems.add(new DiaryResponse.Item(entry.getId(),
                     entry.getFood() == null ? null : entry.getFood().getId(),
-                    entry.getRecognitionItem() == null ? null : entry.getRecognitionItem().getId(),
+                    rec == null ? null : rec.getId(),
                     entry.getFoodNameSnapshot(), entry.getServingLabelSnapshot(),
                     entry.getPortionMultiplier(), entry.getConsumedGrams(), value,
                     value == null ? "UNAVAILABLE" : "CALCULATED", missingReasons(entry),
-                    DiaryNutritionSnapshot.unverified(entry)));
+                    DiaryNutritionSnapshot.unverified(entry),
+                    entry.getVariant() != null ? entry.getVariant().getId() : longValue(snap.get("variantId")),
+                    stringValue(snap.get("variantName")), stringValue(snap.get("customVariantName")),
+                    stringValue(snap.get("portionKey")), stringValue(snap.get("weightSource")),
+                    stringValue(snap.get("foodName")),
+                    imageUrl, rec == null ? null : rec.getBboxX(), rec == null ? null : rec.getBboxY(),
+                    rec == null ? null : rec.getBboxWidth(), rec == null ? null : rec.getBboxHeight()));
         }
         DiaryResponse.Summary summary = NutritionSummary.of(responseItems.stream().map(DiaryResponse.Item::nutrition).toList(),
                 responseItems.stream().anyMatch(DiaryResponse.Item::unverified));
@@ -293,10 +345,125 @@ public class FoodDiaryService {
         entry.setFatG(nutrition == null ? null : nutrition.fatG());
     }
 
+    // ------------------------------------------------------------------ HITL (variant + portion)
+
+    /** The user selection stored on the recognition item at review time (RecognitionService.confirm). */
+    @SuppressWarnings("unchecked")
+    static Map<String, Object> reviewedSelection(RecognitionItem recognition) {
+        if (recognition == null || recognition.getDetectionMetadata() == null) return null;
+        Object value = recognition.getDetectionMetadata().get("userSelection");
+        return value instanceof Map<?, ?> map ? (Map<String, Object>) map : null;
+    }
+
+    /**
+     * Returns a resolved HITL selection, or null when the item uses the legacy food-only path
+     * (no variant/portion in the request and no reviewed selection on the recognition item).
+     * Request fields win over the reviewed selection, field group by field group.
+     */
+    private CatalogSelectionResolver.Selection hitlSelection(Food food, RecognitionItem recognition,
+                                                             CreateDiaryMealRequest.Item request) {
+        Map<String, Object> reviewed = reviewedSelection(recognition);
+        boolean requestHitl = request.hasHitlSelection();
+        if (!requestHitl && reviewed == null) return null;
+        requireResolver();
+        boolean requestVariant = request.variantId() != null || request.customVariantName() != null;
+        Long variantId = requestVariant ? request.variantId() : reviewed == null ? null : longValue(reviewed.get("variantId"));
+        String custom = requestVariant ? request.customVariantName() : reviewed == null ? null : stringValue(reviewed.get("customVariantName"));
+        String portionKey = request.portionKey();
+        BigDecimal quantity = request.quantity();
+        BigDecimal grams = request.consumedGrams();
+        if (grams == null && (portionKey == null || portionKey.isBlank())) {
+            if (request.portionMultiplier() != null) {
+                portionKey = "MEDIUM";
+                quantity = request.portionMultiplier();
+            } else if (reviewed != null) {
+                portionKey = stringValue(reviewed.get("portionKey"));
+                quantity = DiaryNutritionSnapshot.decimal(reviewed, "quantity");
+                if (portionKey == null && "USER_ENTERED".equals(reviewed.get("weightSource")))
+                    grams = recognition.getEstimatedGrams();
+            }
+        }
+        return resolver.select(food, variantId, custom, portionKey, quantity, grams);
+    }
+
+    /** HITL edit. Returns false when the request only touches legacy fields (handled by the old path). */
+    private boolean updateHitlItem(DiaryItem item, UpdateDiaryItemRequest request) {
+        boolean hasPortion = request.portionKey() != null && !request.portionKey().isBlank();
+        if (request.variantId() == null && request.customVariantName() == null && !hasPortion) return false;
+        requireResolver();
+        Long currentFoodId = item.getFood() == null ? null : item.getFood().getId();
+        Long currentVariantId = item.getVariant() == null ? null : item.getVariant().getId();
+        boolean foodChanged = request.foodId() != null && !Objects.equals(request.foodId(), currentFoodId);
+        boolean variantChanged = request.variantId() != null && !Objects.equals(request.variantId(), currentVariantId);
+        Food food = foodChanged ? foods.findById(request.foodId()).orElseThrow(() -> notFound("Food not found."))
+                : item.getFood();
+        if (food == null) throw bad("This historical item has no catalog food; choose a food first.");
+        requirePublished(food);
+        Long variantId = request.variantId() != null ? request.variantId() : foodChanged ? null : currentVariantId;
+        String custom = request.customVariantName() != null ? request.customVariantName()
+                : (foodChanged || variantChanged) ? null : stringValue(DiaryNutritionSnapshot.basis(item).get("customVariantName"));
+        BigDecimal grams = request.consumedGrams();
+        if (grams == null && !hasPortion) grams = item.getConsumedGrams();
+        CatalogSelectionResolver.Selection s = resolver.select(food, variantId, custom,
+                hasPortion ? request.portionKey() : null, request.quantity(), grams);
+        boolean identityChanged = foodChanged || variantChanged || request.customVariantName() != null;
+        if (!identityChanged && !hasPortion && request.consumedGrams() == null) {
+            return true; // same variant re-sent without a quantity change: nothing to update
+        }
+        if (identityChanged) {
+            item.setFood(food);
+            writeHitlSnapshot(item, s);
+            return true;
+        }
+        // Same food/variant: only the quantity changes. The frozen nutrition basis is kept
+        // (catalog updates never rewrite history); only portion metadata and grams change.
+        Map<String, Object> basis = new java.util.LinkedHashMap<>(DiaryNutritionSnapshot.basis(item));
+        basis.put("portionKey", s.portion() == null ? null : s.portion().getPortionKey().name());
+        basis.put("portionLabel", s.portion() == null ? null : s.portion().getLabelVi());
+        basis.put("portionGrams", s.portion() == null ? null : s.portion().getGrams());
+        basis.put("quantity", s.quantity());
+        basis.put("weightSource", s.weightSource().name());
+        BigDecimal portion = s.portionMultiplier();
+        validateStorageAmounts(s.grams(), portion);
+        item.setNutritionSnapshot(basis);
+        item.setConsumedGrams(s.grams());
+        item.setPortionMultiplier(portion);
+        if (s.portion() != null) item.setServingLabelSnapshot(s.portion().getLabelVi());
+        setNutrition(item, DiaryNutritionSnapshot.calculate(basis, s.grams()));
+        return true;
+    }
+
+    private void writeHitlSnapshot(DiaryItem entry, CatalogSelectionResolver.Selection s) {
+        BigDecimal portion = s.portionMultiplier();
+        validateStorageAmounts(s.grams(), portion);
+        entry.setVariant(s.variant());
+        entry.setFoodNameSnapshot(s.displayName());
+        entry.setServingLabelSnapshot(s.portion() != null ? s.portion().getLabelVi() : s.food().getStandardServingLabel());
+        entry.setPortionMultiplier(portion);
+        entry.setConsumedGrams(s.grams());
+        entry.setNutritionSnapshot(resolver.snapshot(s));
+        setNutrition(entry, resolver.nutrition(s));
+    }
+
+    private void requireResolver() {
+        if (resolver == null) throw new FoodApiException(HttpStatus.SERVICE_UNAVAILABLE, "Variant catalog is unavailable.");
+    }
+
+    static Long longValue(Object value) {
+        if (value == null) return null;
+        if (value instanceof Number n) return n.longValue();
+        try { return Long.valueOf(value.toString()); } catch (NumberFormatException ex) { return null; }
+    }
+
+    static String stringValue(Object value) {
+        return value == null ? null : value.toString();
+    }
+
     private static List<String> missingReasons(DiaryItem entry) {
         List<String> reasons = new ArrayList<>();
         if (entry.getConsumedGrams() == null) reasons.add("QUANTITY_UNKNOWN");
         Map<String, Object> basis = DiaryNutritionSnapshot.basis(entry);
+        if (Boolean.TRUE.equals(basis.get("isOtherVariant"))) reasons.add("CUSTOM_VARIANT");
         if (basis.get("calories") == null || basis.get("protein") == null ||
                 basis.get("carbs") == null || basis.get("fat") == null) reasons.add("NUTRITION_PENDING");
         return reasons;
@@ -316,9 +483,16 @@ public class FoodDiaryService {
     }
 
     private static void validateStorageAmounts(BigDecimal grams, BigDecimal portion) {
-        if ((grams != null && (grams.signum() <= 0 || grams.compareTo(new BigDecimal("9999999.99")) > 0)) ||
-                (portion != null && (portion.signum() <= 0 || portion.compareTo(new BigDecimal("999999.999")) > 0))) {
-            throw bad("Portion exceeds supported database range.");
+        if (grams != null) {
+            if (grams.compareTo(NutritionCalculator.MIN_ITEM_GRAMS) < 0) {
+                throw bad("Khối lượng phải lớn hơn hoặc bằng 0,01 g.");
+            }
+            if (grams.compareTo(NutritionCalculator.MAX_ITEM_GRAMS) > 0) {
+                throw bad("Khối lượng không được vượt quá 5.000 g.");
+            }
+        }
+        if (portion != null && (portion.signum() <= 0 || portion.compareTo(new BigDecimal("999999.999")) > 0)) {
+            throw bad("Số khẩu phần không hợp lệ.");
         }
     }
 

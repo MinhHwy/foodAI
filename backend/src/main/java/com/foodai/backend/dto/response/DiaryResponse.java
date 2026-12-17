@@ -25,7 +25,28 @@ public final class DiaryResponse {
     public record Item(Long id, Long foodId, Long recognitionItemId,
                        String foodName, String servingLabel, BigDecimal portionMultiplier,
                        BigDecimal consumedGrams, Nutrition nutrition, String calculationStatus,
-                       List<String> missingReasons, boolean unverified) {}
+                       List<String> missingReasons, boolean unverified,
+                       Long variantId, String variantName, String customVariantName,
+                       String portionKey, String weightSource, String baseFoodName,
+                       String imageUrl, BigDecimal bboxX, BigDecimal bboxY,
+                       BigDecimal bboxWidth, BigDecimal bboxHeight) {
+        public Item(Long id, Long foodId, Long recognitionItemId, String foodName, String servingLabel,
+                    BigDecimal portionMultiplier, BigDecimal consumedGrams, Nutrition nutrition,
+                    String calculationStatus, List<String> missingReasons, boolean unverified) {
+            this(id, foodId, recognitionItemId, foodName, servingLabel, portionMultiplier, consumedGrams,
+                    nutrition, calculationStatus, missingReasons, unverified, null, null, null, null, null, null,
+                    null, null, null, null, null);
+        }
+        public Item(Long id, Long foodId, Long recognitionItemId, String foodName, String servingLabel,
+                    BigDecimal portionMultiplier, BigDecimal consumedGrams, Nutrition nutrition,
+                    String calculationStatus, List<String> missingReasons, boolean unverified,
+                    Long variantId, String variantName, String customVariantName,
+                    String portionKey, String weightSource, String baseFoodName) {
+            this(id, foodId, recognitionItemId, foodName, servingLabel, portionMultiplier, consumedGrams,
+                    nutrition, calculationStatus, missingReasons, unverified, variantId, variantName,
+                    customVariantName, portionKey, weightSource, baseFoodName, null, null, null, null, null);
+        }
+    }
 
     public record Meal(Long id, MealType mealType, LocalDateTime eatenAtUtc,
                        LocalDate localMealDate, DiaryMeal.SourceType sourceType,

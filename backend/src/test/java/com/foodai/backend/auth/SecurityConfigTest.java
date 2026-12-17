@@ -19,12 +19,14 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.data.domain.Page;
 import com.foodai.backend.controller.AuditLogController;
+import com.foodai.backend.controller.FoodImageUploadController;
 import com.foodai.backend.entity.User;
 import com.foodai.backend.repository.UserRepository;
 import com.foodai.backend.service.AuditLogService;
+import com.foodai.backend.service.CloudinaryService;
 import com.foodai.backend.admin.*;
 
-@WebMvcTest(controllers={AuditLogController.class,AdminResourceController.class})
+@WebMvcTest(controllers={AuditLogController.class,AdminResourceController.class,FoodImageUploadController.class})
 @Import(SecurityConfig.class)
 class SecurityConfigTest {
     @Autowired MockMvc mvc;
@@ -34,6 +36,7 @@ class SecurityConfigTest {
     @MockitoBean AuditLogService audit;
     @MockitoBean AdminReadService reads;
     @MockitoBean AdminMutationService mutations;
+    @MockitoBean CloudinaryService cloudinaryService;
 
     @org.junit.jupiter.api.BeforeEach void useActualSecurityChainWithoutDuplicateServletJwtRegistration() {
         // Exercise the production chain, including its JWT filter once. A standalone
@@ -129,5 +132,16 @@ class SecurityConfigTest {
                         .string("Access-Control-Allow-Origin", "http://127.0.0.1:5500"))
                 .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.header()
                         .string("Access-Control-Expose-Headers", org.hamcrest.Matchers.containsString("ETag")));
+    }
+
+    @Test
+    void securityConfigPermitsGetLocalImagesAndProtectsUploadAndRecognition() throws Exception {
+        when(cloudinaryService.resolveLocalImage("food_1734420000000_0123456789abcdef0123456789abcdef.jpg")).thenReturn(null);
+        mvc.perform(get("/api/v1/images/local/food_1734420000000_0123456789abcdef0123456789abcdef.jpg"))
+                .andExpect(status().isNotFound());
+        mvc.perform(post("/api/v1/images/upload"))
+                .andExpect(status().isUnauthorized());
+        mvc.perform(post("/api/v1/recognitions/sessions").contentType("application/json").content("{}"))
+                .andExpect(status().isUnauthorized());
     }
 }

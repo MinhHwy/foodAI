@@ -94,7 +94,11 @@ const foodImageApi = {
 	async upload(file) {
 		const formData = new FormData();
 		formData.append("file", file);
-		return apiResponseData(await apiFetch("/api/v1/images/upload", { method: "POST", formData }));
+		const data = apiResponseData(await apiFetch("/api/v1/images/upload", { method: "POST", formData }));
+		if (data && typeof data.secureUrl === "string" && data.secureUrl.startsWith("/") && API_BASE) {
+			return { ...data, secureUrl: `${API_BASE}${data.secureUrl}` };
+		}
+		return data;
 	}
 };
 

@@ -65,6 +65,7 @@ public class SecurityConfig {
 						.requestMatchers("/api/v1/auth/**").permitAll()
 						.requestMatchers("/api/v1/internal/recognitions/**").permitAll()
 						.requestMatchers("/api/health", "/api/v1/images/health").permitAll()
+						.requestMatchers(HttpMethod.GET, "/api/v1/images/local/*").permitAll()
 						.requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
 						.requestMatchers(HttpMethod.GET, "/api/v1/audit-logs", "/api/v1/audit-logs/**").hasRole("ADMIN")
 						.requestMatchers("/api/v1/audit-logs", "/api/v1/audit-logs/**").denyAll()

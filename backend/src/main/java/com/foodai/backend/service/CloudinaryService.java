@@ -25,4 +25,11 @@ public interface CloudinaryService {
      * @return Kết quả xóa
      */
     Map<String, Object> deleteImage(String publicId);
+
+    /**
+     * Resolve a locally stored fallback food image path when local storage fallback is active.
+     */
+    default java.nio.file.Path resolveLocalImage(String filename) {
+        return null;
+    }
 }

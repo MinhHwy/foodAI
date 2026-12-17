@@ -17,7 +17,9 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 /** Higher priority than the existing BE-05 fallback advice; does not change other modules. */
 @Order(Ordered.HIGHEST_PRECEDENCE)
-@RestControllerAdvice(assignableTypes = {RecognitionController.class, FoodDiaryController.class, AiRecognitionResultsController.class})
+@RestControllerAdvice(assignableTypes = {RecognitionController.class, FoodDiaryController.class, AiRecognitionResultsController.class,
+        com.foodai.backend.food.controller.FoodVariantController.class,
+        com.foodai.backend.nutrition.controller.NutritionPreviewController.class})
 public class FoodApiExceptionHandler {
     @ExceptionHandler({org.springframework.dao.PessimisticLockingFailureException.class,
             org.springframework.dao.OptimisticLockingFailureException.class})
