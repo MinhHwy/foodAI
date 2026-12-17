@@ -41,6 +41,9 @@ async function registerAndLogin(p, email) {
     assert.equal(registered.status(), 201, 'Registration failed');
     const cors = (await registered.allHeaders())['access-control-allow-origin'];
     assert.equal(cors, cfg.frontend, 'CORS origin is not the real frontend origin');
+    await login(p,email);
+}
+async function login(p,email) {
     const login = p.locator('form[data-auth-form="auth-login"]');
     await login.locator('[name="email"]').fill(email); await login.locator('[name="password"]').fill(password);
     const [logged] = await Promise.all([
@@ -48,6 +51,8 @@ async function registerAndLogin(p, email) {
         login.locator('[type="submit"]').click()
     ]);
     assert.equal(logged.status(), 200);
+    await p.waitForFunction(() => state.authenticated && ['dashboard','onboarding'].includes(state.view));
+    if (await p.evaluate(()=>state.view==='onboarding')) await p.locator('[data-action=ob-skip]').first().click();
     await p.waitForFunction(() => state.authenticated && state.view === 'dashboard' && !state.dashboardLoading);
     assert.ok(await p.evaluate(() => Boolean(localStorage.getItem('foodai-token'))));
 }
@@ -58,9 +63,325 @@ async function browserApi(endpoint, method='GET', body) {
     },{base:cfg.backend,endpoint,method,body});
 }
 
+async function scan(file, version) {
+    await page.goto(cfg.frontend);
+    await page.waitForFunction(() => state.authenticated && !state.dashboardLoading);
+    await page.locator('[data-action=recognition-upload]').first().click();
+    const start = Date.now();
+    const [upload] = await Promise.all([
+        page.waitForResponse(r => r.url() === cfg.backend+'/api/v1/images/upload' && r.request().method() === 'POST'),
+        page.locator('#food-file').setInputFiles(file)
+    ]);
+    assert.equal(upload.status(), 200);
+    const url = new URL((await upload.json()).data.secureUrl);
+    assert.equal(url.origin, 'https://res.cloudinary.com');
+    const uploaded = Date.now();
+    await page.waitForFunction(() => ['FAILED','COMPLETED','REJECTED'].includes(state.recognitionSession?.status)
+        || state.recognitionError, null, {timeout:110000});
+    const session = await page.evaluate(() => state.recognitionSession);
+    assert.equal(session?.status, 'COMPLETED');
+    assert.equal(session.modelVersion, version);
+    assert.equal(session.isMocked, false);
+    assert.equal(new Set(session.items.map(i => i.id)).size, session.items.length);
+    for (const item of session.items) {
+        assert.equal(item.status,'PREDICTED');
+        for (const [c, size] of [[item.bboxX,item.bboxWidth],[item.bboxY,item.bboxHeight]]) {
+            assert.ok(Number.isFinite(c) && size > 0 && c-size/2 >= -1e-6 && c+size/2 <= 1.000001);
+        }
+    }
+    console.log('session',session.sessionId,version,'upload ms',uploaded-start,'scan ms',Date.now()-uploaded,
+        session.items.map(i => i.predictedLabel));
+    return session;
+}
+
+async function checkBoxes(items) {
+    for (const width of [390,1440]) {
+        await page.setViewportSize({width,height:950});
+        await page.locator('.recog-box').first().waitFor();
+        assert.equal(await page.locator('.recog-box').count(),items.length);
+        for (const i of items) {
+            const errors = await page.locator('[data-box-item="'+i.id+'"]').evaluate(async (box,item) => {
+                const img = box.parentElement.querySelector('img');
+                await img.decode();
+                const a = img.getBoundingClientRect(), b = box.getBoundingClientRect();
+                return [b.x+b.width/2-a.x-a.width*item.bboxX, b.y+b.height/2-a.y-a.height*item.bboxY,
+                    b.width-a.width*item.bboxWidth, b.height-a.height*item.bboxHeight];
+            },i);
+            assert.ok(errors.every(n => Math.abs(n)<2), 'box offsets '+errors);
+        }
+        await shot('boxes-'+width);
+    }
+}
+
+async function saveScan(mode, s, date) {
+    const base = cfg.backend+'/api/v1';
+    let posts = 0, patches = 0;
+    function count(r) {
+        if (r.method()==='POST' && r.url()===base+'/diary/meals') posts++;
+        if (r.method()==='PATCH' && r.url().endsWith('/review')) patches++;
+    }
+    page.on('request',count);
+    const items = s.items;
+    if (mode==='mixed') await checkBoxes(items);
+    const [a,b] = items;
+    if (mode==='mixed') assert.ok(items.every(i=>i.estimatedGrams==null));
+    const expected = new Map(items.map((i,n)=>[i.id,[0.01,183.5,93.75,125][n]]));
+    if (mode==='same-class') expected.set(a.id,215.75);
+    if (mode==='combo') {
+        expected.delete(items.at(-1).id);
+        expected.set(items[2].id,null);
+    }
+    for (const i of items) {
+        assert.ok(i.predictedFoodId);
+        await page.locator('#recog-grams-'+i.id).fill(String(expected.get(i.id) ?? ''));
+    }
+    const open = page.locator('[data-action=recognition-save]');
+    await open.click();
+    const modal = page.locator('.recognition-save-dialog');
+    const second = modal.locator('#save-grams-'+b.id);
+    await second.fill('325.5');
+    await page.keyboard.press('Escape');
+    await modal.waitFor({state:'hidden'});
+    await open.click();
+    assert.equal(Number(await second.inputValue()),325.5);
+    if (mode==='combo') await modal.locator('[data-log-item="'+items.at(-1).id+'"]').uncheck();
+    await modal.locator('[data-action=meal-choice]').first().click();
+    await modal.locator('input[type=date]').fill(date);
+    const save = modal.locator('[data-action=save-meal]');
+    for (const invalid of ['0','0.001','145.678','10000000']) {
+        await second.fill(invalid);
+        await save.click();
+        await page.waitForFunction(()=>!document.querySelector('[data-action=save-meal]')?.disabled);
+        assert.equal(patches,0);
+        assert.equal(posts,0);
+    }
+    await second.fill(String(expected.get(b.id)));
+    const daily = '/api/v1/diary/daily?date='+date;
+    const before = await browserApi(daily);
+    assert.equal(before.status,200);
+    assert.ok(!before.body.data.meals.flatMap(m=>m.items).some(i=>expected.has(i.recognitionItemId)));
+    const [response] = await Promise.all([
+        page.waitForResponse(r=>r.url()===base+'/diary/meals' && r.request().method()==='POST'),
+        save.evaluate(el=>{ el.click(); el.click(); })
+    ]);
+    assert.equal(response.status(),201);
+    const meal = (await response.json()).data;
+    assert.equal(meal.items.length,expected.size);
+    assert.equal(posts,1);
+    assert.equal(patches,expected.size);
+    const after = await browserApi('/api/v1/recognitions/'+s.sessionId);
+    assert.equal(after.status,200);
+    for (const i of items) {
+        const reviewed = after.body.data.items.find(r=>r.id===i.id);
+        for (const key of ['bboxX','bboxY','bboxWidth','bboxHeight']) assert.equal(reviewed[key],i[key]);
+        assert.equal(reviewed.status,expected.has(i.id)?'CONFIRMED':'PREDICTED');
+        if (!expected.has(i.id)) continue;
+        const row = meal.items.find(r=>r.recognitionItemId===i.id);
+        assert.equal(row.foodId,i.predictedFoodId);
+        assert.equal(row.foodName,i.predictedFoodName);
+        assert.equal(row.consumedGrams,expected.get(i.id));
+    }
+    await page.waitForFunction(()=>state.view==='diary' && !state.diaryLoading && !state.diaryError);
+    await page.reload();
+    await page.waitForFunction(()=>state.authenticated && state.view==='diary' && !state.diaryLoading);
+    await page.locator('#diary-date-picker').fill(date);
+    await page.waitForFunction(id=>!state.diaryLoading && state.diaryMeals.some(m=>m.id===id),meal.id);
+    for (const row of meal.items) {
+        const card = page.locator('.diary-food[data-meal-id="'+meal.id+'"][data-item-id="'+row.id+'"]');
+        const edit = card.locator('[data-action=diary-edit-grams]');
+        assert.equal(await edit.getAttribute('data-grams'),String(row.consumedGrams??''));
+        assert.equal(await edit.getAttribute('data-food-name'),row.foodName);
+    }
+    if (mode==='mixed') {
+        const row = meal.items.find(r=>r.recognitionItemId===a.id);
+        for (const grams of [111.11,0.01]) {
+            const edit = await browserApi('/api/v1/diary/meals/'+meal.id+'/items/'+row.id,'PUT',{consumedGrams:grams});
+            assert.equal(edit.status,200);
+            const check = (await browserApi(daily)).body.data.meals.find(m=>m.id===meal.id);
+            assert.equal(check.items.find(i=>i.id===row.id).consumedGrams,grams);
+        }
+    }
+    if (mode==='combo') {
+        const row = meal.items.find(r=>r.recognitionItemId===b.id);
+        const swap = page.locator('.diary-food[data-meal-id="'+meal.id+'"][data-item-id="'+row.id+'"]');
+        const expand = swap.locator('xpath=ancestor::details[not(@open)]/summary').first();
+        if (await expand.count()) await expand.click();
+        await swap.locator('summary.diary-menu-trigger').click();
+        await swap.locator('[data-action=diary-swap-food]').click();
+        await page.locator('#diary-swap-search').fill(a.predictedFoodName);
+        const [edit] = await Promise.all([
+            page.waitForResponse(r=>r.request().method()==='PUT' && r.url()===base+'/diary/meals/'+meal.id+'/items/'+row.id),
+            page.locator('#diary-swap-results [data-swap-food-id="'+a.predictedFoodId+'"]').click()
+        ]);
+        assert.equal(edit.status(),200);
+        const payload = edit.request().postDataJSON();
+        assert.equal(payload.consumedGrams,row.consumedGrams);
+        assert.equal(payload.foodId,a.predictedFoodId);
+        row.foodId = a.predictedFoodId;
+        row.foodName = a.predictedFoodName;
+    }
+    page.off('request',count);
+    console.log('meal',meal.id,JSON.stringify(meal.items.map(r=>[r.id,r.recognitionItemId,r.foodId,r.foodName,r.consumedGrams])));
+    return {date,meal,sessionId:s.sessionId};
+}
+
+async function demo20() {
+    assert.equal(process.env.FOODAI_REAL_SERVICES_E2E,'true');
+    assert.equal(cfg.frontend,'http://127.0.0.1:5500');
+    assert.match(cfg.backend,/^http:\/\/127\.0\.0\.1:808[01]$/);
+    assert.ok(process.env.FOODAI_PHASE1_STAGING_OWNER && process.env.FOODAI_STAGING_SERVER_UUID && process.env.FOODAI_STAGING_HOSTNAME);
+    assert.equal(process.env.DB_URL,'jdbc:mysql://127.0.0.1:3306/foodai_staging?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Ho_Chi_Minh');
+    browser = await chromium.launch({headless:true,channel:cfg.channel});
+    context = await browser.newContext({locale:'vi-VN',timezoneId:'Asia/Bangkok',reducedMotion:'reduce'});
+    page = await context.newPage();
+    monitor(page);
+    await registerAndLogin(page,userA);
+    console.log('QA user ID',await page.evaluate(()=>state.user.id || state.user.userId));
+    if (cfg.acceptance) {
+        await step('I1 demo20RealImages',()=>demo20RealImages(cfg.acceptance));
+        return;
+    }
+    const saved = [];
+    const samples = [
+        ['pho','pho.png',['pho_bo']],
+        ['mixed','mixed.png',['banh_xeo','pho_bo'],'2026-12-15'],
+        ['same-class','same-class.png',['pho_bo','pho_bo'],'2026-12-16'],
+        ['blank','blank.png',[]],
+        ['combo',cfg.combo,['goi_cuon','banh_bao','chao_long','banh_xeo'],'2026-12-16'],
+        ['tray',cfg.tray,['ca','canh','rau','thit_kho_trung']],
+        ['drawing',cfg.drawing,['cuon','taco','sandwich','mi_nuoc']]
+    ];
+    for (const [name,file,labels,date] of samples) {
+        await step('I4 scannerThroughLauncher '+name,async()=>{
+            const s = await scan(path.resolve(cfg.fixtures,file),'foodai-scanner-v3.1');
+            assert.deepEqual(s.items.map(i=>i.predictedLabel).sort(),[...labels].sort());
+            if (date) saved.push(await saveScan(name,s,date));
+        },Boolean(file));
+    }
+    await step('I5 re-login and compare diary rows',async()=>{
+        await context.close();
+        context = await browser.newContext();
+        page = await context.newPage();
+        await page.goto(cfg.frontend);
+        await login(page,userA);
+        for (const {date,meal} of saved) {
+            for (const endpoint of ['/diary/daily?date='+date,'/diary/history?from='+date+'&to='+date]) {
+                const result = await browserApi('/api/v1'+endpoint);
+                assert.equal(result.status,200);
+                const rows = result.body.data.meals.find(m=>m.id===meal.id).items;
+                assert.equal(rows.length,meal.items.length);
+                for (const i of meal.items) {
+                    const row = rows.find(r=>r.id===i.id);
+                    for (const key of ['recognitionItemId','foodId','foodName','consumedGrams']) assert.equal(row[key],i[key]);
+                }
+            }
+        }
+        assert.deepEqual(diagnostics.console.filter(e=>e.kind==='pageerror'),[]);
+    },saved.length>0);
+}
+
+// Acceptance JSON lives outside Git. One record per independent setup:
+// {setup,file,kind:"single"|"variant"|"hidden"|"tray"|"tools",reference?,items:[{label,box:[cx,cy,w,h],grams?}]}.
+function group(label) {
+    return ['banh_mi_thit','banh_mi_khong'].includes(label) ? 'banh_mi' : label;
+}
+
+function overlap([x,y,w,h], {bboxX:u,bboxY:v,bboxWidth:a,bboxHeight:b}) {
+    const dx = Math.max(0, Math.min(x+w/2,u+a/2)-Math.max(x-w/2,u-a/2));
+    const dy = Math.max(0, Math.min(y+h/2,v+b/2)-Math.max(y-h/2,v-b/2));
+    return dx*dy/(w*h+a*b-dx*dy);
+}
+
+// Augmenting paths prevent an ambiguous first match from stealing the only box of another portion.
+function match(parts, predictions, broad) {
+    const owner = new Map();
+    function assign(index, seen) {
+        const part = parts[index];
+        for (const p of predictions) {
+            if (seen.has(p) || overlap(part.box,p)<0.5) continue;
+            if (broad ? group(part.label)!==group(p.predictedLabel) : part.label!==p.predictedLabel) continue;
+            seen.add(p);
+            if (!owner.has(p) || assign(owner.get(p),seen)) {
+                owner.set(p,index);
+                return true;
+            }
+        }
+        return false;
+    }
+    parts.forEach((_,i)=>assign(i,new Set()));
+    return new Map([...owner].map(([p,i])=>[i,p]));
+}
+
+async function demo20RealImages(manifest) {
+    const samples = JSON.parse(fs.readFileSync(manifest,'utf8'));
+    const labels = 'banh_bao banh_can banh_cuon banh_khot banh_mi banh_xeo bun_bo bun_cha ca_chien chao_long com_ga com_tam ga_nuong ga_ran goi_cuon mi_quang nem_nuong pho_bo thit_kho_trung xoi_man'.split(' ');
+    const variants = ['banh_mi_thit','banh_mi_khong'];
+    const references = ['plate','chopstick','spoon'];
+    const root = path.dirname(manifest);
+    const hashes = new Set(), setups = new Set();
+    for (const s of samples) {
+        assert.ok(s.setup && !setups.has(s.setup));
+        setups.add(s.setup);
+        assert.ok(['single','variant','hidden','tray','tools'].includes(s.kind));
+        const file = fs.realpathSync(path.resolve(root,s.file));
+        assert.ok(file.startsWith(fs.realpathSync(root)+path.sep) && /\.(jpg|jpeg|webp|png)$/i.test(file));
+        const hash = require('node:crypto').createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+        assert.ok(!hashes.has(hash));
+        hashes.add(hash);
+        assert.ok(s.kind==='tray' ? s.items.length>=3 && s.items.length<=5 : s.items.length===(s.kind==='tools'?0:1));
+        for (const p of s.items) {
+            assert.ok(labels.includes(group(p.label)));
+            if (s.kind==='hidden') assert.equal(p.label,'banh_mi');
+            if (s.kind==='variant') assert.ok(variants.includes(p.label));
+            assert.equal(p.box.length,4);
+            assert.ok(p.box.every(Number.isFinite) && p.box[2]>0 && p.box[3]>0);
+            for (const n of [0,1]) assert.ok(p.box[n]-p.box[n+2]/2>=0 && p.box[n]+p.box[n+2]/2<=1);
+            if (p.grams!=null) assert.ok(Number.isFinite(p.grams) && p.grams>0 && references.includes(s.reference));
+        }
+    }
+    const trays = samples.filter(s=>s.kind==='tray');
+    assert.equal(trays.length,10);
+    assert.ok(trays.some(s=>new Set(s.items.map(p=>p.label)).size<s.items.length));
+    assert.ok(trays.some(s=>variants.every(v=>s.items.some(p=>p.label===v))));
+    assert.ok(trays.some(s=>s.items.some(p=>p.grams!=null)));
+    for (const k of ['hidden','tools']) assert.ok(samples.some(s=>s.kind===k));
+    const scores = {}, weight = {};
+    for (const s of samples) {
+        const {items} = await scan(path.resolve(root,s.file),'foodai-yolov8-v2');
+        const pairs = match(s.items,items,s.kind==='single');
+        const key = s.kind==='single' ? group(s.items[0].label) : s.kind==='variant' ? s.items[0].label : s.kind;
+        const correct = pairs.size===s.items.length && pairs.size===items.length &&
+            (s.kind!=='hidden' || items[0].predictedFoodId==null);
+        (scores[key] ??= []).push(correct);
+        console.log('I1',s.setup,'missing',s.items.length-pairs.size,'extra',items.length-pairs.size);
+        s.items.forEach((p,i)=>{
+            if (p.grams==null) return;
+            const estimate = pairs.get(i)?.estimatedGrams;
+            const ok = estimate!=null && Math.abs(estimate-p.grams)<=0.25*p.grams;
+            for (const name of ['total',group(p.label),s.reference]) {
+                const row = weight[name] ??= {parts:0,estimated:0,correct:0};
+                row.parts++;
+                if (estimate!=null) row.estimated++;
+                if (ok) row.correct++;
+            }
+        });
+    }
+    console.log('I1 by group',scores,'weighedPortions',weight);
+    for (const key of [...labels,...variants]) {
+        assert.equal(scores[key]?.length,5,key);
+        assert.ok(scores[key].filter(Boolean).length>=4,key);
+    }
+    assert.ok(scores.tray.filter(Boolean).length>=8 && scores.hidden.every(Boolean) && scores.tools.every(Boolean));
+    for (const key of labels) assert.ok(samples.filter(s=>s.items.some(p=>p.grams!=null && group(p.label)===key)).length>=3,key);
+    for (const ref of references) assert.ok(weight[ref]?.parts>0,ref);
+    assert.ok(weight.total.correct>=0.8*weight.total.parts);
+    console.log('PASS I1 demo20RealImages weighedPortions');
+}
+
 (async()=>{
  let meal,payload,session,diaryPosts=0;
  try {
+  if (cfg.demo20) { await demo20(); return; }
   assert.equal(cfg.aiMode,'REAL_YOLO_REAL_CLOUDINARY');
   browser=await chromium.launch({headless:true});context=await browser.newContext({viewport:{width:1440,height:1000},locale:'vi-VN',timezoneId:'Asia/Bangkok'});page=await context.newPage();monitor(page);
   page.on('request',r=>{if(r.url()===cfg.backend+'/api/v1/diary/meals'&&r.method()==='POST')diaryPosts++;});
@@ -106,7 +427,7 @@ async function browserApi(endpoint, method='GET', body) {
   await step('07 no core API error or page exception',async()=>{
    assert.deepEqual(diagnostics.apiErrors,[]);assert.deepEqual(diagnostics.console.filter(x=>x.kind==='pageerror'),[]);
   },auth);
- }catch(e){cases.push({name:'runner',status:'FAIL',error:e.message});}
+ }catch(e){console.error('runner',e.message);cases.push({name:'runner',status:'FAIL',error:e.message});}
  finally{
   out.counts={PASS:cases.filter(c=>c.status==='PASS').length,FAIL:cases.filter(c=>c.status==='FAIL').length,SKIP:cases.filter(c=>c.status==='SKIP').length};
   out.totalDiaryPosts=diaryPosts;fs.writeFileSync(path.join(cfg.artifacts,'results.json'),JSON.stringify(out,null,2));await browser?.close();process.exitCode=out.counts.FAIL?1:0;

@@ -1,9 +1,16 @@
 ---
 task: ai-demo-20
 stage: implement
-status: draft
 owner: dyuuanq05
 started_at: 2026-12-15 19:45
+status: approved
+approved_by: dyuuanq05
+approved_at: 2026-12-17 11:13 +0700
+content_hash: sha256:81033ce120757b74
+inputs:
+  01-requirement.md: sha256:83483853da8ad928
+  02-contract.md: sha256:234f16d06b11bc2c
+  03-plan.md: sha256:66d1cddd03b94301
 ---
 
 # ai-demo-20 · Implement
