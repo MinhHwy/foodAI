@@ -1,29 +1,57 @@
 # Production Cloud VM Overlay with Automatic HTTPS (Caddy + Let's Encrypt)
-# Usage: docker compose -f compose.yaml -f compose.prod.yaml up -d --build
+# Usage:
+#   ./scripts/deploy-prod.sh
+#   (or manually: docker compose -p foodai -f compose.yaml -f compose.prod.yaml --env-file .env up -d --build)
+#
+# Security guarantees:
+# - Strips local HTTP port 8088 from `frontend` (`ports: !reset []`).
+# - Only `caddy` binds public ports 80/tcp, 443/tcp, and 443/udp.
+# - `mysql:3306`, `ai-service:8000`, `backend:8080`, and `frontend:80` stay
+#   strictly isolated inside the private `foodai_internal` bridge network.
+# - Enforces memory/CPU ceilings and JSON log rotation on all 5 services.
+
+x-prod-logging: &prod-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
 services:
   mysql:
+    logging: *prod-logging
     deploy:
       resources:
         limits:
+          cpus: "0.75"
           memory: 900M
 
   ai-service:
+    logging: *prod-logging
     deploy:
       resources:
         limits:
+          cpus: "1.00"
           memory: 1400M
 
   backend:
     environment:
       SPRING_JPA_SHOW_SQL: "false"
-      FOODAI_CORS_ALLOWED_ORIGINS: https://${FOODAI_PUBLIC_DOMAIN:-localhost}
+      FOODAI_CORS_ALLOWED_ORIGINS: https://${FOODAI_PUBLIC_DOMAIN:?Set FOODAI_PUBLIC_DOMAIN in .env for HTTPS deployment}
+    logging: *prod-logging
     deploy:
       resources:
         limits:
+          cpus: "0.75"
           memory: 900M
 
   frontend:
     ports: !reset []
+    logging: *prod-logging
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: 128M
 
   caddy:
     image: caddy:2.8-alpine
@@ -37,12 +65,25 @@ services:
     ports:
       - "80:80"
       - "443:443"
+      - "443:443/udp"
     volumes:
       - ./infra/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
       - foodai_caddy_data:/data
       - foodai_caddy_config:/config
     networks:
       - foodai_internal
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:2019/config/ || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    logging: *prod-logging
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: 128M
 
 volumes:
   foodai_caddy_data:

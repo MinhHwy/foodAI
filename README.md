@@ -132,13 +132,17 @@ cat backups/foodai_backup_YYYYMMDD_HHMMSS.sql | docker compose --env-file .env e
 ## 8. Production Cloud Deployment (Automatic HTTPS)
 
 For public Linux VMs (`>= 2 vCPU`, `>= 4 GB RAM` recommended — e.g., Oracle Cloud Always Free Ampere A1 VM):
-1. Point your DNS `A` record to the VM's public IP and open TCP ports `80` and `443`.
-2. Run `./start.sh` once to generate `.env`, then set `FOODAI_PUBLIC_DOMAIN=foodai.yourdomain.com` in `.env`.
-3. Launch with the production Caddy TLS overlay:
+1. Point your DNS `A` record (or free `<subdomain>.duckdns.org` / `<DASHED-IP>.sslip.io`) to the VM's public IPv4 and allow only TCP `80`, TCP/UDP `443`, and restricted SSH `22` through the firewall.
+2. Launch the hardened 5-container HTTPS stack (`caddy` + `frontend` + `backend` + `ai-service` + `mysql`) with one command:
    ```bash
-   docker compose -f compose.yaml -f compose.prod.yaml up -d --build
+   chmod +x start.sh stop.sh status.sh scripts/*.sh
+   ./scripts/deploy-prod.sh foodai.yourdomain.com
    ```
-Caddy automatically provisions and renews Let's Encrypt HTTPS certificates, allowing browser geolocation and camera APIs to work securely in production.
+3. For zero-data-loss version upgrades between release tags (with automatic pre-upgrade MySQL backup and YOLOv8 checksum verification):
+   ```bash
+   ./scripts/update-prod.sh v1.0.0
+   ```
+Caddy automatically provisions and renews Let's Encrypt HTTPS certificates (`ports: !reset []` keeps `mysql:3306`, `ai-service:8000`, `backend:8080`, and `frontend:80` strictly isolated inside the private bridge network). See [deploy/CLOUD_DEPLOYMENT_GUIDE.md](deploy/CLOUD_DEPLOYMENT_GUIDE.md) for the complete firewall, resource limit, backup/restore, and rollback runbook.
 
 ---
 
@@ -157,4 +161,12 @@ Caddy automatically provisions and renews Let's Encrypt HTTPS certificates, allo
 - Eat Out prices (`DN_PILOT` — Đà Nẵng reference range) and Cook-at-Home ingredient costs are reference estimates, not binding vendor quotes.
 - Map results from OpenStreetMap / Geoapify indicate geographic proximity (straight-line Haversine distance) and category/keyword relevance; FoodAI does not claim verified restaurant menus, operating hours, or allergen-free kitchens.
 - **OpenStreetMap Fair-Use & Production Capacity Notice:** Out-of-the-box zero-key location search uses public OpenStreetMap services (`nominatim.openstreetmap.org` for manual-area geocoding, `photon.komoot.io` for OSM POI search, and OpenStreetMap raster tiles via Leaflet) with visible `© OpenStreetMap contributors (ODbL)` attribution, identifying `User-Agent` (`FOODAI_OSM_USER_AGENT`), explicit submit-only queries (no keystroke autocomplete), global `>= 1.1s` Nominatim request pacing, and short-TTL in-memory caching. Public OSM endpoints do **not** provide unlimited commercial throughput; high-traffic production deployments must configure `GEOAPIFY_API_KEY` (and commercial/self-hosted map tiles) or point `FOODAI_OSM_PHOTON_URL` and `FOODAI_OSM_NOMINATIM_URL` to self-hosted instances.
+
+---
+
+## 11. License, Third-Party Notices & Network Source Disclosure
+
+- **Repository License:** FoodAI integrates Ultralytics YOLOv8 and distributes YOLOv8 segmentation checkpoint weights (`ai-service/models/foodai-yolov8-seg-v1.pt`), and is distributed under the **GNU Affero General Public License v3.0 (GNU AGPL-3.0)** — see [LICENSE](LICENSE).
+- **AGPL-3.0 §13 Corresponding Source:** Any public or network-accessible deployment must keep Corresponding Source available to network users (`https://github.com/MinhHwy/foodAI/tree/v1.0.0`). Proprietary closed-source deployment without source disclosure requires replacing the AGPL-3.0 Ultralytics runtime/checkpoint or obtaining an Enterprise License from Ultralytics Inc.
+- **Third-Party Software, Fonts & Data Attributions:** See [NOTICE](NOTICE) and `database/data/data03/ATTRIBUTION.md` for complete attributions covering Leaflet (`BSD-2-Clause`), Lucide (`ISC`), Inter & Plus Jakarta Sans (`SIL OFL-1.1`), Apache Maven Wrapper (`Apache-2.0`), *Sa Pa Cookbook* recipe adaptation (`CC BY 4.0`), OpenStreetMap (`ODbL 1.0`), USDA FoodData Central (`CC0 1.0`), and NIN Vietnam reference citations.
 

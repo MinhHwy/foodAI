@@ -1,0 +1,152 @@
+FoodAI — Intelligent Vietnamese Food Recognition & Personalized Nutrition Platform
+Copyright (C) 2026 FoodAI Capstone Project Team (Duy Tan University)
+Source Repository: https://github.com/MinhHwy/foodAI
+
+================================================================================
+1. PROJECT LICENSE & AGPL-3.0 NETWORK SOURCE DISCLOSURE
+================================================================================
+
+This software distribution integrates the Ultralytics YOLOv8 runtime and
+distributes YOLOv8 segmentation model checkpoint weights
+(ai-service/models/foodai-yolov8-seg-v1.pt). Accordingly, the combined FoodAI
+application repository is distributed under the terms of the GNU Affero General
+Public License, Version 3.0 (GNU AGPL-3.0). See the root LICENSE file for the
+full, verbatim license text.
+
+In accordance with Section 13 of the GNU AGPL-3.0 (Remote Network Interaction),
+any public or network-accessible deployment of this unmodified or modified
+system must make the Corresponding Source prominently available to all network
+users at no charge. The official Corresponding Source for FoodAI v1.0.0 is
+published at:
+  https://github.com/MinhHwy/foodAI/tree/v1.0.0
+
+Notice regarding commercial closed-source use:
+  Ultralytics YOLOv8 is dual-licensed by Ultralytics Inc. under GNU AGPL-3.0
+  and a paid Ultralytics Enterprise License. Deploying FoodAI in a proprietary,
+  closed-source commercial product without disclosing Corresponding Source
+  requires either obtaining a separate Enterprise License from Ultralytics Inc.
+  or replacing the Ultralytics runtime and YOLOv8 checkpoint weights.
+
+Individual third-party libraries, fonts, culinary adaptations, and reference
+datasets included or cited in this repository remain governed by their
+respective upstream licenses and terms listed below.
+
+================================================================================
+2. BUNDLED THIRD-PARTY SOFTWARE & FONT ASSETS
+================================================================================
+
+2.1 Leaflet 1.9.4 (frontend/vendor/leaflet/)
+  Copyright (c) 2010-2024, Vladimir Agafonkin
+  Copyright (c) 2010-2011, CloudMade
+  License: BSD 2-Clause "Simplified" License
+  License Text: frontend/vendor/leaflet/LICENSE
+
+2.2 Lucide Icons 0.468.0 (frontend/vendor/lucide/)
+  Copyright (c) 2020, Lucide Contributors (portions Copyright (c) Cole Bemis
+  2013-2022 as part of Feather Icons, MIT License)
+  License: ISC License
+  License Text: frontend/vendor/lucide/LICENSE
+
+2.3 Inter Variable Font 4.001 (frontend/vendor/fonts/inter/)
+  Copyright (c) 2016-present The Inter Project Authors
+  (https://github.com/rsms/inter)
+  License: SIL Open Font License, Version 1.1 (OFL-1.1)
+  License Text: frontend/vendor/fonts/inter/OFL.txt
+  Condition: Font files may be bundled, embedded, and redistributed with
+  software provided OFL.txt is retained; font files may not be sold by
+  themselves.
+
+2.4 Plus Jakarta Sans Variable Font 2.071
+    (frontend/vendor/fonts/plus-jakarta-sans/)
+  Copyright (c) 2020 The Plus Jakarta Sans Project Authors / Tokotype
+  (https://github.com/tokotype/PlusJakartaSans)
+  License: SIL Open Font License, Version 1.1 (OFL-1.1)
+  License Text: frontend/vendor/fonts/plus-jakarta-sans/OFL.txt
+  Condition: Font files may be bundled, embedded, and redistributed with
+  software provided OFL.txt is retained; font files may not be sold by
+  themselves.
+
+2.5 Apache Maven Wrapper (backend/.mvn/wrapper/)
+  Copyright (c) The Apache Software Foundation
+  License: Apache License, Version 2.0
+  https://www.apache.org/licenses/LICENSE-2.0
+
+================================================================================
+3. DATA, RECIPE, NUTRITION & GEOGRAPHIC ATTRIBUTIONS
+================================================================================
+
+3.1 Creative Commons Attribution 4.0 International (CC BY 4.0) — DATA-03 Recipe
+  Recipe text and ingredient quantities for "Cải mèo luộc" are adapted from:
+    "Sa Pa Cookbook: From Sa Pa to your table" (2024), by Vũ Đăng Toàn,
+    Vũ Đăng Tường, Tạ Điệp Viễn Phương, Đỗ Ngọc Trâm Anh, Diego Naziri,
+    Stef de Haan, Israel Navarrete, and Võ Anh Thư; published by Plant
+    Resources Center (PRC) and International Potato Center (CIP).
+  Source URI: https://gala.gre.ac.uk/id/eprint/51308/ (printed p. 16, PDF p. 21)
+  License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+  License URI: https://creativecommons.org/licenses/by/4.0/
+  Adaptation Summary:
+    Selected 2 servings from the source 2-3 serving range for deterministic
+    scaling; preserved ingredient amounts; paraphrased and shortened Vietnamese
+    preparation steps; normalized litre notation to "L". No photographs, map
+    illustrations, numeric nutrition values, prices, or health claims were
+    copied from the book. Neither the authors nor PRC/CIP endorse FoodAI.
+  Full Notice: database/data/data03/ATTRIBUTION.md
+
+3.2 OpenStreetMap Data, Geocoding & Map Tiles (ODbL 1.0)
+  Map data and POI results: © OpenStreetMap contributors.
+  Available under the Open Database License (ODbL v1.0):
+    https://www.openstreetmap.org/copyright
+    https://opendatacommons.org/licenses/odbl/1-0/
+  Out-of-the-box zero-key geocoding and POI lookups query public Nominatim
+  (https://nominatim.openstreetmap.org) and Photon (https://photon.komoot.io)
+  endpoints in compliance with the OpenStreetMap Nominatim Usage Policy
+  (custom User-Agent, explicit submit-only requests, >= 1.1s global pacing,
+  and in-memory caching). High-volume production deployments must configure
+  GEOAPIFY_API_KEY or self-hosted Nominatim/Photon/tile servers.
+
+3.3 USDA FoodData Central (CC0 1.0 Universal / U.S. Public Domain)
+  Nutrient composition reference records in database/catalog/variants/sources/
+  derive from the U.S. Department of Agriculture (USDA), Agricultural Research
+  Service, FoodData Central (SR Legacy 2018-04 and FNDDS).
+    https://fdc.nal.usda.gov/
+  License: CC0 1.0 Universal (Public Domain Dedication). USDA does not endorse
+  FoodAI or any derived recipe estimations.
+
+3.4 Vietnamese National Institute of Nutrition (NIN / Viện Dinh dưỡng Quốc gia)
+  Selected Vietnamese food and ingredient nutrient composition figures (per
+  100 g edible portion) cite published primary food composition codes from
+  Viện Dinh dưỡng Quốc gia Việt Nam for academic and educational dietary
+  assessment. Factual numerical reference citations do not imply affiliation
+  with or endorsement by NIN.
+
+3.5 Original Authored Household Recipes & Reference Prices
+  Household recipes (DATA-03B, DATA-07) and Đà Nẵng reference ingredient/dish
+  price intervals (DATA-08 / DN_PILOT) were authored for the FoodAI Capstone
+  project as documented in database/data/*/PROVENANCE.md. They are reference
+  estimates for educational decision support, not binding merchant quotes or
+  medically certified clinical diets.
+
+3.6 External Remote Media References (frontend/js/shared/media-config.js)
+  Representative dish thumbnail URLs pointing to Wikimedia Commons and the
+  login background preview video URL pointing to Mixkit are loaded remotely by
+  client browsers and are NOT copied into or redistributed inside this Git
+  repository. Those external media assets remain subject to their respective
+  Wikimedia Commons Creative Commons licenses and Mixkit terms.
+
+================================================================================
+4. CONTAINER & BUILD-TIME OPEN-SOURCE ECOSYSTEMS
+================================================================================
+
+The Dockerfiles install standard open-source packages from Maven Central,
+PyPI, Debian/Alpine repositories, and Docker Official Images, including:
+  - Backend (Java 21): Spring Boot, Spring Framework, Spring Security,
+    Spring Data JPA, Hibernate ORM, Jackson, JJWT, Tomcat Embed (Apache-2.0);
+    MySQL Connector/J (GPL-2.0-only WITH Universal-FOSS-Exception-1.0);
+    Cloudinary Java SDK (MIT).
+  - AI Service (Python 3.11): FastAPI, Uvicorn, Pydantic, python-multipart,
+    HTTPX (MIT / BSD-3-Clause); PyTorch & Torchvision CPU (BSD-3-Clause);
+    Pillow (MIT-CMU); opencv-python-headless (Apache-2.0 / MIT);
+    Ultralytics YOLOv8 (AGPL-3.0).
+  - Infrastructure Containers: MySQL Community Server 8.0 (GPL-2.0, accessed
+    over TCP network boundary); Nginx 1.27 (BSD-2-Clause); Caddy 2.8
+    (Apache-2.0).
