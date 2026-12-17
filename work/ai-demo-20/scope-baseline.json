@@ -1,5 +1,5 @@
 {
-  "event": "checkpoint test",
+  "event": "checkpoint review",
   "files": {
     "Database/catalog/ai-demo-20.sql": "sha256:0eef750ac401a70d",
     "README.md": "sha256:c365aa7c32f903c9",
