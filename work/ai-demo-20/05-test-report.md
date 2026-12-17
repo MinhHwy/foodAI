@@ -37,6 +37,8 @@ Vòng sửa sau review kiểm chính xác nhãn bánh mì cho AC4 và giữ quy 
 
 H4 được sửa trong lượt kiểm bộ chấm tiếp theo. Khi hai khung cùng nhãn chồng nhau, bộ chấm tìm số cặp tối đa rồi chọn tổng IoU cao nhất. Ca hai phần phở 100 g và 200 g cho cùng kết quả khi đảo thứ tự. Ca chỉ có một dự đoán phù hợp phần thứ hai vẫn ghép đủ hai phần. Khi đảo gam, ghép theo hình học vẫn giữ nguyên và cả hai phần bị tính sai gam. Cặp hòa IoU chọn ổn định theo tọa độ, nhãn, ID. Đã chạy lại toàn bộ fixture offline gồm các biên H2 và H3. Lần chạy Playwright, P8 và Spring ở §3–4 thuộc 6f589db. Thay đổi H4 chỉ tác động bộ chấm offline. [Tái hiện](evidence/test-h4-red.log) · [Hồi quy](evidence/test-h4-p1.log).
 
+Vòng H5 trên 791af75 đã chạy 19 bài AI. Fixture H5 giả lập hai đĩa cho thấy bánh căn giữ nhãn có độ tin cậy cao khi nằm ngoài danh sách nhãn FoodDetector, trong khi món còn lại vẫn dùng kết quả FoodDetector. Tập nghiệm thu bánh căn thật vẫn chờ. P1 kiểm đủ 7 tệp ảnh của demo trước khi mở trình duyệt hoặc đăng ký. Ca offline kiểm đủ ảnh và thử thiếu cấu hình hoặc sai đường dẫn cho từng combo, mâm và tranh. [Kết quả AI](evidence/test-h5-ai.log) · [Hồi quy P1](evidence/test-h5-p1.log).
+
 ## 3. Kịch bản chất lượng đã phủ
 
 | Kịch bản | Test | Kết quả |
@@ -53,6 +55,8 @@ Lượt trước trên nhánh PR đạt 9/9 ca gồm 7 ảnh, đăng nhập lạ
 
 Vòng sửa sau review chạy trên 6f589db và bộ test P1 cập nhật. E2E 9/9. Đọc lại MySQL khớp 7/7 dòng của 3 bữa, 6 lượng cụ thể và 1 NULL. [Playwright](evidence/test-r1-e2e.log) · [MySQL chỉ đọc](evidence/test-r1-sql.log) · [Đối chiếu](evidence/test-r1-compare.log).
 
+Lượt H5 trên 791af75 đạt 9/9 ca qua launcher, gồm bảy ảnh thử (có mâm thật từ lượt trước), UI v1 và đối chiếu nhật ký sau đăng nhập lại. JDBC chỉ đọc khớp 7/7 dòng của 3 bữa và giữ 1 lượng NULL. Thay đổi H5 và bước kiểm tệp ảnh không sửa mã Spring, DB hoặc P8. Kết quả Spring đầy đủ và P8 bên dưới dùng bằng chứng từ lượt trước trong phiên này. [E2E](evidence/test-h5-e2e.log) · [Định danh staging](evidence/test-h5-identity.log) · [Đối chiếu JDBC](evidence/test-h5-compare.log).
+
 ## 4. Toàn bộ bộ test tích hợp
 
 - `mvnw.cmd -o -Dtest=RecognitionDemoIntegrationTest test` lần đầu [3 đạt, 1 lỗi](evidence/test-new.log). Sau khi thêm ca đổi món và NULL, bộ đầy đủ có 4/5 ca mới đạt, 1 lỗi P8.
@@ -67,7 +71,7 @@ Vòng sửa sau review chạy trên 6f589db và bộ test P1 cập nhật. E2E 9
 
 ## 5. Bộ test case Excel
 
-[Spec](testcases.json) · [Bộ riêng](testcases.xlsx) · [Sổ tổng](../../docs/QA/Test_Cases.xlsx) · [validate, build, merge](evidence/test-h4-xlsx.log) · [Đọc lại](evidence/test-h4-workbook.log)
+[Spec](testcases.json) · [Bộ riêng](testcases.xlsx) · [Sổ tổng](../../docs/QA/Test_Cases.xlsx) · [validate, build, merge](evidence/test-h5-xlsx.log) · [Đọc lại](evidence/test-h5-workbook.log)
 
 | Chức năng | Tổng | Pass | Fail | Pending |
 |---|---:|---:|---:|---:|
@@ -80,7 +84,7 @@ Chờ TC-SCAN31-10 đến 13 lần lượt cho 20 nhóm, biến thể bánh mì,
 
 ## 5b. Lỗi sản phẩm tìm thấy
 
-Không có lỗi sản phẩm mới được xác nhận trong các ca V3.1, P1 và P8 của lượt này. H1–H4 là lỗi bộ chấm đã sửa và kiểm hồi quy trong §2. Phần §6 ghi các lỗi chưa xử lý ở bộ tích hợp.
+Không có lỗi sản phẩm mới được xác nhận trong các ca V3.1, P1 và P8 của lượt này. H1–H4 là lỗi bộ chấm đã sửa và kiểm hồi quy trong §2. H5 có fixture AI hồi quy tại §2. Phần §6 ghi các lỗi chưa xử lý ở bộ tích hợp.
 
 BUG-DIARY31-15 (High, P8) của lượt trước đã được kiểm lại. Lỗi `Unknown column 'server_uuid' in 'where clause'` và ca lỗi MySQL 1137 với bảng tạm đã được xử lý trong 8f0bd40. Dry run đạt với bảng chỉ có owner. Fixture cô lập xác nhận các nhánh từ chối định danh sai và rollback. [Log Spring](evidence/test-split-integration.log) · [Log MySQL cô lập](evidence/test-split-p8-isolated.log).
 

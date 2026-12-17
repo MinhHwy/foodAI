@@ -226,7 +226,27 @@ async function saveScan(mode, s, date) {
     return {date,meal,sessionId:s.sessionId};
 }
 
+function demo20Samples(fixtures) {
+    assert.ok(typeof fixtures.fixtures==='string' && fixtures.fixtures.trim(),'Missing E2E fixture directory');
+    const samples = [
+        ['pho','pho.png',['pho_bo']],
+        ['mixed','mixed.png',['banh_xeo','pho_bo'],'2026-12-15'],
+        ['same-class','same-class.png',['pho_bo','pho_bo'],'2026-12-16'],
+        ['blank','blank.png',[]],
+        ['combo',fixtures.combo,['goi_cuon','banh_bao','chao_long','banh_xeo'],'2026-12-16'],
+        ['tray',fixtures.tray,['ca','canh','rau','thit_kho_trung']],
+        ['drawing',fixtures.drawing,['cuon','taco','sandwich','mi_nuoc']]
+    ];
+    return samples.map(([name,file,labels,date])=>{
+        assert.ok(typeof file==='string' && file.trim(),'Missing E2E fixture '+name);
+        const image = path.resolve(fixtures.fixtures,file);
+        assert.ok(fs.statSync(image,{throwIfNoEntry:false})?.isFile(),'Missing E2E fixture file '+name);
+        return [name,image,labels,date];
+    });
+}
+
 async function demo20() {
+    const samples = cfg.acceptance ? [] : demo20Samples(cfg);
     assert.equal(process.env.FOODAI_REAL_SERVICES_E2E,'true');
     assert.equal(cfg.frontend,'http://127.0.0.1:5500');
     assert.match(cfg.backend,/^http:\/\/127\.0\.0\.1:808[01]$/);
@@ -257,21 +277,12 @@ async function demo20() {
         assert.equal(await page.locator('.recog-box').count(),0);
     });
     const saved = [];
-    const samples = [
-        ['pho','pho.png',['pho_bo']],
-        ['mixed','mixed.png',['banh_xeo','pho_bo'],'2026-12-15'],
-        ['same-class','same-class.png',['pho_bo','pho_bo'],'2026-12-16'],
-        ['blank','blank.png',[]],
-        ['combo',cfg.combo,['goi_cuon','banh_bao','chao_long','banh_xeo'],'2026-12-16'],
-        ['tray',cfg.tray,['ca','canh','rau','thit_kho_trung']],
-        ['drawing',cfg.drawing,['cuon','taco','sandwich','mi_nuoc']]
-    ];
     for (const [name,file,labels,date] of samples) {
         await step('I4 scannerThroughLauncher '+name,async()=>{
-            const s = await scan(path.resolve(cfg.fixtures,file),'foodai-scanner-v3.1');
+            const s = await scan(file,'foodai-scanner-v3.1');
             assert.deepEqual(s.items.map(i=>i.predictedLabel).sort(),[...labels].sort());
             if (date) saved.push(await saveScan(name,s,date));
-        },Boolean(file));
+        });
     }
     await step('I5 re-login and compare diary rows',async()=>{
         await context.close();
@@ -462,6 +473,19 @@ async function checkScorerFixture() {
     }
     const row = (predictedLabel,bboxX,estimatedGrams)=>({predictedLabel,bboxX,bboxY:0.5,bboxWidth:0.125,bboxHeight:0.25,estimatedGrams});
     try {
+        const photos = {fixtures:root,combo:'combo.png',tray:'tray.png',drawing:'drawing.png'};
+        const names = ['pho.png','mixed.png','same-class.png','blank.png',photos.combo,photos.tray,photos.drawing];
+        try {
+            for (const name of names) fs.writeFileSync(path.join(root,name),name);
+            assert.equal(demo20Samples(photos).length,7);
+            for (const name of ['combo','tray','drawing']) {
+                assert.throws(()=>demo20Samples({...photos,[name]:undefined}),new RegExp('Missing E2E fixture '+name));
+                assert.throws(()=>demo20Samples({...photos,[name]:'missing.png'}),new RegExp('Missing E2E fixture file '+name));
+            }
+            console.log('PASS demo20 preflight requires complete fixture files before browser registration');
+        } finally {
+            for (const name of names) if (fs.existsSync(path.join(root,name))) fs.unlinkSync(path.join(root,name));
+        }
         for (const label of labels) for (let n=0;n<5;n++) add('single',[label]);
         for (const label of variants) for (let n=0;n<5;n++) add('variant',[label]);
         add('hidden',['banh_mi']);
@@ -555,7 +579,7 @@ async function checkScorerFixture() {
         console.log('PASS P1 score matching, IoU, repeated labels and weight boundaries');
     } finally {
         for (const {file} of samples) fs.unlinkSync(path.join(root,file));
-        fs.unlinkSync(manifest);
+        if (fs.existsSync(manifest)) fs.unlinkSync(manifest);
         fs.rmdirSync(root);
     }
 }
