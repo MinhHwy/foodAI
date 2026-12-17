@@ -193,7 +193,7 @@ function nearbyMealShoppingPanel() {
     if (shopping?.scope === 'all' && shopping.rows.length) return summary;
     if (!snapshot?.meal) {
         const chooseBtn = typeof button === 'function'
-            ? button('Chọn món ăn', 'recommendations', 'primary', 'sparkles')
+            ? button('Chọn món ăn', 'recommendations', 'primary', 'chef-hat')
             : '<button type="button" class="primary-button" data-action="recommendations">Chọn món ăn</button>';
         return `<div class="nearby-empty-grocery">
         <h2>Nguyên liệu cần mua</h2>

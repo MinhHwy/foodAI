@@ -137,7 +137,7 @@ function recognitionConfidence(item) {
     if (score == null) return '<div class="recog-item-conf"><span class="tag">Chưa có điểm tin cậy</span></div>';
     const ic = typeof icon === "function" ? icon : () => "";
     const pctText = typeof formatConfidencePct === "function" ? formatConfidencePct(score) : `${(score * 100).toFixed(1)}%`;
-    return `<div class="recog-item-conf"><span class="tag" title="Độ tin cậy mô hình, không phải độ chính xác">${ic("sparkles", 12)} Độ tin cậy AI: ${esc(pctText)} · không phải độ chính xác</span>${score < 0.60 ? '<p class="notice notice-warn" role="alert" style="margin-top:8px">Dự đoán có độ tin cậy thấp. Hãy kiểm tra tên món hoặc chọn lại trước khi lưu.</p>' : ""}</div>`;
+    return `<div class="recog-item-conf"><span class="tag" title="Độ tin cậy mô hình, không phải độ chính xác">${ic("gauge", 12)} Độ tin cậy AI: ${esc(pctText)} · không phải độ chính xác</span>${score < 0.60 ? '<p class="notice notice-warn" role="alert" style="margin-top:8px">Dự đoán có độ tin cậy thấp. Hãy kiểm tra tên món hoặc chọn lại trước khi lưu.</p>' : ""}</div>`;
 }
 
 function recognitionTips() {
@@ -194,8 +194,13 @@ function recognitionView(view) {
 		const fileSize = state.selectedFile ? `${(state.selectedFile.size / (1024 * 1024)).toFixed(1)} MB` : "";
 		main = `<section class="surface"><div class="preview-image"><img src="${state.selectedImage || photo(9)}" alt="Ảnh món ăn đã chọn"></div><div class="preview-meta"><small>Ảnh đã sẵn sàng phân tích${fileSize ? ` · ${fileSize}` : ""}</small><div class="hero-actions"><button class="text-button" data-action="remove-image">Xóa</button>${button("Thay đổi ảnh", "browse", "secondary", "image")}${button("Thử tải và phân tích lại", "recognition-processing", "primary", "flask-conical")}</div></div></section>`;
     } else if (view === "recognition-search") {
-        const list = (state.catalogItems || []).map(food => `<div class="meal-row"><div class="meal-info"><strong>${esc(food.nameVi)}</strong><small>${food.nutritionStatus === "PENDING" ? "Chưa có dữ liệu dinh dưỡng" : "Có dữ liệu dinh dưỡng"}</small></div><button class="secondary-button" data-action="choose-food" data-food-id="${food.id}">Chọn</button></div>`).join("");
-        main = `<section class="surface surface-pad"><input id="food-search" type="search" value="${esc(state.search)}" placeholder="Tìm món ăn"><p>${esc(state.catalogError || (state.catalogLoading ? "Đang tải..." : ""))}</p>${list}<button data-action="catalog-prev" ${!state.catalogPage ? "disabled" : ""}>Trang trước</button><button data-action="catalog-next" ${(state.catalogPage || 0) + 1 >= (state.catalogPages || 0) ? "disabled" : ""}>Trang sau</button></section>`;
+        const list = (state.catalogItems || []).map(food => {
+            const ready = food.nutritionStatus !== "PENDING";
+            return `<div class="food-pick"><span class="food-pick-icon" aria-hidden="true">${icon("utensils", 18)}</span><div class="food-pick-info"><strong>${esc(food.nameVi)}</strong><span class="food-pick-status${ready ? " is-ready" : ""}">${ready ? "Có dữ liệu dinh dưỡng" : "Chưa có dữ liệu dinh dưỡng"}</span></div><button class="secondary-button food-pick-btn" data-action="choose-food" data-food-id="${food.id}" aria-label="Chọn ${esc(food.nameVi)}">Chọn</button></div>`;
+        }).join("");
+        const note = state.catalogError || (state.catalogLoading ? "Đang tải..." : "");
+        const lastPage = (state.catalogPage || 0) + 1 >= (state.catalogPages || 0);
+        main = `<section class="surface surface-pad food-pick-card"><label class="food-search"><span class="food-search-icon" aria-hidden="true">${icon("search", 18)}</span><input id="food-search" type="search" value="${esc(state.search)}" placeholder="Tìm món ăn" aria-label="Tìm món ăn"></label>${note ? `<p class="food-pick-note">${esc(note)}</p>` : ""}<div class="food-pick-list">${list}</div><div class="food-pick-pager"><button type="button" class="secondary-button" data-action="catalog-prev" ${!state.catalogPage ? "disabled" : ""}>${icon("chevron-left", 16)} Trang trước</button><button type="button" class="secondary-button" data-action="catalog-next" ${lastPage ? "disabled" : ""}>Trang sau ${icon("chevron-right", 16)}</button></div></section>`;
     } else {
         const session = state.recognitionSession;
         const items = session?.items || [];

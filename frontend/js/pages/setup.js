@@ -51,7 +51,7 @@ function onboardingView() {
 		<div class="onboarding-wrap card-enter">
 		<section class="surface onboarding-card">
 			<div class="onboarding-head">
-				<span class="eyebrow">${icon("sparkles", 13)} THIẾT LẬP NHANH LẦN ĐẦU</span>
+				<span class="eyebrow">THIẾT LẬP NHANH LẦN ĐẦU</span>
 				<h1>Chào mừng bạn đến với FoodAI</h1>
 				<p>Cá nhân hóa trải nghiệm ăn uống của bạn trong 30 giây. Bạn có thể bỏ qua và cập nhật lại bất kỳ lúc nào trong Hồ sơ.</p>
 			</div>
@@ -127,7 +127,7 @@ function setupView(step) {
 	const p = state.me?.profile || {};
 	let body;
 	if (active === 1) {
-		body = `<span class="eyebrow">${icon("sparkles", 12)} HỒ SƠ SINH TRẮC HỌC</span>
+		body = `<span class="eyebrow">HỒ SƠ SINH TRẮC HỌC</span>
 		<div class="section-title"><div><h2>${title}</h2><p>${description}</p></div></div>
 		<div class="form-grid">
 			<div class="field"><label>Chiều cao (cm)</label><input type="number" placeholder="Nhập chiều cao" value="${esc(p.heightCm ?? "")}"></div>
@@ -150,7 +150,7 @@ function setupView(step) {
 		${isMinor ? `<div class="notice notice-warn" style="margin-bottom:12px">${icon("shield-alert", 15)}<span>Tài khoản dưới 18 tuổi không áp dụng mục tiêu giảm cân/hạn chế calo người trưởng thành.</span></div>` : ""}
 		<div class="choice-grid">${choices.map((c) => `<button type="button" class="choice-card ${selectedIdx === c.idx ? "is-selected" : ""}" data-action="select-choice" ${c.disabled ? "disabled" : ""}><span class="upload-icon" style="width:34px;height:34px;margin:0">${icon(["trending-down", "scale", "trending-up"][c.idx], 17)}</span><strong>${c.title}</strong><span class="tag">${c.tag}</span><p>${c.desc}</p></button>`).join("")}</div>`;
 	} else {
-		body = `<span class="eyebrow">${icon("sparkles", 12)} MIFFLIN-ST JEOR</span>
+		body = `<span class="eyebrow">MIFFLIN-ST JEOR</span>
 		<div class="recommend-hero">
 			<section class="surface calorie-available">
 				<div><span class="metric-label">MỨC CALO ĐỀ XUẤT</span><div><strong>${esc(display.daily || "Chưa thiết lập")}</strong>${display.daily ? ` <span class="metric-note">kcal / ngày</span>` : ""}</div><p class="metric-note">${esc(display.dayNote || "Lưu hồ sơ sức khỏe để tính chỉ số.")}</p></div>

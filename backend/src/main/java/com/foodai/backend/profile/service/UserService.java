@@ -214,6 +214,16 @@ public class UserService {
 		if (body.has("dietaryNotes")) {
 			applyDietaryNotes(settings, body);
 		}
+		if (body.has("chatAiConsent")) {
+			JsonNode value = body.get("chatAiConsent");
+			if (!value.isBoolean()) {
+				throw new BadRequestException("chatAiConsent phải là true hoặc false.");
+			}
+			settings.setChatAiConsent(value.asBoolean());
+			if (value.asBoolean()) {
+				settings.setChatAiConsentAt(java.time.LocalDateTime.now());
+			}
+		}
 
 		return buildMeResponse(user);
 	}

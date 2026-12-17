@@ -8,15 +8,15 @@
 
 .primary-button { background: var(--color-primary); color: #ffffff; box-shadow: 0 2px 6px rgba(5, 150, 105, .18); }
 
-.primary-button:hover { background: var(--color-primary-hover); box-shadow: 0 5px 14px rgba(5, 150, 105, .24); transform: translateY(-1px); }
+@media (hover: hover) and (pointer: fine) { .primary-button:hover { background: var(--color-primary-hover); box-shadow: 0 5px 14px rgba(5, 150, 105, .24); transform: translateY(-1px); } }
 
 .secondary-button { border-color: var(--color-border-neutral); background: var(--color-surface); color: var(--color-ink-soft); }
 
-.secondary-button:hover { border-color: var(--color-primary); background: var(--color-primary-soft); color: var(--color-primary-hover); }
+@media (hover: hover) and (pointer: fine) { .secondary-button:hover { border-color: var(--color-primary); background: var(--color-primary-soft); color: var(--color-primary-hover); } }
 
 .quiet-button { background: var(--color-muted-surface); color: var(--color-ink-soft); }
 
-.quiet-button:hover { background: var(--color-border); }
+@media (hover: hover) and (pointer: fine) { .quiet-button:hover { background: var(--color-border); } }
 
 .danger-button { border-color: #fecaca; background: var(--color-destructive-soft); color: var(--color-destructive); }
 
@@ -26,15 +26,15 @@
 
 .page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin: 0 0 18px; }
 
-.page-heading h1 { margin: 0; font-family: "Plus Jakarta Sans", sans-serif; font-size: 24px; font-weight: 700; letter-spacing: 0; line-height: 1.25; }
+.page-heading h1 { margin: 0; font-family: var(--font-display); font-size: 24px; font-weight: 700; letter-spacing: -.02em; line-height: 1.25; }
 
 .page-heading p { margin: 5px 0 0; color: var(--quiet); font-size: 12px; line-height: 1.55; }
 
-.eyebrow { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 7px; color: #08794a; font-size: 9px; font-weight: 700; letter-spacing: .45px; text-transform: uppercase; }
+.eyebrow { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 7px; color: #08794a; font-size: 11px; font-weight: 700; letter-spacing: .45px; text-transform: uppercase; }
 
 .section-title { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 0 0 12px; }
 
-.section-title h2 { margin: 0; font-family: "Plus Jakarta Sans", sans-serif; font-size: 15px; font-weight: 700; line-height: 1.35; }
+.section-title h2 { margin: 0; font-family: var(--font-display); font-size: 15px; font-weight: 700; line-height: 1.35; }
 
 .section-title p { margin: 4px 0 0; color: var(--quiet); font-size: 11px; }
 
@@ -50,15 +50,15 @@
 
 .metric-note { color: var(--color-muted-foreground); font-size: 12px; line-height: 1.5; }
 
-.metric-meter { height: 5px; overflow: hidden; margin-top: 9px; border-radius: 99px; background: var(--blue-100); }
+.metric-meter { height: 5px; overflow: hidden; margin-top: 9px; border-radius: var(--radius-pill); background: var(--mint-100); }
 
-.metric-meter span { display: block; height: 100%; border-radius: inherit; background: #078b59; }
+.metric-meter span { display: block; height: 100%; border-radius: inherit; background: var(--color-primary-deep); }
 
 .meal-row { display: grid; grid-template-columns: 54px minmax(0, 1fr) auto; align-items: center; gap: 11px; padding: 10px 0; border-bottom: 1px solid #eef1f6; }
 
 .meal-row:last-child { border-bottom: 0; }
 
-.food-thumb { width: 52px; height: 48px; overflow: hidden; border: 1px solid #e7ecf3; border-radius: 9px; background: #f1f4f8; }
+.food-thumb { width: 52px; height: 48px; overflow: hidden; border: 1px solid #e7ecf3; border-radius: var(--radius-xs); background: #f1f4f8; }
 
 .food-thumb img { width: 100%; height: 100%; object-fit: cover; }
 
@@ -66,17 +66,17 @@
 
 .meal-info strong { display: block; overflow: hidden; margin: 3px 0; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
 
-.meal-info small { color: var(--quiet); font-size: 9px; }
+.meal-info small { color: var(--quiet); font-size: 11px; }
 
-.meal-calories { color: var(--ink-soft); font-size: 10px; font-weight: 700; white-space: nowrap; }
+.meal-calories { color: var(--ink-soft); font-size: 11px; font-weight: 700; white-space: nowrap; }
 
-.meal-type { display: inline-flex; padding: 3px 6px; border-radius: 5px; background: #e7f9ef; color: #08794a; font-size: 8px; font-weight: 700; }
+.meal-type { display: inline-flex; padding: 3px 6px; border-radius: 5px; background: #e7f9ef; color: #08794a; font-size: 11px; font-weight: 700; }
 
-.tag { display: inline-flex; align-items: center; gap: 4px; padding: 4px 7px; border-radius: 999px; background: var(--blue-50); color: #57677d; font-size: 9px; font-weight: 600; }
+.tag { display: inline-flex; align-items: center; gap: 4px; padding: 4px 7px; border-radius: var(--radius-pill); background: var(--mint-50); color: #57677d; font-size: 11px; font-weight: 600; }
 
-.progress-track { height: 5px; margin: 10px 0 4px; border-radius: 99px; background: var(--blue-100); }
+.progress-track { height: 5px; margin: 10px 0 4px; border-radius: var(--radius-pill); background: var(--mint-100); }
 
-.progress-track span { display: block; width: 72%; height: 100%; border-radius: inherit; background: #078b59; animation: scan 1.7s ease-in-out infinite alternate; }
+.progress-track span { display: block; width: 72%; height: 100%; border-radius: inherit; background: var(--color-primary-deep); animation: scan 1.7s ease-in-out infinite alternate; }
 
 .modal-overlay { position: fixed; z-index: 50; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(15, 23, 42, .45); backdrop-filter: blur(3px); }
 
@@ -86,16 +86,16 @@
 
 .dialog-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 15px; }
 
-.dialog-header h2 { margin: 0; font-family: "Plus Jakarta Sans", sans-serif; font-size: 17px; }
+.dialog-header h2 { margin: 0; font-family: var(--font-display); font-size: 17px; }
 
-.dialog-header p { margin: 5px 0 0; color: var(--quiet); font-size: 10px; }
+.dialog-header p { margin: 5px 0 0; color: var(--quiet); font-size: 11px; }
 
 
 .meal-picker { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 4px 0 0; }
 
-.meal-picker button { min-height: 42px; padding: 8px 12px; border: 1px solid var(--color-border-neutral); border-radius: var(--radius-sm); background: var(--color-surface); color: var(--color-ink-soft); cursor: pointer; font-size: 13px; font-weight: 600; transition: all var(--duration-fast) ease; }
+.meal-picker button { min-height: 42px; padding: 8px 12px; border: 1px solid var(--color-border-neutral); border-radius: var(--radius-sm); background: var(--color-surface); color: var(--color-ink-soft); cursor: pointer; font-size: 13px; font-weight: 600; transition: background var(--duration-fast) ease, border-color var(--duration-fast) ease, color var(--duration-fast) ease; }
 
-.meal-picker button:hover { border-color: var(--color-primary); background: var(--color-primary-soft); }
+@media (hover: hover) and (pointer: fine) { .meal-picker button:hover { border-color: var(--color-primary); background: var(--color-primary-soft); } }
 
 .meal-picker button.is-selected { border-color: var(--color-primary); background: var(--color-primary-soft); color: var(--color-primary-hover); }
 
@@ -145,7 +145,7 @@
 
 .toast-region { position: fixed; z-index: 80; right: 18px; bottom: 18px; display: grid; gap: 8px; }
 
-.toast { display: flex; max-width: min(380px, calc(100vw - 36px)); align-items: center; gap: 9px; padding: 11px 14px; border: 1px solid #c9ecd8; border-radius: 8px; background: white; box-shadow: var(--shadow); color: #075d3b; font-size: 13px; animation: dialog-in .18s ease-out; }
+.toast { display: flex; max-width: min(380px, calc(100vw - 36px)); align-items: center; gap: 9px; padding: 11px 14px; border: 1px solid #c9ecd8; border-radius: var(--radius-xs); background: white; box-shadow: var(--shadow); color: #075d3b; font-size: 13px; animation: dialog-in .18s ease-out; }
 
 .text-button { padding: 0; border: 0; background: transparent; color: var(--color-primary); cursor: pointer; font-size: inherit; font-weight: 700; }
 
@@ -155,11 +155,11 @@
 
 /* Design System Additions: CTA Accent, Chips, Skeleton, Empty/Error, Scan Animation */
 .accent-button { display: inline-flex; min-height: 40px; align-items: center; justify-content: center; gap: 8px; padding: 10px 16px; border: 1px solid transparent; border-radius: var(--radius-sm); background: var(--color-accent); color: #ffffff; cursor: pointer; font-size: 13px; font-weight: 600; transition: transform var(--duration-fast) var(--ease-out), background var(--duration-fast) ease; }
-.accent-button:hover { background: var(--color-accent-hover); transform: translateY(-1px); }
+@media (hover: hover) and (pointer: fine) { .accent-button:hover { background: var(--color-accent-hover); transform: translateY(-1px); } }
 
 .chip-group { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 12px; border: 1px solid var(--color-border-neutral); border-radius: var(--radius-pill); background: var(--color-surface); color: var(--color-ink-soft); cursor: pointer; font-size: 12px; font-weight: 500; transition: all var(--duration-fast) var(--ease-out); }
-.chip:hover { border-color: var(--color-primary); background: var(--color-primary-soft); }
+.chip { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 12px; border: 1px solid var(--color-border-neutral); border-radius: var(--radius-pill); background: var(--color-surface); color: var(--color-ink-soft); cursor: pointer; font-size: 12px; font-weight: 500; transition: background var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .chip:hover { border-color: var(--color-primary); background: var(--color-primary-soft); } }
 .chip.is-selected { border-color: var(--color-primary); background: var(--color-primary); color: #ffffff; font-weight: 600; }
 .chip.is-danger.is-selected { border-color: var(--color-destructive); background: var(--color-destructive-soft); color: var(--color-destructive); }
 

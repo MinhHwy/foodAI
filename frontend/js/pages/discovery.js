@@ -152,6 +152,8 @@ window.FoodAIDiscoveryPage = (() => {
         } finally {
             pageState.placesLoading = false;
             pageState.placesLoadingMore = false;
+            // Mark as attempted even on failure: render() re-runs ensureInitialLoad, so a failed fetch would otherwise retry forever.
+            pageState.placesLoadedOnce = true;
             if (typeof state !== 'undefined' && state.view === 'discovery' && typeof render === 'function') render();
         }
     }
@@ -182,6 +184,7 @@ window.FoodAIDiscoveryPage = (() => {
             pageState.dishesError = err?.message || 'Không tải được danh mục món ăn.';
         } finally {
             pageState.dishesLoading = false;
+            pageState.dishesLoadedOnce = true;
             if (typeof state !== 'undefined' && state.view === 'discovery' && typeof render === 'function') render();
         }
     }
@@ -299,7 +302,7 @@ window.FoodAIDiscoveryPage = (() => {
         if (spinning) {
             bodyHtml = `<div class="gacha-reel" aria-busy="true" role="status">
                 <div class="gacha-reel-track">
-                    <div class="gacha-reel-item">${safeIcon('sparkles', 20)}<span>Đang chọn món hợp khẩu vị…</span></div>
+                    <div class="gacha-reel-item">${safeIcon('dices', 20)}<span>Đang chọn món hợp khẩu vị…</span></div>
                     <div class="gacha-reel-item">${safeIcon('utensils', 20)}<span>Kiểm tra điều kiện dị ứng…</span></div>
                     <div class="gacha-reel-item">${safeIcon('soup', 20)}<span>Sắp có gợi ý cho bạn!</span></div>
                 </div>
@@ -348,7 +351,7 @@ window.FoodAIDiscoveryPage = (() => {
                     <h2 id="gacha-title">Hôm nay ăn gì?</h2>
                 </div>
                 <button type="button" class="primary-button gacha-spin-btn" data-action="gacha-spin" ${spinning ? 'disabled' : ''}>
-                    ${safeIcon('sparkles', 16)}<span>${spinning ? 'Đang quay…' : snap.status === 'RESULT' ? 'Quay lại món khác' : 'Quay món ngẫu nhiên'}</span>
+                    ${safeIcon('dices', 16)}<span>${spinning ? 'Đang quay…' : snap.status === 'RESULT' ? 'Quay lại món khác' : 'Quay món ngẫu nhiên'}</span>
                 </button>
             </div>
             <div id="gacha-stage" class="gacha-stage" data-gacha-status="${safeEsc(snap.status)}">

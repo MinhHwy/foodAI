@@ -21,7 +21,7 @@ test('fresh staging baseline declares every explicitly mapped entity column', ()
         }
     }
     assert.equal(entities, 20);
-    assert.equal(columns, 186);
+    assert.equal(columns, 188);
 });
 
 test('baseline isolates fresh staging and publishes no placeholder food/user seed', () => {

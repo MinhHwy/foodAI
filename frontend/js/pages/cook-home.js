@@ -117,7 +117,7 @@ function cookHomeView() {
 				'chef-hat',
 				'Chưa chọn món để nấu',
 				'Hãy chọn một món trong Gợi ý bữa ăn và bấm “Nấu tại nhà” để xem định lượng nguyên liệu, chi phí tiêu thụ và chi phí mua sắm.',
-				button('Xem gợi ý bữa ăn', backNav, 'primary', 'sparkles')
+				button('Xem gợi ý bữa ăn', backNav, 'primary', 'chef-hat')
 			)
 			: '<p class="metric-note">Hãy chọn một món từ Gợi ý bữa ăn để bắt đầu.</p>';
 		return `<div class="rec-page">${header}<section class="surface surface-pad card-enter">${body}</section></div>`;
