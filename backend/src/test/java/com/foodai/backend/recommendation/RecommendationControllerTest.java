@@ -84,7 +84,7 @@ class RecommendationControllerTest {
             .andExpect(status().isBadRequest()).andExpect(jsonPath("$.code").value("INVALID_RECOMMENDATION_REQUEST"));
         verifyNoInteractions(service);
         try(var factory=jakarta.validation.Validation.buildDefaultValidatorFactory()) {
-        when(service.recommend(org.mockito.ArgumentMatchers.any())).thenReturn(new RecommendationEngine(java.time.Clock.fixed(RecommendationEngineTest.NOW,java.time.ZoneOffset.UTC),java.time.Duration.ofDays(7),factory.getValidator())
+        when(service.recommend(org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.eq(1L))).thenReturn(new RecommendationEngine(java.time.Clock.fixed(RecommendationEngineTest.NOW,java.time.ZoneOffset.UTC),java.time.Duration.ofDays(7),factory.getValidator())
             .recommend(RecommendationEngineTest.request("10000",2,1,1,false),new RecommendationContract.Catalog(java.util.List.of(),false)));
         }
         mvc.perform(post("/api/v1/recommendations/menus").contentType("application/json").content("{\"budgetVnd\":10000,\"people\":2,\"mealCount\":1}"))

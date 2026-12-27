@@ -24,6 +24,7 @@ class AdminMutationTest {
         final AtomicReference<List<Map<String,Object>>> receipts=new AtomicReference<>(List.of());
         final JdbcTemplate jdbc=mock(JdbcTemplate.class,call->{
             String method=call.getMethod().getName();
+            if(method.equals("execute"))return "defaultdb";
             if(method.equals("queryForObject"))return 3;
             if(method.equals("queryForList")){
                 String sql=call.getArgument(0);queries.add(sql);
@@ -40,6 +41,17 @@ class AdminMutationTest {
         final AdminMutationService service=new AdminMutationService(jdbc,reads,audit);
         Fixture(){doReturn(user("ADMIN","ACTIVE"),user("USER","ACTIVE")).when(reads).detail(AdminResourcePolicy.Resource.users,7L);}
     }
+    @Test void failedRuntimeScopePreventsAdminWrites() {
+        var f = new Fixture();
+        doThrow(new IllegalStateException("wrong database")).when(f.jdbc)
+                .execute(any(org.springframework.jdbc.core.ConnectionCallback.class));
+        var error = assertThrows(AdminFailure.class, () -> f.service.patch(ACTOR,
+                AdminResourcePolicy.Resource.users, 7, f.reads.mapper.readTree("{\"role\":\"USER\"}"),
+                UUID.randomUUID().toString(), ETAG));
+        assertEquals(503, error.status());
+        assertTrue(f.writes.isEmpty());
+    }
+
     @Test void authorizedDemotionIsAuditedAndReceiptCompleted(){
         var f=new Fixture();var body=f.reads.mapper.readTree("{\"role\":\"USER\"}");
         var result=f.service.patch(ACTOR,AdminResourcePolicy.Resource.users,7,body,UUID.randomUUID().toString(),ETAG);

@@ -288,7 +288,8 @@ public class NextMealRecommendationService {
             List<String> reasons = new ArrayList<>();
             boolean nutritionQualified = hasNutrition && profileConfigured && isAdultWithGoal;
             var placement = DataAlgorithmAssessment.placement(false, hasNutrition, budget, Boolean.TRUE.equals(req.includeDiscovery()));
-            if (eatOutBudget != null) {
+            // An unlinked recipe without an eat-out quote has no alternative purchase mode.
+            if (eatOutPrice != null || recipe.foodId() != null) {
                 var eatPlacement = DataAlgorithmAssessment.placement(false, hasNutrition, eatOutBudget, Boolean.TRUE.equals(req.includeDiscovery()));
                 if (eatPlacement.ordinal() < placement.ordinal()) placement = eatPlacement;
             }

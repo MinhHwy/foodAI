@@ -48,7 +48,30 @@ public class AdminCatalogService {
     }
     public void patch(Resource resource,long id,JsonNode body,Map<String,Object>before,Long actorId,Instant now){
         AdminResourcePolicy.patch(resource,body);
-        Map<String,Object>row=new LinkedHashMap<>(before);row.putAll(reads.toMap(body));
+        Map<String,Object> changes=reads.toMap(body);
+        // A legacy food can lack reviewed metadata. Descriptive edits make no nutrition claim.
+        if (resource == Resource.foods && Set.of("nameVi", "nameEn", "regionVi").containsAll(changes.keySet())) {
+            var fields = new ArrayList<String>();
+            var values = new ArrayList<Object>();
+            if (changes.containsKey("nameVi")) {
+                fields.add("name_vi=?");
+                values.add(text(changes, "nameVi", 200, true));
+            }
+            if (changes.containsKey("nameEn")) {
+                fields.add("name_en=?");
+                values.add(text(changes, "nameEn", 200, false));
+            }
+            if (changes.containsKey("regionVi")) {
+                fields.add("region_vi=?");
+                values.add(text(changes, "regionVi", 120, false));
+            }
+            fields.add("updated_by=?");
+            values.add(actorId);
+            values.add(id);
+            jdbc.update("UPDATE foods SET " + String.join(",", fields) + " WHERE id=?", values.toArray());
+            return;
+        }
+        Map<String,Object>row=new LinkedHashMap<>(before);row.putAll(changes);
         source(row,resource);
         Map<String,Object>columns=columns(resource,row,false);
         if(resource!=Resource.foods)columns.putAll(source(row,resource));
@@ -121,7 +144,9 @@ public class AdminCatalogService {
         return c;
     }
     private Map<String,Object>source(Map<String,Object>row,Resource resource){
-        Object supplied=row.get("sourceMetadata");if(!(supplied instanceof List<?>list)||list.isEmpty()||list.size()>100)invalid();
+        Object supplied=row.get("sourceMetadata");
+        if (!(supplied instanceof List<?> list) || list.isEmpty() || list.size()>100)
+            throw new AdminFailure(400,"INVALID_ADMIN_REQUEST","Cần cung cấp từ 1 đến 100 nguồn dữ liệu đã được duyệt.");
         for(Object item:(List<?>)supplied){
             if(!(item instanceof Map<?,?>))invalid();
             @SuppressWarnings("unchecked") var entry=(Map<String,Object>)item;

@@ -1,6 +1,6 @@
 package com.foodai.backend.recommendation;
 
-import java.net.URI;
+import com.foodai.backend.datafoundation.RuntimeDatabase;
 import java.sql.*;
 import java.time.Instant;
 import java.util.*;
@@ -83,9 +83,7 @@ public class JdbcRecommendationCatalog implements RecommendationCatalog {
     public Map<String,Long> chainCounts(String region,String channel,ChainPriceCatalog.Registry registry,Instant now){
         ChainPriceCatalog.require(ChainPriceCatalog.REGION.equals(region));ChainPriceCatalog.channel(channel);
         jdbc.execute((ConnectionCallback<Void>)connection->{
-            URI uri=URI.create(connection.getMetaData().getURL().substring(5));
-            if(!"mysql".equals(uri.getScheme())||!"127.0.0.1".equals(uri.getHost())||uri.getPort()!=3306||!"/foodai_staging".equals(uri.getPath()))throw new IllegalStateException("FC01 staging scope required");
-            try(var statement=connection.createStatement();var r=statement.executeQuery("SELECT DATABASE()")){if(!r.next()||!"foodai_staging".equals(r.getString(1)))throw new IllegalStateException("FC01 schema identity required");}
+            RuntimeDatabase.requireSchema(connection);
             return null;
         });
         PriceBatchImporter.verifyChainSchema(jdbc);
@@ -129,12 +127,7 @@ public class JdbcRecommendationCatalog implements RecommendationCatalog {
         final int[] chainColumns={0};
         final boolean[] adminMetadata={false};
         boolean metadata=Boolean.TRUE.equals(jdbc.execute((ConnectionCallback<Boolean>) connection -> {
-            URI uri=URI.create(connection.getMetaData().getURL().substring(5));
-            if (!"mysql".equals(uri.getScheme()) || !"127.0.0.1".equals(uri.getHost()) || uri.getPort()!=3306
-                    || !"/foodai_staging".equals(uri.getPath())) throw new IllegalStateException("REC01 staging scope required");
-            try(var statement=connection.createStatement();var row=statement.executeQuery("SELECT DATABASE()")) {
-                if(!row.next() || !"foodai_staging".equals(row.getString(1))) throw new IllegalStateException("REC01 database scope required");
-            }
+            RuntimeDatabase.requireSchema(connection);
             try(var statement=connection.createStatement();var rows=statement.executeQuery("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE() AND table_name='admin_catalog_metadata'")){
                 if(!rows.next())throw new IllegalStateException("Admin price admission metadata unavailable");
                 adminMetadata[0]=rows.getInt(1)==1;
