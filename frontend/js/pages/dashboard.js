@@ -89,14 +89,13 @@ function dashboardView() {
 		<img src="images/4360301e-fdba-4722-84fa-df1e0c6747de.png" alt="Món ăn Việt Nam tươi ngon" class="bento-hero-bg" loading="eager">
 		<div class="bento-hero-scrim" aria-hidden="true"></div>
 		<div class="bento-hero-content">
-			<span class="hero-kicker">${ic("sparkles", 13)} HÔM NAY ĂN GÌ?</span>
+			<span class="hero-kicker">HÔM NAY ĂN GÌ?</span>
 			<h1>Xin chào ${esc(display.name)}</h1>
 			<p>${goals?.dailyCaloriesKcal
 				? `Mục tiêu hôm nay: <strong>${esc(fmtNumber(goals.dailyCaloriesKcal))} kcal</strong> · Chuỗi ghi nhật ký: <strong>${streakDays} ngày</strong>.`
-				: "Chụp ảnh món ăn để AI nhận diện tức thì, hoặc khám phá gợi ý bữa ăn chuẩn vị Việt."}</p>
+				: "Chụp món ăn để ghi vào nhật ký, hoặc xem gợi ý cho bữa tiếp theo."}</p>
 			<div class="hero-actions">
 				<button type="button" class="primary-button" data-action="recognition-upload">${ic("camera", 15)}<span>Quét món AI</span></button>
-				<button type="button" class="accent-button" data-action="recommendations">${ic("sparkles", 15)}<span>Gợi ý bữa ăn</span></button>
 			</div>
 		</div>
 	</section>`;
@@ -115,7 +114,7 @@ function dashboardView() {
 				<small>Theo dõi bữa ăn</small>
 			</button>
 			<button type="button" class="quick-tile is-amber" data-action="recommendations">
-				<span class="quick-tile-icon">${ic("sparkles", 20)}</span>
+				<span class="quick-tile-icon">${ic("chef-hat", 20)}</span>
 				<strong>Gợi ý món</strong>
 				<small>Nấu ăn &amp; Ăn ngoài</small>
 			</button>
@@ -144,7 +143,7 @@ function dashboardView() {
 			? emptyState("utensils", "Hôm nay bạn chưa ghi nhận bữa ăn nào", "Quét ảnh món ăn hoặc thêm nhanh trong Nhật ký để theo dõi năng lượng và macro.", button("Ghi nhận bữa đầu tiên", "recognition-upload", "primary", "plus"))
 			: `<p>${esc(summaryText(summary))}</p>`;
 	} else if (hasLoggedMeals && !hasNutritionTotals) {
-		const dishList = loggedItems.slice(0, 4).map((it) => `<li><strong>${esc(it.foodName || "Món ăn")}</strong>${it.consumedGrams != null ? ` · ${esc(fmtNumber(it.consumedGrams))} g` : " · Chưa nhập khối lượng"}</li>`).join("");
+		const dishList = loggedItems.slice(0, 4).map((it) => `<li><strong>${esc(it.foodName || "Món ăn")}</strong>${it.consumedGrams != null ? ` · ${esc(nutritionText(it.consumedGrams, " g"))}` : " · Chưa nhập khối lượng"}</li>`).join("");
 		nutritionBody = `<div class="dashboard-partial-diary">
 			<p class="metric-note" style="margin:0 0 8px">Đã ghi nhận <strong>${loggedItems.length || mealsToday.length} món</strong> hôm nay, nhưng hiện chưa có đủ dữ liệu dinh dưỡng để tính tổng calo/macro.</p>
 			${dishList ? `<ul class="dashboard-logged-list">${dishList}</ul>` : ""}
@@ -213,7 +212,7 @@ function dashboardView() {
 		<section class="surface surface-pad bento-span-12 card-enter">
 			<div class="section-title">
 				<div>
-					<h2>${ic("sparkles", 16)} Gợi ý ${esc(mealLabels[nm?.mealType] || "bữa ăn tiếp theo")}</h2>
+					<h2>Gợi ý ${esc(mealLabels[nm?.mealType] || "bữa ăn tiếp theo")}</h2>
 					<p>Chọn nhanh món nấu tại nhà hoặc tìm quán ăn ngoài gần bạn</p>
 				</div>
 				<div class="hero-actions">
@@ -227,7 +226,7 @@ function dashboardView() {
 				: (nextDishes
 					? `<div class="bento-dish-grid">${nextDishes}</div>`
 					: (typeof emptyState === "function"
-						? emptyState("sparkles", "Chưa có gợi ý bữa ăn", "Mở mục Gợi ý & Nấu ăn để chọn theo ngân sách, số người và sở thích của bạn.", button("Khám phá gợi ý", "recommendations", "primary", "sparkles"))
+						? emptyState("chef-hat", "Chưa có gợi ý bữa ăn", "Mở mục Gợi ý & Nấu ăn để chọn theo ngân sách, số người và sở thích của bạn.", button("Khám phá gợi ý", "recommendations", "primary", "chef-hat"))
 						: `<p class="metric-note">Mở mục Gợi ý thực đơn để xem các món phù hợp với mục tiêu và lượng calo còn lại hôm nay.</p>`))}
 		</section>
 	</div>`;

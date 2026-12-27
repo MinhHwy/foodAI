@@ -1,9 +1,11 @@
 * { box-sizing: border-box; }
+html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
 
 body {
 	margin: 0;
 	min-width: 320px;
 	min-height: 100vh;
+	min-height: 100dvh;
 	background: var(--canvas);
 	color: var(--ink);
 	font-family: var(--font-sans);
@@ -72,3 +74,9 @@ img { display: block; max-width: 100%; }
 		scroll-behavior: auto !important;
 	}
 }
+
+/* Size-specific tracking: tighter as type grows, a touch looser when small. */
+h1 { letter-spacing: -.02em; }
+h2 { letter-spacing: -.015em; }
+h3 { letter-spacing: -.01em; }
+button, a, [role="button"] { touch-action: manipulation; }

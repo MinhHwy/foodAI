@@ -31,6 +31,7 @@ public class FoodChatService {
     private final int rateLimitPerMinute;
     private final ObjectMapper mapper = new ObjectMapper();
     private final HttpClient httpClient;
+    private final ChatContextBuilder contextBuilder;
     private final ConcurrentHashMap<String, RateBucket> rateBuckets = new ConcurrentHashMap<>();
 
     private static final String SYSTEM_INSTRUCTION = """
@@ -48,17 +49,19 @@ public class FoodChatService {
             @Value("${gemini.api-key:}") String apiKey,
             @Value("${gemini.model:gemini-3.5-flash-lite}") String model,
             @Value("${gemini.chat.timeout-ms:10000}") int timeoutMs,
-            @Value("${gemini.chat.rate-limit-per-minute:15}") int rateLimitPerMinute) {
+            @Value("${gemini.chat.rate-limit-per-minute:15}") int rateLimitPerMinute,
+            ChatContextBuilder contextBuilder) {
         this.apiKey = apiKey;
         this.model = model;
         this.timeoutMs = timeoutMs;
         this.rateLimitPerMinute = rateLimitPerMinute;
+        this.contextBuilder = contextBuilder;
         this.httpClient = HttpClient.newBuilder()
                 .connectTimeout(Duration.ofMillis(timeoutMs))
                 .build();
     }
 
-    public FoodChatResponse chat(String userKey, FoodChatRequest request) {
+    public FoodChatResponse chat(String userKey, Long userId, FoodChatRequest request) {
         if (apiKey == null || apiKey.isBlank()) {
             return FoodChatResponse.fallback();
         }
@@ -74,15 +77,20 @@ public class FoodChatService {
             message = message.substring(0, MAX_MESSAGE_LENGTH);
         }
 
+        String systemInstruction = SYSTEM_INSTRUCTION;
+        if (userId != null && contextBuilder.hasConsent(userId)) {
+            systemInstruction = SYSTEM_INSTRUCTION + contextBuilder.build(userId);
+        }
+
         try {
-            return callGemini(message, request.history());
+            return callGemini(message, request.history(), systemInstruction);
         } catch (Exception e) {
             log.warn("Chat Gemini call failed: {}", e.getMessage());
             return FoodChatResponse.fallback();
         }
     }
 
-    private FoodChatResponse callGemini(String message, List<FoodChatRequest.ChatMessage> history) throws Exception {
+    private FoodChatResponse callGemini(String message, List<FoodChatRequest.ChatMessage> history, String systemInstruction) throws Exception {
         String url = "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent?key=" + apiKey;
 
         List<Map<String, Object>> contents = new ArrayList<>();
@@ -108,7 +116,7 @@ public class FoodChatService {
         responseSchema.put("required", List.of("isFoodRelated", "reply", "suggestedDishes"));
 
         Map<String, Object> body = new LinkedHashMap<>();
-        body.put("system_instruction", Map.of("parts", List.of(Map.of("text", SYSTEM_INSTRUCTION))));
+        body.put("system_instruction", Map.of("parts", List.of(Map.of("text", systemInstruction))));
         body.put("contents", contents);
         body.put("generationConfig", Map.of(
                 "responseMimeType", "application/json",

@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FoodAI · Scanner V3.1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f1;color:#19382f;font:15px/1.55 system-ui,sans-serif}
+header{background:#103b31;color:white}header>div,main{width:min(1220px,93%);margin:auto}
+header>div,.row,.tabs,.headline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header>div{height:68px;gap:16px}header b{font-size:23px;letter-spacing:-1px}header b span{color:#b7ea81}
+header small{color:#cbe1d6;border-left:1px solid #598075;padding-left:16px;letter-spacing:2px}
+.local{margin-left:auto;font-size:13px;color:#d4eddd}.local:before{content:"";display:inline-block;width:8px;height:8px;border-radius:100%;background:#a4ea8f;margin-right:7px}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(25px,3vw,36px);letter-spacing:-1.3px;line-height:1.3}
+h2{font-size:20px;letter-spacing:-.4px}p,small,.muted{color:#526a61}p{margin-top:6px}.headline{margin:30px 0 23px;justify-content:space-between}
+button,select,input{font:inherit;color:inherit;border-radius:10px;border:1px solid #dce4dc;background:white;padding:10px 14px;max-width:100%}
+button{cursor:pointer;font-weight:600}button:hover{background:#eaf4e8}button:disabled{opacity:.5;cursor:wait}
+.primary,.primary:hover{background:#14644e;color:white;border-color:#14644e}.primary:hover{background:#0f4d3b}
+.grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(320px,1fr);gap:18px;align-items:start}
+.panel{border:1px solid #dfe6df;background:white;border-radius:18px;padding:20px;min-width:0;box-shadow:0 3px 8px #23463104}
+.tabs{gap:4px;margin-bottom:15px}.tabs button{border:0;padding:8px 11px;font-size:14px;background:transparent}
+.tabs button[aria-pressed=true],.run.active{background:#ddf1e5;color:#145640}
+figure{border-radius:13px;overflow:hidden;background:#eff3ef;position:relative;display:grid;place-items:center;min-height:230px}
+figure.drag{outline:3px solid #47a481}.drop{padding:80px 18px;text-align:center;cursor:pointer;border:2px dashed #c6d8cb;border-radius:13px;width:100%;background:linear-gradient(135deg,#eef5ed,#f8faf5)}
+.drop svg{width:80px;display:block;margin:0 auto 22px;color:#24745c}.drop b{font-size:19px}.drop small{display:block;margin:8px}
+canvas{display:block;max-width:100%;max-height:62vh;cursor:crosshair;object-fit:contain}
+#status{font-size:14px;margin-top:13px;min-height:22px}#status.error{color:#a72c16}aside h2{margin-bottom:12px}
+.notice{padding:11px 14px;background:#fff5e1;color:#754410;border-radius:10px;font-size:14px;margin:12px 0}
+.item{border:1px solid #dce4dc;border-left:5px solid var(--ink);border-radius:12px;padding:12px;margin-top:10px;cursor:pointer}
+.item.selected{background:#f6faf6;box-shadow:0 0 0 2px #1c614e}.item h3{font-size:17px}.item small{display:block;margin:5px 0}
+.num{padding:2px 8px;border-radius:7px;background:var(--ink);color:#0c2023;font-weight:800}
+.spacer{margin-left:auto}summary{cursor:pointer;color:#14644e;font-weight:600}.item input{width:100px}
+.item button,.item input,.item select{padding:6px 9px;font-size:14px}.item details{margin-top:9px}.item details .row{margin-top:8px}
+.compare{margin:18px 0 32px}.compare h2{margin-bottom:4px}#runs{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.run{text-align:left;align-self:stretch;font-size:14px}.run span{display:block;font-weight:400;margin-top:5px;overflow-wrap:anywhere}
+#stage.busy:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,#8de1adab, transparent);animation:pass 1.3s infinite}
+@keyframes pass{from{transform:translateY(-100%)}to{transform:translateY(100%)}}
+@media(prefers-reduced-motion:reduce){#stage.busy:after{animation:none}}
+[hidden]{display:none!important}
+@media(max-width:840px){.grid{grid-template-columns:1fr}.headline{gap:16px}.panel{padding:14px}.drop{padding:50px 10px}header small{display:none}.tabs button{padding:7px 8px}.headline .row{gap:6px}.headline select,.headline button{padding:9px 11px}}
+
+.item{cursor:default;overflow-wrap:anywhere}
+.item .row{gap:7px}
+.item .rename{width:100%}
+.item .thumb{width:66px;height:66px;border-radius:10px;cursor:pointer}
+.item .info{flex:1;min-width:110px}
+.item .lead{cursor:pointer}
+.item .delete{color:#a33127}
+.item .possibility{background:#fdf6e9;color:#72481f;border-color:#f1dfbc}
+.item .notice{margin:8px 0;padding:6px 9px}
+.item .tools{border-top:1px solid #dde7df;padding-top:10px}
+.item .estimate{display:block;margin:7px 0 0;background:#f2f8f3;color:#156049;border-color:#d5e9dd;font-size:13px;text-align:left}
+.item .estimate:hover,.item .estimate[aria-expanded=true]{background:#e1f3e9}
+.portion{margin:9px 0;padding:10px 12px;border-radius:10px;background:#f1f7f3;font-size:14px}
+.portion .controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:7px}
+.portion label{font-size:13px;color:#355447}
+.portion input{display:block;width:100%;margin-top:3px}
+.portion .unit{display:block;margin:6px 0}
+.portion output{display:block;color:#125940;font-weight:700;margin-top:8px}
+.portion .use-portion{border-color:#14644e;color:#14644e;font-size:13px}
+.portion .use-portion:disabled{cursor:not-allowed}
+.bread-check{margin:7px 0}
+.bread-choice[aria-pressed=true]{background:#14644e;color:white}
+.item .mass{font-size:14px;color:#155e4b}
+#manual{margin-top:12px}
+#manual button,#exports button{font-size:14px;padding:8px 10px}
+#exports{margin-top:14px}
+#hint{font-size:14px}
+#sauces{accent-color:#14644e}
+#canvas{height:auto;max-width:100%;width:auto;object-fit:fill}
+@media(min-width:841px){.grid>div{position:sticky;top:12px}.grid{grid-template-columns:minmax(0,1.55fr) minmax(360px,1fr)}}
+@media(max-width:450px){.headline .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.headline button,.headline select{padding:9px 7px;font-size:14px;min-width:0}.tabs{gap:2px}.tabs button{font-size:13px;padding:6px 5px}}
+@media(min-width:841px){.item{padding:9px 11px}.item .thumb{width:54px;height:54px}.item .possibility{padding:3px 7px}.item details{margin-top:5px}.item small{margin:2px 0}}
+</style>
+<header><div><b>Food<span>AI</span></b><small>SMART SCANNER</small><span class="local">Chạy cục bộ · V3.1</span></div></header>
+<main>
+<div class="headline"><div><h1>Nhận diện món ăn</h1><p>Quét món ăn, mâm cơm hoặc tranh 2D. Kiểm tra từng phần riêng.</p></div>
+<div class="row"><select id="mode" aria-label="Cách quét"><option value="auto">Tự động</option><option value="tray">Mâm nhiều món</option><option value="single">Một món</option><option value="drawing">Tranh 2D</option></select>
+<button class="primary" id="choose">＋ Chọn ảnh</button><input id="file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+<button id="repeat" hidden>Xem lại kết quả</button><button id="fresh" hidden>Quét lại bằng AI</button></div></div>
+<div class="grid"><div class="panel">
+<div class="tabs" id="tabs"><button data-view="image">Ảnh gốc</button><button data-view="boxes">Khung</button><button data-view="mask" aria-pressed="true">Phân đoạn</button><button data-view="tools">Vật chuẩn</button><button data-view="regions">Vùng quét</button></div>
+<figure id="stage"><div class="drop" id="drop">
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M7 23V11Q7 7 11 7H23M57 7H69Q73 7 73 11V23M73 57V69Q73 73 69 73H57M23 73H11Q7 73 7 69V57"/><circle cx="40" cy="40" r="24"/><circle cx="40" cy="40" r="17" fill="#d5ecce"/><path d="M32 40H48M40 32V48"/></svg>
+<b>Kéo ảnh vào đây hoặc chọn ảnh</b><small>JPG, PNG, WebP · Tối đa 10 MB</small></div>
+<canvas id="canvas" hidden></canvas></figure>
+<div id="status" role="status">Có thể dán ảnh từ bộ nhớ tạm bằng Ctrl + V.</div>
+<p id="hint"></p>
+<div id="manual" hidden><div class="row"><button id="draw">＋ Khoanh vùng</button><button id="undo" disabled>↶ Hoàn tác</button>
+<label id="sauceLabel" hidden><input id="sauces" type="checkbox"> Hiện nước chấm</label></div>
+<div id="edit" hidden><p>Kéo trên ảnh để khoanh một phần ăn, sau đó quét lại vùng này hoặc nhập tên món.</p>
+<div class="row"><input maxlength="60" id="extraName" aria-label="Tên phần ăn thêm" placeholder="Tên món"><button id="add" disabled class="primary">Thêm phần</button><button id="dip" disabled>Thêm nước chấm</button><button id="region" disabled>Quét vùng này</button><button id="cancel">Hủy</button></div></div></div></div>
+<aside class="panel"><h2 id="summary">Kết quả quét</h2><div id="warnings"></div>
+<div id="foods"><p>Chọn ảnh để xem từng món. Với hình minh họa đơn lẻ, hãy chọn Tranh 2D.</p></div>
+<div id="exports" class="row" hidden><small>Tải xuống</small><button id="png">Ảnh PNG</button><button id="csv">CSV</button><button id="json">JSON</button></div><p id="refs"></p><p id="weight">Chưa có mẫu cân hiệu chỉnh. Bạn có thể nhập gam thủ công.</p>
+<p><small>Ảnh xử lý trên máy này. Chỉnh sửa chỉ có hiệu lực trong lần xem, không ghi nhật ký.</small></p></aside></div>
+<section class="panel compare" id="compare" hidden><div class="row"><h2>Đối chiếu từng lượt</h2><button class="spacer" id="back">Xem tổng hợp</button></div>
+<p>Chọn một lượt để xem dự đoán gốc. Điểm % là độ tin cậy của lượt đó. Các độ phân giải của V2 dùng chung trọng số.</p><div id="runs"></div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id), canvas=$('canvas'), g=canvas.getContext('2d')
+const names={banh_bao:'Bánh bao',banh_can:'Bánh căn',banh_cuon:'Bánh cuốn',banh_khot:'Bánh khọt',banh_mi:'Bánh mì',banh_xeo:'Bánh xèo',bun_bo:'Bún bò',bun_cha:'Bún chả',ca_chien:'Cá chiên',chao_long:'Cháo lòng',com_ga:'Cơm gà',com_tam:'Cơm tấm',ga_nuong:'Gà nướng',ga_ran:'Gà rán',goi_cuon:'Gỏi cuốn',mi_quang:'Mì Quảng',nem_nuong:'Nem nướng',pho_bo:'Phở bò',thit_kho_trung:'Thịt kho trứng',xoi_man:'Xôi mặn',banh_mi_thit:'Bánh mì thịt',banh_mi_khong:'Bánh mì không',plate:'Đĩa',chopstick:'Đũa',spoon:'Muỗng'}
+const expertNames={
+ banh_canh:'Bánh canh',banh_chung:'Bánh chưng',banh_trang:'Bánh tráng',banh_trang_tron:'Bánh tráng trộn',bo_kho:'Bò kho',bo_la_lot:'Bò lá lốt',bong_cai:'Bông cải',bun:'Bún',bun_bo_hue:'Bún bò Huế',bun_dau:'Bún đậu',bun_mam:'Bún mắm',bun_rieu:'Bún riêu',
+ ca:'Cá',ca_chua:'Cà chua',ca_phao:'Cà pháo',ca_rot:'Cà rốt',canh:'Canh',cha:'Chả',cha_gio:'Chả giò',chanh:'Chanh',com:'Cơm',cu_kieu:'Củ kiệu',cua:'Cua',dau_hu:'Đậu hũ',dua_chua:'Dưa chua',dua_leo:'Dưa leo',hamburger:'Hamburger',heo_quay:'Heo quay',hu_tieu:'Hủ tiếu',
+ kho_qua_thit:'Khổ qua thịt',khoai_tay_chien:'Khoai tây chiên',lau:'Lẩu',long_heo:'Lòng heo',mi:'Mì',muc:'Mực',nam:'Nấm',oc:'Ốc',ot_chuong:'Ớt chuông',pho:'Phở',pho_mai:'Phô mai',rau:'Rau',salad:'Salad',thit_bo:'Thịt bò',thit_ga:'Thịt gà',thit_heo:'Thịt heo',thit_kho:'Thịt kho',thit_nuong:'Thịt nướng',tom:'Tôm',trung:'Trứng',xoi:'Xôi'
+}
+const labels=[...Object.keys(names).slice(0,22),...Object.keys(expertNames)]
+Object.assign(names,expertNames)
+const colors=['#50edbd','#ffd368','#92c8ff','#ff9f9f','#e5b2ff']
+const pct=x=>(100*x).toFixed(1)+'%'
+const make=(tag,parent,text,cls)=>{const el=document.createElement(tag);el.textContent=text||'';if(cls)el.className=cls;parent.append(el);return el}
+let img,data,file,busy=false,selected=-1,run=-1,view='mask',drawing=false,origin=null,box=null
+function stopDraw(){
+ drawing=false;origin=box=null;canvas.style.touchAction='auto'
+ $('draw').hidden=false;$('edit').hidden=true;$('extraName').value='';$('dip').disabled=$('region').disabled=$('add').disabled=true
+}
+function point(e){
+ const r=canvas.getBoundingClientRect()
+ return [Math.max(0,Math.min(canvas.width,Math.round((e.clientX-r.left)*canvas.width/r.width))),
+ Math.max(0,Math.min(canvas.height,Math.round((e.clientY-r.top)*canvas.height/r.height)))]
+}
+$('draw').onclick=()=>{
+ resetView();drawing=true;view='boxes';paint();canvas.style.touchAction='none'
+ $('draw').hidden=true;$('edit').hidden=false
+}
+$('cancel').onclick=()=>{stopDraw();paint()}
+canvas.onpointerdown=e=>{
+ if(!drawing)return
+ canvas.setPointerCapture(e.pointerId);origin=point(e);box=null;$('dip').disabled=$('region').disabled=$('add').disabled=true;paint()
+}
+canvas.onpointermove=e=>{
+ if(!drawing||!origin)return
+ const [a,b]=origin,[x,y]=point(e)
+ box=[Math.min(a,x),Math.min(b,y),Math.max(a,x),Math.max(b,y)]
+ paint();g.strokeStyle='#ffd368';g.lineWidth=3;g.strokeRect(a,b,x-a,y-b)
+}
+canvas.onpointerup=e=>{
+ if(!drawing||!origin)return
+ canvas.onpointermove(e);origin=null
+ $('dip').disabled=$('add').disabled=box[2]-box[0]<6||box[3]-box[1]<6
+ $('region').disabled=box[2]-box[0]<48||box[3]-box[1]<48
+}
+canvas.onpointercancel=()=>{origin=box=null;$('dip').disabled=$('region').disabled=$('add').disabled=true;paint()}
+$('dip').onclick=()=>{
+ if(!box)return
+ remember();data.foods.push({...blank(box),custom:$('extraName').value.trim()||'Nước chấm',kind:'sauce',manual:true,status:'confirmed'})
+ $('sauces').checked=true;refresh()
+}
+$('add').onclick=()=>{
+ const custom=$('extraName').value.trim()
+ if(!custom){$('extraName').focus();return}
+ if(!box)return
+ remember();data.foods.push({...blank(box),custom,manual:true,status:'confirmed'})
+ stopDraw();cards();resetView()
+}
+function paint(){
+ if(!img)return
+ const W=canvas.width,H=canvas.height
+ g.drawImage(img,0,0,W,H)
+ if(!data)return
+ document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view))
+ document.querySelectorAll('.run').forEach((b,i)=>b.classList.toggle('active',run===i))
+ document.querySelectorAll('.item').forEach((b,i)=>b.classList.toggle('selected',selected===i&&run<0))
+ const raw=run>=0?data.runs[run]:null
+ const boxes=data.regions?.length?data.regions:data.runs.filter(r=>r.region).map(r=>r.region)
+ const items=view==='regions'?boxes.map(box=>({box,mask:[]})):view==='tools'?data.tools:raw?raw.items:visible()
+ $('hint').textContent=raw?'Đang xem '+raw.name:view==='tools'?(items.length?'Vật chuẩn do V2 phát hiện.':'Không thấy vật chuẩn.'):view==='regions'?(items.length?'Các vùng đã quét bổ sung.':'Không cần quét bổ sung.'):view==='mask'&&items.some(x=>!x.mask?.length)?'Nét đứt đánh dấu vùng kiểm tra, chưa có mặt nạ món ăn.':''
+ if(view==='image')return
+ const scale=Math.max(1,W/680)
+ items.forEach((o,i)=>{
+ const [x,y,r,b]=o.box, c=colors[i%colors.length],focus=selected===i&&!raw
+ g.save();g.strokeStyle=c;g.lineWidth=(focus?5:2.4)*scale
+ if((view==='mask'||view==='tools')&&o.mask?.length>=3){
+ g.beginPath();o.mask.forEach(([a,b],j)=>j?g.lineTo(a,b):g.moveTo(a,b));g.closePath();g.fillStyle=c+(focus?'86':'54');g.fill();g.stroke()
+ }else{if(view==='mask')g.setLineDash([7,5]);g.strokeRect(x,y,r-x,b-y)}
+ g.fillStyle=c;g.fillRect(x,y,26*scale,24*scale);g.fillStyle='#0d3029';g.font='bold '+15*scale+'px sans-serif';g.fillText(i+1,x+5*scale,y+17*scale);g.restore()
+ })
+}
+function resetView(){stopDraw();run=-1;selected=-1;view='mask';paint()}
+let historyEdits=[],seq=0,currentMode='auto'
+const visible=()=>data.foods.filter(o=>o.kind!=='sauce'||$('sauces').checked)
+const blank=box=>({id:'manual-'+(++seq),kind:'food',label:null,status:'unknown',score:null,mask:[],alternatives:[],grams:null,box})
+const titleOf=o=>o.custom||names[o.label]||o.label||(o.kind==='sauce'?'Nước chấm':'Chưa rõ món')
+// Values describe a reference unit selected by the user. See PORTIONS.md for sources.
+const meat=['Thịt chín cỡ một bộ bài, bỏ xương',60,90,'Diabetes UK']
+const fish=['Cá thịt trắng đã nấu, bỏ xương, cỡ ½–1 bàn tay',140,140,'Diabetes UK']
+const starch=['½ cốc đong (125 ml) đã nấu chín',75,120,'Eat for Health']
+const portions={
+ thit_heo:meat,thit_bo:meat,thit_ga:meat,ga_nuong:meat,thit_nuong:meat,thit_kho:meat,
+ ca:fish,ca_chien:fish,com:starch,bun:starch,mi:starch,
+ rau:['½ cốc rau chín hoặc 1 cốc rau lá sống',75,75,'Eat for Health'],
+ salad:['1 cốc rau sống (250 ml), chưa trộn sốt',75,75,'Eat for Health'],
+ canh:['1 cốc canh rau (250 ml)',252,252,'Health Canada'],
+ trung:['1 quả trứng lớn',60,60,'Eat for Health'],
+ dau_hu:['1 suất đậu hũ tham khảo',170,170,'Eat for Health'],
+ banh_mi_khong:['1 ổ cỡ vừa, không nhân',80,80,'Eat for Health'],
+ banh_mi_thit:['Ví dụ 1 ổ 80 g + thịt 60–90 g, chưa tính rau, sốt',140,170,'Eat for Health + Diabetes UK'],
+ thit_kho_trung:['Ví dụ thịt cỡ bộ bài + 1 trứng lớn, bỏ nước kho',120,150,'Diabetes UK + Eat for Health']
+}
+const numberText=n=>Number(n.toFixed(2)).toLocaleString('vi-VN')
+const spanText=(low,high)=>numberText(low)+(low===high?'':'–'+numberText(high))+' g'
+const massSource=o=>o.grams==null?null:o.gramSource||(o.entered?'manual':'calibrated')
+const massLabel=o=>({manual:'Nhập tay',reference:'Ước lượng theo khẩu phần',sample:'Ước lượng theo mẫu riêng',calibrated:'Ước lượng đã hiệu chỉnh'})[massSource(o)]||''
+function portionEditor(card,details,sel,grams,rename,o){
+ const bread=['banh_mi','banh_mi_thit','banh_mi_khong']
+ const check=make('div',card,'','bread-check')
+ make('small',check,'Kiểm tra nhân bánh trước khi ước lượng')
+ const choices=make('div',check,'','row')
+ for(const label of bread.slice(1)){
+  const btn=make('button',choices,names[label],'bread-choice')
+  btn.value=label
+  btn.onclick=()=>{if(sel.value!==label){sel.value=label;sel.onchange()}show()}
+ }
+ const toggle=make('button',card,'','estimate')
+ card.insertBefore(check,details)
+ card.insertBefore(toggle,details)
+ const panel=make('div',details,'','portion')
+ const unit=make('strong',panel)
+ const unitLabel=make('label',panel,'Gam mỗi phần theo cân hoặc bao bì','unit')
+ const field=(el,cls,value,min,max,step)=>{
+  const input=make('input',el,'',cls)
+  Object.assign(input,{type:'number',required:true,min,max,step,value})
+  return input
+ }
+ const own=field(unitLabel,'unit-grams','',1,100000,.01)
+ const controls=make('div',panel,'','controls')
+ const units=field(make('label',controls,'Số phần trên đĩa'),'units',1,.01,100,.01)
+ const people=field(make('label',controls,'Số người chia'),'diners',1,1,100,1)
+ const result=make('output',panel)
+ const note=make('small',panel)
+ const use=make('button',panel,'','use-portion')
+ const state={source:massSource(o),portion:o.portion||null}
+ let proposed
+ const show=()=>{details.open=true;panel.hidden=false;toggle.setAttribute('aria-expanded','true')}
+ toggle.onclick=()=>{if(!details.open||panel.hidden)show();else{panel.hidden=true;toggle.setAttribute('aria-expanded','false')}}
+ details.ontoggle=()=>toggle.setAttribute('aria-expanded',String(details.open&&!panel.hidden))
+ function preview(){
+  proposed=null
+  const ref=portions[sel.value]
+  const [desc,lo,hi,source]=ref||['Một phần mẫu',own.valueAsNumber,own.valueAsNumber,'Mẫu riêng']
+  const count=units.valueAsNumber,diners=people.valueAsNumber
+  const low=lo*count/diners,high=hi*count/diners
+  const each=Math.round((low+high)/2)
+  const valid=(ref||own.validity.valid)&&units.validity.valid&&people.validity.valid&&each>0&&each<10000000
+  result.textContent=valid?'≈ '+spanText(low,high)+' mỗi người':'Kiểm tra số phần, số người và gam mẫu.'
+  note.textContent=source+' · Quy đổi tham khảo, có thể lệch với thực tế. Không đo từ ảnh.'
+  use.disabled=!valid
+  use.textContent=valid?'Dùng khoảng '+each+' g / người':'Chưa đủ dữ liệu'
+  if(valid)proposed={each,unit:desc,reference:source,units:count,diners,unitLow:lo,unitHigh:hi}
+ }
+ function reset(initial=false){
+  const ref=portions[sel.value]
+  check.hidden=!bread.includes(sel.value)
+  for(const b of choices.children)b.setAttribute('aria-pressed',String(b.value===sel.value))
+  unitLabel.hidden=Boolean(ref)
+  unit.textContent=ref?ref[0]+' · '+spanText(ref[1],ref[2]):'Tính từ một phần đã biết khối lượng'
+  toggle.textContent=ref?'Ước lượng · '+spanText(ref[1],ref[2])+' / phần':'Ước lượng từ mẫu riêng'
+  const saved=initial?o.portion:null
+  own.value=saved&&o.gramSource==='sample'?saved.unitLow:''
+  units.value=saved?.units??1;people.value=saved?.diners??1
+  if(!initial){state.source=state.portion=null;grams.value=''}
+  preview()
+ }
+ for(const input of [units,people,own])input.oninput=()=>{
+  if(state.portion){grams.value='';state.source=state.portion=null}
+  preview()
+ }
+ use.onclick=()=>{
+  if(!proposed)return
+  state.portion=proposed
+  state.source=portions[sel.value]?'reference':'sample'
+  grams.value=proposed.each
+  note.textContent='Đã điền vào ô gam. Bấm Áp dụng để xác nhận hoặc sửa tay.'
+ }
+ grams.oninput=()=>{state.source=grams.value?'manual':null;state.portion=null}
+ rename.oninput=()=>{sel.value='';reset()}
+ sel.onchange=()=>{rename.value='';reset();if(!sel.value)rename.focus()}
+ panel.hidden=true
+ toggle.setAttribute('aria-expanded','false')
+ reset(true)
+ return state
+}
+function remember(){
+ historyEdits.push(structuredClone(data.foods))
+ if(historyEdits.length>30)historyEdits.shift()
+}
+function refresh(){cards();resetView()}
+$('undo').onclick=()=>{if(historyEdits.length){data.foods=historyEdits.pop();refresh()}}
+$('sauces').onchange=refresh
+function replacePart(o,...parts){
+ remember()
+ data.foods.splice(data.foods.indexOf(o),1,...parts)
+ refresh()
+}
+async function rescan(region,o){
+ if(busy)return
+ busy=true
+ const controls=['choose','repeat','fresh','mode','manual','foods','tabs','compare','exports']
+ for(const key of controls)$(key).inert=true
+ $('stage').classList.add('busy');$('status').textContent='Đang quét lại vùng đã chọn…'
+ try{
+  const r=await fetch('/scan?mode='+(data.drawing?'drawing':'single')+'&roi='+region.join(','),{method:'POST',headers:{'X-FoodAI':'scanner'},body:file})
+  if(!r.ok)throw Error('Không thể quét vùng này. Hãy chọn vùng rộng hơn.')
+  const result=await r.json()
+  const best=result.foods.slice().sort((a,b)=>b.score-a.score)[0]
+  if(o&&(o.label||o.custom)&&!best?.label){
+   $('status').textContent='Vùng này chưa có gợi ý mới. Đã giữ tên món hiện tại.'
+   return
+  }
+  const updated={...blank(region),...best,box:region,id:o?.id||'roi-'+(++seq),kind:o?.kind||best?.kind||'food',grams:null,review:true,status:best?.label?'review':'unknown'}
+  if(o&&(o.manual||o.label&&best.label!==o.label)){
+    if(!confirm('Đổi “'+titleOf(o)+'” thành “'+titleOf(updated)+'”? Số gam cũ sẽ được xóa.')){ $('status').textContent='Đã giữ tên món hiện tại.';return }
+    if(o.label&&o.label!==updated.label)updated.alternatives=[...new Set([o.label,...(updated.alternatives||[])])]
+  }
+  if(o)replacePart(o,updated)
+  else{remember();data.foods.push(updated);refresh()}
+  $('status').textContent=best?.label?'Đã quét vùng chọn. Hãy kiểm tra tên món.':'Đã giữ vùng chọn. Bạn có thể nhập tên món.'
+ }catch(e){$('status').textContent=e.message}
+ finally{busy=false;$('stage').classList.remove('busy');for(const key of controls)$(key).inert=false}
+}
+$('region').onclick=()=>rescan(box)
+function cards(){
+ const parts=visible()
+ $('undo').disabled=!historyEdits.length
+ $('sauceLabel').hidden=!data.foods.some(x=>x.kind==='sauce')
+ $('foods').replaceChildren()
+ const sauces=parts.filter(o=>o.kind==='sauce').length
+ $('summary').textContent=parts.length?(parts.length-sauces)+(data.drawing?' hình món ăn':' phần ăn')+(sauces?' · '+sauces+' nước chấm':''):'Chưa xác định được món'
+ if(!parts.length)make('p',$('foods'),'Thử ảnh rõ hơn, chụp từ trên xuống hoặc khoanh từng phần ăn.')
+ parts.forEach((o,i)=>{
+ const card=make('article',$('foods'),'','item');card.style.setProperty('--ink',colors[i%colors.length])
+ const lead=make('div',card,'','row lead')
+ const thumb=make('canvas',lead,'','thumb'),[x,y,r,b]=o.box
+ thumb.width=thumb.height=132
+ const side=Math.max(r-x,b-y),ctx=thumb.getContext('2d')
+ ctx.drawImage(img,-x*132/side+(side-r+x)*66/side,-y*132/side+(side-b+y)*66/side,data.width*132/side,data.height*132/side)
+ const info=make('div',lead,'','info'),heading=make('div',info,'','row')
+ make('span',heading,i+1,'num');make('h3',heading,titleOf(o))
+ make('small',info,o.manual?'Đã xác nhận':!o.label?'Cần bổ sung tên món':[o.source,o.score!=null?pct(o.score):null,o.review?'Cần xác nhận':'AI gợi ý'].filter(Boolean).join(' · '))
+ if(o.grams!=null)make('p',info,(o.portion?'≈ ':'')+o.grams+' g'+(o.portion?' / người':'')+' · '+massLabel(o),'mass')
+ lead.onclick=()=>{stopDraw();run=-1;view='mask';selected=i;paint();canvas.scrollIntoView({block:'nearest'})}
+ const alternatives=(o.alternatives||[]).map(k=>typeof k==='string'?k:k.label).filter(Boolean)
+ const foldHints=o.label&&o.score>=.7&&!o.manual&&alternatives.length>0
+ const details=make('details',card);make('summary',details,foldHints?'Xác nhận hoặc xem thêm '+alternatives.length+' gợi ý':'Xác nhận hoặc sửa phần ăn')
+ const options=make('div',foldHints?details:card,'','row')
+ if(!foldHints)card.insertBefore(options,details)
+ const form=make('div',details,'','row'),sel=make('select',form);sel.ariaLabel='Tên món'
+ sel.add(new Option('Nhập tên khác',''))
+ for(const k of new Set([o.label,...alternatives,...Object.keys(data.names||{}),...labels]))if(k)sel.add(new Option(names[k]||k,k))
+ sel.value=o.label||''
+ const grams=make('input',form,'','grams');grams.type='number';grams.min='.01';grams.max='9999999.99';grams.step='.01';grams.placeholder='Gam';grams.ariaLabel='Khối lượng gam';grams.value=o.grams??''
+ const rename=make('input',form,'','rename');rename.placeholder='Tên món khác';rename.ariaLabel='Tên món khác';rename.maxLength=60;rename.value=o.custom||''
+ const mass=data.drawing?{source:null,portion:null}:portionEditor(card,details,sel,grams,rename,o)
+ if(data.drawing){
+   grams.hidden=true
+   sel.onchange=()=>{rename.value='';if(!sel.value)rename.focus()}
+   rename.oninput=()=>{if(rename.value)sel.value=''}
+ }
+ if(!o.manual&&alternatives.length){
+ make('small',options,'Gợi ý khác')
+ for(const k of alternatives)make('button',options,names[k]||k,'possibility').onclick=()=>{details.open=true;sel.value=k;sel.onchange()}
+ }
+ const actions=make('div',details,'','row')
+ make('button',actions,'Áp dụng','primary').onclick=()=>{
+ if(!grams.reportValidity())return
+ if(!sel.value&&!rename.value.trim()){rename.focus();return}
+ const changed=(sel.value||null)!==o.label||rename.value.trim()!==(o.custom||'')
+ replacePart(o,{...o,...(changed?{mask:[],alternatives:[],votes:0}:{}),custom:rename.value.trim(),label:sel.value||null,manual:true,status:'confirmed',review:false,score:null,source:null,grams:grams.value?Number(grams.value):null,gramSource:mass.source,portion:mass.portion,entered:mass.source==='manual'})}
+ make('button',actions,'Quét lại vùng','rescan').onclick=()=>rescan(o.box,o)
+ make('button',actions,'Bỏ phần','delete').onclick=()=>replacePart(o)
+ const tools=make('div',details,'','row tools')
+ const axis=make('select',tools);axis.ariaLabel='Hướng chia';axis.add(new Option('Trái / phải','x'));axis.add(new Option('Trên / dưới','y'))
+ make('button',tools,'Tách đôi','split').onclick=()=>{
+ const d=axis.value==='x'?0:1,a=o.box.slice(),z=o.box.slice()
+ a[d+2]=z[d]=Math.round((a[d]+a[d+2])/2)
+ if(a[d+2]-a[d]<6||z[d+2]-z[d]<6)return
+ replacePart(o,{...blank(a),kind:o.kind},{...blank(z),kind:o.kind})}
+ const compatible=p=>(p.kind==='sauce')===(o.kind==='sauce')&&p!==o
+ if(parts.some(compatible)){
+ const target=make('select',tools);target.ariaLabel='Phần muốn gộp'
+ parts.forEach((p,j)=>{if(compatible(p))target.add(new Option('Với phần '+(j+1),j))})
+ make('button',tools,'Gộp','merge').onclick=()=>{
+ const other=parts[Number(target.value)],merged=blank(o.box.map((v,k)=>(k<2?Math.min:Math.max)(v,other.box[k])))
+ if(o.kind==='sauce')merged.kind='sauce'
+ remember();data.foods[data.foods.indexOf(o)]=merged;data.foods.splice(data.foods.indexOf(other),1);refresh()}
+ }
+ make('small',details,'Sau khi tách hoặc gộp, hãy quét lại vùng hoặc nhập tên và số gam mới.')
+ })
+}
+function download(blob,ext){
+ const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='FoodAI-V3.'+ext;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+}
+$('json').onclick=()=>download(new Blob([JSON.stringify({mode:currentMode,drawing:!!data.drawing,width:data.width,height:data.height,foods:visible().map(o=>({...o,gramSource:massSource(o)}))},null,2)],{type:'application/json'}),'json')
+$('csv').onclick=()=>{
+ const quote=v=>'"'+String(v??'').replace(/^[\s]*[=+@-]/,"'$&").replaceAll('"','""')+'"'
+ const rows=[['STT','Món','Gam','Trạng thái','Khung','Nguồn gam','Đơn vị','Số phần','Số người chia','Tham chiếu'],...visible().map((o,i)=>[i+1,titleOf(o),o.grams,o.status,o.box.join(' '),massLabel(o),o.portion?.unit,o.portion?.units,o.portion?.diners,o.portion?.reference])]
+ download(new Blob(['\uFEFF'+rows.map(row=>row.map(quote).join(',')).join('\r\n')],{type:'text/csv'}),'csv')
+}
+$('png').onclick=()=>{
+ const parts=visible(),out=document.createElement('canvas')
+ out.width=Math.max(canvas.width,720)
+ out.height=canvas.height+65+38*parts.length
+ const c=out.getContext('2d')
+ c.fillStyle='#103b31';c.fillRect(0,0,out.width,out.height)
+ // Export the same numbered portions as CSV even while viewing an individual pass.
+ const before=[view,selected,run]
+ view='mask';selected=run=-1;paint()
+ c.drawImage(canvas,(out.width-canvas.width)/2,0)
+ ;[view,selected,run]=before
+ paint()
+ c.fillStyle='white';c.font='bold 19px system-ui'
+ c.fillText('FoodAI V3.1   ·   '+$('summary').textContent,20,canvas.height+35)
+ parts.forEach((o,i)=>{
+  const y=canvas.height+72+i*38
+  c.fillStyle=colors[i%colors.length];c.fillRect(20,y-20,32,28)
+  c.fillStyle='#103b31';c.font='bold 16px system-ui';c.fillText(i+1,26,y)
+  c.fillStyle='white';c.font='17px system-ui'
+  const text=[titleOf(o),o.grams!=null?o.grams+' g'+(o.portion?' / người':''):'',massLabel(o),o.manual?'Đã xác nhận':'Cần xác nhận'].filter(Boolean).join('   ·   ')
+  c.fillText(text,65,y,out.width-85)
+ })
+ out.toBlob(blob=>download(blob,'png'))
+}
+async function scan(f,fresh=false){
+ if(!f||busy)return
+ if(historyEdits.length&&!confirm('Quét ảnh mới sẽ bỏ các chỉnh sửa. Tiếp tục?')){$('mode').value=currentMode;return}
+ historyEdits=[];currentMode=$('mode').value;$('exports').hidden=true;$('sauces').checked=false
+ busy=true;file=f;data=null;selected=run=-1;view='mask';stopDraw();$('manual').hidden=true;$('stage').classList.add('busy')
+ for(const k of ['choose','repeat','mode'])$(k).disabled=true
+ $('compare').hidden=true;$('repeat').hidden=$('fresh').hidden=true
+ for(const k of ['foods','warnings','refs','hint'])$(k).replaceChildren()
+ $('summary').textContent='Đang đối chiếu…';$('status').className='';$('status').textContent='Đang xử lý ảnh trên máy…'
+ img?.close();img=null;canvas.hidden=true;$('drop').hidden=false
+ const start=performance.now()
+ try{
+ if(f.size>10485760)throw Error('Ảnh vượt 10 MB.')
+ const r=await fetch('/scan?mode='+$('mode').value+(fresh?'&refresh=true':''),{method:'POST',headers:{'X-FoodAI':'scanner'},body:f})
+ if(!r.ok)throw Error((await r.json().catch(()=>({}))).detail||'Không quét được ảnh. Vui lòng thử lại.')
+ data=await r.json();Object.assign(names,data.names||{});$('exports').hidden=false;img=await createImageBitmap(f)
+ canvas.width=data.width;canvas.height=data.height;canvas.hidden=false;$('drop').hidden=true
+ $('status').textContent=(data.cached?'Đã dùng lại kết quả · ':'Quét mới · ')+Math.round(performance.now()-start)+' ms · '+data.runs.length+' lượt phân tích'+(data.runs.some(r=>r.name==='FoodDetector')?' · Có FoodDetector':'')
+ if(data.tray&&data.foods.some(o=>o.kind==='sauce'))make('small',$('warnings'),'Có vùng nhỏ có thể là nước chấm. Bật “Hiện nước chấm” để kiểm tra.')
+ for(const w of data.warnings)make('div',$('warnings'),w,'notice')
+ $('refs').hidden=$('weight').hidden=!!data.drawing
+ $('tabs').querySelector('[data-view="tools"]').hidden=!!data.drawing
+ $('compare').querySelector('p').textContent=data.drawing?'CLIP so sánh từng hình với mô tả món. Tên gốc có thể cụ thể hơn gợi ý tổng hợp. Điểm tương đồng không phải xác suất.':'Chọn một lượt để xem dự đoán gốc. Điểm % là độ tin cậy của lượt đó. Các độ phân giải của V2 dùng chung trọng số.'
+ $('refs').textContent='Vật chuẩn · '+(data.tools.map(x=>names[x.label]).join(', ')||'Chưa phát hiện')
+ $('weight').textContent=data.calibrated?'Kiểm tra lại gam ước lượng trước khi xác nhận.':'Gam tham khảo theo khẩu phần, chưa đo từ ảnh. Bạn có thể nhập số cân thực tế.'
+ $('runs').replaceChildren()
+ data.runs.forEach((r,i)=>{
+ const b=make('button',$('runs'),r.name+' · '+r.ms+' ms','run')
+ if(!r.items.length)make('span',b,'Không phát hiện')
+ for(const o of r.items)make('span',b,(names[o.label]||o.label||'Chưa rõ món')+(o.score!=null?' · '+pct(o.score):''))
+ b.onclick=()=>{stopDraw();run=i;selected=-1;view='boxes';paint();canvas.scrollIntoView({block:'nearest'})}
+ })
+ $('manual').hidden=false;$('compare').hidden=false;$('repeat').hidden=$('fresh').hidden=false;cards();paint()
+ }catch(e){$('summary').textContent='Không thể quét';$('status').textContent=e.message;$('status').className='error';file=null;data=null;$('exports').hidden=true}
+ finally{busy=false;$('stage').classList.remove('busy');for(const k of ['choose','repeat','mode'])$(k).disabled=false}
+}
+$('file').onchange=e=>{scan(e.target.files[0]);e.target.value=''}
+$('choose').onclick=$('drop').onclick=()=>{if(!busy)$('file').click()}
+$('mode').onchange=$('repeat').onclick=()=>scan(file)
+$('fresh').onclick=()=>scan(file,true)
+$('back').onclick=resetView
+$('tabs').onclick=e=>{if(!e.target.dataset.view)return;stopDraw();view=e.target.dataset.view;run=-1;selected=-1;paint()}
+canvas.onclick=e=>{
+ if(!data||drawing||run>=0||!['boxes','mask'].includes(view))return
+ const rect=canvas.getBoundingClientRect(),x=(e.clientX-rect.left)*canvas.width/rect.width,y=(e.clientY-rect.top)*canvas.height/rect.height
+ let smallest=Infinity;selected=-1
+ visible().forEach(({box:[l,t,r,b]},i)=>{
+  const size=(r-l)*(b-t)
+  if(x>=l&&x<=r&&y>=t&&y<=b&&size<smallest){selected=i;smallest=size}
+ })
+ paint();if(selected>=0)document.querySelector('.selected').scrollIntoView({block:'nearest'})
+}
+document.onpaste=e=>{if(e.clipboardData.files.length)scan(e.clipboardData.files[0])}
+document.ondragover=e=>{e.preventDefault();$('stage').classList.add('drag')}
+document.ondragleave=()=>$('stage').classList.remove('drag')
+document.ondrop=e=>{e.preventDefault();document.ondragleave();scan(e.dataTransfer.files[0])}
+</script>
+</html>

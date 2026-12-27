@@ -162,7 +162,7 @@ async function runVisualSmoke() {
 
 	// Recommendations
 	await dp.click('[data-action="recommendations"]');
-	await dp.waitForSelector('.rec-mode-tabs');
+	await dp.waitForSelector('[data-action="recommendation-eat-out"]');
 	await dp.waitForTimeout(250);
 	const recText = await dp.evaluate(() => document.body.innerText);
 	assert.ok(!recText.includes('60 đ'), 'Must not show 60 đ');

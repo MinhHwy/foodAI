@@ -23,7 +23,7 @@ function profileView(settings) {
 			<section class="surface surface-pad">
 				<div class="section-title"><h2>${icon("sliders-horizontal", 16)} Thiết lập nhanh &amp; Sở thích</h2></div>
 				<p class="metric-note" style="margin:0 0 12px">Cập nhật lại sở thích ăn uống, dị ứng hoặc thông tin onboarding bất kỳ lúc nào.</p>
-				${button("Chỉnh sửa sở thích & dị ứng", "onboarding", "secondary", "sparkles")}
+				${button("Chỉnh sửa sở thích & dị ứng", "onboarding", "secondary", "sliders-horizontal")}
 			</section>
 		</div>`;
 	}
@@ -48,11 +48,15 @@ function profileView(settings) {
 				<span class="tag">${icon("target", 12)} ${esc(display.goalLabel)}</span>
 				<span class="tag">${icon("flame", 12)} Chuỗi hoạt động: <b>${esc(streakText)}</b></span>
 			</div>
-			<p>${esc(display.email || "Chưa có email")} · Nhóm tuổi: ${esc(display.ageGroup)}</p>
-			<small>Tham gia từ ${esc(display.joined)} · Cập nhật: ${esc(display.updated)}</small>
+			<dl class="profile-meta">
+				<div class="profile-meta-wide"><dt>Email</dt><dd>${esc(display.email || "Chưa có email")}</dd></div>
+				<div><dt>Nhóm tuổi</dt><dd>${esc(display.ageGroup)}</dd></div>
+				<div><dt>Tham gia</dt><dd>${esc(display.joined)}</dd></div>
+				<div class="profile-meta-wide"><dt>Cập nhật gần nhất</dt><dd>${esc(display.updated)}</dd></div>
+			</dl>
 		</div>
 		<div class="profile-hub-actions">
-			${button("Cập nhật sở thích / dị ứng", "onboarding", "secondary", "sparkles")}
+			${button("Cập nhật sở thích / dị ứng", "onboarding", "secondary", "sliders-horizontal")}
 		</div>
 	</section>
 

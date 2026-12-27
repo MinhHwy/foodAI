@@ -4,6 +4,7 @@
 	/* Brand Emerald & Warm Food Wellness Palette */
 	--color-primary: #059669;
 	--color-primary-hover: #047857;
+	--color-primary-deep: #078b59;
 	--color-primary-soft: #ecfdf5;
 	--color-secondary: #10b981;
 	--color-accent: #ea580c;
@@ -40,19 +41,20 @@
 	--quiet: var(--color-quiet);
 	--line: var(--color-border-neutral);
 	--border: var(--color-border);
-	--line-blue: #dce7e3;
+	--line-mint: #dce7e3;
 	--canvas: var(--color-background);
 	--surface: var(--color-surface);
-	--blue-50: #f0f8f6;
-	--blue-100: #e1f2ed;
+	--mint-50: #f0f8f6;
+	--mint-100: #e1f2ed;
 	--red: var(--color-destructive);
 	--amber: #f59e0b;
 	--accent: var(--color-primary);
 	--accent-soft: var(--color-primary-soft);
 
 	/* Typography & Spacing */
-	--font-sans: "Be Vietnam Pro", "Noto Sans", "Inter", system-ui, -apple-system, sans-serif;
-	--font-display: "Be Vietnam Pro", "Plus Jakarta Sans", sans-serif;
+	--font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+	--font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+	--radius-xs: 8px;
 	--radius-sm: 10px;
 	--radius-md: 14px;
 	--radius-lg: 20px;

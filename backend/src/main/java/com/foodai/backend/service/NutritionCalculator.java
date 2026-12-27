@@ -37,10 +37,15 @@ public class NutritionCalculator {
 
     public BigDecimal multiplier(BigDecimal grams, Food food, BigDecimal fallback) {
         if (grams != null && food.getStandardServingGrams() != null && food.getStandardServingGrams().signum() > 0) {
-            BigDecimal ratio = grams.divide(food.getStandardServingGrams(), 3, RoundingMode.HALF_UP);
-            return positive(ratio, "portionMultiplier");
+            return servingRatio(grams, food.getStandardServingGrams());
         }
         return fallback == null ? null : positive(fallback, "portionMultiplier");
+    }
+
+    BigDecimal servingRatio(BigDecimal grams, BigDecimal servingGrams) {
+        BigDecimal ratio = positive(grams, "consumedGrams").divide(servingGrams, 3, RoundingMode.HALF_UP);
+        // The optional DECIMAL(9,3) ratio may be too small to store. Keep the exact grams.
+        return ratio.signum() == 0 ? null : ratio;
     }
 
     public BigDecimal grams(Food food, BigDecimal suppliedGrams, BigDecimal portions) {

@@ -47,7 +47,7 @@ function authView(view) {
 					<div><strong>FoodAI</strong><small>Ẩm thực Việt &amp; Sức khỏe</small></div>
 				</div>
 				<div class="auth-story">
-					<span class="eyebrow auth-eyebrow">${icon("sparkles", 13)} NHẬN DIỆN MÓN ĂN &amp; GỢI Ý BỮA ĂN</span>
+					<span class="eyebrow auth-eyebrow">NHẬN DIỆN MÓN ĂN &amp; GỢI Ý BỮA ĂN</span>
 					<h1>Hiểu rõ từng bữa ăn Việt, sống khỏe mỗi ngày.</h1>
 					<p>Chụp ảnh món ăn để nhận diện nhanh, theo dõi nhật ký dinh dưỡng khoa học và khám phá gợi ý nấu tại nhà hoặc ăn ngoài phù hợp với bạn.</p>
 					<div class="auth-highlights">

@@ -2,6 +2,7 @@
 
 $script:PidFile = Join-Path $PSScriptRoot '.foodai-pids.json'
 $script:LogDir  = Join-Path $PSScriptRoot 'logs'
+$script:ModelVersion = 'foodai-scanner-v3.1'
 
 function Get-ProjectRoot {
     $root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
@@ -50,9 +51,8 @@ function Remove-PidFile {
 
 function Test-PortInUse {
     param([int]$Port)
-    $conn = Get-NetTCPConnection -LocalPort $Port -ErrorAction SilentlyContinue |
-        Where-Object { $_.State -eq 'Listen' }
-    return ($null -ne $conn)
+    $listeners = [System.Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners()
+    return ($Port -in $listeners.Port)
 }
 
 function Get-PortProcess {
@@ -85,24 +85,87 @@ function Test-TrackedProcessAlive {
 
 function Stop-ProcessTree {
     param([int]$RootPid)
+    $parent = Get-Process -Id $RootPid -ErrorAction SilentlyContinue
+    if (!$parent) { return }
+    $started = $parent.StartTime
     $children = Get-CimInstance Win32_Process -Filter "ParentProcessId=$RootPid" -ErrorAction SilentlyContinue
     foreach ($child in $children) {
-        Stop-ProcessTree -RootPid ([int]$child.ProcessId)
+        if ($child.CreationDate -ge $started) {
+            Stop-ProcessTree -RootPid ([int]$child.ProcessId)
+        }
     }
-    try { Stop-Process -Id $RootPid -Force -ErrorAction SilentlyContinue } catch {}
+    if (!$parent.HasExited) {
+        Stop-Process -InputObject $parent -ErrorAction Stop
+        if (!$parent.WaitForExit(8000)) { throw "PID $RootPid is still running." }
+    }
 }
 
-function Test-HttpReady {
-    param([string]$Url, [int]$TimeoutSec = 60, [int]$IntervalSec = 3)
-    $deadline = (Get-Date).AddSeconds($TimeoutSec)
-    while ((Get-Date) -lt $deadline) {
-        try {
-            $r = Invoke-WebRequest -Uri $Url -UseBasicParsing -TimeoutSec 5 -ErrorAction Stop
-            if ($r.StatusCode -ge 200 -and $r.StatusCode -lt 500) { return $true }
-        } catch {}
-        Start-Sleep -Seconds $IntervalSec
+function Resolve-FoodAIBackendPort {
+    foreach ($port in @(8080,8081)) {
+        if (-not (Test-PortInUse $port)) { return $port }
     }
-    return $false
+    throw 'Both backend ports 8080 and 8081 are in use. No services were started.'
+}
+
+function Get-AIResponseStatus {
+    param([string]$Content)
+    $health = $Content | ConvertFrom-Json
+    if ($health.model_loaded -ne $true -or $health.model_version -ne $script:ModelVersion) {
+        return $null
+    }
+    if ($health.expert_loaded -ne $true) {
+        return "DEGRADED $script:ModelVersion (FoodDetector unavailable. Check the AI log and verify fooddetector.onnx.)"
+    }
+    return "OK $script:ModelVersion"
+}
+
+function Get-FoodAIEndpointStatus {
+    param([string]$Key, [int]$BackendPort)
+    try {
+        switch ($Key) {
+            'ai' {
+                $r = Invoke-WebRequest -Uri 'http://127.0.0.1:8000/health' -UseBasicParsing -TimeoutSec 5
+                return (Get-AIResponseStatus $r.Content)
+            }
+            'backend' {
+                $r = Invoke-RestMethod -Uri "http://127.0.0.1:$BackendPort/api/health" -TimeoutSec 5
+                if ($r.status -eq 'OK' -and $r.message -eq 'FoodAI Backend is running') { return 'OK' }
+            }
+            'frontend' {
+                $r = Invoke-WebRequest -Uri 'http://127.0.0.1:5500/js/config/api-config.js' -UseBasicParsing -TimeoutSec 5
+                if ($r.Content.Contains("window.FOODAI_API_BASE_URL=`"http://127.0.0.1:$BackendPort`"")) { return 'OK' }
+            }
+        }
+    } catch {
+        Write-Verbose "Waiting for $Key. $($_.Exception.Message)"
+    }
+    return $null
+}
+
+function Start-FoodAIComponent {
+    param([hashtable]$Pids, [string]$Key, [string]$Exe, [string[]]$Arguments,
+          [string]$Directory, [string]$Timestamp, [int]$TimeoutSec)
+    $log = Join-Path $script:LogDir "${Key}_$Timestamp.log"
+    $err = Join-Path $script:LogDir "$Key-err_$Timestamp.log"
+    $process = Start-Process -FilePath $Exe -ArgumentList $Arguments -WorkingDirectory $Directory `
+        -WindowStyle Hidden -PassThru -RedirectStandardOutput $log -RedirectStandardError $err
+    $Pids[$Key] = New-TrackedProcess $process
+    Save-Pids $Pids
+    $deadline = (Get-Date).AddSeconds($TimeoutSec)
+    do {
+        if ($process.HasExited) { throw "$Key exited. Check $log and $err" }
+        $status = Get-FoodAIEndpointStatus $Key $Pids.backendPort
+        if ($status) {
+            if ($status.StartsWith('DEGRADED ')) {
+                Write-Warn "$Key $status (PID $($process.Id))"
+            } else {
+                Write-Ok "$Key ready (PID $($process.Id))"
+            }
+            return
+        }
+        Start-Sleep -Seconds 2
+    } while ((Get-Date) -lt $deadline)
+    throw "$Key failed its readiness check. Check $log and $err"
 }
 
 function Initialize-LogDir {
@@ -147,140 +210,109 @@ function Find-PythonForFrontend {
     return (Find-PythonForAI)
 }
 
-# ── START ──
+function Open-FoodAI {
+    $status = Get-FoodAIEndpointStatus ai
+    if ($status -eq "OK $script:ModelVersion") {
+        Write-Ok "FoodAI $script:ModelVersion ready at http://127.0.0.1:5500/"
+    } else {
+        if (!$status) { $status = 'AI readiness could not be verified.' }
+        Write-Warn "FoodAI at http://127.0.0.1:5500/ - $status"
+    }
+    if ($env:FOODAI_NONINTERACTIVE -ne '1') {
+        Start-Process 'http://127.0.0.1:5500/'
+    }
+}
+
+# START
 function Start-FoodAI {
-    Write-Banner 'STARTING'
+    $lock = [System.Threading.Mutex]::new($false, 'Local\FoodAI-Launcher-5500')
+    try {
+        try { $acquired = $lock.WaitOne(0) }
+        catch [System.Threading.AbandonedMutexException] { $acquired = $true }
+        if (!$acquired) { Write-Warn 'FoodAI is already starting.'; return }
+        Start-FoodAIServices
+    } finally {
+        if ($acquired) { $lock.ReleaseMutex() }
+        $lock.Dispose()
+    }
+}
+
+function Start-FoodAIServices {
+    Write-Banner "STARTING $script:ModelVersion"
     $root = Get-ProjectRoot
     Initialize-LogDir
-    $timestamp = Get-Date -Format 'yyyy-MM-dd_HH-mm-ss'
-
-    # Check if already running
     $saved = Get-SavedPids
     if ($saved) {
-        $anyAlive = $false
-        foreach ($prop in @('ai','backend','frontend')) {
-            $entry = $saved.$prop
-            if (Test-TrackedProcessAlive $entry) { $anyAlive = $true }
-        }
-        if ($anyAlive) {
-            Write-Warn "FoodAI services are already running. Use STATUS to check or STOP first."
-            Show-FoodAIStatus
+        $alive = @('ai','backend','frontend' | Where-Object { Test-TrackedProcessAlive $saved.$_ })
+        if ($alive.Count -eq 3 -and $saved.backendPort -and
+            (Get-FoodAIEndpointStatus ai $saved.backendPort) -and
+            (Get-FoodAIEndpointStatus backend $saved.backendPort) -and
+            (Get-FoodAIEndpointStatus frontend $saved.backendPort)) {
+            Write-Ok 'Using the existing FoodAI instance.'
+            Open-FoodAI
             return
+        }
+        if ($alive.Count) {
+            throw 'A previous FoodAI instance is incomplete or outdated. Run STOP_FOODAI.bat before restarting.'
         }
         Remove-PidFile
     }
 
-    $pids = @{}
-
-    # ── 1. MySQL check ──
-    Write-Step 'Checking MySQL on port 3306...'
-    if (-not (Test-PortInUse 3306)) {
-        Write-Err 'MySQL is not running on port 3306. Please start MySQL first.'
-        return
+    if (-not (Test-PortInUse 3306)) { throw 'MySQL must be running on port 3306.' }
+    foreach ($port in @(5500,8000)) {
+        if (Test-PortInUse $port) {
+            $owner = Get-PortProcess $port
+            throw "Port $port is in use by $($owner.ProcessName) (PID $($owner.Id)). No services were started."
+        }
     }
-    Write-Ok 'MySQL is listening on port 3306'
-
-    # ── 2. AI Service (port 8000) ──
-    Write-Step 'Starting AI Service on port 8000...'
-    if (Test-PortInUse 8000) {
-        $proc = Get-PortProcess 8000
-        $name = if ($proc) { $proc.ProcessName } else { 'unknown' }
-        Write-Err "Port 8000 is already in use by $name (PID: $($proc.Id)). Cannot start AI Service."
-        return
-    }
+    $backendPort = Resolve-FoodAIBackendPort
     $python = Find-PythonForAI
-    if (-not $python) {
-        Write-Err 'No Python interpreter found. Set up a venv in foodai-ai-service/.'
-        return
-    }
-    Write-Step "Using Python: $python"
-    $aiDir = Join-Path $root 'foodai-ai-service'
-    $aiLog = Join-Path $script:LogDir "ai-service_$timestamp.log"
-    $aiProc = Start-Process -FilePath $python -ArgumentList '-m','uvicorn','app.main:app','--host','127.0.0.1','--port','8000' `
-        -WorkingDirectory $aiDir -WindowStyle Hidden -PassThru `
-        -RedirectStandardOutput $aiLog -RedirectStandardError (Join-Path $script:LogDir "ai-service-err_$timestamp.log")
-    $pids['ai'] = New-TrackedProcess $aiProc
-    Save-Pids $pids
-    Write-Step "AI Service started (PID: $($aiProc.Id)), waiting for readiness..."
-    if (Test-HttpReady 'http://127.0.0.1:8000/docs' -TimeoutSec 90 -IntervalSec 3) {
-        Write-Ok 'AI Service is ready on http://127.0.0.1:8000'
-    } else {
-        Write-Err 'AI Service did not become ready within 90s. Check logs.'
-        Write-Step "Log: $aiLog"
-    }
-
-    # ── 3. Spring Boot Backend (port 8080) ──
-    Write-Step 'Starting Spring Boot Backend on port 8080...'
-    if (Test-PortInUse 8080) {
-        $proc = Get-PortProcess 8080
-        $name = if ($proc) { $proc.ProcessName } else { 'unknown' }
-        Write-Err "Port 8080 is already in use by $name (PID: $($proc.Id)). Cannot start Backend."
-        return
-    }
-    $backendDir = Join-Path $root 'backend'
-    $backendLog = Join-Path $script:LogDir "backend_$timestamp.log"
-    $backendProc = Start-Process -FilePath 'powershell.exe' `
-        -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File',(Join-Path $backendDir 'config\Start-Local.ps1') `
-        -WorkingDirectory $backendDir -WindowStyle Hidden -PassThru `
-        -RedirectStandardOutput $backendLog -RedirectStandardError (Join-Path $script:LogDir "backend-err_$timestamp.log")
-    $pids['backend'] = New-TrackedProcess $backendProc
-    Save-Pids $pids
-    Write-Step "Backend started (PID: $($backendProc.Id)), waiting for readiness..."
-    if (Test-HttpReady 'http://127.0.0.1:8080/api/health' -TimeoutSec 120 -IntervalSec 3) {
-        Write-Ok 'Backend is ready on http://127.0.0.1:8080'
-    } else {
-        Write-Warn 'Backend may still be starting. Check logs.'
-        Write-Step "Log: $backendLog"
-    }
-
-    # ── 4. Frontend (port 5500) ──
-    Write-Step 'Starting Frontend on port 5500...'
-    if (Test-PortInUse 5500) {
-        $proc = Get-PortProcess 5500
-        $name = if ($proc) { $proc.ProcessName } else { 'unknown' }
-        Write-Err "Port 5500 is already in use by $name (PID: $($proc.Id)). Cannot start Frontend."
-        return
-    }
     $frontendPython = Find-PythonForFrontend
-    if (-not $frontendPython) {
-        Write-Err 'Python not found. Cannot serve frontend.'
-        return
+    if (-not $python -or -not $frontendPython) { throw 'Set up the Python virtual environment in foodai-ai-service.' }
+    $models = Join-Path $root 'foodai-ai-service\models'
+    foreach ($file in @('best.pt','demo-v2.pt')) {
+        if (!(Test-Path -LiteralPath (Join-Path $models $file) -PathType Leaf) -or
+            (Get-Item -LiteralPath (Join-Path $models $file)).Length -lt 1000000) {
+            throw "Missing YOLO weights $file. Run git lfs pull and check foodai-ai-service/README.md."
+        }
     }
-    Write-Step "Using Python: $frontendPython"
-    $frontendLog = Join-Path $script:LogDir "frontend_$timestamp.log"
-    $frontendProc = Start-Process -FilePath $frontendPython `
-        -ArgumentList '-m','http.server','5500','--bind','127.0.0.1','--directory',(Join-Path $root 'frontend') `
-        -WorkingDirectory $root -WindowStyle Hidden -PassThru `
-        -RedirectStandardOutput $frontendLog -RedirectStandardError (Join-Path $script:LogDir "frontend-err_$timestamp.log")
-    $pids['frontend'] = New-TrackedProcess $frontendProc
-    Save-Pids $pids
-    Write-Step "Frontend started (PID: $($frontendProc.Id)), checking readiness..."
-    if (Test-HttpReady 'http://127.0.0.1:5500/' -TimeoutSec 15 -IntervalSec 2) {
-        Write-Ok 'Frontend is ready on http://127.0.0.1:5500'
-    } else {
-        Write-Warn 'Frontend may still be starting.'
+    foreach ($file in @('fooddetector.onnx','clip31\vision_model_quantized.onnx','clip31\labels.npy','clip31\labels.sha256')) {
+        if (!(Test-Path -LiteralPath (Join-Path $models "scanner-v31\$file") -PathType Leaf)) {
+            Write-Warn "Missing $file. Tray or illustration support is limited. See foodai-ai-service/README.md."
+        }
     }
 
-    # Save PIDs
-    Save-Pids $pids
-
-    # Summary
-    Write-Host ""
-    Write-Host ("=" * 60) -ForegroundColor Green
-    Write-Host "  FoodAI is starting up!" -ForegroundColor Green
-    Write-Host "  Frontend : http://127.0.0.1:5500" -ForegroundColor White
-    Write-Host "  Backend  : http://127.0.0.1:8080" -ForegroundColor White
-    Write-Host "  AI Svc   : http://127.0.0.1:8000" -ForegroundColor White
-    Write-Host "  Logs     : $($script:LogDir)" -ForegroundColor DarkGray
-    Write-Host ("=" * 60) -ForegroundColor Green
-    Write-Host ""
-
-    # Open browser
-    Write-Step 'Opening browser...'
-    Start-Process 'http://127.0.0.1:5500'
+    # Only the launcher's child processes inherit this profile.
+    $env:FOODAI_MODEL_VERSION = $script:ModelVersion
+    $env:FOODAI_EXPERT = '1'
+    $env:YOLO_OFFLINE = 'true'
+    $env:SERVER_PORT = "$backendPort"
+    $env:FOODAI_AI_BASE_URL = 'http://127.0.0.1:8000/predict'
+    $env:FOODAI_AI_BASEURL = $env:FOODAI_AI_BASE_URL
+    $env:FOODAI_AI_MOCK = 'false'
+    $env:FOODAI_AI_FALLBACK_ENABLED = 'false'
+    $env:FOODAI_CORS_ALLOWED_ORIGINS = 'http://127.0.0.1:5500,http://localhost:5500'
+    $stamp = Get-Date -Format 'yyyy-MM-dd_HH-mm-ss'
+    $pids = @{backendPort=$backendPort}
+    try {
+        Write-Step "Starting $script:ModelVersion on port 8000..."
+        Start-FoodAIComponent $pids ai $python @('-m','uvicorn','app.main:app','--host','127.0.0.1','--port','8000') `
+            (Join-Path $root 'foodai-ai-service') $stamp 180
+        Write-Step "Starting Spring Boot on port $backendPort..."
+        Start-FoodAIComponent $pids backend 'powershell.exe' @('-NoProfile','-File','config\Start-Local.ps1') `
+            (Join-Path $root 'backend') $stamp 240
+        Write-Step 'Starting frontend on port 5500...'
+        Start-FoodAIComponent $pids frontend $frontendPython @('serve_frontend.py') $PSScriptRoot $stamp 25
+    } catch {
+        Write-Err $_.Exception.Message
+        if ($pids.Count -gt 1) { Stop-FoodAI }
+        throw
+    }
+    Write-Ok "Backend http://127.0.0.1:$backendPort, AI http://127.0.0.1:8000"
+    Open-FoodAI
 }
 
-# ── STOP ──
+# STOP
 function Stop-FoodAI {
     Write-Banner 'STOPPING'
     $saved = Get-SavedPids
@@ -295,6 +327,7 @@ function Stop-FoodAI {
         @{ Name = 'AI Service'; Key = 'ai' }
     )
 
+    $failed = $false
     foreach ($svc in $services) {
         $entry = $saved.($svc.Key)
         $targetPid = if ($entry -is [int] -or $entry -is [long]) { [int]$entry } elseif ($entry -and $entry.pid) { [int]$entry.pid } else { 0 }
@@ -305,13 +338,11 @@ function Stop-FoodAI {
         if (Test-TrackedProcessAlive $entry) {
             Write-Step "Stopping $($svc.Name) (PID: $targetPid)..."
             try {
-                if ($svc.Key -eq 'backend') {
-                    Stop-ProcessTree -RootPid $targetPid
-                } else {
-                    Stop-Process -Id $targetPid -Force -ErrorAction SilentlyContinue
-                }
+                # The venv Python launcher can leave a child serving the port.
+                Stop-ProcessTree -RootPid $targetPid
                 Write-Ok "$($svc.Name) stopped"
             } catch {
+                $failed = $true
                 Write-Err "Could not stop $($svc.Name): $_"
             }
         } else {
@@ -319,6 +350,7 @@ function Stop-FoodAI {
         }
     }
 
+    if ($failed) { throw 'Some processes could not be stopped. PID file retained for retry.' }
     Remove-PidFile
     Write-Host ""
     Write-Ok 'FoodAI services stopped.'
@@ -329,11 +361,12 @@ function Show-FoodAIStatus {
     Write-Banner 'STATUS'
     $saved = Get-SavedPids
 
+    $backendPort = if ($saved.backendPort) { [int]$saved.backendPort } else { 8080 }
     $checks = @(
-        @{ Name = 'MySQL';      Port = 3306; Key = $null;       HealthUrl = $null }
-        @{ Name = 'AI Service'; Port = 8000; Key = 'ai';        HealthUrl = 'http://127.0.0.1:8000/docs' }
-        @{ Name = 'Backend';    Port = 8080; Key = 'backend';   HealthUrl = 'http://127.0.0.1:8080/api/health' }
-        @{ Name = 'Frontend';   Port = 5500; Key = 'frontend';  HealthUrl = 'http://127.0.0.1:5500/' }
+        @{ Name = 'MySQL'; Port = 3306; Key = $null }
+        @{ Name = 'AI Service'; Port = 8000; Key = 'ai' }
+        @{ Name = 'Backend'; Port = $backendPort; Key = 'backend' }
+        @{ Name = 'Frontend'; Port = 5500; Key = 'frontend' }
     )
 
     Write-Host ("{0,-14} {1,-8} {2,-10} {3,-10} {4}" -f 'Service','Port','Listening','PID','Health')
@@ -356,13 +389,9 @@ function Show-FoodAIStatus {
         }
 
         $health = '-'
-        if ($listening -and $c.HealthUrl) {
-            try {
-                $r = Invoke-WebRequest -Uri $c.HealthUrl -UseBasicParsing -TimeoutSec 5 -ErrorAction Stop
-                $health = "OK ($($r.StatusCode))"
-            } catch {
-                $health = 'FAIL'
-            }
+        if ($listening -and $c.Key) {
+            $health = Get-FoodAIEndpointStatus $c.Key $backendPort
+            if (!$health) { $health = 'FAIL (unexpected service or version)' }
         } elseif ($listening -and $c.Name -eq 'MySQL') {
             $health = 'listening'
         }

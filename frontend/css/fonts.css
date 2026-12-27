@@ -1,5 +1,4 @@
-/* Design System Typography — ui-ux-pro-max-skill (Be Vietnam Pro / Noto Sans + local fallback) */
-@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;600;700&display=swap");
+/* Design System Typography — ui-ux-pro-max-skill (self-hosted Plus Jakarta Sans + Inter) */
 
 @font-face {
 	font-family: "Inter";
